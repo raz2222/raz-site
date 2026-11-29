@@ -168,7 +168,7 @@ price-per-reel race.
 - [x] כמה עולה סט פרסומות AI לסושיאל: מחיר לחודש מול מחיר לסרטון · covered by instagram-ai-ad-cost
 - [x] פרסומת AI לרילס: למה פורמט אנכי מצריך קונספט אחר לגמרי
 - [x] מודעות וידאו AI שעוברות את הבדיקה של מטא: מה נפסל ולמה
-- [ ] פרסומת AI לטיקטוק: מה שונה מאינסטגרם בפועל
+- [x] פרסומת AI לטיקטוק: מה שונה מאינסטגרם בפועל
 - [x] כמה גרסאות פרסומת AI צריך לבדוק בקמפיין סושיאל · covered by how-many-campaign-variations
 
 ## The brand-film cluster · found after the service page shipped
