@@ -1,0 +1,187 @@
+{
+  "slug": "israeli-vs-foreign-hosting",
+  "format": "query",
+  "title": "מה עדיף אחסון ישראלי או אחסון בחו\"ל לאתר עסקי",
+  "excerpt": "מה עדיף לאתר עסקי, אחסון ישראלי או אחסון בחו\"ל: מה באמת משתנה במהירות, במחיר, בתמיכה, באבטחה, בחוק ובגוגל, ואיך מחליטים.",
+  "meta_description": "מה עדיף אחסון ישראלי או אחסון בחו\"ל לאתר עסקי: מהירות, מחיר, תמיכה, אבטחה, דרישות חוקיות וקידום בגוגל, ואיך בוחרים נכון לעסק שלכם.",
+  "category": "אתרים ופיתוח",
+  "related_service_slug": "web-design",
+  "read_time": "4 דקות קריאה",
+  "date_published": "2026-12-14",
+  "sections": [
+    {
+      "heading": "התשובה הקצרה",
+      "paragraphs": [
+        "לרוב העסקים בישראל, ההבדל בין אחסון ישראלי לאחסון בחו\"ל קטן יותר ממה שנדמה. מה שקובע הוא לא איפה השרת נמצא, אלא איך האתר בנוי, האם יש לו רשת הפצה שמגישה אותו מקרוב לגולש, ומי מטפל בו כשמשהו נשבר. אתר מהיר על שרת באירופה יעבור טוב יותר מאתר כבד על שרת בתל אביב.",
+        "ובכל זאת, יש מקרים שבהם אחסון ישראלי עדיף, ויש מקרים שבהם אחסון בחו\"ל עדיף בבירור. במדריך הזה אפרט מה באמת משתנה בין השניים: מהירות, מחיר, תמיכה, אבטחה ודרישות חוקיות, ואיך מחליטים בלי להיכנס לפרטים טכניים מיותרים."
+      ]
+    },
+    {
+      "heading": "מהירות: כמה המרחק באמת משנה",
+      "paragraphs": [
+        "כשהשרת נמצא בישראל והגולש בישראל, הנתונים עוברים מרחק קצר. כשהשרת באירופה או בארצות הברית, יש עיכוב קטן בכל בקשה. בשרת אירופאי מדובר בדרך כלל בעשרות אלפיות שנייה בודדות, ובשרת אמריקאי קצת יותר. לגולש רגיל זה כמעט לא מורגש, אבל באתר שעושה הרבה בקשות זה מצטבר.",
+        "הפתרון הנפוץ הוא רשת הפצת תוכן, CDN. היא שומרת עותקים של הקבצים בשרתים בכל העולם, כולל באזור ישראל, ומגישה אותם מהנקודה הקרובה ביותר. עם CDN טוב, המיקום של השרת המקורי משנה הרבה פחות, כי רוב התוכן בכלל לא מגיע ממנו.",
+        "אם האתר שלכם איטי, כמעט תמיד הסיבה היא לא מיקום השרת. תמונות כבדות, תוספים מיותרים וקוד לא יעיל משפיעים הרבה יותר. כתבתי על זה ב[מדריך למה האתר שלי איטי](/guides/why-is-my-website-slow)."
+      ]
+    },
+    {
+      "heading": "מחיר: מה מקבלים בכל צד",
+      "paragraphs": [
+        "אחסון בסיסי לאתר תדמית עולה בדרך כלל בין 30 ל-100 ש\"ח בחודש, גם בישראל וגם בחו\"ל. ההבדל הוא במה שמקבלים בתוך המחיר. חברות בינלאומיות גדולות נוטות לתת יותר משאבים בכל רמת מחיר, כי הן פועלות בהיקף עצום.",
+        "חברות ישראליות נוטות לגבות קצת יותר על אותם משאבים, אבל לפעמים כוללות שירות שהחברות הגדולות לא נותנות: טלפון בעברית, עזרה בהגדרות, ולפעמים גם גיבויים מנוהלים. כדאי להשוות את מה שכלול בפועל, ולא רק את המספר בחשבונית.",
+        "שימו לב גם למחיר החידוש. הרבה חברות, בארץ ובחו\"ל, נותנות מחיר נמוך לשנה הראשונה ואז מעלות אותו משמעותית. זה לא אומר שצריך להימנע מהן, רק לדעת מראש כמה תשלמו בשנה השנייה."
+      ]
+    },
+    {
+      "heading": "תמיכה: מי עונה כשהאתר נופל",
+      "paragraphs": [
+        "זה המקום שבו אחסון ישראלי מנצח הכי הרבה פעמים. כשהאתר נופל ביום חמישי בצהריים, נוח מאוד לדבר עם מישהו בעברית, באותו אזור זמן, שמבין את הבעיה מהר. בחברות בינלאומיות התמיכה היא בדרך כלל בצ'אט באנגלית, לפעמים מהירה מאוד ולפעמים פחות.",
+        "אבל השאלה האמיתית היא מי מטפל באתר שלכם. אם יש לכם מפתח או סטודיו שמנהל את האתר, הוא זה שידבר עם חברת האחסון, והשפה פחות חשובה. אם אתם מנהלים את האתר לבד, תמיכה בעברית יכולה לחסוך הרבה תסכול.",
+        "כדאי גם לבדוק את שעות התמיכה. חלק מהחברות הישראליות לא עונות בסופי שבוע ובחגים, ודווקא אז קורות תקלות. חברה בינלאומית עונה בדרך כלל מסביב לשעון, גם אם באנגלית. אין כאן תשובה אחת נכונה, רק שאלה מה חשוב לכם יותר."
+      ]
+    },
+    {
+      "heading": "אבטחה וגיבויים",
+      "paragraphs": [
+        "גם בישראל וגם בחו\"ל יש חברות אחסון עם אבטחה טובה ויש כאלה עם אבטחה חלשה. המיקום עצמו לא קובע. מה שקובע הוא אם יש תעודת SSL, גיבויים אוטומטיים, הגנה מפני התקפות, ועדכונים שוטפים של השרת.",
+        "כדאי לשאול שלוש שאלות לפני שבוחרים: כל כמה זמן מתבצע גיבוי, כמה זמן נשמרים הגיבויים, וכמה קל לשחזר אתר מגיבוי. חברה שלא יודעת לענות על זה בבירור היא סימן אזהרה, לא משנה איפה השרתים שלה.",
+        "וחשוב לא פחות: שיהיה לכם גיבוי משלכם, מחוץ לחברת האחסון. אם החשבון נחסם או שהחברה נסגרת, גיבוי ששמור רק אצלה לא יעזור. עותק נוסף במקום אחר הוא ביטוח זול מאוד."
+      ]
+    },
+    {
+      "heading": "חוק ופרטיות",
+      "paragraphs": [
+        "לרוב האתרים העסקיים אין דרישה חוקית לאחסן מידע בישראל. אתר תדמית, דף נחיתה או חנות קטנה יכולים לשבת על שרת בחו\"ל בלי בעיה. עם זאת, חוק הגנת הפרטיות בישראל חל על מידע אישי שאתם אוספים, לא משנה איפה השרת נמצא.",
+        "יש תחומים שבהם הדרישות מחמירות יותר, למשל מידע רפואי, פיננסי, או עבודה מול גופים ממשלתיים, ושם לפעמים נדרש אחסון בישראל או באזורים מסוימים. אם העסק שלכם באחד מהתחומים האלה, שווה לבדוק מול יועץ את הדרישות לפני שבוחרים. זה לא מידע שכדאי לנחש."
+      ]
+    },
+    {
+      "heading": "קידום בגוגל",
+      "paragraphs": [
+        "יש אמונה נפוצה שאתר שמאוחסן בישראל יקודם טוב יותר בגוגל בישראל. ככל הידוע, ההשפעה של מיקום השרת על דירוג היא קטנה מאוד, אם בכלל. גוגל מסתמך הרבה יותר על שפת התוכן, על כתובת הדומיין, ועל מהירות האתר בפועל.",
+        "מה שכן משפיע הוא מהירות. אתר שנטען מהר אצל גולשים ישראלים מקבל חוויית משתמש טובה יותר, וזה כן נלקח בחשבון. לכן שוב, CDN ואתר בנוי היטב חשובים יותר מהמיקום הפיזי של השרת.",
+        "אם האתר שלכם לא מופיע בגוגל בכלל, הסיבה כמעט אף פעם לא תהיה חברת האחסון. בדרך כלל מדובר בהגדרות, בתוכן או במבנה של האתר, ושם כדאי להתחיל לחפש."
+      ]
+    },
+    {
+      "heading": "איך מחליטים",
+      "paragraphs": [
+        "אם אתם מנהלים את האתר לבד, לא מרגישים בנוח עם אנגלית טכנית, ורוצים מישהו לטלפן אליו, אחסון ישראלי יכול להיות בחירה טובה. אם יש לכם מפתח שמנהל את האתר, או שהאתר בנוי בטכנולוגיה מודרנית שרצה על פלטפורמות בינלאומיות, אחסון בחו\"ל עם CDN בדרך כלל נותן יותר בפחות.",
+        "האתרים שאני בונה רצים בדרך כלל על פלטפורמות בינלאומיות עם רשת הפצה גלובלית, כך שהם נטענים מהר בישראל בלי תלות במיקום השרת. אם אתם שוקלים לעבור אחסון, כדאי לקרוא קודם את [המדריך על העברת אתר לשרת חדש](/guides/move-website-to-new-server) ואת [המדריך על עלות תחזוקת אתר](/guides/website-maintenance-cost). ואם אתם בונים אתר חדש, אפשר לקרוא עוד ב[עמוד בניית האתרים](/services/web-design)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "אחסון ישראלי מהיר יותר?",
+      "a": "לגולשים ישראלים יש יתרון קטן במרחק, אבל עם CDN טוב ההבדל כמעט נעלם. מהירות האתר תלויה הרבה יותר באיך הוא בנוי."
+    },
+    {
+      "q": "כמה עולה אחסון לאתר עסקי?",
+      "a": "לאתר תדמית רגיל, בדרך כלל בין 30 ל-100 ש\"ח בחודש, בארץ ובחו\"ל. כדאי לבדוק גם את מחיר החידוש אחרי השנה הראשונה."
+    },
+    {
+      "q": "אחסון בחו\"ל פוגע בקידום בגוגל בישראל?",
+      "a": "ככל הידוע, ההשפעה של מיקום השרת על הדירוג קטנה מאוד. שפת התוכן, הדומיין ומהירות האתר חשובים הרבה יותר."
+    },
+    {
+      "q": "חייבים לאחסן אתר בישראל לפי החוק?",
+      "a": "לרוב האתרים העסקיים לא. בתחומים רגישים כמו מידע רפואי או פיננסי יכולות להיות דרישות מחמירות, ושם כדאי לבדוק מול יועץ."
+    },
+    {
+      "q": "מתי כדאי לעבור חברת אחסון?",
+      "a": "כשהאתר נופל לעתים קרובות, כשהתמיכה לא עונה, או כשהמחיר קפץ בלי סיבה. מעבר מתוכנן מראש עובר בדרך כלל בלי השבתה."
+    }
+  ],
+  "en": {
+    "title": "Israeli or foreign hosting for a business website: which is better",
+    "excerpt": "Israeli hosting versus hosting abroad for a business website: what really changes in speed, price, support, security, the law and Google, and how to decide.",
+    "category": "Websites & Development",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "The short answer",
+        "paragraphs": [
+          "For most businesses in Israel, the difference between Israeli hosting and hosting abroad is smaller than it seems. What decides is not where the server sits, but how the site is built, whether it has a delivery network serving it from close to the visitor, and who handles it when something breaks. A fast site on a server in Europe will do better than a heavy site on a server in Tel Aviv.",
+          "Still, there are cases where Israeli hosting is better, and cases where hosting abroad is clearly better. In this guide I lay out what really changes between the two: speed, price, support, security and legal requirements, and how to decide without getting into unnecessary technical detail."
+        ]
+      },
+      {
+        "heading": "Speed: how much distance really matters",
+        "paragraphs": [
+          "When the server is in Israel and the visitor is in Israel, the data travels a short distance. When the server is in Europe or the United States, there is a small delay on every request. With a European server it is usually a few tens of milliseconds, and with an American one a little more. A regular visitor barely notices it, but on a site that makes many requests it adds up.",
+          "The common solution is a content delivery network, a CDN. It keeps copies of the files on servers around the world, including near Israel, and serves them from the closest point. With a good CDN, the location of the origin server matters much less, because most of the content does not come from it at all.",
+          "If your site is slow, the reason is almost never where the server is. Heavy images, unnecessary plugins and inefficient code matter much more. I wrote about this in the [guide to why your website is slow](/en/guides/why-is-my-website-slow)."
+        ]
+      },
+      {
+        "heading": "Price: what you get on each side",
+        "paragraphs": [
+          "Basic hosting for a brochure site usually costs between 30 and 100 ILS a month, both in Israel and abroad. The difference is in what the price includes. Large international companies tend to give more resources at every price level, because they operate at enormous scale.",
+          "Israeli companies tend to charge a little more for the same resources, but sometimes include a service the big companies do not: a phone line in Hebrew, help with settings, and sometimes managed backups. It is worth comparing what is actually included, not just the number on the invoice.",
+          "Watch the renewal price too. Many companies, in Israel and abroad, offer a low price for the first year and then raise it significantly. That does not mean you should avoid them, only that you should know in advance what you will pay in the second year."
+        ]
+      },
+      {
+        "heading": "Support: who answers when the site goes down",
+        "paragraphs": [
+          "This is where Israeli hosting wins most often. When the site goes down on a Thursday afternoon, it is very convenient to talk to someone in Hebrew, in the same time zone, who understands the problem quickly. At international companies support is usually a chat in English, sometimes very fast and sometimes less so.",
+          "But the real question is who looks after your site. If you have a developer or a studio managing it, they are the ones who will talk to the hosting company, and the language matters less. If you manage the site yourself, support in Hebrew can save a lot of frustration.",
+          "It is also worth checking support hours. Some Israeli companies do not answer on weekends and holidays, which is exactly when problems happen. An international company usually answers around the clock, even if in English. There is no single right answer here, only the question of what matters more to you."
+        ]
+      },
+      {
+        "heading": "Security and backups",
+        "paragraphs": [
+          "Both in Israel and abroad there are hosting companies with good security and ones with weak security. The location itself does not decide. What decides is whether there is an SSL certificate, automatic backups, protection against attacks, and regular server updates.",
+          "It is worth asking three questions before choosing: how often a backup runs, how long backups are kept, and how easy it is to restore a site from a backup. A company that cannot answer these clearly is a warning sign, wherever its servers are.",
+          "Just as important: keep a backup of your own, outside the hosting company. If the account is blocked or the company closes, a backup stored only with it will not help. An extra copy somewhere else is very cheap insurance."
+        ]
+      },
+      {
+        "heading": "Law and privacy",
+        "paragraphs": [
+          "Most business websites have no legal requirement to store data in Israel. A brochure site, a landing page or a small shop can sit on a server abroad without a problem. That said, Israel's privacy protection law applies to personal data you collect, wherever the server is.",
+          "Some fields have stricter requirements, for example medical or financial data, or work with government bodies, and there hosting in Israel or in specific regions is sometimes required. If your business is in one of these fields, it is worth checking the requirements with an adviser before choosing. This is not something to guess."
+        ]
+      },
+      {
+        "heading": "Ranking on Google",
+        "paragraphs": [
+          "There is a common belief that a site hosted in Israel will rank better on Google in Israel. As far as is known, the effect of server location on ranking is very small, if there is one at all. Google relies much more on the language of the content, the domain, and the site's actual speed.",
+          "What does matter is speed. A site that loads fast for Israeli visitors gives a better user experience, and that is taken into account. So once again, a CDN and a well built site matter more than the physical location of the server.",
+          "If your site does not appear on Google at all, the reason will almost never be the hosting company. It is usually the settings, the content or the structure of the site, and that is where to start looking."
+        ]
+      },
+      {
+        "heading": "How to decide",
+        "paragraphs": [
+          "If you manage the site yourself, are not comfortable with technical English, and want someone to phone, Israeli hosting can be a good choice. If you have a developer managing the site, or the site is built on modern technology that runs on international platforms, hosting abroad with a CDN usually gives more for less.",
+          "The sites I build usually run on international platforms with a global delivery network, so they load fast in Israel regardless of where the server is. If you are thinking of moving hosting, read the [guide to moving a website to a new server](/en/guides/move-website-to-new-server) and the [guide to website maintenance costs](/en/guides/website-maintenance-cost) first. And if you are building a new site, you can read more on the [web design page](/en/services/web-design)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is Israeli hosting faster?",
+        "a": "Israeli visitors get a small advantage in distance, but with a good CDN the difference almost disappears. A site's speed depends much more on how it is built."
+      },
+      {
+        "q": "How much does hosting for a business website cost?",
+        "a": "For a regular brochure site, usually between 30 and 100 ILS a month, in Israel and abroad. Check the renewal price after the first year too."
+      },
+      {
+        "q": "Does hosting abroad hurt ranking on Google in Israel?",
+        "a": "As far as is known, the effect of server location on ranking is very small. The language of the content, the domain and the site's speed matter much more."
+      },
+      {
+        "q": "Does the law require hosting a website in Israel?",
+        "a": "For most business websites, no. In sensitive fields such as medical or financial data there can be stricter requirements, and there it is worth checking with an adviser."
+      },
+      {
+        "q": "When is it worth switching hosting companies?",
+        "a": "When the site goes down often, when support does not answer, or when the price jumped for no reason. A move planned in advance usually happens without downtime."
+      }
+    ]
+  }
+}
