@@ -195,7 +195,7 @@ monthly retainer. Neither is worth a day of the queue.
 The pricing pages that rank quote 2,500 to 3,000 for 40 seconds. `כמה עולה סרטון AI
 לעסק` is already live; these are the queries a decided buyer goes to next.
 
-- [ ] סוכנות ליצירת סרטוני AI: איך בוחרים ומה לבדוק לפני שסוגרים
+- [x] סוכנות ליצירת סרטוני AI: איך בוחרים ומה לבדוק לפני שסוגרים
 - [x] כמה עולה פרסומת AI לאינסטגרם: מחיר לפי אורך ולפי פורמט
 - [x] כמה עולה סרטון AI של 30 שניות: מה נכנס למחיר ומה לא · covered by instagram-ai-ad-cost
 - [x] מה עדיף סוכנות פרסום מסורתית או סוכנות AI: במחיר, בזמן ובתוצאה
