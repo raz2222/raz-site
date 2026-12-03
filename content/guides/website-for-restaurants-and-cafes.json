@@ -1,0 +1,191 @@
+{
+  "slug": "website-for-restaurants-and-cafes",
+  "format": "informative",
+  "title": "אתר למסעדות ובתי קפה: תפריט, הזמנות ומה שגוגל אוהב לראות",
+  "excerpt": "מה באמת צריך אתר של מסעדה או בית קפה: תפריט שהוא לא PDF, הזמנות ומשלוחים, מה גוגל אוהב לראות, תמונות, טלפון, מה מיותר ואיך מתחילים.",
+  "meta_description": "אתר למסעדות ובתי קפה: איך מציגים תפריט נכון, מחברים הזמנות ומשלוחים, מה גוגל אוהב לראות באתר של עסק מקומי, ומה לא צריך בכלל.",
+  "category": "אתרים ופיתוח",
+  "related_service_slug": "web-design",
+  "read_time": "4 דקות קריאה",
+  "date_published": "2026-12-17",
+  "sections": [
+    {
+      "heading": "למה מסעדה צריכה אתר אם יש אינסטגרם",
+      "paragraphs": [
+        "רוב המסעדות ובתי הקפה בישראל חיים באינסטגרם, בגוגל מפות ובאפליקציות המשלוחים. אז שאלה טבעית היא למה בכלל צריך אתר. התשובה היא שכשמישהו מחפש בגוגל \"מסעדה איטלקית ברמת גן\" או \"בית קפה עם חניה בהרצליה\", אתר טוב עוזר לכם להופיע, ולשכנע את מי שכבר מצא אתכם להגיע.",
+        "האתר של מסעדה לא צריך להיות גדול. הוא צריך לענות מהר על ארבע שאלות: מה אוכלים, כמה זה עולה, איפה זה ומתי פתוח. ואם אפשר, לאפשר להזמין שולחן או משלוח בלחיצה אחת. במדריך הזה אפרט מה חייב להיות באתר כזה, מה מיותר, ומה גוגל אוהב לראות.",
+        "יש עוד יתרון שקל לפספס: אתר הוא מקום שלכם. אם אינסטגרם משנה אלגוריתם או אפליקציה מעלה עמלות, האתר נשאר, והלקוחות יודעים איפה למצוא אתכם."
+      ]
+    },
+    {
+      "heading": "התפריט: לא כקובץ PDF",
+      "paragraphs": [
+        "הטעות הנפוצה ביותר באתרי מסעדות היא תפריט שמועלה כקובץ PDF או כתמונה. בטלפון צריך להגדיל, לגלול לצדדים, ולחכות שהקובץ ייטען. הרבה גולשים פשוט סוגרים. וגוגל, ברוב המקרים, לא קורא טוב את מה שכתוב בתוך תמונה.",
+        "תפריט שכתוב כטקסט רגיל באתר נטען מהר, נקרא טוב בטלפון, וגוגל יכול לקרוא אותו. זה אומר שמי שמחפש \"שקשוקה טבעונית בתל אביב\" יכול להגיע אליכם אם המנה הזאת כתובה אצלכם בתפריט.",
+        "עוד יתרון: קל לעדכן. מחיר שהשתנה, מנה שירדה, מנה חדשה לעונה. אם האתר בנוי עם מערכת ניהול פשוטה, אפשר לעדכן את התפריט בעצמכם בכמה דקות, בלי לעצב קובץ חדש ובלי לחכות למעצב."
+      ]
+    },
+    {
+      "heading": "הזמנות ומשלוחים",
+      "paragraphs": [
+        "אם אתם מקבלים הזמנות שולחן, כדאי שיהיה כפתור ברור בראש העמוד. רוב המסעדות משתמשות במערכת הזמנות חיצונית, ואפשר לחבר אותה לאתר בלי בעיה. העיקר שהלקוח לא יצטרך לחפש איך מזמינים.",
+        "לגבי משלוחים, הרבה עסקים עובדים דרך אפליקציות המשלוחים הגדולות. זה בסדר, ואפשר פשוט לשים קישור אליהן. יש עסקים שבוחרים גם במערכת הזמנות ישירה באתר כדי לחסוך חלק מהעמלות. זו החלטה עסקית שתלויה בכמות ההזמנות, ולא כל עסק צריך אותה.",
+        "מה שחשוב הוא שהדרך להזמין תהיה ברורה, ושלא יהיו שלוש דרכים שונות שמבלבלות. אחת לשולחן, אחת למשלוח, וטלפון למי שמעדיף להתקשר."
+      ]
+    },
+    {
+      "heading": "מה גוגל אוהב לראות",
+      "paragraphs": [
+        "לעסק מקומי, החיבור בין האתר לבין פרופיל העסק בגוגל חשוב במיוחד. השם, הכתובת והטלפון צריכים להיות זהים בשני המקומות, עד האות האחרונה. שעות הפתיחה צריכות להתעדכן בחגים. ותמונות עדכניות עוזרות גם בפרופיל וגם באתר.",
+        "באתר עצמו, כדאי שכל עמוד יגיד בבירור איפה אתם ומה אתם מגישים. כותרת כמו \"בית קפה ומאפייה בכפר סבא\" עובדת טוב יותר מ\"ברוכים הבאים\". יש גם סימון טכני שמסביר לגוגל שזו מסעדה, עם כתובת, שעות ותפריט, וזה משהו שמפתח טוב מוסיף כחלק מהבנייה.",
+        "אם האתר כבר קיים ולא מופיע בחיפושים, כתבתי על הסיבות הנפוצות ב[מדריך למה האתר שלי לא מופיע בגוגל](/guides/why-my-website-is-not-on-google)."
+      ]
+    },
+    {
+      "heading": "תמונות: אוכל אמיתי, משקל נכון",
+      "paragraphs": [
+        "אנשים אוכלים קודם בעיניים. תמונות טובות של המנות, של המקום ושל האווירה הן חלק מרכזי באתר של מסעדה. אבל הן גם הסיבה הכי נפוצה לאתר איטי. תמונה שצולמה בטלפון ומועלה כמו שהיא יכולה לשקול כמה מגה, ועשר כאלה בעמוד אחד יגרמו לו להיטען לאט.",
+        "הפתרון פשוט: להקטין ולדחוס את התמונות לפני שהן עולות, להשתמש בפורמטים מודרניים, ולטעון תמונות רק כשהגולש מגיע אליהן. מבחוץ אין הבדל באיכות, אבל העמוד נטען מהר פי כמה.",
+        "ועוד דבר: כדאי שהתמונות יראו את האוכל כמו שהוא מגיע לשולחן. לקוח שמגיע ומקבל מנה שנראית שונה מהתמונה מרגיש מאוכזב, וזה מגיע לביקורות."
+      ]
+    },
+    {
+      "heading": "הטלפון הוא האתר",
+      "paragraphs": [
+        "רוב מי שנכנס לאתר של מסעדה עושה את זה מהטלפון, הרבה פעמים כשהוא כבר בדרך או מתלבט איפה לאכול. לכן האתר צריך להיות נוח קודם כל בטלפון: כפתור התקשרות, כפתור ניווט שפותח את המפה, ושעות פתיחה שרואים בלי לגלול.",
+        "כדאי לבדוק את האתר בטלפון כמו לקוח. להיכנס, לחפש את התפריט, לנסות להזמין שולחן, ולבדוק כמה זמן כל דבר לוקח. אם משהו מסובך לכם, הוא מסובך גם ללקוחות.",
+        "שימו לב גם למהירות. גולש שעומד ברחוב עם קליטה חלשה לא יחכה עשר שניות שהעמוד ייטען. אתר קל, עם מעט סקריפטים ותמונות דחוסות, נפתח מהר גם בקליטה בינונית, וזה ההבדל בין לקוח שנכנס לבין לקוח שממשיך לחפש במקום אחר."
+      ]
+    },
+    {
+      "heading": "מה לא צריך",
+      "paragraphs": [
+        "אתר של מסעדה לא צריך סרטון ענק שמתנגן ברקע ומאט את הטעינה, אנימציות מורכבות, או עשרה עמודים של סיפור המקום. סיפור קצר על הבעלים והקונספט מספיק, ושאר המקום שייך לתפריט, לתמונות ולדרך להגיע.",
+        "גם בלוג בדרך כלל לא נחוץ, אלא אם יש לכם באמת מה לכתוב ומישהו שיכתוב. בלוג עם שני פוסטים מלפני שלוש שנים משדר שהאתר נטוש. עדיף אתר קטן ומעודכן מאתר גדול שאף אחד לא נוגע בו.",
+        "ומה שכן כדאי להוסיף, אם יש: אירועים מיוחדים, תפריט חגים, או אפשרות להזמין את המקום לאירוע פרטי. אלה עמודים שאנשים באמת מחפשים, והם יכולים להביא הזמנות גדולות שלא מגיעות מאפליקציות המשלוחים."
+      ]
+    },
+    {
+      "heading": "כמה זה עולה ואיך מתחילים",
+      "paragraphs": [
+        "אתר למסעדה או לבית קפה הוא בדרך כלל אתר תדמית קטן: עמוד בית, תפריט, גלריה, יצירת קשר והזמנות. המחיר תלוי בעיקר בהיקף ובחיבורים למערכות חיצוניות, ואת טווחי המחירים בשוק פירטתי ב[מדריך כמה עולה אתר](/guides/website-cost-guide-2026). לזה מתווסף אחסון, בדרך כלל בין 30 ל-100 ש\"ח בחודש.",
+        "אם אתם רוצים גם תוכן לרשתות, כדאי לחשוב על שניהם יחד. סרטונים קצרים יכולים להוביל לאתר, והאתר יכול להציג אותם. כתבתי על זה ב[מדריך על סרטוני AI למסעדות ובתי קפה](/guides/ai-videos-for-restaurants-and-cafes). ואם אתם רוצים להתחיל לתכנן את האתר, אפשר לקרוא עוד ב[עמוד בניית האתרים](/services/web-design)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "למה לא להעלות את התפריט כ-PDF?",
+      "a": "כי בטלפון הוא נטען לאט וקשה לקרוא אותו, וגוגל לא תמיד קורא את התוכן שבתוכו. תפריט כטקסט רגיל באתר נוח יותר ללקוחות ועוזר להופיע בחיפושים."
+    },
+    {
+      "q": "אפשר לחבר מערכת הזמנות קיימת לאתר?",
+      "a": "כן. רוב מערכות ההזמנות ואפליקציות המשלוחים מאפשרות קישור או חיבור לאתר, כך שהלקוח מזמין בלחיצה אחת בלי לחפש."
+    },
+    {
+      "q": "צריך אתר אם יש פרופיל בגוגל?",
+      "a": "הפרופיל חשוב מאוד, אבל אתר נותן מקום לתפריט מלא, לתמונות ולמידע שהפרופיל לא מכיל. השניים עובדים הכי טוב יחד, כשהפרטים זהים בשניהם."
+    },
+    {
+      "q": "איך מעדכנים את התפריט בלי מפתח?",
+      "a": "אם האתר בנוי עם מערכת ניהול פשוטה, אפשר לעדכן מנות ומחירים לבד בכמה דקות. כדאי לבקש את זה כבר בשלב הבנייה."
+    },
+    {
+      "q": "כמה עמודים צריך אתר של מסעדה?",
+      "a": "בדרך כלל מעט: עמוד בית, תפריט, גלריה ויצירת קשר עם מפה ושעות. עדיף אתר קטן ומעודכן מאתר גדול שאף אחד לא מתחזק."
+    }
+  ],
+  "en": {
+    "title": "A website for restaurants and cafes: menu, reservations and what Google likes to see",
+    "excerpt": "What a restaurant or cafe website really needs: a menu that is not a PDF, reservations and delivery, what Google likes to see, photos, mobile, what to skip, and how to start.",
+    "category": "Websites & Development",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "Why a restaurant needs a website if it has Instagram",
+        "paragraphs": [
+          "Most restaurants and cafes in Israel live on Instagram, Google Maps and the delivery apps. So a natural question is why a website is needed at all. The answer is that when someone searches Google for \"Italian restaurant in Ramat Gan\" or \"cafe with parking in Herzliya\", a good website helps you appear, and persuades whoever already found you to come.",
+          "A restaurant website does not need to be big. It needs to answer four questions fast: what do you eat, how much does it cost, where is it, and when is it open. And if possible, let people book a table or order delivery in one tap. In this guide I lay out what such a site must have, what is unnecessary, and what Google likes to see.",
+          "There is another advantage that is easy to miss: a website is yours. If Instagram changes its algorithm or an app raises fees, the site stays."
+        ]
+      },
+      {
+        "heading": "The menu: not as a PDF",
+        "paragraphs": [
+          "The most common mistake on restaurant websites is a menu uploaded as a PDF or an image. On a phone you have to zoom, scroll sideways, and wait for the file to load. Many visitors simply close it. And Google, in most cases, does not read well what is written inside an image.",
+          "A menu written as regular text on the site loads fast, reads well on a phone, and Google can read it. That means someone searching for \"vegan shakshuka in Tel Aviv\" can reach you if that dish is written on your menu.",
+          "Another advantage: it is easy to update. A price that changed, a dish that was dropped, a new seasonal dish. If the site is built with a simple content management system, you can update the menu yourself in a few minutes, without designing a new file and without waiting for a designer."
+        ]
+      },
+      {
+        "heading": "Reservations and delivery",
+        "paragraphs": [
+          "If you take table reservations, there should be a clear button at the top of the page. Most restaurants use an external booking system, and it can be connected to the site without a problem. The main thing is that the customer does not have to hunt for how to book.",
+          "As for delivery, many businesses work through the big delivery apps. That is fine, and you can simply link to them. Some businesses also choose a direct ordering system on the site to save part of the fees. That is a business decision that depends on order volume, and not every business needs it.",
+          "What matters is that the way to order is clear, and that there are not three different ways that confuse. One for a table, one for delivery, and a phone number for whoever prefers to call."
+        ]
+      },
+      {
+        "heading": "What Google likes to see",
+        "paragraphs": [
+          "For a local business, the link between the website and the Google business profile is especially important. The name, address and phone must be identical in both places, down to the last letter. Opening hours need updating on holidays. And recent photos help both in the profile and on the site.",
+          "On the site itself, every page should say clearly where you are and what you serve. A heading like \"Cafe and bakery in Kfar Saba\" works better than \"Welcome\". There is also technical markup that tells Google this is a restaurant, with an address, hours and a menu, and that is something a good developer adds as part of the build.",
+          "If the site already exists and does not appear in searches, I wrote about the common reasons in the [guide to why your website is not on Google](/en/guides/why-my-website-is-not-on-google)."
+        ]
+      },
+      {
+        "heading": "Photos: real food, the right weight",
+        "paragraphs": [
+          "People eat with their eyes first. Good photos of the dishes, the place and the atmosphere are central to a restaurant website. But they are also the most common reason for a slow site. A photo taken on a phone and uploaded as is can weigh several megabytes, and ten of those on one page will make it load slowly.",
+          "The fix is simple: resize and compress the photos before they go up, use modern formats, and load images only when the visitor reaches them. From the outside there is no difference in quality, but the page loads several times faster.",
+          "One more thing: the photos should show the food as it arrives at the table. A customer who arrives and gets a dish that looks different from the photo feels disappointed, and that reaches the reviews."
+        ]
+      },
+      {
+        "heading": "The phone is the website",
+        "paragraphs": [
+          "Most people who visit a restaurant website do it on a phone, often when they are already on the way or deciding where to eat. So the site must be comfortable on a phone first: a call button, a navigation button that opens the map, and opening hours you can see without scrolling.",
+          "Check the site on a phone like a customer. Go in, look for the menu, try to book a table, and see how long each thing takes. If something is complicated for you, it is complicated for customers too.",
+          "Watch the speed too. A visitor standing in the street with weak reception will not wait ten seconds for the page to load. A light site, with few scripts and compressed photos, opens fast even on average reception, and that is the difference between a customer who comes in and one who keeps looking elsewhere."
+        ]
+      },
+      {
+        "heading": "What you do not need",
+        "paragraphs": [
+          "A restaurant website does not need a huge video playing in the background and slowing the load, complex animations, or ten pages of the place's story. A short story about the owners and the concept is enough, and the rest of the space belongs to the menu, the photos and the way to get there.",
+          "A blog is usually not needed either, unless you really have something to write and someone to write it. A blog with two posts from three years ago signals that the site is abandoned. A small, up to date site beats a big site nobody touches.",
+          "What is worth adding, if you have it: special events, a holiday menu, or the option to book the place for a private event. These are pages people really search for, and they can bring large bookings that do not come through the delivery apps."
+        ]
+      },
+      {
+        "heading": "What it costs and how to start",
+        "paragraphs": [
+          "A website for a restaurant or cafe is usually a small brochure site: a home page, a menu, a gallery, contact and reservations. The price depends mainly on scope and on connections to external systems, and I set out market price ranges in the [guide to how much a website costs](/en/guides/website-cost-guide-2026). Hosting comes on top, usually between 30 and 100 ILS a month.",
+          "If you also want content for social media, it is worth thinking about both together. Short videos can lead to the site, and the site can show them. I wrote about that in the [guide to AI videos for restaurants and cafes](/en/guides/ai-videos-for-restaurants-and-cafes). And if you want to start planning the site, you can read more on the [web design page](/en/services/web-design)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why not upload the menu as a PDF?",
+        "a": "Because on a phone it loads slowly and is hard to read, and Google does not always read the content inside it. A menu as regular text on the site is easier for customers and helps you appear in searches."
+      },
+      {
+        "q": "Can an existing booking system be connected to the site?",
+        "a": "Yes. Most booking systems and delivery apps allow a link or a connection to the site, so the customer orders in one tap without searching."
+      },
+      {
+        "q": "Do I need a website if I have a Google profile?",
+        "a": "The profile is very important, but a website gives room for the full menu, the photos and information the profile does not hold. The two work best together, with identical details in both."
+      },
+      {
+        "q": "How do you update the menu without a developer?",
+        "a": "If the site is built with a simple content management system, you can update dishes and prices yourself in a few minutes. Ask for it at the build stage."
+      },
+      {
+        "q": "How many pages does a restaurant website need?",
+        "a": "Usually few: a home page, a menu, a gallery and contact with a map and hours. A small, up to date site beats a big site nobody maintains."
+      }
+    ]
+  }
+}
