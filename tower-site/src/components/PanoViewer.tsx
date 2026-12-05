@@ -1,18 +1,22 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 
+type Stage = { mat: THREE.MeshBasicMaterial; renderer: THREE.WebGLRenderer; reset: () => void }
+
 /** A 360° room: the equirectangular render on the inside of a sphere, the
- * camera at its centre. Drag to look around, wheel or pinch to lean in. It
- * turns slowly on its own until the visitor touches it. */
-export function PanoViewer({ src }: { src: string }) {
+ * camera at its centre. Drag to look around, wheel to lean in. It turns slowly
+ * on its own until the visitor touches it. The renderer is built once; a new
+ * `src` only swaps the texture, so moving between rooms costs one image. */
+export function PanoViewer({ src, onLoad }: { src: string; onLoad?: (src: string) => void }) {
   const host = useRef<HTMLDivElement>(null)
-  const [ready, setReady] = useState(false)
+  const stage = useRef<Stage | null>(null)
+  const loaded = useRef(onLoad)
+  loaded.current = onLoad
 
   useEffect(() => {
     const el = host.current
     if (!el) return
-    setReady(false)
     const renderer = new THREE.WebGLRenderer({ antialias: true })
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
     renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -25,23 +29,13 @@ export function PanoViewer({ src }: { src: string }) {
 
     const geo = new THREE.SphereGeometry(500, 64, 40)
     geo.scale(-1, 1, 1)
-    const mat = new THREE.MeshBasicMaterial({ color: 0x111111 })
+    const mat = new THREE.MeshBasicMaterial({ color: 0x000000 })
     const sphere = new THREE.Mesh(geo, mat)
     // the renders put the window wall at the centre of the image; face it
     sphere.rotation.y = -Math.PI / 2
     scene.add(sphere)
 
-    let alive = true
-    new THREE.TextureLoader().load(src, (tex) => {
-      if (!alive) return tex.dispose()
-      tex.colorSpace = THREE.SRGBColorSpace
-      tex.anisotropy = renderer.capabilities.getMaxAnisotropy()
-      mat.map = tex
-      mat.color.set(0xffffff)
-      mat.needsUpdate = true
-      setReady(true)
-    })
-
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.target.set(0, 0, 0)
     controls.enableZoom = false
@@ -51,7 +45,7 @@ export function PanoViewer({ src }: { src: string }) {
     controls.rotateSpeed = -0.3
     controls.minPolarAngle = Math.PI * 0.18
     controls.maxPolarAngle = Math.PI * 0.82
-    controls.autoRotate = !matchMedia("(prefers-reduced-motion: reduce)").matches
+    controls.autoRotate = !reduce
     controls.autoRotateSpeed = -0.35
     controls.addEventListener("start", () => (controls.autoRotate = false))
 
@@ -75,13 +69,21 @@ export function PanoViewer({ src }: { src: string }) {
     const ro = new ResizeObserver(resize)
     ro.observe(el)
 
+    const reset = () => {
+      camera.position.set(0, 0, 0.01)
+      controls.target.set(0, 0, 0)
+      controls.autoRotate = !reduce
+      controls.update()
+    }
+    stage.current = { mat, renderer, reset }
+
     renderer.setAnimationLoop(() => {
       controls.update()
       renderer.render(scene, camera)
     })
 
     return () => {
-      alive = false
+      stage.current = null
       renderer.setAnimationLoop(null)
       ro.disconnect()
       controls.dispose()
@@ -92,11 +94,27 @@ export function PanoViewer({ src }: { src: string }) {
       renderer.dispose()
       el.removeChild(renderer.domElement)
     }
+  }, [])
+
+  useEffect(() => {
+    let alive = true
+    new THREE.TextureLoader().load(src, (tex) => {
+      const s = stage.current
+      if (!alive || !s) return tex.dispose()
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.anisotropy = s.renderer.capabilities.getMaxAnisotropy()
+      const old = s.mat.map
+      s.mat.map = tex
+      s.mat.color.set(0xffffff)
+      s.mat.needsUpdate = true
+      old?.dispose()
+      s.reset()
+      loaded.current?.(src)
+    })
+    return () => {
+      alive = false
+    }
   }, [src])
 
-  return (
-    <div ref={host} className="absolute inset-0 cursor-grab active:cursor-grabbing">
-      {!ready && <div className="pointer-events-none absolute inset-0 grid place-items-center text-mute">טוען את הדירה…</div>}
-    </div>
-  )
+  return <div ref={host} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
 }

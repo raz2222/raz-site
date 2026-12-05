@@ -1,31 +1,57 @@
-import { useCallback, useMemo, useRef, useState } from "react"
-import { PhotoTower, type TowerHandle } from "@/components/PhotoTower"
-import { Header } from "@/components/Header"
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react"
+import type { TowerHandle } from "@/components/TowerScene3D"
+import { Header, SideNav } from "@/components/Header"
 import { FloorPanel } from "@/components/FloorPanel"
-import { UnitsSection } from "@/components/UnitsSection"
+import { UnitsSection, type RoomKey } from "@/components/UnitsSection"
 import { ContactSection } from "@/components/ContactSection"
-import { ProjectSection, SpecSection, LocationSection, Footer } from "@/components/Sections"
-import { floorAvailability, panoForFloor, useUnits } from "@/lib/units"
+import { ApartmentsSection, Footer, ImageBand, IntroSection, LifestyleSection, ProgressSection, SpecSection } from "@/components/Sections"
+import { floorAvailability, floorForKind, tourFor, tourUnit, useUnits, type Tour } from "@/lib/units"
+
+// three.js is most of the weight; the photograph holds the hero until it lands
+const TowerScene3D = lazy(() => import("@/components/TowerScene3D").then((m) => ({ default: m.TowerScene3D })))
+const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) => ({ default: m.ApartmentTour })))
+
+function Poster() {
+  return (
+    <img
+      src="/tower-dusk.webp"
+      srcSet="/tower-dusk-sm.webp 1344w, /tower-dusk.webp 2688w"
+      sizes="100vw"
+      alt="הדמיית מגדל נוף בשעת דמדומים, מול הים"
+      fetchPriority="high"
+      className="absolute inset-0 h-full w-full object-cover object-[12%_40%]"
+    />
+  )
+}
 
 export function App() {
   const { units, loading, error } = useUnits()
   const availability = useMemo(() => floorAvailability(units), [units])
   const [floor, setFloor] = useState(12)
   const [inside, setInside] = useState(false)
+  const [tour, setTour] = useState<{ floor: number; tour: Tour } | null>(null)
   const [busy, setBusy] = useState(false)
   const [tip, setTip] = useState<{ floor: number; x: number; y: number } | null>(null)
   const [interest, setInterest] = useState<string>("")
+  const [rooms, setRooms] = useState<RoomKey>("all")
   const tower = useRef<TowerHandle>(null)
   const heroRef = useRef<HTMLElement>(null)
 
-  const enter = useCallback(async (f: number) => {
-    setFloor(f)
-    setBusy(true)
-    setInside(true)
-    await tower.current?.enter(f)
-    setBusy(false)
-  }, [])
+  const enter = useCallback(
+    async (f: number) => {
+      if (busy) return
+      setFloor(f)
+      setTip(null)
+      setBusy(true)
+      setInside(true)
+      await tower.current?.enter(f)
+      setTour({ floor: f, tour: tourFor(units, f) })
+      setBusy(false)
+    },
+    [busy, units]
+  )
   const exit = useCallback(async () => {
+    setTour(null)
     setBusy(true)
     await tower.current?.exit()
     setInside(false)
@@ -39,27 +65,42 @@ export function App() {
     setTimeout(() => tower.current?.focus(f), 450)
   }, [])
 
+  /** From a plan's "360° tour": up to the model, then straight into that type. */
+  const tourKind = useCallback(
+    (kind: Tour["kind"]) => {
+      const f = floorForKind(units, kind)
+      heroRef.current?.scrollIntoView({ behavior: "smooth" })
+      setTimeout(() => enter(f), 650)
+    },
+    [units, enter]
+  )
+
+  const filterKind = useCallback((kind: Tour["kind"]) => {
+    setRooms(kind as RoomKey)
+    document.getElementById("units")?.scrollIntoView({ behavior: "smooth" })
+  }, [])
+
   const ask = useCallback((unitId: string) => {
     setInterest(unitId)
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
   }, [])
 
-  const panoFor = useCallback((f: number) => panoForFloor(units, f), [units])
   const onHover = useCallback((f: number | null, x: number, y: number) => setTip(f ? { floor: f, x, y } : null), [])
 
   const tipUnits = tip ? units.filter((u) => u.floor === tip.floor) : []
   const tipFree = tipUnits.filter((u) => u.status === "available").length
 
   return (
-    <>
+    <div className="grain">
       <Header hidden={inside} />
+      <SideNav />
       <main>
-        <section ref={heroRef} id="top" className="stage-dark sky relative h-[100svh] min-h-[640px] overflow-hidden" aria-label="בחירת קומה">
-          <PhotoTower
+        <section ref={heroRef} id="top" className="stage-dark relative h-[100svh] min-h-[640px] overflow-hidden bg-night" aria-label="בחירת קומה">
+          <Suspense fallback={<Poster />}>
+          <TowerScene3D
             ref={tower}
             availability={availability}
             selected={floor}
-            panoFor={panoFor}
             onHover={onHover}
             onPick={(f, touch) => {
               setTip(null)
@@ -70,46 +111,50 @@ export function App() {
               } else enter(f)
             }}
           />
+          </Suspense>
 
           <div
-            className={`pointer-events-none absolute inset-x-0 top-0 px-5 pt-20 transition-opacity duration-500 sm:px-[6vw] md:pt-24 ${inside ? "opacity-0" : ""}`}
+            className={`pointer-events-none absolute inset-x-0 top-0 px-5 pt-24 transition-opacity duration-700 sm:px-[5vw] md:pt-32 ${inside ? "opacity-0" : ""}`}
           >
-            <p className="mb-2 text-[clamp(17px,1.6vw,21px)] font-semibold text-[#ff9f0a]">מגדל נוף</p>
-            <h1 className="max-w-[12ch] font-display text-[clamp(40px,6.4vw,80px)] leading-[1.05] font-semibold tracking-[-0.03em] [text-shadow:0_2px_30px_rgba(0,0,0,.45)]">
+            <p className="eyebrow flex items-center gap-3 text-brass">
+              <span className="block h-px w-8 bg-brass" />
+              מגדל נוף · קו ראשון לים
+            </p>
+            <h1 className="mt-5 max-w-[11ch] font-display text-[clamp(44px,6.6vw,96px)] leading-[1.02] [text-shadow:0_2px_40px_rgba(0,0,0,.5)]">
               הבית שלכם, בקומה שבחרתם.
             </h1>
-            <p className="mt-4 hidden max-w-[30ch] text-[clamp(19px,1.7vw,24px)] leading-[1.25] font-medium text-ink/85 md:block">
-              17 קומות מול הים. לחצו על קומה ותיכנסו לדירה ב־360°.
-            </p>
-            <p className="pointer-events-auto mt-5 hidden gap-7 [@media(min-height:900px)]:md:flex text-[clamp(17px,1.4vw,19px)]">
-              <a href="#units" className="text-aqua hover:underline">
-                כל הדירות ›
-              </a>
-              <a href="#contact" className="text-aqua hover:underline">
-                תיאום פגישה ›
-              </a>
+            <p className="mt-6 hidden max-w-[34ch] text-[clamp(17px,1.4vw,20px)] text-ink/80 [@media(min-height:900px)]:md:block">
+              סובבו את המגדל, בחרו קומה, והיכנסו לכל חדר בדירה ב־360°.
             </p>
           </div>
 
-          <FloorPanel
-            units={units}
-            loading={loading}
-            error={error}
-            floor={floor}
-            inside={inside}
-            busy={busy}
-            onFloor={(f) => {
-              setFloor(f)
-              tower.current?.focus(f)
-            }}
-            onEnter={() => enter(floor)}
-            onExit={exit}
-            onAsk={ask}
-          />
+          <div className={inside ? "hidden" : undefined}>
+            <FloorPanel
+              units={units}
+              loading={loading}
+              error={error}
+              floor={floor}
+              inside={false}
+              busy={busy}
+              onFloor={(f) => {
+                setFloor(f)
+                tower.current?.focus(f)
+              }}
+              onEnter={() => enter(floor)}
+              onExit={exit}
+              onAsk={ask}
+            />
+          </div>
 
-          {tip && (
+          {tour && (
+            <Suspense fallback={<div className="absolute inset-0 z-30 bg-black" />}>
+              <ApartmentTour key={tour.floor} tour={tour.tour} floor={tour.floor} unit={tourUnit(units, tour.floor)} onExit={exit} onAsk={ask} />
+            </Suspense>
+          )}
+
+          {tip && !inside && (
             <div
-              className="pointer-events-none fixed z-30 -translate-x-1/2 -translate-y-[140%] rounded-lg bg-white px-3 py-1.5 text-[13px] font-medium whitespace-nowrap text-night shadow-lg"
+              className="pointer-events-none fixed z-30 -translate-x-1/2 -translate-y-[150%] bg-ink px-3 py-1.5 text-[13px] whitespace-nowrap text-night shadow-lg"
               style={{ left: tip.x, top: tip.y }}
             >
               קומה {tip.floor}
@@ -118,13 +163,16 @@ export function App() {
           )}
         </section>
 
-        <ProjectSection />
-        <UnitsSection units={units} loading={loading} error={error} onShowFloor={showFloor} onAsk={ask} />
+        <IntroSection />
+        <ImageBand />
+        <LifestyleSection />
+        <ApartmentsSection units={units} onTour={tourKind} onFilter={filterKind} />
+        <UnitsSection rooms={rooms} onRooms={setRooms} units={units} loading={loading} error={error} onShowFloor={showFloor} onAsk={ask} />
         <SpecSection />
-        <LocationSection />
+        <ProgressSection />
         <ContactSection units={units} interest={interest} onInterest={setInterest} />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

@@ -71,13 +71,51 @@ export function floorAvailability(units: Unit[]): number[] {
   })
 }
 
-/** The 360° room a floor opens. There are four renders: 3, 4 and 5 rooms and
- * the penthouse. A floor shows the first unit still for sale on it, or its
- * first unit when none is. */
-export function panoForFloor(units: Unit[], floor: number): string {
-  if (isPenthouseFloor(floor)) return "/pano/ph.webp"
+/** The unit a floor's tour shows: the first still for sale, else its first. */
+export function tourUnit(units: Unit[], floor: number): Unit | undefined {
   const on = units.filter((u) => u.floor === floor)
-  const u = on.find((x) => x.status === "available") ?? on[0]
-  const rooms = Math.min(5, Math.max(3, Math.round(u?.rooms ?? 4)))
-  return `/pano/${rooms}.webp`
+  return on.find((x) => x.status === "available") ?? on[0]
+}
+
+export type RoomKey = "living" | "kitchen" | "master" | "kids" | "bath" | "balcony" | "terrace"
+export type Room = { key: RoomKey; label: string; src: string }
+export type Tour = { kind: "3" | "4" | "5" | "ph"; title: string; view: string; rooms: Room[] }
+
+/** The balcony faces the sea, and what it sees depends on the height. */
+export function viewForFloor(floor: number): { src: string; label: string } {
+  if (floor <= 5) return { src: "/pano/view-low.webp", label: "נוף לטיילת ולדקלים" }
+  if (floor <= 11) return { src: "/pano/view-mid.webp", label: "נוף לים ולחוף" }
+  return { src: "/pano/view-high.webp", label: "נוף ים פתוח" }
+}
+
+/** Which rooms a visitor can stand in, by apartment type and floor. The living
+ * room is the type's own render; the bedrooms, kitchen and bath are shared
+ * renders; the balcony changes with the floor; the penthouse adds its roof. */
+export function tourFor(units: Unit[], floor: number): Tour {
+  const ph = isPenthouseFloor(floor)
+  const u = tourUnit(units, floor)
+  const r = ph ? 6 : Math.min(5, Math.max(3, Math.round(u?.rooms ?? 4)))
+  const kind: Tour["kind"] = ph ? "ph" : (String(r) as "3" | "4" | "5")
+  const view = viewForFloor(floor)
+  const rooms: Room[] = [
+    { key: "living", label: "סלון", src: ph ? "/pano/ph.webp" : `/pano/${r}.webp` },
+    { key: "kitchen", label: "מטבח", src: "/pano/kitchen.webp" },
+    { key: "master", label: "חדר הורים", src: "/pano/bed.webp" },
+  ]
+  if (kind !== "3") rooms.push({ key: "kids", label: "חדר ילדים", src: "/pano/kids.webp" })
+  rooms.push({ key: "bath", label: "חדר רחצה", src: "/pano/bath.webp" })
+  rooms.push({ key: "balcony", label: "מרפסת", src: view.src })
+  if (ph) rooms.push({ key: "terrace", label: "מרפסת גג", src: "/pano/terrace.webp" })
+  const title = ph ? "פנטהאוז" : `דירת ${r} חדרים`
+  return { kind, title, view: view.label, rooms }
+}
+
+/** A representative floor for a type, for the "360° tour" button on a plan:
+ * the highest floor that has one of that type still for sale. */
+export function floorForKind(units: Unit[], kind: Tour["kind"]): number {
+  if (kind === "ph") return FLOORS
+  const match = units
+    .filter((u) => u.unit_code !== "PH" && Math.round(u.rooms) === Number(kind))
+    .sort((a, b) => (a.status === "available" ? 0 : 1) - (b.status === "available" ? 0 : 1) || b.floor - a.floor)
+  return match[0]?.floor ?? 12
 }

@@ -945,33 +945,73 @@ root directory `tower-site`, skipped when nothing under it changed). The main
 site's `tsc`, vitest and oxlint all ignore that folder. The footer says
 "פרויקט לדוגמה"; there is no real developer, address or phone behind it.
 
-**The hero is a photograph with a floor band, not a 3D model.** Raz asked why
-the first version (three.js boxes) did not look real, and chose the technique
-from the reel: one render of the tower, the pointer's height divided into
-floors, a glowing band one floor tall, and a click that zooms six times into
-that band and opens a 360° room. `PhotoTower.tsx` holds the measured box of
-the facade (`TOWER`); the 17 slabs are evenly spaced, so one division puts each
-band on a real floor. **Replacing the render means re-measuring `TOWER`.**
+**The hero is a 3D tower wearing the photograph.** Two rounds led here. The
+first version was three.js boxes, and Raz asked why it did not look real. The
+second was the render as a flat photo with a floor band, and he said the tower
+no longer turned "like before". `TowerScene3D.tsx` does both: one box, with
+`public/tower-facade.webp` (the facade cut out of the dusk render, x 320 to
+760, y 44 to 1380, sky beside the crown painted out) on every face. Around it
+are a sky shader, the sea, the promenade with its lamps, neighbouring blocks
+and a gentle bloom. It turns by itself until touched. Sideways drags rotate it
+and vertical swipes still scroll the page. Hover and click read the texture's
+v through `floorAtV` in `src/lib/tower.ts`, which holds the measured box of
+the facade (`TOWER`, `V_LOBBY`, `V_TOP`); the 17 slabs are evenly spaced, so
+one division puts each band on a real floor. **Replacing the render means
+re-measuring `TOWER` and re-cutting the facade.** three.js is lazy; the photo
+is the poster until it lands and the fallback without WebGL. Entering flies to
+the floor under letterbox bars, ends on black, and stops drawing while the tour
+is open.
+
+**Every room, and the view by height.** Raz said there was a 360° only in the
+living room and every floor looked the same. `tourFor` in `src/lib/units.ts`
+is the room map:
+- 3 rooms: living, kitchen, master, bath and balcony.
+- 4 and 5 rooms: add a kids' room.
+- The penthouse: adds its roof terrace.
+
+The living room is the type's own render. The balcony is one of three views
+by floor: 1 to 5 low (palms and the promenade), 6 to 11 mid, 12 to 17 open
+sea. `ApartmentTour.tsx` moves between rooms with chips, arrows, the keyboard
+and a clickable schematic plan, fading through black. `PanoViewer` builds its
+renderer once and only swaps the texture.
 
 **The project has 17 floors because the render has 17.** It was planned at 24,
 and the image model drew 17. The data was reshaped to the picture
 (`tower_reshape_to_17_floors`): floors 1 to 15 with four units, penthouses on
 16 and 17, 62 units. Changing `FLOORS` without the picture breaks the bands.
 
-**It is styled after Apple's product pages**, Raz's choice on 2026-12-05
-("apple ui"; no skill by that name exists, so the language is written down in
-`tower-site/src/index.css`): light sections, one blue for anything pressable,
-large tight headlines, rounded tiles, frosted bars, a scroll-in on each block.
-The hero is the one dark stage. Colour tokens are named by role and re-pointed
-inside `.stage-dark`, so a component reads on either ground; a hardcoded
+**It is styled after carasso-nadlan.co.il, cinematic**, Raz's choice on
+2026-12-05 after he called the Apple version "not high enough". The language
+is written down in `tower-site/src/index.css`:
+- Colours: near-black `#0e0d0b`, ivory type and one brass accent `#c8a86b`
+  for anything pressable, with warm paper sections (`.paper`) between.
+- Type: Frank Ruhl Libre for headlines, Heebo for text, spaced eyebrow labels.
+- Motion: letterbox, clip reveals, Ken Burns and grain, all off under reduced
+  motion.
+
+The page follows the structure of a Carasso project page, with none of its
+text or images:
+- A sticky side index with a "בשיווק" badge.
+- A facts row with tags, then a full-bleed band.
+- Lifestyle tabs (the complex, the neighbourhood map, transport).
+- Apartment tabs with a plan, a "סיור 360°" button and a filter into the
+  units table.
+- The units table, the spec as an accordion, a progress tracker, the form and
+  a three-column footer.
+
+Colour tokens are named by role and re-pointed inside `.paper`; a hardcoded
 `white/…` or `black/…` class breaks that, use `line/…`.
 
-All five images are original Higgsfield renders (gpt_image_2_6), approved by
-Raz with a budget: one dusk exterior and four equirectangular rooms in
-`public/pano/` (3, 4, 5 rooms and the penthouse). `panoForFloor` in
-`src/lib/units.ts` picks the room by the first unit still for sale on the floor.
-Raz asked to use images from a real developer's project; that was declined
-(their copyright, and a page implying work for them), and these replaced it.
+Every image is an original Higgsfield render (gpt_image_2_6), each set
+approved by Raz with a budget, 31 credits in all:
+- One dusk exterior.
+- Four living rooms (3, 4 and 5 rooms and the penthouse).
+- Five rooms: master, kids, kitchen, bath and the roof terrace.
+- Three balcony views.
+
+The wide crops (`band-sea`, `life-*`) are cut from those renders. Raz asked to
+use images from a real developer's project; that was declined (their
+copyright, and a page implying work for them), and these replaced it.
 
 **Data and admin.** `tower_units` is public read, owner write; Raz edits
 statuses and prices at `/admin/tower` in this site's admin, the same login.
@@ -988,7 +1028,9 @@ serverless functions, no paid call reachable from the page, CSP with no
 `unsafe-inline` script and `frame-ancestors 'none'`, only the publishable key in
 the bundle (it is committed in `.env.production` on purpose; RLS is the guard).
 Two test leads from the verification are still in `tower_leads`; Raz chose to
-keep them.
+keep them. Re-run after the cinematic rebuild the same day: no new
+write path or endpoint, every asset local, the grain is a `data:` image the
+CSP already allows.
 
 ## The one thing that needs a deploy
 

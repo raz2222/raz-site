@@ -1,52 +1,332 @@
+import { useMemo, useState } from "react"
 import { Reveal } from "@/components/Reveal"
+import { formatPrice, type Tour, type Unit } from "@/lib/units"
 
-const FIGURES = [
+/** A section's opening: the spaced label, a serif headline, a quiet line. */
+export function Lead({ eyebrow, title, sub, center = false }: { eyebrow: string; title: string; sub?: string; center?: boolean }) {
+  return (
+    <Reveal className={center ? "mx-auto max-w-[760px] text-center" : "max-w-[760px]"}>
+      <p className="eyebrow flex items-center gap-3 text-brass">
+        <span className="block h-px w-8 bg-brass" />
+        {eyebrow}
+      </p>
+      <h2 className="mt-5 font-display text-[clamp(38px,5.4vw,76px)] leading-[1.04]">{title}</h2>
+      {sub && <p className="mt-6 max-w-[52ch] text-[clamp(17px,1.4vw,19px)] text-mute">{sub}</p>}
+    </Reveal>
+  )
+}
+
+const FACTS = [
   { n: "17", l: "קומות מגורים" },
   { n: "62", l: "דירות ופנטהאוזים" },
   { n: "3 עד 6", l: "חדרים" },
   { n: "2028", l: "מסירה מתוכננת" },
 ]
+const TAGS = ["קו ראשון לים", "מגדל מגורים", "למשפחות", "בית חכם", "בנייה ירוקה"]
 
-/** A section headline the Apple way: big, tight, centred, a quiet line under it. */
-function Lead({ eyebrow, title, sub }: { eyebrow?: string; title: string; sub?: string }) {
+export function IntroSection() {
   return (
-    <Reveal className="mx-auto max-w-[820px] text-center">
-      {eyebrow && <p className="mb-2 text-[clamp(17px,1.6vw,21px)] font-semibold text-gold">{eyebrow}</p>}
-      <h2 className="font-display text-[clamp(36px,5.2vw,64px)] leading-[1.06] font-semibold tracking-[-0.03em]">{title}</h2>
-      {sub && <p className="mx-auto mt-4 max-w-[46ch] text-[clamp(17px,1.6vw,21px)] leading-[1.4] text-mute">{sub}</p>}
-    </Reveal>
+    <section id="project" className="px-5 py-28 sm:px-[5vw] md:py-40">
+      <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-24">
+        <div>
+          <Lead
+            eyebrow="הפרויקט"
+            title="מגדל אחד. שורה ראשונה לים."
+            sub="מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן שני פנטהאוזים."
+          />
+          <Reveal delay={150} className="mt-10 flex flex-wrap gap-2">
+            {TAGS.map((t) => (
+              <span key={t} className="border border-line/20 px-3.5 py-1.5 text-[13px] text-ink/80">
+                {t}
+              </span>
+            ))}
+          </Reveal>
+        </div>
+        <dl className="grid grid-cols-2 self-end border-t border-line/15">
+          {FACTS.map((f, i) => (
+            <Reveal key={f.l} delay={i * 120} className={`flex flex-col-reverse border-b border-line/15 py-8 ${i % 2 ? "pr-8" : "pl-8 border-l"}`}>
+              <dt className="eyebrow mt-3 text-mute">{f.l}</dt>
+              <dd className="num font-display text-[clamp(52px,6vw,88px)] leading-none text-ink">{f.n}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
+    </section>
   )
 }
 
-export function ProjectSection() {
+/** A full-bleed frame between chapters: the sea side of the render, slowly drifting. */
+export function ImageBand() {
   return (
-    <section id="project" className="bg-[#fbfbfd] px-5 py-24 md:py-36">
-      <Lead
-        eyebrow="הפרויקט"
-        title="מגדל אחד. שורה ראשונה לים."
-        sub="מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן שני פנטהאוזים."
-      />
-      <dl className="mx-auto mt-16 grid max-w-[1024px] grid-cols-2 gap-3 md:mt-20 md:grid-cols-4 md:gap-5">
-        {FIGURES.map((f, i) => (
-          <Reveal key={f.l} delay={i * 90} className="flex flex-col-reverse rounded-[28px] bg-night-2 px-6 py-8 text-center md:py-10">
-            <dt className="mt-2 text-[15px] text-mute">{f.l}</dt>
-            <dd className="num font-display text-[clamp(40px,5vw,60px)] leading-none font-semibold tracking-[-0.03em]">{f.n}</dd>
-          </Reveal>
-        ))}
-      </dl>
-      <Reveal className="mx-auto mt-5 grid max-w-[1024px] gap-3 md:grid-cols-2 md:gap-5">
-        <div className="rounded-[28px] bg-night-2 p-8 md:p-10">
-          <h3 className="text-[24px] leading-tight font-semibold tracking-[-0.02em]">לובי בגובה כפול, בריכה מקורה וגינה שנפתחת לטיילת.</h3>
-          <p className="mt-3 text-mute">שטחים משותפים שמרגישים כמו מלון, והם שלכם כל יום.</p>
-        </div>
-        <div className="rounded-[28px] bg-night-2 p-8 md:p-10">
-          <h3 className="text-[24px] leading-tight font-semibold tracking-[-0.02em]">בנייה ירוקה 5 כוכבים ובית חכם כבר מהמסירה.</h3>
-          <p className="mt-3 text-mute">חזית זכוכית כפולה, שלד בשיטה רטובה, ותאורה, תריסים ומיזוג מהטלפון.</p>
-        </div>
+    <section aria-label="המגדל מול הים" className="relative h-[72svh] min-h-[420px] overflow-hidden">
+      <Reveal clip className="absolute inset-0">
+        <img src="/band-sea.webp" alt="" loading="lazy" className="kenburns absolute inset-0 h-full w-full object-cover object-[30%_50%]" />
+      </Reveal>
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(14,13,11,.85),rgba(14,13,11,.1)_60%)]" />
+      <Reveal className="absolute inset-x-0 bottom-0 mx-auto max-w-[1320px] px-5 pb-14 sm:px-[5vw] md:pb-20">
+        <p className="max-w-[18ch] font-display text-[clamp(34px,5vw,72px)] leading-[1.05]">כל בוקר מתחיל בים, מהקומה שבחרתם.</p>
       </Reveal>
     </section>
   )
 }
+
+const PLACES = [
+  { n: "חוף הים", m: 2, x: 120, y: 170 },
+  { n: "הטיילת", m: 1, x: 205, y: 245 },
+  { n: "תחנת רכבת קלה", m: 6, x: 470, y: 150 },
+  { n: "בית ספר יסודי", m: 7, x: 520, y: 300 },
+  { n: "מרכז מסחרי", m: 9, x: 430, y: 380 },
+  { n: "פארק העיר", m: 12, x: 610, y: 95 },
+]
+
+function NeighbourhoodMap() {
+  const tx = 300
+  const ty = 230
+  const label = { paintOrder: "stroke" as const, stroke: "#171512", strokeWidth: 5 }
+  return (
+    <svg viewBox="0 0 720 460" className="block h-full w-full" role="img" aria-label="מפת הסביבה של מגדל נוף">
+      <defs>
+        <pattern id="blocks" width="38" height="38" patternUnits="userSpaceOnUse">
+          <rect x="4" y="4" width="30" height="30" fill="#211e1a" />
+        </pattern>
+      </defs>
+      <rect width="720" height="460" fill="#171512" />
+      <rect width="720" height="460" fill="url(#blocks)" />
+      <path d="M0 0 H150 C175 120 140 220 190 300 C220 360 200 420 215 460 H0 Z" fill="#1b2a4d" />
+      <path d="M150 0 C175 120 140 220 190 300 C220 360 200 420 215 460" fill="none" stroke="#6e5a45" strokeWidth="10" />
+      <path d="M190 120 H720 M240 300 H720 M400 0 V460 M580 0 V460" stroke="#2c2823" strokeWidth="14" />
+      <circle cx="610" cy="95" r="46" fill="#24331f" />
+      <g stroke="#c8a86b" strokeOpacity=".45" strokeDasharray="3 6" strokeWidth="1.2">
+        {PLACES.map((p) => (
+          <line key={p.n} x1={tx} y1={ty} x2={p.x} y2={p.y} />
+        ))}
+      </g>
+      {PLACES.map((p) => (
+        <g key={p.n}>
+          <circle cx={p.x} cy={p.y} r="5" fill="#efe9df" />
+          <text x={p.x} y={p.y - 13} textAnchor="middle" fill="#efe9df" fontSize="15" fontFamily="Heebo, sans-serif" style={label}>
+            {p.n}
+          </text>
+        </g>
+      ))}
+      <circle cx={tx} cy={ty} r="26" fill="#c8a86b" fillOpacity=".18" />
+      <circle cx={tx} cy={ty} r="9" fill="#c8a86b" />
+      <text x={tx} y={ty + 38} textAnchor="middle" fill="#c8a86b" fontSize="17" fontFamily="Frank Ruhl Libre, serif" style={label}>
+        מגדל נוף
+      </text>
+    </svg>
+  )
+}
+
+const LIFE = [
+  {
+    key: "complex",
+    label: "המתחם",
+    title: "לובי בגובה כפול, בריכה מקורה וגינה שנפתחת לטיילת.",
+    body: "שטחים משותפים שמרגישים כמו מלון, והם שלכם כל יום: קונסיירז׳ בלובי, חדר כושר וחדר דיירים, ושלוש מעליות.",
+    list: ["לובי בגובה כפול עם עמדת קונסיירז׳", "בריכה מקורה וחדר כושר", "חדר דיירים וגינה פרטית לטיילת", "שלוש מעליות, אחת מהן מעלית שבת"],
+    img: "/life-terrace.webp",
+  },
+  {
+    key: "area",
+    label: "השכונה",
+    title: "הכול במרחק הליכה.",
+    body: "שדרות הים 12, בין הטיילת למרכז העיר. החוף, בית הספר והמרכז המסחרי בהליכה קצרה.",
+    list: PLACES.slice()
+      .sort((a, b) => a.m - b.m)
+      .map((p) => `${p.n} · ${p.m} דק׳ הליכה`),
+    img: null,
+  },
+  {
+    key: "transit",
+    label: "תחבורה",
+    title: "קרוב לכל מקום, בלי לוותר על השקט.",
+    body: "הרכבת הקלה במרחק הליכה, ובחניון התת־קרקעי שתי חניות לכל דירה, עם עמדת טעינה לרכב חשמלי בכל חניה.",
+    list: ["תחנת רכבת קלה · 6 דק׳ הליכה", "שתי חניות לדירה, שלוש לפנטהאוז", "עמדת טעינה לרכב חשמלי בכל חניה", "בקרת כניסה לחניון בזיהוי לוחית"],
+    img: "/life-view-mid.webp",
+  },
+]
+
+export function LifestyleSection() {
+  const [tab, setTab] = useState(0)
+  const t = LIFE[tab]
+  return (
+    <section id="lifestyle" className="paper px-5 py-28 sm:px-[5vw] md:py-40">
+      <div className="mx-auto max-w-[1320px]">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <Lead eyebrow="איכות חיים" title="החיים סביב המגדל." />
+          <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label="איכות חיים">
+            {LIFE.map((l, i) => (
+              <button
+                key={l.key}
+                role="tab"
+                aria-selected={i === tab}
+                onClick={() => setTab(i)}
+                className={`-mb-px min-h-12 border-b-2 px-5 text-[15px] transition-colors ${i === tab ? "border-brass text-ink" : "border-transparent text-mute hover:text-ink"}`}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div key={t.key} className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
+          <Reveal clip className="relative aspect-[16/10] overflow-hidden bg-night-2">
+            {t.img ? <img src={t.img} alt="" loading="lazy" className="kenburns h-full w-full object-cover" /> : <NeighbourhoodMap />}
+            {!t.img && <span className="absolute bottom-3 left-4 text-xs text-[#a39b8e]">מפה להמחשה בלבד</span>}
+          </Reveal>
+          <Reveal delay={150} className="self-center">
+            <h3 className="font-display text-[clamp(28px,3vw,40px)] leading-[1.15]">{t.title}</h3>
+            <p className="mt-5 text-mute">{t.body}</p>
+            <ul className="mt-8 border-t border-line/15">
+              {t.list.map((x) => (
+                <li key={x} className="flex items-center gap-3 border-b border-line/15 py-3.5 text-[15px]">
+                  <span className="block h-1 w-1 flex-none rounded-full bg-brass" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- apartments ---------- */
+
+type Kind = Tour["kind"]
+const KINDS: { kind: Kind; label: string }[] = [
+  { kind: "3", label: "3 חדרים" },
+  { kind: "4", label: "4 חדרים" },
+  { kind: "5", label: "5 חדרים" },
+  { kind: "ph", label: "פנטהאוז" },
+]
+const kindOf = (u: Unit): Kind => (u.unit_code === "PH" ? "ph" : (String(Math.round(u.rooms)) as Kind))
+
+/** A plan drawn in lines: walls, doors as gaps, the balcony dashed along the
+ * sea side. Schematic, sized by room count, not the architect's drawing. */
+function Plan({ kind }: { kind: Kind }) {
+  const W = 320
+  const H = kind === "ph" ? 250 : 210
+  const wall = { stroke: "currentColor", strokeWidth: 3, fill: "none" }
+  const thin = { stroke: "currentColor", strokeWidth: 1.5, fill: "none" }
+  const txt = (x: number, y: number, s: string) => (
+    <text x={x} y={y} textAnchor="middle" fontSize="11" fill="currentColor" opacity=".7" fontFamily="Heebo, sans-serif">
+      {s}
+    </text>
+  )
+  const beds = kind === "3" ? 2 : kind === "4" ? 3 : 4
+  const bw = 150 / (beds - 1 || 1)
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full text-ink" role="img" aria-label={`תוכנית סכמטית · ${KINDS.find((k) => k.kind === kind)?.label}`}>
+      <rect x="10" y="10" width="300" height="150" {...wall} />
+      {/* living and kitchen on the sea side, bedrooms behind */}
+      <path d="M160 10 V160" {...thin} />
+      <path d="M160 70 H310" {...thin} />
+      <path d="M10 110 H70 M95 110 H160" {...thin} />
+      {txt(85, 60, "סלון ופינת אוכל")}
+      {txt(85, 140, "מטבח")}
+      {Array.from({ length: beds - 1 }, (_, i) => (
+        <path key={i} d={`M${160 + bw * (i + 1)} 70 V160`} {...thin} />
+      ))}
+      {txt(235, 44, "חדר הורים")}
+      {Array.from({ length: beds - 1 }, (_, i) => txt(160 + bw * i + bw / 2, 120, i === 0 && beds > 2 ? "ממ״ד" : "חדר"))}
+      {/* the balcony */}
+      <rect x="10" y="168" width="300" height="26" strokeDasharray="5 4" {...thin} />
+      {txt(160, 185, "מרפסת לים")}
+      {kind === "ph" && (
+        <>
+          <rect x="10" y="202" width="300" height="40" strokeDasharray="5 4" {...thin} />
+          {txt(160, 226, "מרפסת גג עם בריכה")}
+        </>
+      )}
+    </svg>
+  )
+}
+
+const range = (a: number, b: number) => (a === b ? `${a}` : `${a} עד ${b}`)
+
+export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; onTour: (kind: Kind) => void; onFilter: (kind: Kind) => void }) {
+  const [kind, setKind] = useState<Kind>("4")
+  const stats = useMemo(() => {
+    const on = units.filter((u) => kindOf(u) === kind)
+    if (!on.length) return null
+    const free = on.filter((u) => u.status === "available")
+    const n = (k: "area_sqm" | "balcony_sqm") => on.map((u) => u[k])
+    return {
+      area: range(Math.min(...n("area_sqm")), Math.max(...n("area_sqm"))),
+      balcony: range(Math.min(...n("balcony_sqm")), Math.max(...n("balcony_sqm"))),
+      free: free.length,
+      total: on.length,
+      from: free.length ? Math.min(...free.map((u) => u.price)) : 0,
+      floors: range(Math.min(...on.map((u) => u.floor)), Math.max(...on.map((u) => u.floor))),
+    }
+  }, [units, kind])
+
+  return (
+    <section id="apartments" className="px-5 py-28 sm:px-[5vw] md:py-40">
+      <div className="mx-auto max-w-[1320px]">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <Lead eyebrow="הדירות" title="ארבעה טיפוסים, כולם מול הים." />
+          <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label="טיפוסי דירות">
+            {KINDS.map((k) => (
+              <button
+                key={k.kind}
+                role="tab"
+                aria-selected={k.kind === kind}
+                onClick={() => setKind(k.kind)}
+                className={`-mb-px min-h-12 border-b-2 px-4 text-[15px] transition-colors sm:px-5 ${k.kind === kind ? "border-brass text-ink" : "border-transparent text-mute hover:text-ink"}`}
+              >
+                {k.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div key={kind} className="mt-14 grid gap-10 border border-line/12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
+          <Reveal className="grid place-items-center bg-night-2 p-6 sm:p-10">
+            <Plan kind={kind} />
+          </Reveal>
+          <Reveal delay={120} className="flex flex-col">
+            <h3 className="font-display text-[clamp(34px,3.6vw,52px)] leading-none">{KINDS.find((k) => k.kind === kind)?.label}</h3>
+            {stats ? (
+              <dl className="mt-8 grid grid-cols-2 border-t border-line/15 text-[15px]">
+                {[
+                  ["שטח דירה", `${stats.area} מ״ר`],
+                  ["מרפסת", `${stats.balcony} מ״ר`],
+                  ["קומות", stats.floors],
+                  ["פנויות", `${stats.free} מתוך ${stats.total}`],
+                ].map(([a, b]) => (
+                  <div key={a} className="border-b border-line/15 py-4">
+                    <dt className="eyebrow text-mute">{a}</dt>
+                    <dd className="num mt-1.5 font-display text-[24px]">{b}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="mt-8 text-mute">טוען…</p>
+            )}
+            {stats && stats.from > 0 && (
+              <p className="mt-6 text-mute">
+                החל מ־<span className="num font-display text-[22px] text-ink">{formatPrice(stats.from)}</span>
+              </p>
+            )}
+            <div className="mt-auto flex flex-wrap gap-3 pt-10">
+              <button onClick={() => onTour(kind)} className="btn-brass">
+                סיור 360° בדירה
+              </button>
+              <button onClick={() => onFilter(kind)} className="btn-ghost">
+                הדירות הפנויות מהסוג
+              </button>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- spec, progress, footer ---------- */
 
 const SPEC = [
   { t: "מבנה וחזית", items: ["שלד בטון בשיטה רטובה", "חזית זכוכית כפולה עם בידוד תרמי", "גובה תקרה 2.85 מ׳ בדירות, 3.20 מ׳ בפנטהאוזים", "ממ״ד בכל דירה"] },
@@ -61,90 +341,70 @@ const SPEC = [
 
 export function SpecSection() {
   return (
-    <section id="spec" className="bg-night-2 px-5 py-24 md:py-36">
-      <Lead
-        eyebrow="מפרט טכני"
-        title="כל פרט נבחר מראש."
-        sub="המפרט המלא, כולל רשימת היצרנים, נמסר בפגישה במשרד המכירות. החברה רשאית להחליף מוצר במוצר שווה ערך."
-      />
-      <div className="mx-auto mt-16 grid max-w-[1024px] gap-3 sm:grid-cols-2 md:mt-20 md:gap-5 lg:grid-cols-4">
-        {SPEC.map((s, i) => (
-          <Reveal key={s.t} delay={(i % 4) * 80} className="rounded-[28px] bg-white p-7 shadow-[0_2px_12px_rgba(0,0,0,.04)]">
-            <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{s.t}</h3>
-            <ul className="mt-4 grid gap-2.5 text-[15px] leading-[1.4] text-mute">
-              {s.items.map((it) => (
-                <li key={it}>{it}</li>
-              ))}
-            </ul>
-          </Reveal>
-        ))}
+    <section id="spec" className="paper px-5 py-28 sm:px-[5vw] md:py-40">
+      <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-24">
+        <Lead eyebrow="מפרט טכני" title="כל פרט נבחר מראש." sub="המפרט המלא, כולל רשימת היצרנים, נמסר בפגישה במשרד המכירות. החברה רשאית להחליף מוצר במוצר שווה ערך." />
+        <Reveal delay={120} className="border-t border-line/20">
+          {SPEC.map((s, i) => (
+            <details key={s.t} className="group border-b border-line/20" open={i === 0}>
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                <span className="flex items-baseline gap-5">
+                  <span className="num eyebrow text-brass">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-[clamp(21px,2vw,26px)]">{s.t}</span>
+                </span>
+                <span className="text-[24px] leading-none text-brass transition-transform duration-300 group-open:rotate-45" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <ul className="grid gap-2 pb-6 ps-11 text-[15px] text-mute sm:grid-cols-2">
+                {s.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </Reveal>
       </div>
     </section>
   )
 }
 
-const PLACES = [
-  { n: "חוף הים", m: 2, x: 120, y: 170 },
-  { n: "הטיילת", m: 1, x: 205, y: 245 },
-  { n: "תחנת רכבת קלה", m: 6, x: 470, y: 150 },
-  { n: "בית ספר יסודי", m: 7, x: 520, y: 300 },
-  { n: "מרכז מסחרי", m: 9, x: 430, y: 380 },
-  { n: "פארק העיר", m: 12, x: 610, y: 95 },
-]
+const STAGES = [
+  { t: "היתר בנייה", d: "התקבל", state: "done" },
+  { t: "חפירה ודיפון", d: "הושלמו", state: "done" },
+  { t: "שלד", d: "בביצוע · קומה 11", state: "now" },
+  { t: "גמרים ומערכות", d: "2027", state: "next" },
+  { t: "טופס 4", d: "2028", state: "next" },
+  { t: "מסירת מפתחות", d: "2028", state: "next" },
+] as const
 
-export function LocationSection() {
-  const tx = 300
-  const ty = 230
-  const label = { paintOrder: "stroke" as const, stroke: "#ffffff", strokeWidth: 5 }
+export function ProgressSection() {
+  const nowAt = STAGES.findIndex((s) => s.state === "now")
   return (
-    <section id="location" className="bg-[#fbfbfd] px-5 py-24 md:py-36">
-      <Lead eyebrow="מיקום" title="הכול במרחק הליכה." sub="שדרות הים 12, בין הטיילת למרכז העיר." />
-      <div className="mx-auto mt-16 grid max-w-[1024px] gap-3 md:mt-20 md:gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <Reveal as="figure" className="relative overflow-hidden rounded-[28px] bg-[#f2f1ec]">
-          <svg viewBox="0 0 720 460" className="block h-auto w-full" role="img" aria-label="מפת הסביבה של מגדל נוף">
-            <defs>
-              <pattern id="blocks" width="38" height="38" patternUnits="userSpaceOnUse">
-                <rect x="4" y="4" width="30" height="30" rx="4" fill="#e6e4dd" />
-              </pattern>
-            </defs>
-            <rect width="720" height="460" fill="url(#blocks)" />
-            <path d="M0 0 H150 C175 120 140 220 190 300 C220 360 200 420 215 460 H0 Z" fill="#a8d4f2" />
-            <path d="M150 0 C175 120 140 220 190 300 C220 360 200 420 215 460" fill="none" stroke="#f4e7c8" strokeWidth="12" />
-            <path d="M190 120 H720 M240 300 H720 M400 0 V460 M580 0 V460" stroke="#ffffff" strokeWidth="14" />
-            <circle cx="610" cy="95" r="46" fill="#c6e5bf" />
-            <g stroke="#0071e3" strokeOpacity=".35" strokeDasharray="4 6" strokeWidth="1.5">
-              {PLACES.map((p) => (
-                <line key={p.n} x1={tx} y1={ty} x2={p.x} y2={p.y} />
-              ))}
-            </g>
-            {PLACES.map((p) => (
-              <g key={p.n}>
-                <circle cx={p.x} cy={p.y} r="7" fill="#1d1d1f" />
-                <text x={p.x} y={p.y - 14} textAnchor="middle" fill="#1d1d1f" fontSize="15" fontFamily="-apple-system, Heebo, sans-serif" style={label}>
-                  {p.n}
-                </text>
-              </g>
+    <section id="progress" className="px-5 py-28 sm:px-[5vw] md:py-40">
+      <div className="mx-auto max-w-[1320px]">
+        <Lead eyebrow="התקדמות הבנייה" title="איפה המגדל עומד היום." />
+        <Reveal delay={120} className="relative mt-16">
+          <div className="absolute top-[11px] right-0 left-0 hidden h-px bg-line/15 md:block" />
+          <div className="absolute top-[11px] right-0 hidden h-px bg-brass md:block" style={{ width: `${((nowAt + 0.5) / STAGES.length) * 100}%` }} />
+          <ol className="grid gap-8 md:grid-cols-6 md:gap-4">
+            {STAGES.map((s) => (
+              <li key={s.t} className="relative flex gap-4 md:block">
+                <span
+                  className={`relative z-10 grid h-6 w-6 flex-none place-items-center rounded-full border text-[12px] ${
+                    s.state === "done" ? "border-brass bg-brass text-[#14110c]" : s.state === "now" ? "border-brass bg-night text-brass" : "border-line/25 bg-night text-mute"
+                  }`}
+                  aria-hidden
+                >
+                  {s.state === "done" ? "✓" : s.state === "now" ? <i className="h-2 w-2 animate-pulse rounded-full bg-brass" /> : ""}
+                </span>
+                <div className="md:mt-6">
+                  <p className={`font-display text-[22px] leading-tight ${s.state === "next" ? "text-mute" : ""}`}>{s.t}</p>
+                  <p className={`mt-1 text-[14px] ${s.state === "now" ? "text-brass" : "text-mute"}`}>{s.d}</p>
+                </div>
+              </li>
             ))}
-            <circle cx={tx} cy={ty} r="28" fill="#0071e3" fillOpacity=".15" />
-            <circle cx={tx} cy={ty} r="12" fill="#0071e3" stroke="#ffffff" strokeWidth="4" />
-            <text x={tx} y={ty + 40} textAnchor="middle" fill="#0071e3" fontSize="16" fontWeight="600" fontFamily="-apple-system, Heebo, sans-serif" style={label}>
-              מגדל נוף
-            </text>
-          </svg>
-          <figcaption className="absolute bottom-3 left-4 text-xs text-mute">מפה להמחשה בלבד</figcaption>
-        </Reveal>
-        <Reveal delay={100} className="rounded-[28px] bg-night-2 p-7 md:p-8">
-          <h3 className="text-[19px] font-semibold tracking-[-0.02em]">דקות הליכה</h3>
-          <ul className="mt-3 divide-y divide-line/10">
-            {PLACES.slice()
-              .sort((a, b) => a.m - b.m)
-              .map((p) => (
-                <li key={p.n} className="flex items-baseline justify-between gap-4 py-3.5">
-                  <span>{p.n}</span>
-                  <span className="num text-mute">{p.m} דק׳</span>
-                </li>
-              ))}
-          </ul>
+          </ol>
         </Reveal>
       </div>
     </section>
@@ -153,22 +413,50 @@ export function LocationSection() {
 
 export function Footer() {
   return (
-    <footer className="bg-night-2 px-5 py-8 text-[12px] leading-[1.6] text-mute">
-      <div className="mx-auto max-w-[1024px]">
-        <p className="border-b border-line/15 pb-4">
-          פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.
-        </p>
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-          <p>
-            <span className="font-semibold text-ink">מגדל נוף</span> · נוף יזמות ובנייה
+    <footer className="border-t border-line/10 px-5 pt-20 pb-10 text-[14px] sm:px-[5vw]">
+      <div className="mx-auto grid max-w-[1320px] gap-12 md:grid-cols-3">
+        <div>
+          <p className="font-display text-[32px] leading-none">מגדל נוף</p>
+          <p className="mt-4 text-mute">שדרות הים 12, עיר לדוגמה</p>
+          <p className="text-mute">נוף יזמות ובנייה</p>
+        </div>
+        <div>
+          <p className="eyebrow text-brass">משרד המכירות</p>
+          <p className="num mt-4" dir="ltr">
+            03-555-0142
           </p>
-          <p>
-            עיצוב ופיתוח:{" "}
-            <a href="https://madebyraz.co.il" className="text-ink hover:underline">
-              Made by RAZ
-            </a>
+          <p className="mt-1 text-mute">
+            א׳ עד ה׳ <span className="num">10:00 עד 19:00</span> · ו׳ <span className="num">9:00 עד 13:00</span>
           </p>
         </div>
+        <div>
+          <p className="eyebrow text-brass">ניווט</p>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-mute">
+            {[
+              ["#project", "הפרויקט"],
+              ["#apartments", "הדירות"],
+              ["#units", "מה פנוי"],
+              ["#spec", "מפרט"],
+              ["#progress", "התקדמות"],
+              ["#contact", "צור קשר"],
+            ].map(([h, l]) => (
+              <li key={h}>
+                <a href={h} className="hover:text-ink">
+                  {l}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="mx-auto mt-16 flex max-w-[1320px] flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-6 text-[12px] text-mute">
+        <p>פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.</p>
+        <p>
+          עיצוב ופיתוח:{" "}
+          <a href="https://madebyraz.co.il" className="text-ink hover:text-brass">
+            Made by RAZ
+          </a>
+        </p>
       </div>
     </footer>
   )
