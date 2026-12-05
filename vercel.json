@@ -561,6 +561,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/admin/tower",
+      "destination": "/index.html"
+    },
+    {
       "source": "/admin/social",
       "destination": "/index.html"
     },

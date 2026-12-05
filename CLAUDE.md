@@ -936,6 +936,52 @@ The two packages the call closes on (pilot 1,800, monthly 6,000) are defined onc
 in `CALL_PACKAGES` and mirrored in the price book, so the number said out loud
 and the number on the contract cannot drift.
 
+## מגדל נוף · the portfolio tower (tower-site/)
+
+A fictional residential tower, built 2026-12-05 as a portfolio piece after Raz
+sent two real-estate reels. It is its own site: `tower-site/` in this
+repository, its own `package.json`, its own Vercel project (`tower-site`,
+root directory `tower-site`, skipped when nothing under it changed). The main
+site's `tsc`, vitest and oxlint all ignore that folder. The footer says
+"פרויקט לדוגמה"; there is no real developer, address or phone behind it.
+
+**The hero is a photograph with a floor band, not a 3D model.** Raz asked why
+the first version (three.js boxes) did not look real, and chose the technique
+from the reel: one render of the tower, the pointer's height divided into
+floors, a glowing band one floor tall, and a click that zooms six times into
+that band and opens a 360° room. `PhotoTower.tsx` holds the measured box of
+the facade (`TOWER`); the 17 slabs are evenly spaced, so one division puts each
+band on a real floor. **Replacing the render means re-measuring `TOWER`.**
+
+**The project has 17 floors because the render has 17.** It was planned at 24,
+and the image model drew 17. The data was reshaped to the picture
+(`tower_reshape_to_17_floors`): floors 1 to 15 with four units, penthouses on
+16 and 17, 62 units. Changing `FLOORS` without the picture breaks the bands.
+
+All five images are original Higgsfield renders (gpt_image_2_6), approved by
+Raz with a budget: one dusk exterior and four equirectangular rooms in
+`public/pano/` (3, 4, 5 rooms and the penthouse). `panoForFloor` in
+`src/lib/units.ts` picks the room by the first unit still for sale on the floor.
+Raz asked to use images from a real developer's project; that was declined
+(their copyright, and a page implying work for them), and these replaced it.
+
+**Data and admin.** `tower_units` is public read, owner write; Raz edits
+statuses and prices at `/admin/tower` in this site's admin, the same login.
+`tower_leads` is anon insert only, owner read. `throttle_tower_lead_insert`
+allows two leads a day per phone or email and twenty an hour in total, lower
+than the main form's three and thirty because a demo has no real buyer to lose;
+a refused lead raises `lead_rate_limited` and the form shows success anyway.
+Honeypot as on the main site. **No push and no `admin_notifications` row**: a
+demo lead must never buzz Raz's phone. Both trigger functions are revoked from
+`public, anon, authenticated` and `has_function_privilege` returns false.
+
+ship-safe, 2026-12-05: one public write path (the form, covered above), no
+serverless functions, no paid call reachable from the page, CSP with no
+`unsafe-inline` script and `frame-ancestors 'none'`, only the publishable key in
+the bundle (it is committed in `.env.production` on purpose; RLS is the guard).
+Two test leads from the verification are still in `tower_leads`; Raz chose to
+keep them.
+
 ## The one thing that needs a deploy
 
 Prerendered HTML and `dist/sitemap.xml` are both produced at build time. A guide

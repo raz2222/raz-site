@@ -65,6 +65,7 @@ const AdminContractEditor = lazy(() => import("@/pages/admin/AdminContractEditor
 const AdminTools = lazy(() => import("@/pages/admin/AdminTools").then((m) => ({ default: m.AdminTools })))
 const AdminSocial = lazy(() => import("@/pages/admin/AdminSocial").then((m) => ({ default: m.AdminSocial })))
 const AdminCalls = lazy(() => import("@/pages/admin/AdminCalls").then((m) => ({ default: m.AdminCalls })))
+const AdminTower = lazy(() => import("@/pages/admin/AdminTower").then((m) => ({ default: m.AdminTower })))
 const AdminCallCoach = lazy(() => import("@/pages/admin/AdminCallCoach").then((m) => ({ default: m.AdminCallCoach })))
 const WebLanding = lazy(() => import("@/pages/landing/WebLanding").then((m) => ({ default: m.WebLanding })))
 const AILanding = lazy(() => import("@/pages/landing/AILanding").then((m) => ({ default: m.AILanding })))
@@ -226,6 +227,7 @@ function App() {
       <Route path="/admin/guides" element={<AdminGuides />} />
       <Route path="/admin/faq" element={<AdminFaq />} />
       <Route path="/admin/pages" element={<AdminPages />} />
+      <Route path="/admin/tower" element={<AdminTower />} />
       <Route path="/portal" element={<Portal />} />
       <Route path="/portal/quote/:id" element={<QuoteView />} />
       <Route path="/portal/contract/:id" element={<ContractView />} />

@@ -62,6 +62,7 @@ export const KNOWN_ROUTE_PATTERNS = [
   "/admin/contracts",
   "/admin/contracts/:id",
   "/admin/tools",
+  "/admin/tower",
   "/admin/social",
   "/admin/calls",
   "/admin/calls/:id",

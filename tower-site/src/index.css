@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@fontsource/frank-ruhl-libre/hebrew-500.css";
+@import "@fontsource/frank-ruhl-libre/hebrew-700.css";
+@import "@fontsource/frank-ruhl-libre/latin-700.css";
+@import "@fontsource/heebo/hebrew-400.css";
+@import "@fontsource/heebo/hebrew-500.css";
+@import "@fontsource/heebo/hebrew-700.css";
+@import "@fontsource/heebo/latin-400.css";
+@import "@fontsource/heebo/latin-700.css";
+
+/* Design read: premium residential launch site for buyers in their 40s and 50s,
+   quiet and expensive at dusk. Dials 7 / 6 / 3.
+   Navy night ground, warm window gold for what is lit, one aqua for the chosen
+   floor, and a paper band for the spec so the long reading has daylight.
+   Frank Ruhl Libre carries the Hebrew display, Heebo the text. */
+@theme {
+  --color-night: #0b1526;
+  --color-night-2: #12203a;
+  --color-ink: #f3efe8;
+  --color-mute: #a7b1c2;
+  --color-sand: #e9dcc4;
+  --color-gold: #ffc777;
+  --color-aqua: #5fe1d6;
+  --color-coral: #ff8f7a;
+  --color-paper: #f5f1ea;
+  --color-paper-ink: #142036;
+  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
+  --font-sans: "Heebo", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  background: var(--color-night);
+}
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  min-width: 0;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 2px;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sky {
+  background: linear-gradient(180deg, #07101f 0%, #13233f 46%, #4d3a55 72%, #c97c5a 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes band {
+  from { opacity: 0; transform: scaleX(0.7); }
+}

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { LayoutDashboard, Users, Layers, BookOpen, HelpCircle, FileText, LogOut, Calculator, Sparkles, Briefcase, Receipt, FileSignature, Wrench, Phone, Landmark, Megaphone, MoreHorizontal, X } from "lucide-react"
+import { LayoutDashboard, Users, Layers, BookOpen, HelpCircle, FileText, LogOut, Calculator, Sparkles, Briefcase, Receipt, FileSignature, Wrench, Phone, Landmark, Megaphone, MoreHorizontal, X, Building2 } from "lucide-react"
 import { supabase } from "@/lib/supabase"
 import { useAuth } from "@/hooks/useAuth"
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications"
@@ -36,6 +36,7 @@ const GROUPS: { title: string; links: NavLink[] }[] = [
       { to: "/admin/faq", label: "FAQ", icon: HelpCircle },
       { to: "/admin/pages", label: "עמודים", icon: FileText },
       { to: "/admin/tools", label: "כלים", icon: Wrench },
+      { to: "/admin/tower", label: "מגדל נוף", icon: Building2 },
     ],
   },
 ]

@@ -27,6 +27,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // tower-site/ is its own Vite project with its own Vercel deployment.
+    exclude: ["**/node_modules/**", "**/dist/**", "tower-site/**"],
     // Supabase's client just needs a well-formed URL/key to construct; no
     // network call happens at import time or during SSR (data fetching only
     // runs inside useEffect, which never executes in renderToString).
