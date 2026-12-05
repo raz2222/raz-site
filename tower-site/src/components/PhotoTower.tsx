@@ -164,7 +164,7 @@ export const PhotoTower = forwardRef<TowerHandle, Props>(function PhotoTower(
   const shown = hover ?? selected
   const band = layout ? floorRect(layout, shown) : null
   const free = availability[shown - 1] ?? 0
-  const tone = free > 0 ? "95,225,214" : "255,199,119"
+  const tone = free > 0 ? "48,209,88" : "255,159,10"
 
   return (
     <div ref={boxRef} className="absolute inset-0 overflow-hidden bg-[#141a26]">
@@ -209,8 +209,8 @@ export const PhotoTower = forwardRef<TowerHandle, Props>(function PhotoTower(
           />
         )}
         {/* the sea side darkens toward the copy, so white text stays readable */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_left,rgba(11,21,38,.55),rgba(11,21,38,0)_55%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgba(11,21,38,.75),transparent)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_left,rgba(0,0,0,.55),rgba(0,0,0,0)_55%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgba(0,0,0,.7),transparent)]" />
 
         {band && (
           <div
@@ -235,7 +235,7 @@ export const PhotoTower = forwardRef<TowerHandle, Props>(function PhotoTower(
             style={{ left: band.x + band.w * 1.08, top: band.y + band.h / 2, transform: "translateY(-50%)" }}
           >
             <span className="block h-px w-6" style={{ background: `rgb(${tone})` }} />
-            <span className="num rounded-md bg-night/80 px-2 py-0.5 text-[13px] font-bold text-ink backdrop-blur">{shown}</span>
+            <span className="num rounded-md glass-dark px-2 py-0.5 text-[13px] font-semibold text-ink">{shown}</span>
           </div>
         )}
       </div>

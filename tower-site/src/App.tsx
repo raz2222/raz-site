@@ -54,7 +54,7 @@ export function App() {
     <>
       <Header hidden={inside} />
       <main>
-        <section ref={heroRef} id="top" className="sky relative h-[100svh] min-h-[640px] overflow-hidden" aria-label="בחירת קומה">
+        <section ref={heroRef} id="top" className="stage-dark sky relative h-[100svh] min-h-[640px] overflow-hidden" aria-label="בחירת קומה">
           <PhotoTower
             ref={tower}
             availability={availability}
@@ -72,14 +72,22 @@ export function App() {
           />
 
           <div
-            className={`pointer-events-none absolute inset-x-0 top-0 px-4 pt-20 transition-opacity duration-500 sm:px-[5vw] md:pt-32 ${inside ? "opacity-0" : ""}`}
+            className={`pointer-events-none absolute inset-x-0 top-0 px-5 pt-20 transition-opacity duration-500 sm:px-[6vw] md:pt-24 ${inside ? "opacity-0" : ""}`}
           >
-            <p className="mb-3 text-sm text-sand">17 קומות · 62 דירות · מסירה 2028</p>
-            <h1 className="max-w-[11ch] font-display text-[clamp(34px,6vw,76px)] font-bold [text-shadow:0_2px_24px_rgba(7,16,31,.7)] leading-[1.02] tracking-[-0.01em]">
-              הבית שלכם, בקומה שבחרתם
+            <p className="mb-2 text-[clamp(17px,1.6vw,21px)] font-semibold text-[#ff9f0a]">מגדל נוף</p>
+            <h1 className="max-w-[12ch] font-display text-[clamp(40px,6.4vw,80px)] leading-[1.05] font-semibold tracking-[-0.03em] [text-shadow:0_2px_30px_rgba(0,0,0,.45)]">
+              הבית שלכם, בקומה שבחרתם.
             </h1>
-            <p className="mt-4 hidden max-w-[34ch] text-[17px] text-mute md:block">
-              העבירו את העכבר על המגדל, לחצו על קומה ותיכנסו לדירה ב־360°. פס בצבע טורקיז מסמן קומה שיש בה עוד דירות פנויות.
+            <p className="mt-4 hidden max-w-[30ch] text-[clamp(19px,1.7vw,24px)] leading-[1.25] font-medium text-ink/85 md:block">
+              17 קומות מול הים. לחצו על קומה ותיכנסו לדירה ב־360°.
+            </p>
+            <p className="pointer-events-auto mt-5 hidden gap-7 [@media(min-height:900px)]:md:flex text-[clamp(17px,1.4vw,19px)]">
+              <a href="#units" className="text-aqua hover:underline">
+                כל הדירות ›
+              </a>
+              <a href="#contact" className="text-aqua hover:underline">
+                תיאום פגישה ›
+              </a>
             </p>
           </div>
 

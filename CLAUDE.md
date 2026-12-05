@@ -958,6 +958,14 @@ and the image model drew 17. The data was reshaped to the picture
 (`tower_reshape_to_17_floors`): floors 1 to 15 with four units, penthouses on
 16 and 17, 62 units. Changing `FLOORS` without the picture breaks the bands.
 
+**It is styled after Apple's product pages**, Raz's choice on 2026-12-05
+("apple ui"; no skill by that name exists, so the language is written down in
+`tower-site/src/index.css`): light sections, one blue for anything pressable,
+large tight headlines, rounded tiles, frosted bars, a scroll-in on each block.
+The hero is the one dark stage. Colour tokens are named by role and re-pointed
+inside `.stage-dark`, so a component reads on either ground; a hardcoded
+`white/…` or `black/…` class breaks that, use `line/…`.
+
 All five images are original Higgsfield renders (gpt_image_2_6), approved by
 Raz with a budget: one dusk exterior and four equirectangular rooms in
 `public/pano/` (3, 4, 5 rooms and the penthouse). `panoForFloor` in

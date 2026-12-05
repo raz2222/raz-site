@@ -1,45 +1,86 @@
 @import "tailwindcss";
-@import "@fontsource/frank-ruhl-libre/hebrew-500.css";
-@import "@fontsource/frank-ruhl-libre/hebrew-700.css";
-@import "@fontsource/frank-ruhl-libre/latin-700.css";
 @import "@fontsource/heebo/hebrew-400.css";
 @import "@fontsource/heebo/hebrew-500.css";
 @import "@fontsource/heebo/hebrew-700.css";
 @import "@fontsource/heebo/latin-400.css";
 @import "@fontsource/heebo/latin-700.css";
 
-/* Design read: premium residential launch site for buyers in their 40s and 50s,
-   quiet and expensive at dusk. Dials 7 / 6 / 3.
-   Navy night ground, warm window gold for what is lit, one aqua for the chosen
-   floor, and a paper band for the spec so the long reading has daylight.
-   Frank Ruhl Libre carries the Hebrew display, Heebo the text. */
+/* Design read: Apple's product-page language, asked for by Raz on 2026-12-05.
+   Light ground (#fbfbfd / #f5f5f7), near-black type, one blue for anything you
+   can press, generous air, large tight headlines, rounded tiles, frosted bars.
+   The hero is the one dark stage: the dusk render needs black around it, the
+   way Apple sets a Pro product on black between light sections.
+   Status reads in Apple's system colours: green free, orange reserved, grey sold.
+   SF is used where the visitor's system has it; Heebo is the fallback.
+   Tokens are named by role and re-pointed inside .stage-dark, so the same
+   component reads on either ground. */
 @theme {
-  --color-night: #0b1526;
-  --color-night-2: #12203a;
-  --color-ink: #f3efe8;
-  --color-mute: #a7b1c2;
-  --color-sand: #e9dcc4;
-  --color-gold: #ffc777;
-  --color-aqua: #5fe1d6;
-  --color-coral: #ff8f7a;
-  --color-paper: #f5f1ea;
-  --color-paper-ink: #142036;
-  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
-  --font-sans: "Heebo", system-ui, sans-serif;
+  --color-night: #ffffff;
+  --color-night-2: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-mute: #6e6e73;
+  --color-line: #1d1d1f;
+  --color-aqua: #0071e3;
+  --color-free: #248a3d;
+  --color-gold: #b64400;
+  --color-coral: #d70015;
+  --color-sand: #0071e3;
+  --color-paper: #f5f5f7;
+  --color-paper-ink: #1d1d1f;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Heebo", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Heebo", system-ui, sans-serif;
+}
+
+.stage-dark {
+  --color-night: #000000;
+  --color-night-2: #1d1d1f;
+  --color-ink: #f5f5f7;
+  --color-mute: #a1a1a6;
+  --color-line: #ffffff;
+  --color-aqua: #2997ff;
+  --color-free: #30d158;
+  --color-gold: #ff9f0a;
+  --color-coral: #ff6961;
+  --color-sand: #0071e3;
+  color: var(--color-ink);
+}
+
+/* Apple's frosted materials */
+.glass-dark {
+  background: rgba(29, 29, 31, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.glass-light {
+  background: rgba(251, 251, 253, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* the scroll-in Apple uses on every section: a short rise and a fade */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
-  background: var(--color-night);
+  scroll-padding-top: 56px;
+  background: #fbfbfd;
 }
 body {
   margin: 0;
-  background: var(--color-night);
+  background: #fbfbfd;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -60,7 +101,7 @@ h3 {
   white-space: nowrap;
 }
 .sky {
-  background: linear-gradient(180deg, #07101f 0%, #13233f 46%, #4d3a55 72%, #c97c5a 100%);
+  background: #000;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -71,6 +112,10 @@ h3 {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 
