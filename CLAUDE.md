@@ -940,7 +940,7 @@ and the number on the contract cannot drift.
 
 A fictional residential tower, built 2026-12-05 as a portfolio piece after Raz
 sent two real-estate reels. It is its own site: `tower-site/` in this
-repository, its own `package.json`, its own Vercel project (`tower-site`,
+repository, its own `package.json`, its own Vercel project (`tower-site`, live at https://tower-site-razor3.vercel.app,
 root directory `tower-site`, skipped when nothing under it changed). The main
 site's `tsc`, vitest and oxlint all ignore that folder. The footer says
 "פרויקט לדוגמה"; there is no real developer, address or phone behind it.

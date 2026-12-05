@@ -42,7 +42,7 @@ const STATUSES: { key: Status; label: string; on: string }[] = [
   { key: "sold", label: "נמכרה", on: "bg-white/80 text-black border-white/80" },
 ]
 
-const SITE_URL = "https://tower-site-raz.vercel.app"
+const SITE_URL = "https://tower-site-razor3.vercel.app"
 
 function AdminTowerInner() {
   const [tab, setTab] = useState<Tab>("דירות")
