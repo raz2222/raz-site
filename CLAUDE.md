@@ -945,26 +945,28 @@ root directory `tower-site`, skipped when nothing under it changed). The main
 site's `tsc`, vitest and oxlint all ignore that folder. The footer says
 "פרויקט לדוגמה"; there is no real developer, address or phone behind it.
 
-**The hero is a 3D tower wearing the photograph.** Two rounds led here. The
-first version was three.js boxes, and Raz asked why it did not look real. The
-second was the render as a flat photo with a floor band, and he said the tower
-no longer turned "like before". `TowerScene3D.tsx` does both: one box, with
-`public/tower-facade.webp` (the facade cut out of the dusk render, x 320 to
-760, y 44 to 1380, sky beside the crown painted out) on every face. Around it
-are a sky shader, the sea, the promenade with its lamps, neighbouring blocks
-and a gentle bloom. It turns by itself until touched. Sideways drags rotate it
-and vertical swipes still scroll the page. Hover and click read the texture's
-v through `floorAtV` in `src/lib/tower.ts`, which holds the measured box of
-the facade (`TOWER`, `V_LOBBY`, `V_TOP`); the 17 slabs are evenly spaced, so
-one division puts each band on a real floor. **Replacing the render means
-re-measuring `TOWER` and re-cutting the facade.** three.js is lazy; the photo
-is the poster until it lands and the fallback without WebGL. Entering flies to
-the floor under letterbox bars and pushes in to the glass; there is no black
-frame anywhere (Raz, 2026-12-06: "a full entry, no black cut"). The tour is
-mounted invisibly when the flight starts, so its first room has loaded by the
-time the camera reaches the glass, and it dissolves in over the last frame
-while the lens settles from a long focal length. Leaving fades the room off as
-the camera pulls back.
+**The hero is a drone clip of the tower, not a 3D model** (2026-12-06).
+Two rounds of three.js (boxes, then one box wearing the photograph) never
+looked real, and Raz asked for "1000% realistic". `TowerVideo.tsx` plays
+`public/tower/orbit.mp4` (1600 wide, `-sm` 960 for phones, keyframe every 6
+frames so it can be scrubbed): ten seconds of Kling `kling-video-v4_0` at
+1080p from the dusk render, 150 credits. Its first frame is the render, so
+`TOWER` in `src/lib/tower.ts` (the facade measured off the render) is where
+the 17 floors are at t = 0. The clip flies once, eases back to the opening
+frame and rests there: only at rest are the floor bands drawn and hover and
+click active. A sideways drag scrubs the flight and it drifts home two
+seconds after letting go; choosing a floor anywhere on the page brings it
+home first. The drone moves the tower across the frame, so `FOCUS` (its
+measured centre every two seconds) keeps it in view on an upright phone.
+**A new clip means re-measuring `FOCUS`, and a new render re-measuring
+`TOWER`.** The floors are not tracked through the flight: the model redraws
+the building as it turns (it has more storeys by the end), so a band there
+would sit on a floor that is not floor N. Entering waits for the drone to be
+home, then pushes in to the floor's band under letterbox bars (scale 3.4:
+further and the 1080p frame goes soft), and the tour dissolves in over it;
+there is no black frame anywhere (Raz, 2026-12-06: "a full entry, no black
+cut"). Leaving fades the room off as it pulls back. three.js and
+`TowerScene3D` are gone, and the page's script went from about 940KB to 344KB.
 
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`
@@ -996,9 +998,7 @@ edges, or the parallax pushes them off screen. A click zooms toward the door
 it was on, the next still is decoded, then fades up over it from a slight
 zoom: never through black. Kling's image upload kept answering "Service
 busy", which is why the stills are text-to-image in the approved living
-room's style rather than edits of the old renders. three.js is now only the
-tower.
-
+room's style rather than edits of the old renders. 
 **The project has 17 floors because the render has 17.** It was planned at 24,
 and the image model drew 17. The data was reshaped to the picture
 (`tower_reshape_to_17_floors`): floors 1 to 15 with four units, penthouses on
@@ -1025,7 +1025,7 @@ text or images:
 - A "בשיווק" pill over the hero.
 - A facts row with tags, then a full-bleed band.
 - Lifestyle tabs (the complex, the neighbourhood map, transport).
-- Apartment tabs with a plan, a "סיור 360°" button and a filter into the
+- Apartment tabs with a plan, a "סיור בדירה" button and a filter into the
   units table.
 - The units table, the spec as an accordion, a progress tracker, the form and
   a three-column footer.
@@ -1033,8 +1033,9 @@ text or images:
 Colour tokens are named by role and re-pointed inside `.on-dark`; a
 hardcoded `white/…` or `black/…` class breaks that, use `line/…`.
 
-Every image is an original Higgsfield render (gpt_image_2_6), each set
-approved by Raz with a budget, 31 credits in all:
+The rest of the images are original Higgsfield renders (gpt_image_2_6), each
+set approved by Raz with a budget, 31 credits in all (the tour's stills and
+the drone clip replaced the interior ones, see above):
 - One dusk exterior.
 - Four living rooms (3, 4 and 5 rooms and the penthouse).
 - Five rooms: master, kids, kitchen, bath and the roof terrace.
@@ -1061,7 +1062,7 @@ the bundle (it is committed in `.env.production` on purpose; RLS is the guard).
 Two test leads from the verification are still in `tower_leads`; Raz chose to
 keep them. Re-run after the cinematic rebuild the same day, again
 after the light redesign and hotspots on 2026-12-06, and again after the 4K
-stills the same day: no new write path or endpoint, every asset local (the
+stills and the drone clip the same day: no new write path or endpoint, every asset local (the
 stills are served from `public/rooms`, never from Kling's URLs, which expire),
 nothing new in the CSP.
 

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react"
-import type { TowerHandle } from "@/components/TowerScene3D"
+import { TowerVideo, type TowerHandle } from "@/components/TowerVideo"
 import { Header } from "@/components/Header"
 import { FloorPanel } from "@/components/FloorPanel"
 import { UnitsSection, type RoomKey } from "@/components/UnitsSection"
@@ -7,22 +7,7 @@ import { ContactSection } from "@/components/ContactSection"
 import { ApartmentsSection, Footer, ImageBand, IntroSection, LifestyleSection, ProgressSection, SpecSection } from "@/components/Sections"
 import { floorAvailability, floorForKind, tourFor, tourUnit, useUnits, type Tour } from "@/lib/units"
 
-// three.js is most of the weight; the photograph holds the hero until it lands
-const TowerScene3D = lazy(() => import("@/components/TowerScene3D").then((m) => ({ default: m.TowerScene3D })))
 const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) => ({ default: m.ApartmentTour })))
-
-function Poster() {
-  return (
-    <img
-      src="/tower-dusk.webp"
-      srcSet="/tower-dusk-sm.webp 1344w, /tower-dusk.webp 2688w"
-      sizes="100vw"
-      alt="הדמיית מגדל נוף בשעת דמדומים, מול הים"
-      fetchPriority="high"
-      className="absolute inset-0 h-full w-full object-cover object-[12%_40%]"
-    />
-  )
-}
 
 export function App() {
   const { units, loading, error } = useUnits()
@@ -100,8 +85,7 @@ export function App() {
       <Header hidden={inside} />
       <main>
         <section ref={heroRef} id="top" className="on-dark relative h-[100svh] min-h-[640px] overflow-hidden bg-night" aria-label="בחירת קומה">
-          <Suspense fallback={<Poster />}>
-            <TowerScene3D
+          <TowerVideo
               ref={tower}
               availability={availability}
               selected={floor}
@@ -115,7 +99,6 @@ export function App() {
                 } else enter(f)
               }}
             />
-          </Suspense>
 
           <div
             className={`pointer-events-none absolute inset-x-0 top-0 px-5 pt-24 transition-opacity duration-700 sm:px-[5vw] md:pt-32 ${inside ? "opacity-0" : ""}`}
@@ -127,7 +110,7 @@ export function App() {
               הבית שלכם, <b>בקומה שבחרתם.</b>
             </h1>
             <p className="mt-6 hidden max-w-[34ch] text-[clamp(17px,1.4vw,20px)] text-ink/80 [@media(min-height:900px)]:md:block">
-              סובבו את המגדל, בחרו קומה, והיכנסו לכל חדר בדירה.
+              גררו כדי לסובב את הרחפן, בחרו קומה, והיכנסו לכל חדר בדירה.
             </p>
           </div>
 
