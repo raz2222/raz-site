@@ -86,14 +86,17 @@ export type Tour = { kind: "3" | "4" | "5" | "ph"; title: string; view: string; 
 
 /** The balcony faces the sea, and what it sees depends on the height. */
 export function viewForFloor(floor: number): { src: string; label: string } {
-  if (floor <= 5) return { src: "/pano/view-low.webp", label: "נוף לטיילת ולדקלים" }
-  if (floor <= 11) return { src: "/pano/view-mid.webp", label: "נוף לים ולחוף" }
-  return { src: "/pano/view-high.webp", label: "נוף ים פתוח" }
+  if (floor <= 5) return { src: "/rooms/view-low", label: "נוף לטיילת ולדקלים" }
+  if (floor <= 11) return { src: "/rooms/view-mid", label: "נוף לים ולחוף" }
+  return { src: "/rooms/view-high", label: "נוף ים פתוח" }
 }
 
-/** Which rooms a visitor can stand in, by apartment type and floor. The living
- * room is the type's own render; the bedrooms, kitchen and bath are shared
- * renders; the balcony changes with the floor; the penthouse adds its roof. */
+/** Which rooms a visitor can stand in, by apartment type and floor. Each room
+ * is one 4K still (`src` is the path without extension: `.webp` is 3200 wide,
+ * `-sm.webp` 1600 for phones). The living room is the type's own; the
+ * bedrooms, kitchen and bath are shared; the balcony changes with the floor;
+ * the penthouse adds its roof. Hotspots are fractions of the still, measured
+ * off a grid over each image, on the doorway or the glass they lead through. */
 export function tourFor(units: Unit[], floor: number): Tour {
   const ph = isPenthouseFloor(floor)
   const u = tourUnit(units, floor)
@@ -101,31 +104,30 @@ export function tourFor(units: Unit[], floor: number): Tour {
   const kind: Tour["kind"] = ph ? "ph" : (String(r) as "3" | "4" | "5")
   const view = viewForFloor(floor)
   const living: Record<Tour["kind"], Hotspot[]> = {
-    "3": [{ to: "kitchen", x: 0.12, y: 0.52 }, { to: "balcony", x: 0.5, y: 0.5 }, { to: "master", x: 0.96, y: 0.5 }, { to: "bath", x: 0.02, y: 0.5 }],
-    "4": [{ to: "balcony", x: 0.35, y: 0.5 }, { to: "master", x: 0.78, y: 0.5 }, { to: "kitchen", x: 0.9, y: 0.55 }, { to: "kids", x: 0.05, y: 0.5 }],
-    "5": [{ to: "master", x: 0.17, y: 0.5 }, { to: "balcony", x: 0.5, y: 0.5 }, { to: "kitchen", x: 0.8, y: 0.55 }, { to: "kids", x: 0.03, y: 0.5 }],
-    ph: [{ to: "terrace", x: 0.4, y: 0.5 }, { to: "balcony", x: 0.25, y: 0.5 }, { to: "master", x: 0.68, y: 0.45 }, { to: "kitchen", x: 0.85, y: 0.55 }],
+    "3": [{ to: "kitchen", x: 0.09, y: 0.42 }, { to: "balcony", x: 0.44, y: 0.36 }, { to: "master", x: 0.92, y: 0.36 }],
+    "4": [{ to: "balcony", x: 0.24, y: 0.4 }, { to: "master", x: 0.81, y: 0.44 }, { to: "kitchen", x: 0.91, y: 0.56 }],
+    "5": [{ to: "balcony", x: 0.55, y: 0.36 }, { to: "kitchen", x: 0.88, y: 0.5 }, { to: "master", x: 0.14, y: 0.42 }],
+    ph: [{ to: "terrace", x: 0.3, y: 0.42 }, { to: "master", x: 0.66, y: 0.52 }, { to: "kitchen", x: 0.88, y: 0.5 }],
   }
   const rooms: Room[] = [
-    { key: "living", label: "סלון", src: ph ? "/pano/ph.webp" : `/pano/${r}.webp`, hotspots: living[kind] },
+    { key: "living", label: "סלון", src: `/rooms/${kind}`, hotspots: living[kind] },
     {
       key: "kitchen",
       label: "מטבח",
-      src: "/pano/kitchen.webp",
-      hotspots: [{ to: "master", x: 0.03, y: 0.5 }, { to: "living", x: 0.5, y: 0.52 }, { to: "balcony", x: 0.72, y: 0.5 }],
+      src: "/rooms/kitchen",
+      hotspots: [{ to: "living", x: 0.2, y: 0.55 }, { to: "balcony", x: 0.88, y: 0.42 }],
     },
     {
       key: "master",
       label: "חדר הורים",
-      src: "/pano/bed.webp",
-      hotspots: [{ to: "living", x: 0.02, y: 0.5 }, { to: "bath", x: 0.24, y: 0.52 }, { to: "balcony", x: 0.8, y: 0.5 }],
+      src: "/rooms/bed",
+      hotspots: [{ to: "bath", x: 0.12, y: 0.4 }, { to: "balcony", x: 0.9, y: 0.42 }],
     },
   ]
-  if (kind !== "3") rooms.push({ key: "kids", label: "חדר ילדים", src: "/pano/kids.webp", hotspots: [{ to: "living", x: 0.03, y: 0.5 }] })
-  rooms.push({ key: "bath", label: "חדר רחצה", src: "/pano/bath.webp", hotspots: [{ to: "master", x: 0.08, y: 0.5 }] })
-  const out = { "/pano/view-low.webp": 0.06, "/pano/view-mid.webp": 0.3, "/pano/view-high.webp": 0.5 }[view.src] ?? 0.3
-  rooms.push({ key: "balcony", label: "מרפסת", src: view.src, hotspots: [{ to: "living", x: out, y: 0.5 }] })
-  if (ph) rooms.push({ key: "terrace", label: "מרפסת גג", src: "/pano/terrace.webp", hotspots: [{ to: "living", x: 0.18, y: 0.5 }] })
+  if (kind !== "3") rooms.push({ key: "kids", label: "חדר ילדים", src: "/rooms/kids", hotspots: [{ to: "living", x: 0.11, y: 0.45 }] })
+  rooms.push({ key: "bath", label: "חדר רחצה", src: "/rooms/bath", hotspots: [{ to: "master", x: 0.18, y: 0.5 }] })
+  rooms.push({ key: "balcony", label: "מרפסת", src: view.src, hotspots: [{ to: "living", x: 0.1, y: 0.45 }] })
+  if (ph) rooms.push({ key: "terrace", label: "מרפסת גג", src: "/rooms/terrace", hotspots: [{ to: "living", x: 0.1, y: 0.5 }] })
   // a doorway only leads somewhere this apartment has
   const keys = new Set(rooms.map((x) => x.key))
   for (const room of rooms) room.hotspots = room.hotspots.filter((h) => keys.has(h.to))
@@ -133,7 +135,7 @@ export function tourFor(units: Unit[], floor: number): Tour {
   return { kind, title, view: view.label, rooms }
 }
 
-/** A representative floor for a type, for the "360° tour" button on a plan:
+/** A representative floor for a type, for the "tour" button on a plan:
  * the highest floor that has one of that type still for sale. */
 export function floorForKind(units: Unit[], kind: Tour["kind"]): number {
   if (kind === "ph") return FLOORS

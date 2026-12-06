@@ -70,7 +70,7 @@ export function App() {
     setTimeout(() => tower.current?.focus(f), 450)
   }, [])
 
-  /** From a plan's "360° tour": up to the model, then straight into that type. */
+  /** From a plan's "tour": up to the model, then straight into that type. */
   const tourKind = useCallback(
     (kind: Tour["kind"]) => {
       const f = floorForKind(units, kind)
@@ -127,7 +127,7 @@ export function App() {
               הבית שלכם, <b>בקומה שבחרתם.</b>
             </h1>
             <p className="mt-6 hidden max-w-[34ch] text-[clamp(17px,1.4vw,20px)] text-ink/80 [@media(min-height:900px)]:md:block">
-              סובבו את המגדל, בחרו קומה, והיכנסו לכל חדר בדירה ב־360°.
+              סובבו את המגדל, בחרו קומה, והיכנסו לכל חדר בדירה.
             </p>
           </div>
 

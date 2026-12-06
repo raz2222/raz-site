@@ -329,7 +329,7 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
             )}
             <div className="mt-auto flex flex-wrap gap-3 pt-10">
               <button onClick={() => onTour(kind)} className="btn-brass">
-                סיור 360° בדירה
+                סיור בדירה
               </button>
               <button onClick={() => onFilter(kind)} className="btn-ghost">
                 הדירות הפנויות מהסוג

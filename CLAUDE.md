@@ -977,19 +977,27 @@ The living room is the type's own render. The balcony is one of three views
 by floor: 1 to 5 low (palms and the promenade), 6 to 11 mid, 12 to 17 open
 sea. `ApartmentTour.tsx` moves between rooms with chips, arrows, the keyboard,
 a clickable schematic plan and **hotspots on the doorways** (Raz asked for
-points to click inside the flat). Each room in `tourFor` carries
-`hotspots: {to, x, y}`, x and y as fractions of the render, measured off a
-grid laid over each image; `dirFor` in `PanoViewer` turns them into scene
-directions and they are projected to page elements every frame. A click turns
-toward the door and leans in, and the next room fades up on a second sphere
-over the first: one room dissolves into the next, never through black.
-The lens is 62° (72° upright) and the gaze is held near the horizon, because
-a wide lens on these renders is what bent the walls ("fisheye", 2026-12-06).
-**Still not photoreal, and why:** each render is 2048px for a whole 360°, so
-about 430 source pixels fill a 1280px screen, and an equirectangular made by an
-image model is not a true projection. The fix is paid: 4K stills per room and
-drone-orbit video for the tower, in the stage 4 plan. Waiting on credits and
-Raz's choice of package.
+points to click inside the flat).
+
+**Each room is one 4K still, not a 360°** (2026-12-06). The 360° renders were
+2048px for a whole circle, so a screen showed about 430 source pixels
+stretched threefold, and an equirectangular from an image model is not a true
+projection, so turning bent the walls: Raz called it "low resolution and
+fisheye". Twelve stills were made with Kling (`kling-image-v4_0`, 4K, 16:9,
+`text_to_image`, 6 credits each, 72 in all, on credits Raz said to use):
+four living rooms, kitchen, master, kids, bath, terrace and the three
+balcony views. They live in `public/rooms/{key}.webp` (3200 wide) and
+`-sm.webp` (1600, picked when the screen is under 2000 device pixels).
+`PhotoTour.tsx` shows them: the still covers the screen with 6% to spare,
+the mouse leans it a little, a finger drags it (on an upright phone that is
+how you see the rest of the room). Hotspots in `tourFor` are fractions of the
+still, measured off a grid over each image and kept at least 8% from the
+edges, or the parallax pushes them off screen. A click zooms toward the door
+it was on, the next still is decoded, then fades up over it from a slight
+zoom: never through black. Kling's image upload kept answering "Service
+busy", which is why the stills are text-to-image in the approved living
+room's style rather than edits of the old renders. three.js is now only the
+tower.
 
 **The project has 17 floors because the render has 17.** It was planned at 24,
 and the image model drew 17. The data was reshaped to the picture
@@ -1051,9 +1059,11 @@ serverless functions, no paid call reachable from the page, CSP with no
 `unsafe-inline` script and `frame-ancestors 'none'`, only the publishable key in
 the bundle (it is committed in `.env.production` on purpose; RLS is the guard).
 Two test leads from the verification are still in `tower_leads`; Raz chose to
-keep them. Re-run after the cinematic rebuild the same day, and again
-after the light redesign and hotspots on 2026-12-06: no new write path or
-endpoint, every asset local, nothing new in the CSP.
+keep them. Re-run after the cinematic rebuild the same day, again
+after the light redesign and hotspots on 2026-12-06, and again after the 4K
+stills the same day: no new write path or endpoint, every asset local (the
+stills are served from `public/rooms`, never from Kling's URLs, which expire),
+nothing new in the CSP.
 
 ## The one thing that needs a deploy
 

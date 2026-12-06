@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { PanoViewer, type Spot } from "@/components/PanoViewer"
+import { PhotoTour, type Spot } from "@/components/PhotoTour"
 import { formatPrice, type RoomKey, type Tour, type Unit } from "@/lib/units"
 
 type Props = {
@@ -67,10 +67,10 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
   )
 }
 
-/** Inside the apartment: every room of its type, one 360° render each, with
- * the balcony looking out at what that floor really sees. The doorways in
- * each render are hotspots; a click turns toward the door, leans in and the
- * next room dissolves in. Nothing here ever goes to black. */
+/** Inside the apartment: every room of its type, one 4K still each, with the
+ * balcony looking out at what that floor really sees. The doorways in each
+ * still are hotspots; a click zooms toward the door and the next room
+ * dissolves in. Nothing here ever goes to black. */
 export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props) {
   const [at, setAt] = useState(0)
   const [ready, setReady] = useState(false)
@@ -118,7 +118,14 @@ export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props
       aria-label={`סיור בדירה · ${caption}`}
       aria-hidden={!visible}
     >
-      <PanoViewer src={room.src} spots={spots} intro={!visible} onSpot={onSpot} onLoad={() => setReady(true)} />
+      <PhotoTour
+        src={room.src}
+        spots={spots}
+        alt={`${tour.title} · ${room.label} · הדמיה`}
+        intro={!visible}
+        onSpot={onSpot}
+        onLoad={() => setReady(true)}
+      />
 
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,rgba(0,0,0,.7),transparent)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[linear-gradient(to_top,rgba(0,0,0,.8),transparent)]" />
@@ -163,7 +170,7 @@ export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props
                 ‹
               </button>
             </div>
-            <p className="mt-3 hidden text-[13px] text-mute sm:block">גררו כדי להסתכל סביב · לחצו על נקודה כדי לעבור חדר · Esc חוזר למגדל</p>
+            <p className="mt-3 hidden text-[13px] text-mute sm:block">לחצו על נקודה כדי לעבור חדר · Esc חוזר למגדל</p>
           </div>
 
           <div className="glass-dark hidden w-[240px] flex-none rounded-sm p-4 lg:block">
