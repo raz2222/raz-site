@@ -959,8 +959,12 @@ the facade (`TOWER`, `V_LOBBY`, `V_TOP`); the 17 slabs are evenly spaced, so
 one division puts each band on a real floor. **Replacing the render means
 re-measuring `TOWER` and re-cutting the facade.** three.js is lazy; the photo
 is the poster until it lands and the fallback without WebGL. Entering flies to
-the floor under letterbox bars, ends on black, and stops drawing while the tour
-is open.
+the floor under letterbox bars and pushes in to the glass; there is no black
+frame anywhere (Raz, 2026-12-06: "a full entry, no black cut"). The tour is
+mounted invisibly when the flight starts, so its first room has loaded by the
+time the camera reaches the glass, and it dissolves in over the last frame
+while the lens settles from a long focal length. Leaving fades the room off as
+the camera pulls back.
 
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`
@@ -971,27 +975,46 @@ is the room map:
 
 The living room is the type's own render. The balcony is one of three views
 by floor: 1 to 5 low (palms and the promenade), 6 to 11 mid, 12 to 17 open
-sea. `ApartmentTour.tsx` moves between rooms with chips, arrows, the keyboard
-and a clickable schematic plan, fading through black. `PanoViewer` builds its
-renderer once and only swaps the texture.
+sea. `ApartmentTour.tsx` moves between rooms with chips, arrows, the keyboard,
+a clickable schematic plan and **hotspots on the doorways** (Raz asked for
+points to click inside the flat). Each room in `tourFor` carries
+`hotspots: {to, x, y}`, x and y as fractions of the render, measured off a
+grid laid over each image; `dirFor` in `PanoViewer` turns them into scene
+directions and they are projected to page elements every frame. A click turns
+toward the door and leans in, and the next room fades up on a second sphere
+over the first: one room dissolves into the next, never through black.
+The lens is 62° (72° upright) and the gaze is held near the horizon, because
+a wide lens on these renders is what bent the walls ("fisheye", 2026-12-06).
+**Still not photoreal, and why:** each render is 2048px for a whole 360°, so
+about 430 source pixels fill a 1280px screen, and an equirectangular made by an
+image model is not a true projection. The fix is paid: 4K stills per room and
+drone-orbit video for the tower, in the stage 4 plan. Waiting on credits and
+Raz's choice of package.
 
 **The project has 17 floors because the render has 17.** It was planned at 24,
 and the image model drew 17. The data was reshaped to the picture
 (`tower_reshape_to_17_floors`): floors 1 to 15 with four units, penthouses on
 16 and 17, 62 units. Changing `FLOORS` without the picture breaks the bands.
 
-**It is styled after carasso-nadlan.co.il, cinematic**, Raz's choice on
-2026-12-05 after he called the Apple version "not high enough". The language
-is written down in `tower-site/src/index.css`:
-- Colours: near-black `#0e0d0b`, ivory type and one brass accent `#c8a86b`
-  for anything pressable, with warm paper sections (`.paper`) between.
-- Type: Frank Ruhl Libre for headlines, Heebo for text, spaced eyebrow labels.
-- Motion: letterbox, clip reveals, Ken Burns and grain, all off under reduced
-  motion.
+**It is styled after carasso-nadlan.co.il, measured, in their light
+system** (Raz, 2026-12-06: "the design line, fonts, sizes, spacing,
+everything from there"). This replaced a dark cinematic version from the day
+before. The language is written down in `tower-site/src/index.css`:
+- Colours: white and `#F6F6F6` (`.paper`) sections in turn, `#2A2A2A` type,
+  `#6B7280` for the quiet line, no accent colour; the pressable thing is a dark
+  pill (`.btn-brass`, radius 7px).
+- Type: Heebo only, standing in for their licensed Ploni. Headlines are light
+  with the words that matter in semibold (`.headline`, `Mixed`, titles written
+  "light|bold"). H2 36/42/50, body 18/1.4 at 300, big numbers 80 at 500.
+- Layout: sections 80px tall padding and 90px sides, cards rounded at 20px, a
+  floating white-glass header with the name in the middle, and "יצירת קשר"
+  floating in the corner once the hero is behind.
+- The hero and the tour are photographs, so they sit inside `.on-dark`, which
+  re-points the same role tokens for white type.
 
 The page follows the structure of a Carasso project page, with none of its
 text or images:
-- A sticky side index with a "בשיווק" badge.
+- A "בשיווק" pill over the hero.
 - A facts row with tags, then a full-bleed band.
 - Lifestyle tabs (the complex, the neighbourhood map, transport).
 - Apartment tabs with a plan, a "סיור 360°" button and a filter into the
@@ -999,8 +1022,8 @@ text or images:
 - The units table, the spec as an accordion, a progress tracker, the form and
   a three-column footer.
 
-Colour tokens are named by role and re-pointed inside `.paper`; a hardcoded
-`white/…` or `black/…` class breaks that, use `line/…`.
+Colour tokens are named by role and re-pointed inside `.on-dark`; a
+hardcoded `white/…` or `black/…` class breaks that, use `line/…`.
 
 Every image is an original Higgsfield render (gpt_image_2_6), each set
 approved by Raz with a budget, 31 credits in all:
@@ -1028,9 +1051,9 @@ serverless functions, no paid call reachable from the page, CSP with no
 `unsafe-inline` script and `frame-ancestors 'none'`, only the publishable key in
 the bundle (it is committed in `.env.production` on purpose; RLS is the guard).
 Two test leads from the verification are still in `tower_leads`; Raz chose to
-keep them. Re-run after the cinematic rebuild the same day: no new
-write path or endpoint, every asset local, the grain is a `data:` image the
-CSP already allows.
+keep them. Re-run after the cinematic rebuild the same day, and again
+after the light redesign and hotspots on 2026-12-06: no new write path or
+endpoint, every asset local, nothing new in the CSP.
 
 ## The one thing that needs a deploy
 

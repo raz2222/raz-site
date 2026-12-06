@@ -10,9 +10,9 @@ import { FLOOR_H, TOWER_D, TOWER_H, TOWER_W, floorAtV, floorCentreY } from "@/li
 
 export type TowerHandle = {
   focus: (floor: number) => void
-  /** Flies to the floor and ends on black, ready for the tour to fade in. */
+  /** Flies to the floor and pushes in to the glass; the tour fades in over it. */
   enter: (floor: number) => Promise<void>
-  /** From black, back out to the tower. */
+  /** Out of the room, back out to the tower. */
   exit: () => Promise<void>
 }
 
@@ -61,7 +61,6 @@ function framing(w: number, h: number, fov: number) {
  * measurement the photo version used. */
 export const TowerScene3D = forwardRef<TowerHandle, Props>(function TowerScene3D({ availability, selected, onHover, onPick }, ref) {
   const host = useRef<HTMLDivElement>(null)
-  const veil = useRef<HTMLDivElement>(null)
   const barTop = useRef<HTMLDivElement>(null)
   const barBot = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
@@ -424,7 +423,7 @@ export const TowerScene3D = forwardRef<TowerHandle, Props>(function TowerScene3D
 
     let frame = 0
     renderer.setAnimationLoop(() => {
-      // nothing to draw under the black veil while the tour has the screen
+      // nothing to draw while the tour covers the screen
       if (api.current?.paused) return
       if (!flying) controls.update()
       const f = state.current.hover ?? state.current.selected
@@ -478,10 +477,9 @@ export const TowerScene3D = forwardRef<TowerHandle, Props>(function TowerScene3D
         a.busy = true
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
         gsap.to([barTop.current, barBot.current], { scaleY: 1, duration: reduce ? 0 : 0.8, ease: "power2.out" })
-        await Promise.all([
-          a.fly(f),
-          gsap.to(veil.current, { opacity: 1, duration: reduce ? 0.25 : 0.7, delay: reduce ? 0 : 2.05, ease: "power1.in" }).then(),
-        ])
+        // no fade to black: the tour, already loaded, dissolves in over the
+        // last frame of the push in, and the tower stops drawing under it
+        await a.fly(f)
         a.paused = true
         a.busy = false
       },
@@ -491,7 +489,6 @@ export const TowerScene3D = forwardRef<TowerHandle, Props>(function TowerScene3D
         a.busy = true
         a.paused = false
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
-        gsap.to(veil.current, { opacity: 0, duration: reduce ? 0.25 : 0.9, ease: "power1.out" })
         gsap.to([barTop.current, barBot.current], { scaleY: 0, duration: reduce ? 0 : 1, delay: reduce ? 0 : 0.6, ease: "power2.inOut" })
         await a.back()
         a.busy = false
@@ -527,13 +524,12 @@ export const TowerScene3D = forwardRef<TowerHandle, Props>(function TowerScene3D
           style={{ left: label.x, top: label.y, transform: "translateY(-50%)" }}
         >
           <span className={`block h-px w-7 ${shownFree ? "bg-free" : "bg-gold"}`} />
-          <span className="num glass-dark rounded-sm px-2 py-0.5 font-display text-[15px] text-ink">{label.f}</span>
+          <span className="num glass-dark rounded-2xl px-2 py-0.5 font-display text-[15px] text-ink">{label.f}</span>
         </div>
       )}
 
       <div ref={barTop} className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[11vh] origin-top scale-y-0 bg-black" />
       <div ref={barBot} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[11vh] origin-bottom scale-y-0 bg-black" />
-      <div ref={veil} className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
     </div>
   )
 })

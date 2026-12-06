@@ -52,14 +52,13 @@ export function ContactSection({ units, interest, onInterest }: Props) {
   }
 
   return (
-    <section id="contact" className="paper px-5 py-28 sm:px-[5vw] md:py-40">
-      <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-24">
+    <section id="contact" className="paper px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+      <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-24">
         <Reveal>
-          <p className="eyebrow flex items-center gap-3 text-brass">
-            <span className="block h-px w-8 bg-brass" />
+          <p className="eyebrow text-mute">
             צור קשר
           </p>
-          <h2 className="mt-5 font-display text-[clamp(38px,5vw,68px)] leading-[1.04]">בואו לראות את הים מהקומה שלכם.</h2>
+          <h2 className="headline mt-3 text-[36px] md:text-[42px] lg:text-[50px]">בואו לראות את הים <b>מהקומה שלכם.</b></h2>
           <p className="mt-6 max-w-[44ch] text-mute">
             השאירו פרטים ונחזור אליכם עד סוף יום העסקים הבא, עם תוכניות הדירה, מחיר עדכני ומועד לסיור בדירה לדוגמה.
           </p>
@@ -93,7 +92,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
 
         {status === "sent" ? (
           <div className="grid content-center border border-line/15 p-8 text-center md:p-12" role="status">
-            <h3 className="font-display text-[38px]">קיבלנו, תודה {name.trim().split(" ")[0]}</h3>
+            <h3 className="text-[36px] font-semibold">קיבלנו, תודה {name.trim().split(" ")[0]}</h3>
             <p className="mx-auto mt-3 max-w-[40ch] text-mute">
               נציג ממשרד המכירות יתקשר עד סוף יום העסקים הבא
               {interest ? ` עם הפרטים על ${unitName(units.find((u) => u.id === interest) ?? ({ id: interest, unit_code: "", floor: 0 } as Unit))}` : ""}.

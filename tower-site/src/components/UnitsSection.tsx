@@ -46,15 +46,14 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
   const minPrice = free.length ? Math.min(...free.filter((u) => u.unit_code !== "PH").map((u) => u.price)) : 0
 
   return (
-    <section id="units" className="px-5 py-28 sm:px-[5vw] md:py-40">
-      <div className="mx-auto max-w-[1320px]">
+    <section id="units" className="px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+      <div className="mx-auto max-w-[1260px]">
         <Reveal>
-          <p className="eyebrow flex items-center gap-3 text-brass">
-            <span className="block h-px w-8 bg-brass" />
+          <p className="eyebrow text-mute">
             מה פנוי
           </p>
-          <h2 className="mt-5 font-display text-[clamp(38px,5.4vw,76px)] leading-[1.04]">
-            {loading || error ? "הדירות במגדל." : `${free.length} דירות עדיין פנויות.`}
+          <h2 className="headline mt-3 text-[36px] md:text-[42px] lg:text-[50px]">
+            {loading || error ? "הדירות במגדל." : <><b className="num">{free.length}</b> דירות <b>עדיין פנויות.</b></>}
           </h2>
           <p className="mt-6 max-w-[52ch] text-mute">
             המצב מתעדכן ממשרד המכירות. דירה שמורה ממתינה לחתימה, וייתכן שתתפנה.
@@ -135,7 +134,7 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
                   </span>
                   <span className="col-span-2 mt-2 flex items-center gap-5 lg:col-span-1 lg:mt-0 lg:w-[150px]">
                     {u.status !== "sold" && (
-                      <button onClick={() => onAsk(u.id)} className="min-h-9 border border-brass/60 px-4 text-[14px] text-brass transition hover:bg-brass hover:text-[#14110c]">
+                      <button onClick={() => onAsk(u.id)} className="min-h-9 border border-brass/60 px-4 text-[14px] text-brass transition hover:bg-brass hover:text-on-brass">
                         לפרטים
                       </button>
                     )}

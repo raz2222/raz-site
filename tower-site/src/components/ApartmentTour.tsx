@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react"
-import gsap from "gsap"
-import { PanoViewer } from "@/components/PanoViewer"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { PanoViewer, type Spot } from "@/components/PanoViewer"
 import { formatPrice, type RoomKey, type Tour, type Unit } from "@/lib/units"
 
 type Props = {
+  /** false while the camera is still flying in, and again on the way out */
+  shown: boolean
   tour: Tour
   floor: number
   unit?: Unit
@@ -43,15 +44,22 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
               y={b[1] + 1}
               width={b[2] - 2}
               height={b[3] - 2}
-              fill={on ? "rgba(200,168,107,.28)" : "rgba(239,233,223,.04)"}
-              stroke={on ? "#c8a86b" : "rgba(239,233,223,.35)"}
+              fill={on ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.04)"}
+              stroke={on ? "#ffffff" : "rgba(255,255,255,.35)"}
               strokeWidth={on ? 1.6 : 1}
               strokeDasharray={open ? "4 3" : undefined}
             />
-            <text x={b[0] + b[2] / 2} y={b[1] + b[3] / 2 + 4} textAnchor="middle" fontSize="10" fill={on ? "#efe9df" : "rgba(239,233,223,.6)"} fontFamily="Heebo, sans-serif">
+            <text
+              x={b[0] + b[2] / 2}
+              y={b[1] + b[3] / 2 + 4}
+              textAnchor="middle"
+              fontSize="10"
+              fill={on ? "#ffffff" : "rgba(255,255,255,.6)"}
+              fontFamily="Heebo, sans-serif"
+            >
               {room.label}
             </text>
-            {on && <circle cx={b[0] + b[2] / 2} cy={b[1] + b[3] / 2 - 10} r="3" fill="#c8a86b" />}
+            {on && <circle cx={b[0] + b[2] / 2} cy={b[1] + b[3] / 2 - 10} r="3" fill="#ffffff" />}
           </g>
         )
       })}
@@ -60,41 +68,38 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
 }
 
 /** Inside the apartment: every room of its type, one 360° render each, with
- * the balcony looking out at what that floor really sees. Moving between rooms
- * fades through black, like a cut in a film. */
-export function ApartmentTour({ tour, floor, unit, onExit, onAsk }: Props) {
+ * the balcony looking out at what that floor really sees. The doorways in
+ * each render are hotspots; a click turns toward the door, leans in and the
+ * next room dissolves in. Nothing here ever goes to black. */
+export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props) {
   const [at, setAt] = useState(0)
-  const [src, setSrc] = useState(tour.rooms[0].src)
-  const cover = useRef<HTMLDivElement>(null)
-  const stage = useRef<HTMLDivElement>(null)
-  const busy = useRef(false)
-  const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+  const [ready, setReady] = useState(false)
+  const visible = shown && ready
 
   const go = useCallback(
     (i: number) => {
       const n = tour.rooms.length
-      const next = ((i % n) + n) % n
-      if (next === at || busy.current) return
-      busy.current = true
-      setAt(next)
-      gsap.to(cover.current, {
-        opacity: 1,
-        duration: reduce ? 0.1 : 0.4,
-        ease: "power1.in",
-        onComplete: () => setSrc(tour.rooms[next].src),
-      })
+      setAt(((i % n) + n) % n)
     },
-    [at, tour, reduce]
+    [tour]
   )
+  const onSpot = useCallback((key: string) => go(tour.rooms.findIndex((r) => r.key === key)), [go, tour])
 
-  const onLoad = useCallback(() => {
-    busy.current = false
-    gsap.fromTo(stage.current, { scale: reduce ? 1 : 1.06 }, { scale: 1, duration: 1.4, ease: "power2.out" })
-    gsap.to(cover.current, { opacity: 0, duration: reduce ? 0.2 : 0.8, ease: "power2.out" })
-  }, [reduce])
+  const room = tour.rooms[at]
+  const spots: Spot[] = useMemo(
+    () =>
+      room.hotspots.map((h) => ({
+        id: h.to,
+        x: h.x,
+        y: h.y,
+        label: tour.rooms.find((r) => r.key === h.to)?.label ?? "",
+      })),
+    [room, tour]
+  )
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (!visible) return
       // RTL: the left arrow moves forward
       if (e.key === "ArrowLeft") go(at + 1)
       else if (e.key === "ArrowRight") go(at - 1)
@@ -102,31 +107,32 @@ export function ApartmentTour({ tour, floor, unit, onExit, onAsk }: Props) {
     }
     window.addEventListener("keydown", key)
     return () => window.removeEventListener("keydown", key)
-  }, [at, go, onExit])
+  }, [at, go, onExit, visible])
 
-  const room = tour.rooms[at]
   const caption = [tour.title, `קומה ${floor}`, room.label, room.key === "balcony" ? tour.view : null, "הדמיה"].filter(Boolean).join(" · ")
 
   return (
-    <div className="absolute inset-0 z-30 bg-black" role="region" aria-label={`סיור בדירה · ${caption}`}>
-      <div ref={stage} className="absolute inset-0">
-        <PanoViewer src={src} onLoad={onLoad} />
-      </div>
-      <div ref={cover} className="pointer-events-none absolute inset-0 bg-black" />
+    <div
+      className={`on-dark absolute inset-0 z-30 transition-opacity duration-[1100ms] ease-out ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      role="region"
+      aria-label={`סיור בדירה · ${caption}`}
+      aria-hidden={!visible}
+    >
+      <PanoViewer src={room.src} spots={spots} intro={!visible} onSpot={onSpot} onLoad={() => setReady(true)} />
 
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,rgba(0,0,0,.7),transparent)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[linear-gradient(to_top,rgba(0,0,0,.8),transparent)]" />
 
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-4 pt-4 sm:px-[5vw] sm:pt-7">
-        <div className="glass-dark rounded-sm px-4 py-3 sm:px-5">
-          <p className="eyebrow text-brass">סיור בדירה</p>
-          <h2 className="mt-1 font-display text-[clamp(22px,3vw,38px)] leading-tight text-ink" aria-live="polite">
-            {room.label}
+        <div className="glass-dark rounded-2xl px-4 py-3 sm:px-5">
+          <p className="text-[14px] text-mute">סיור בדירה · {tour.title}</p>
+          <h2 className="headline mt-1 text-[clamp(24px,3vw,40px)] text-ink" aria-live="polite">
+            <b>{room.label}</b>
             {room.key === "balcony" && <span className="text-mute"> · {tour.view}</span>}
           </h2>
           <p className="mt-1 hidden text-[13px] text-mute sm:block">{caption}</p>
         </div>
-        <button onClick={onExit} className="btn-ghost glass-dark flex-none">
+        <button onClick={onExit} className="btn-ghost glass-dark flex-none !rounded-full">
           חזרה למגדל
         </button>
       </div>
@@ -145,8 +151,8 @@ export function ApartmentTour({ tour, floor, unit, onExit, onAsk }: Props) {
                     role="tab"
                     aria-selected={i === at}
                     onClick={() => go(i)}
-                    className={`min-h-10 flex-none rounded-full border px-4 text-[14px] transition ${
-                      i === at ? "border-brass bg-brass text-[#14110c]" : "border-line/25 text-ink/85 hover:border-line/60"
+                    className={`min-h-10 flex-none rounded-full border px-4 text-[15px] font-medium transition ${
+                      i === at ? "border-brass bg-brass text-on-brass" : "border-line/25 text-ink/85 hover:border-line/60"
                     }`}
                   >
                     {r.label}
@@ -157,7 +163,7 @@ export function ApartmentTour({ tour, floor, unit, onExit, onAsk }: Props) {
                 ‹
               </button>
             </div>
-            <p className="mt-3 hidden text-xs text-mute sm:block">גררו כדי להסתכל סביב · החצים במקלדת עוברים חדר · Esc חוזר למגדל</p>
+            <p className="mt-3 hidden text-[13px] text-mute sm:block">גררו כדי להסתכל סביב · לחצו על נקודה כדי לעבור חדר · Esc חוזר למגדל</p>
           </div>
 
           <div className="glass-dark hidden w-[240px] flex-none rounded-sm p-4 lg:block">

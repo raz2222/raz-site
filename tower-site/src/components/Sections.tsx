@@ -2,16 +2,28 @@ import { useMemo, useState } from "react"
 import { Reveal } from "@/components/Reveal"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
 
-/** A section's opening: the spaced label, a serif headline, a quiet line. */
+/** Carasso's headline: a light run, then the words that matter in semibold.
+ * The title is written "light part|bold part". */
+export function Mixed({ text }: { text: string }) {
+  const [a, b] = text.split("|")
+  return b === undefined ? (
+    <b>{a}</b>
+  ) : (
+    <>
+      {a} <b>{b}</b>
+    </>
+  )
+}
+
+/** A section's opening: a small label, the mixed headline, a quiet line. */
 export function Lead({ eyebrow, title, sub, center = false }: { eyebrow: string; title: string; sub?: string; center?: boolean }) {
   return (
     <Reveal className={center ? "mx-auto max-w-[760px] text-center" : "max-w-[760px]"}>
-      <p className="eyebrow flex items-center gap-3 text-brass">
-        <span className="block h-px w-8 bg-brass" />
-        {eyebrow}
-      </p>
-      <h2 className="mt-5 font-display text-[clamp(38px,5.4vw,76px)] leading-[1.04]">{title}</h2>
-      {sub && <p className="mt-6 max-w-[52ch] text-[clamp(17px,1.4vw,19px)] text-mute">{sub}</p>}
+      <p className="eyebrow text-mute">{eyebrow}</p>
+      <h2 className="headline mt-3 text-[36px] md:text-[42px] lg:text-[50px]">
+        <Mixed text={title} />
+      </h2>
+      {sub && <p className="mt-5 max-w-[52ch] text-[18px] text-mute">{sub}</p>}
     </Reveal>
   )
 }
@@ -26,12 +38,12 @@ const TAGS = ["קו ראשון לים", "מגדל מגורים", "למשפחות
 
 export function IntroSection() {
   return (
-    <section id="project" className="px-5 py-28 sm:px-[5vw] md:py-40">
-      <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-24">
+    <section id="project" className="px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+      <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-24">
         <div>
           <Lead
             eyebrow="הפרויקט"
-            title="מגדל אחד. שורה ראשונה לים."
+            title="מגדל אחד.|שורה ראשונה לים."
             sub="מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן שני פנטהאוזים."
           />
           <Reveal delay={150} className="mt-10 flex flex-wrap gap-2">
@@ -46,7 +58,7 @@ export function IntroSection() {
           {FACTS.map((f, i) => (
             <Reveal key={f.l} delay={i * 120} className={`flex flex-col-reverse border-b border-line/15 py-8 ${i % 2 ? "pr-8" : "pl-8 border-l"}`}>
               <dt className="eyebrow mt-3 text-mute">{f.l}</dt>
-              <dd className="num font-display text-[clamp(52px,6vw,88px)] leading-none text-ink">{f.n}</dd>
+              <dd className="num big-num text-ink">{f.n}</dd>
             </Reveal>
           ))}
         </dl>
@@ -58,14 +70,18 @@ export function IntroSection() {
 /** A full-bleed frame between chapters: the sea side of the render, slowly drifting. */
 export function ImageBand() {
   return (
-    <section aria-label="המגדל מול הים" className="relative h-[72svh] min-h-[420px] overflow-hidden">
-      <Reveal clip className="absolute inset-0">
-        <img src="/band-sea.webp" alt="" loading="lazy" className="kenburns absolute inset-0 h-full w-full object-cover object-[30%_50%]" />
-      </Reveal>
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(14,13,11,.85),rgba(14,13,11,.1)_60%)]" />
-      <Reveal className="absolute inset-x-0 bottom-0 mx-auto max-w-[1320px] px-5 pb-14 sm:px-[5vw] md:pb-20">
-        <p className="max-w-[18ch] font-display text-[clamp(34px,5vw,72px)] leading-[1.05]">כל בוקר מתחיל בים, מהקומה שבחרתם.</p>
-      </Reveal>
+    <section aria-label="המגדל מול הים" className="px-5 sm:px-10 lg:px-[90px]">
+      <div className="on-dark card relative mx-auto h-[72svh] max-h-[760px] min-h-[420px] max-w-[1260px]">
+        <Reveal clip className="absolute inset-0">
+          <img src="/band-sea.webp" alt="" loading="lazy" className="kenburns absolute inset-0 h-full w-full object-cover object-[30%_50%]" />
+        </Reveal>
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(14,13,11,.85),rgba(14,13,11,.1)_60%)]" />
+        <Reveal className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-14 md:pb-14">
+          <p className="headline max-w-[18ch] text-[clamp(34px,5vw,64px)]">
+            כל בוקר מתחיל בים, <b>מהקומה שבחרתם.</b>
+          </p>
+        </Reveal>
+      </div>
     </section>
   )
 }
@@ -82,36 +98,36 @@ const PLACES = [
 function NeighbourhoodMap() {
   const tx = 300
   const ty = 230
-  const label = { paintOrder: "stroke" as const, stroke: "#171512", strokeWidth: 5 }
+  const label = { paintOrder: "stroke" as const, stroke: "#f6f6f6", strokeWidth: 5 }
   return (
     <svg viewBox="0 0 720 460" className="block h-full w-full" role="img" aria-label="מפת הסביבה של מגדל נוף">
       <defs>
         <pattern id="blocks" width="38" height="38" patternUnits="userSpaceOnUse">
-          <rect x="4" y="4" width="30" height="30" fill="#211e1a" />
+          <rect x="4" y="4" width="30" height="30" fill="#e4e4e4" />
         </pattern>
       </defs>
-      <rect width="720" height="460" fill="#171512" />
+      <rect width="720" height="460" fill="#f1f1f1" />
       <rect width="720" height="460" fill="url(#blocks)" />
-      <path d="M0 0 H150 C175 120 140 220 190 300 C220 360 200 420 215 460 H0 Z" fill="#1b2a4d" />
-      <path d="M150 0 C175 120 140 220 190 300 C220 360 200 420 215 460" fill="none" stroke="#6e5a45" strokeWidth="10" />
-      <path d="M190 120 H720 M240 300 H720 M400 0 V460 M580 0 V460" stroke="#2c2823" strokeWidth="14" />
-      <circle cx="610" cy="95" r="46" fill="#24331f" />
-      <g stroke="#c8a86b" strokeOpacity=".45" strokeDasharray="3 6" strokeWidth="1.2">
+      <path d="M0 0 H150 C175 120 140 220 190 300 C220 360 200 420 215 460 H0 Z" fill="#cfe0ec" />
+      <path d="M150 0 C175 120 140 220 190 300 C220 360 200 420 215 460" fill="none" stroke="#eadcc6" strokeWidth="10" />
+      <path d="M190 120 H720 M240 300 H720 M400 0 V460 M580 0 V460" stroke="#ffffff" strokeWidth="14" />
+      <circle cx="610" cy="95" r="46" fill="#d6e5cf" />
+      <g stroke="#2a2a2a" strokeOpacity=".35" strokeDasharray="3 6" strokeWidth="1.2">
         {PLACES.map((p) => (
           <line key={p.n} x1={tx} y1={ty} x2={p.x} y2={p.y} />
         ))}
       </g>
       {PLACES.map((p) => (
         <g key={p.n}>
-          <circle cx={p.x} cy={p.y} r="5" fill="#efe9df" />
-          <text x={p.x} y={p.y - 13} textAnchor="middle" fill="#efe9df" fontSize="15" fontFamily="Heebo, sans-serif" style={label}>
+          <circle cx={p.x} cy={p.y} r="5" fill="#2a2a2a" />
+          <text x={p.x} y={p.y - 13} textAnchor="middle" fill="#2a2a2a" fontSize="15" fontFamily="Heebo, sans-serif" style={label}>
             {p.n}
           </text>
         </g>
       ))}
-      <circle cx={tx} cy={ty} r="26" fill="#c8a86b" fillOpacity=".18" />
-      <circle cx={tx} cy={ty} r="9" fill="#c8a86b" />
-      <text x={tx} y={ty + 38} textAnchor="middle" fill="#c8a86b" fontSize="17" fontFamily="Frank Ruhl Libre, serif" style={label}>
+      <circle cx={tx} cy={ty} r="26" fill="#2a2a2a" fillOpacity=".12" />
+      <circle cx={tx} cy={ty} r="9" fill="#2a2a2a" />
+      <text x={tx} y={ty + 38} textAnchor="middle" fill="#2a2a2a" fontSize="17" fontWeight="600" fontFamily="Heebo, sans-serif" style={label}>
         מגדל נוף
       </text>
     </svg>
@@ -151,10 +167,10 @@ export function LifestyleSection() {
   const [tab, setTab] = useState(0)
   const t = LIFE[tab]
   return (
-    <section id="lifestyle" className="paper px-5 py-28 sm:px-[5vw] md:py-40">
-      <div className="mx-auto max-w-[1320px]">
+    <section id="lifestyle" className="paper px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+      <div className="mx-auto max-w-[1260px]">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <Lead eyebrow="איכות חיים" title="החיים סביב המגדל." />
+          <Lead eyebrow="איכות חיים" title="החיים|סביב המגדל." />
           <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label="איכות חיים">
             {LIFE.map((l, i) => (
               <button
@@ -170,12 +186,12 @@ export function LifestyleSection() {
           </div>
         </div>
         <div key={t.key} className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
-          <Reveal clip className="relative aspect-[16/10] overflow-hidden bg-night-2">
+          <Reveal clip className="card relative aspect-[16/10] bg-night-3">
             {t.img ? <img src={t.img} alt="" loading="lazy" className="kenburns h-full w-full object-cover" /> : <NeighbourhoodMap />}
-            {!t.img && <span className="absolute bottom-3 left-4 text-xs text-[#a39b8e]">מפה להמחשה בלבד</span>}
+            {!t.img && <span className="absolute bottom-3 left-4 text-xs text-mute">מפה להמחשה בלבד</span>}
           </Reveal>
           <Reveal delay={150} className="self-center">
-            <h3 className="font-display text-[clamp(28px,3vw,40px)] leading-[1.15]">{t.title}</h3>
+            <h3 className="text-[clamp(24px,2.4vw,32px)] leading-[1.15] font-medium">{t.title}</h3>
             <p className="mt-5 text-mute">{t.body}</p>
             <ul className="mt-8 border-t border-line/15">
               {t.list.map((x) => (
@@ -264,10 +280,10 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
   }, [units, kind])
 
   return (
-    <section id="apartments" className="px-5 py-28 sm:px-[5vw] md:py-40">
-      <div className="mx-auto max-w-[1320px]">
+    <section id="apartments" className="px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+      <div className="mx-auto max-w-[1260px]">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <Lead eyebrow="הדירות" title="ארבעה טיפוסים, כולם מול הים." />
+          <Lead eyebrow="הדירות" title="ארבעה טיפוסים,|כולם מול הים." />
           <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label="טיפוסי דירות">
             {KINDS.map((k) => (
               <button
@@ -288,7 +304,7 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
             <Plan kind={kind} />
           </Reveal>
           <Reveal delay={120} className="flex flex-col">
-            <h3 className="font-display text-[clamp(34px,3.6vw,52px)] leading-none">{KINDS.find((k) => k.kind === kind)?.label}</h3>
+            <h3 className="text-[clamp(30px,3.2vw,44px)] leading-none font-semibold">{KINDS.find((k) => k.kind === kind)?.label}</h3>
             {stats ? (
               <dl className="mt-8 grid grid-cols-2 border-t border-line/15 text-[15px]">
                 {[
@@ -334,23 +350,33 @@ const SPEC = [
   { t: "חדרי רחצה", items: ["ריצוף וחיפוי עד התקרה, 60×120", "אסלות תלויות ומקלחון זכוכית", "ארון אמבטיה מרחף עם מגירות", "חדר רחצה שני בכל דירה מ־4 חדרים"] },
   { t: "ריצוף", items: ["פורצלן 100×100 בכל הדירה", "ריצוף דמוי עץ במרפסות", "שלוש אפשרויות גוון לבחירה ללא תוספת"] },
   { t: "מיזוג וחימום", items: ["מיני מרכזי VRF בכל דירה", "תרמוסטט נפרד לכל חדר", "חימום מים במשאבת חום", "הכנה לחימום תת־רצפתי"] },
-  { t: "חשמל ותקשורת", items: ["תשתית סיבים אופטיים לכל חדר", "בית חכם: תאורה, תריסים ומיזוג מהטלפון", "עמדת טעינה לרכב חשמלי בכל חניה", "גיבוי גנרטור לשטחים המשותפים"] },
+  {
+    t: "חשמל ותקשורת",
+    items: ["תשתית סיבים אופטיים לכל חדר", "בית חכם: תאורה, תריסים ומיזוג מהטלפון", "עמדת טעינה לרכב חשמלי בכל חניה", "גיבוי גנרטור לשטחים המשותפים"],
+  },
   { t: "ביטחון", items: ["דלת כניסה רב־בריח עם מנעול חכם", "אינטרקום וידאו ומצלמות בלובי", "תריסים חשמליים בכל החלונות", "בקרת כניסה לחניון בזיהוי לוחית"] },
-  { t: "לובי ושטחים משותפים", items: ["לובי בגובה כפול עם עמדת קונסיירז׳", "בריכה מקורה, חדר כושר וחדר דיירים", "שלוש מעליות, אחת מהן מעלית שבת", "שתי חניות לכל דירה ושלוש לפנטהאוז"] },
+  {
+    t: "לובי ושטחים משותפים",
+    items: ["לובי בגובה כפול עם עמדת קונסיירז׳", "בריכה מקורה, חדר כושר וחדר דיירים", "שלוש מעליות, אחת מהן מעלית שבת", "שתי חניות לכל דירה ושלוש לפנטהאוז"],
+  },
 ]
 
 export function SpecSection() {
   return (
-    <section id="spec" className="paper px-5 py-28 sm:px-[5vw] md:py-40">
-      <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-24">
-        <Lead eyebrow="מפרט טכני" title="כל פרט נבחר מראש." sub="המפרט המלא, כולל רשימת היצרנים, נמסר בפגישה במשרד המכירות. החברה רשאית להחליף מוצר במוצר שווה ערך." />
+    <section id="spec" className="paper px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+      <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-24">
+        <Lead
+          eyebrow="מפרט טכני"
+          title="כל פרט|נבחר מראש."
+          sub="המפרט המלא, כולל רשימת היצרנים, נמסר בפגישה במשרד המכירות. החברה רשאית להחליף מוצר במוצר שווה ערך."
+        />
         <Reveal delay={120} className="border-t border-line/20">
           {SPEC.map((s, i) => (
             <details key={s.t} className="group border-b border-line/20" open={i === 0}>
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
                 <span className="flex items-baseline gap-5">
                   <span className="num eyebrow text-brass">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-display text-[clamp(21px,2vw,26px)]">{s.t}</span>
+                  <span className="text-[22px] font-medium">{s.t}</span>
                 </span>
                 <span className="text-[24px] leading-none text-brass transition-transform duration-300 group-open:rotate-45" aria-hidden>
                   +
@@ -381,9 +407,9 @@ const STAGES = [
 export function ProgressSection() {
   const nowAt = STAGES.findIndex((s) => s.state === "now")
   return (
-    <section id="progress" className="px-5 py-28 sm:px-[5vw] md:py-40">
-      <div className="mx-auto max-w-[1320px]">
-        <Lead eyebrow="התקדמות הבנייה" title="איפה המגדל עומד היום." />
+    <section id="progress" className="px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+      <div className="mx-auto max-w-[1260px]">
+        <Lead eyebrow="התקדמות הבנייה" title="איפה המגדל|עומד היום." />
         <Reveal delay={120} className="relative mt-16">
           <div className="absolute top-[11px] right-0 left-0 hidden h-px bg-line/15 md:block" />
           <div className="absolute top-[11px] right-0 hidden h-px bg-brass md:block" style={{ width: `${((nowAt + 0.5) / STAGES.length) * 100}%` }} />
@@ -392,14 +418,18 @@ export function ProgressSection() {
               <li key={s.t} className="relative flex gap-4 md:block">
                 <span
                   className={`relative z-10 grid h-6 w-6 flex-none place-items-center rounded-full border text-[12px] ${
-                    s.state === "done" ? "border-brass bg-brass text-[#14110c]" : s.state === "now" ? "border-brass bg-night text-brass" : "border-line/25 bg-night text-mute"
+                    s.state === "done"
+                      ? "border-brass bg-brass text-on-brass"
+                      : s.state === "now"
+                        ? "border-brass bg-night text-brass"
+                        : "border-line/25 bg-night text-mute"
                   }`}
                   aria-hidden
                 >
                   {s.state === "done" ? "✓" : s.state === "now" ? <i className="h-2 w-2 animate-pulse rounded-full bg-brass" /> : ""}
                 </span>
                 <div className="md:mt-6">
-                  <p className={`font-display text-[22px] leading-tight ${s.state === "next" ? "text-mute" : ""}`}>{s.t}</p>
+                  <p className={`text-[22px] leading-tight font-medium ${s.state === "next" ? "text-mute" : ""}`}>{s.t}</p>
                   <p className={`mt-1 text-[14px] ${s.state === "now" ? "text-brass" : "text-mute"}`}>{s.d}</p>
                 </div>
               </li>
@@ -414,9 +444,9 @@ export function ProgressSection() {
 export function Footer() {
   return (
     <footer className="border-t border-line/10 px-5 pt-20 pb-10 text-[14px] sm:px-[5vw]">
-      <div className="mx-auto grid max-w-[1320px] gap-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-[1260px] gap-12 md:grid-cols-3">
         <div>
-          <p className="font-display text-[32px] leading-none">מגדל נוף</p>
+          <p className="text-[32px] leading-none font-semibold">מגדל נוף</p>
           <p className="mt-4 text-mute">שדרות הים 12, עיר לדוגמה</p>
           <p className="text-mute">נוף יזמות ובנייה</p>
         </div>
@@ -449,7 +479,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-16 flex max-w-[1320px] flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-6 text-[12px] text-mute">
+      <div className="mx-auto mt-16 flex max-w-[1260px] flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-6 text-[12px] text-mute">
         <p>פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.</p>
         <p>
           עיצוב ופיתוח:{" "}

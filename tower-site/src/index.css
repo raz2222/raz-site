@@ -3,52 +3,55 @@
 @import "@fontsource/heebo/hebrew-400.css";
 @import "@fontsource/heebo/hebrew-500.css";
 @import "@fontsource/heebo/latin-400.css";
-@import "@fontsource/frank-ruhl-libre/hebrew-400.css";
-@import "@fontsource/frank-ruhl-libre/hebrew-500.css";
-@import "@fontsource/frank-ruhl-libre/latin-400.css";
+@import "@fontsource/heebo/hebrew-600.css";
+@import "@fontsource/heebo/hebrew-700.css";
 
-/* Design read: cinematic, after the project pages of carasso-nadlan.co.il,
-   chosen by Raz on 2026-12-05 when the Apple version was "not high enough".
-   A near-black stage, ivory type, one brass accent for anything you can press,
-   a serif for headlines (Frank Ruhl Libre) over Heebo for reading, wide
-   tracking on the small labels. Warm paper sections break up the dark.
-   The motion is a film's: letterbox bars on the fly-in, sections opening
-   behind a clip, slow Ken Burns on wide images, a little grain. All of it is
-   off under reduced motion.
-   Tokens are named by role and re-pointed inside .paper, so one component
-   reads on either ground; a hardcoded white/black class breaks that. */
+/* Design read: carasso-nadlan.co.il, measured, chosen by Raz on 2026-12-06
+   ("the design line, fonts, sizes, spacing, everything from there").
+   Light: white and #F6F6F6 sections in turn, #2A2A2A type, #6B7280 for the
+   quiet line, and no accent colour at all · the one pressable thing is a dark
+   pill. One family (Heebo standing in for their licensed Ploni), and headlines
+   mix a light run with a semibold one: "מגדל אחד. **שורה ראשונה לים.**".
+   Their sizes: body 18/1.4 at 300, H2 36·42·50 at 1.1, card titles 22,
+   big numbers 80 at 500 with -4px tracking. Sections 80px tall padding, 90px
+   sides, 1440 wide. Cards round at 20px; links are text with an arrow.
+   The hero and the tour are photographs, so they sit inside .on-dark, which
+   re-points the same role tokens for white type on an image. A hardcoded
+   white/black class breaks that; use the tokens. */
 @theme {
-  --color-night: #0e0d0b;
-  --color-night-2: #171512;
-  --color-ink: #efe9df;
-  --color-mute: #a39b8e;
-  --color-line: #efe9df;
-  --color-aqua: #c8a86b;
-  --color-brass: #c8a86b;
-  --color-free: #7fd49a;
-  --color-gold: #e0a84a;
-  --color-coral: #ef8a78;
-  --color-paper: #f3eee6;
-  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
+  --color-night: #ffffff;
+  --color-night-2: #f6f6f6;
+  --color-night-3: #ededed;
+  --color-ink: #2a2a2a;
+  --color-mute: #6b7280;
+  --color-line: #2a2a2a;
+  --color-aqua: #2a2a2a;
+  --color-brass: #2a2a2a;
+  --color-on-brass: #ffffff;
+  --color-free: #2c7a44;
+  --color-gold: #a3620e;
+  --color-coral: #b3261e;
+  --font-display: "Heebo", system-ui, sans-serif;
   --font-sans: "Heebo", system-ui, sans-serif;
 }
 
-.stage-dark {
+.on-dark {
+  --color-night: #0e0d0b;
+  --color-night-2: #171512;
+  --color-ink: #ffffff;
+  --color-mute: rgba(255, 255, 255, 0.74);
+  --color-line: #ffffff;
+  --color-brass: #ffffff;
+  --color-on-brass: #2a2a2a;
+  --color-free: #7fd49a;
+  --color-gold: #e0a84a;
+  --color-coral: #ef8a78;
   color: var(--color-ink);
 }
 
+/* the grey sections between the white ones */
 .paper {
-  --color-night: #f3eee6;
-  --color-night-2: #e9e2d5;
-  --color-ink: #1a1714;
-  --color-mute: #665e52;
-  --color-line: #1a1714;
-  --color-aqua: #7a5a1f;
-  --color-brass: #7a5a1f;
-  --color-free: #2c7a44;
-  --color-gold: #94570c;
-  --color-coral: #b3261e;
-  background: var(--color-night);
+  background: var(--color-night-2);
   color: var(--color-ink);
 }
 
@@ -61,10 +64,55 @@
 
 /* the small spaced label over every headline */
 .eyebrow {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+/* headlines: light, with the words that matter in semibold */
+.headline {
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.headline b {
+  font-weight: 600;
+}
+.big-num {
+  font-size: clamp(56px, 6vw, 80px);
+  font-weight: 500;
+  letter-spacing: -4px;
+  line-height: 0.9;
+}
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+}
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.arrow-link::after {
+  content: "←";
+  transition: transform 0.3s;
+}
+.arrow-link:hover::after {
+  transform: translateX(-4px);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #2a2a2a;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .btn-brass {
@@ -73,19 +121,16 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 48px;
-  padding: 0 1.75rem;
+  padding: 0 1.5rem;
+  border-radius: 7px;
   background: var(--color-brass);
-  color: #14110c;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: filter 0.3s, transform 0.3s;
-}
-.paper .btn-brass {
-  color: #f3eee6;
+  color: var(--color-on-brass);
+  font-size: 18px;
+  font-weight: 600;
+  transition: opacity 0.3s;
 }
 .btn-brass:hover {
-  filter: brightness(1.08);
+  opacity: 0.86;
 }
 .btn-brass:disabled {
   opacity: 0.55;
@@ -95,18 +140,85 @@
   align-items: center;
   min-height: 44px;
   padding: 0 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--color-line) 35%, transparent);
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--color-line) 30%, transparent);
   color: var(--color-ink);
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  font-size: 16px;
+  font-weight: 500;
   transition: border-color 0.3s, background 0.3s;
 }
 .btn-ghost:hover {
-  border-color: var(--color-brass);
-  background: color-mix(in srgb, var(--color-brass) 12%, transparent);
+  border-color: var(--color-ink);
 }
+
+/* the floating "יצירת קשר" in the corner, as on every Carasso page */
+.float-contact {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 35;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* a doorway inside the tour */
+.hotspot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+.hotspot-dot {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s, background 0.25s;
+}
+.hotspot-dot::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 999px;
+  background: #fff;
+}
+.hotspot-dot::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  animation: ping 2.2s ease-out infinite;
+}
+@keyframes ping {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+.hotspot-label {
+  border-radius: 9999px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2a2a2a;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.hotspot:hover .hotspot-dot {
+  transform: scale(1.12);
+  background: rgba(255, 255, 255, 0.45);
+}
+
 .tour-arrow {
   display: grid;
+  background: rgba(0, 0, 0, 0.25);
   place-items: center;
   flex: none;
   width: 40px;
@@ -150,17 +262,6 @@
   will-change: transform;
 }
 
-/* film grain over the whole page, fixed so it does not scroll with it */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 64px;
@@ -171,9 +272,9 @@ body {
   background: var(--color-night);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 300;
-  line-height: 1.6;
+  line-height: 1.4;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -184,7 +285,7 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
-  font-weight: 400;
+  font-weight: 300;
 }
 :focus-visible {
   outline: 2px solid var(--color-brass);

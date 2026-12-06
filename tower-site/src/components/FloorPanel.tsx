@@ -36,7 +36,7 @@ export function FloorPanel({ units, loading, error, floor, inside, busy, onFloor
   return (
     <>
       <div
-        className={`glass-dark absolute top-20 bottom-6 left-4 z-20 hidden w-[92px] flex-col overflow-hidden rounded-sm transition-opacity duration-500 sm:left-[5vw] md:flex ${
+        className={`glass-dark absolute top-28 bottom-6 left-4 z-20 hidden w-[92px] flex-col overflow-hidden rounded-2xl transition-opacity duration-500 sm:left-[5vw] md:flex ${
           inside ? "pointer-events-none opacity-0" : ""
         }`}
       >
@@ -69,19 +69,19 @@ export function FloorPanel({ units, loading, error, floor, inside, busy, onFloor
       </div>
 
       <div className="absolute inset-x-3 bottom-3 z-20 sm:inset-x-auto sm:right-[5vw] sm:bottom-6 sm:w-[400px]">
-        <div className={`glass-dark mb-2 flex gap-1 overflow-x-auto rounded-sm p-1 md:hidden ${inside ? "hidden" : ""}`}>
+        <div className={`glass-dark mb-2 flex gap-1 overflow-x-auto rounded-2xl p-1 md:hidden ${inside ? "hidden" : ""}`}>
           {floors.map((f) => (
             <button
               key={f}
               onClick={() => onFloor(f)}
-              className={`num min-h-10 min-w-10 flex-none font-display text-[16px] ${f === floor ? "bg-brass text-[#14110c]" : "text-mute"}`}
+              className={`num min-h-10 min-w-10 flex-none font-display text-[16px] ${f === floor ? "bg-brass text-on-brass" : "text-mute"}`}
             >
               {f}
             </button>
           ))}
         </div>
 
-        <section className="glass-dark rounded-sm p-5 shadow-[0_30px_80px_rgba(0,0,0,.45)] sm:p-6" aria-live="polite">
+        <section className="glass-dark rounded-2xl p-5 shadow-[0_30px_80px_rgba(0,0,0,.45)] sm:p-6" aria-live="polite">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-display text-[32px] leading-none">
               {isPenthouseFloor(floor) ? "פנטהאוז" : "קומה"} <span className="num">{floor}</span>
