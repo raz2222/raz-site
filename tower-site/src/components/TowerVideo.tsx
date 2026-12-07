@@ -68,7 +68,11 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
 
   useLayoutEffect(() => {
     reduce.current = matchMedia("(prefers-reduced-motion: reduce)").matches
-    setSmall(window.innerWidth * Math.min(devicePixelRatio, 2) < 1400)
+    // the frame covers the screen, so an upright phone shows it at full screen
+    // height: what matters is the drawn height in device pixels, not the width
+    const W = window.innerWidth
+    const H = window.innerHeight
+    setSmall(Math.max(W / RATIO, H) * Math.min(devicePixelRatio, 2) < 760)
   }, [])
 
   const home = useCallback((delay = 0) => {
