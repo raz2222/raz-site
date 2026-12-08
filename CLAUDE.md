@@ -945,28 +945,24 @@ root directory `tower-site`, skipped when nothing under it changed). The main
 site's `tsc`, vitest and oxlint all ignore that folder. The footer says
 "פרויקט לדוגמה"; there is no real developer, address or phone behind it.
 
-**The hero is a drone clip of the tower, not a 3D model** (2026-12-06).
-Two rounds of three.js (boxes, then one box wearing the photograph) never
-looked real, and Raz asked for "1000% realistic". `TowerVideo.tsx` plays
-`public/tower/orbit.mp4` (1600 wide, `-sm` 960 for phones, keyframe every 6
-frames so it can be scrubbed): ten seconds of Kling `kling-video-v4_0` at
-1080p from the dusk render, 150 credits. Its first frame is the render, so
-`TOWER` in `src/lib/tower.ts` (the facade measured off the render) is where
-the 17 floors are at t = 0. The clip flies once, eases back to the opening
-frame and rests there: only at rest are the floor bands drawn and hover and
-click active. A sideways drag scrubs the flight and it drifts home two
-seconds after letting go; choosing a floor anywhere on the page brings it
-home first. The drone moves the tower across the frame, so `FOCUS` (its
-measured centre every two seconds) keeps it in view on an upright phone.
-**A new clip means re-measuring `FOCUS`, and a new render re-measuring
-`TOWER`.** The floors are not tracked through the flight: the model redraws
-the building as it turns (it has more storeys by the end), so a band there
-would sit on a floor that is not floor N. Entering waits for the drone to be
-home, then pushes in to the floor's band under letterbox bars (scale 3.4:
-further and the 1080p frame goes soft), and the tour dissolves in over it;
-there is no black frame anywhere (Raz, 2026-12-06: "a full entry, no black
-cut"). Leaving fades the room off as it pulls back. three.js and
-`TowerScene3D` are gone, and the page's script went from about 940KB to 344KB.
+**The hero copies the reel Raz named as the example** (2026-12-08, michonmotion
+DfC25-KtwRq: "pick a floor on the building and the camera flies you inside").
+A rounded glass tower on a marina with yachts in golden light, a frosted
+"בחרו את הקומה שלכם" pane over the sky on the right (`FloorPanel`, `.glass-light`):
+the floor as a big number, what is on it, a slider 1 to 17, and the way in.
+The picture is one Kling 4K still (`public/tower/marina.webp`, 12 credits for
+two candidates), held with a slow breathing zoom. `TOWER` in `src/lib/tower.ts`
+is its facade, measured off a grid: exactly 17 glazed storeys over the lobby,
+so the band sits on real floors. Entering crossfades to `public/tower/flyin.mp4`
+(Kling `kling-video-v4_0`, 6s 1080p, 90 credits): first frame the still, last
+frame the 4-room living room, so the camera crosses the water and flies in
+through the glass, and the tour dissolves in over its last frames. Leaving
+seeks it backwards (keyframe every 6 frames for that). `FOCUS` is where the
+tower stands every half second, for the crop on an upright phone. **A new
+still means re-measuring `TOWER`; a new clip, `FOCUS`.** The drone orbit, the
+dusk render and the hero headline are gone. An ambient clip of the marina (a
+locked camera, water moving) was planned and not made: Kling ran out of
+credits (55 left on 2026-12-08).
 
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`
@@ -1061,8 +1057,8 @@ serverless functions, no paid call reachable from the page, CSP with no
 the bundle (it is committed in `.env.production` on purpose; RLS is the guard).
 Two test leads from the verification are still in `tower_leads`; Raz chose to
 keep them. Re-run after the cinematic rebuild the same day, again
-after the light redesign and hotspots on 2026-12-06, and again after the 4K
-stills and the drone clip the same day: no new write path or endpoint, every asset local (the
+after the light redesign and hotspots on 2026-12-06, again after the 4K
+stills and the drone clip the same day, and after the marina hero on 2026-12-08: no new write path or endpoint, every asset local (the
 stills are served from `public/rooms`, never from Kling's URLs, which expire),
 nothing new in the CSP.
 

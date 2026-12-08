@@ -84,7 +84,7 @@ export function App() {
     <div>
       <Header hidden={inside} />
       <main>
-        <section ref={heroRef} id="top" className="on-dark relative h-[100svh] min-h-[640px] overflow-hidden bg-night" aria-label="בחירת קומה">
+        <section ref={heroRef} id="top" className="on-dark relative h-[100svh] min-h-[620px] overflow-hidden bg-[#8fb3cf]" aria-label="בחירת קומה">
           <TowerVideo
               ref={tower}
               availability={availability}
@@ -99,20 +99,6 @@ export function App() {
                 } else enter(f)
               }}
             />
-
-          <div
-            className={`pointer-events-none absolute inset-x-0 top-0 px-5 pt-24 transition-opacity duration-700 sm:px-[5vw] md:pt-32 ${inside ? "opacity-0" : ""}`}
-          >
-            <p className="pill">
-              <i className="h-2 w-2 rounded-full bg-[#2c7a44]" /> בשיווק · קו ראשון לים
-            </p>
-            <h1 className="headline mt-5 max-w-[11ch] text-[clamp(40px,4.8vw,72px)] [text-shadow:0_2px_40px_rgba(0,0,0,.45)]">
-              הבית שלכם, <b>בקומה שבחרתם.</b>
-            </h1>
-            <p className="mt-6 hidden max-w-[34ch] text-[clamp(17px,1.4vw,20px)] text-ink/80 [@media(min-height:900px)]:md:block">
-              גררו כדי לסובב את הרחפן, בחרו קומה, והיכנסו לכל חדר בדירה.
-            </p>
-          </div>
 
           <div className={inside ? "hidden" : undefined}>
             <FloorPanel

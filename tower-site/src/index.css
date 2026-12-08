@@ -62,6 +62,55 @@
   border: 1px solid rgba(239, 233, 223, 0.1);
 }
 
+/* the hero's frosted pane over the sky, after the reference: light glass, white type */
+.glass-light {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: saturate(150%) blur(22px);
+  backdrop-filter: saturate(150%) blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 30px 80px rgba(10, 25, 45, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.floor-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.floor-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #fff var(--p), rgba(255, 255, 255, 0.3) var(--p));
+}
+.floor-range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #fff var(--p), rgba(255, 255, 255, 0.3) var(--p));
+}
+.floor-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.floor-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.floor-range:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 /* the small spaced label over every headline */
 .eyebrow {
   font-size: 16px;

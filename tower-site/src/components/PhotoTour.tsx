@@ -192,7 +192,7 @@ export function PhotoTour({
     const drop = () => setLayers((prev) => (prev.length > 1 ? prev.filter((l) => l.id >= newest.id) : prev))
     if (layers.length === 1) {
       // the first room: in place when the tour fades up, held close until then
-      gsap.set(el, { opacity: 1, scale: introRef.current && !reduce.current ? 1.15 : 1 })
+      gsap.set(el, { opacity: 1, scale: introRef.current && !reduce.current ? 1.03 : 1 })
     } else {
       gsap.fromTo(
         el,
