@@ -280,6 +280,19 @@ table is out of reach from a scheduled session); none is live under another slug
 - [x] כמה עולה פרסומת AI לחגים: מה מזמינים ומתי
 - [x] איך כותבים בריף לפרסומת AI: מה לשלוח לפני שמתחילים
 
+## Question and comparison queries (added 2026-12-08)
+
+- [x] האם האתר שלי חייב להיות נגיש לפי החוק: מה זה דורש ומה זה עולה
+- [ ] כמה עולה דומיין לעסק: co.il מול com ומה כדאי לבחור
+- [ ] איך יודעים אם פרסומת AI עובדת: אילו מספרים באמת לבדוק
+- [ ] מה עדיף סרטון AI ארוך אחד או כמה סרטונים קצרים
+- [ ] האם פרסומת AI פוגעת באמינות של העסק
+- [ ] כמה עולה סרטון AI לעמוד הבית או לדף נחיתה
+- [ ] האם צריך תעודת SSL לאתר עסקי ומה קורה בלעדיה
+- [ ] כמה זמן לוקח לראות לידים מאתר חדש
+- [ ] איך כותבים תוכן לאתר עסקי כשלא יודעים לכתוב
+- [ ] האם מותר להשתמש בסרטוני AI במודעות ממומנות: מה עם זכויות
+
 ## How to add more
 
 Never add a topic before you have written its title as a query. Say the title out loud as if you were typing it into Google with a credit card in the other hand. If it doesn't sound like something a paying customer types, it isn't a title yet.

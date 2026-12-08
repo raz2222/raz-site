@@ -1,0 +1,187 @@
+{
+  "slug": "website-accessibility-law-israel",
+  "format": "query",
+  "title": "האם האתר שלי חייב להיות נגיש לפי החוק: מה זה דורש ומה זה עולה",
+  "excerpt": "האם אתר עסקי חייב להיות נגיש לפי החוק: מה התקנות דורשות, למה תוסף נגישות לא מספיק, מה קורה כשהאתר לא נגיש, כמה זה עולה ואיך בודקים את האתר שלכם.",
+  "meta_description": "האם האתר שלי חייב להיות נגיש לפי החוק: מה תקנות הנגישות דורשות, למה תוסף לבד לא מספיק, הסיכון בתביעות, ומה זה עולה באתר חדש וקיים.",
+  "category": "אתרים ופיתוח",
+  "related_service_slug": "web-design",
+  "read_time": "4 דקות קריאה",
+  "date_published": "2026-12-22",
+  "sections": [
+    {
+      "heading": "התשובה הקצרה",
+      "paragraphs": [
+        "ברוב המקרים כן. בישראל, אתר של עסק שנותן שירות לציבור נדרש להיות נגיש לאנשים עם מוגבלות, לפי תקנות הנגישות שנכנסו לתוקף לפני יותר מעשור. הדרישה חלה על רוב האתרים העסקיים, מאתר תדמית קטן ועד חנות אונליין, ויש פטורים מסוימים לעסקים קטנים מאוד שכדאי לבדוק אם הם חלים עליכם.",
+        "במדריך הזה אסביר מה התקנות דורשות בפועל, למה תוסף נגישות לבד לא פותר את הבעיה, מה קורה כשאתר לא נגיש, ומה זה עולה בדרך כלל. חשוב לומר מראש: זה לא ייעוץ משפטי. אם יש לכם שאלה ספציפית על החובות של העסק שלכם, כדאי לבדוק מול גורם מוסמך."
+      ]
+    },
+    {
+      "heading": "מה החוק דורש בפועל",
+      "paragraphs": [
+        "התקנות מפנות לתקן ישראלי שמבוסס על הנחיות בינלאומיות לנגישות אתרים. בפשטות, האתר צריך להיות שמיש גם למי שמשתמש בקורא מסך, גם למי שמנווט רק עם המקלדת, גם למי שרואה חלש, וגם למי שמתקשה להבחין בין צבעים.",
+        "בפועל זה אומר דברים כמו: טקסט חלופי לתמונות, ניגודיות מספקת בין טקסט לרקע, כותרות במבנה הגיוני, טפסים עם תוויות ברורות, אפשרות לנווט בכל האתר בלי עכבר, וסרטונים עם כתוביות. רוב הדברים האלה לא נראים לעין של מי שלא צריך אותם, אבל הם קובעים אם האתר עובד בשביל מי שכן צריך.",
+        "בנוסף, אתר שחייב בנגישות צריך להציג הצהרת נגישות: עמוד שמפרט מה הונגש, מה עדיין לא, ואיך אפשר לפנות לרכז הנגישות של העסק אם משהו לא עובד."
+      ]
+    },
+    {
+      "heading": "למה תוסף נגישות לא מספיק",
+      "paragraphs": [
+        "הרבה בעלי עסקים התקינו באתר כפתור נגישות, אייקון קטן בפינה שמאפשר להגדיל טקסט, לשנות ניגודיות או לעצור אנימציות. זה יכול לעזור, אבל ברוב המקרים זה לא הופך אתר לנגיש. התוסף לא מוסיף טקסט חלופי לתמונות, לא מתקן טופס בלי תוויות, ולא מסדר כותרות שנבנו לא נכון.",
+        "נגישות אמיתית נמצאת בקוד של האתר עצמו. אתר שנבנה נכון מההתחלה, עם HTML תקין ועם תשומת לב לניגודיות ולמבנה, נגיש גם בלי שום תוסף. אתר שנבנה בלי מחשבה על נגישות יישאר לא נגיש גם עם התוסף הכי יקר.",
+        "זה לא אומר שצריך להסיר את התוסף, רק לא לסמוך עליו כפתרון יחיד. אם קיבלתם הצעה שאומרת \"נתקין תוסף והאתר יהיה נגיש\", כדאי לשאול שאלות נוספות."
+      ]
+    },
+    {
+      "heading": "מה קורה כשהאתר לא נגיש",
+      "paragraphs": [
+        "הסיכון המרכזי הוא תביעה. החוק מאפשר לתבוע פיצוי גם בלי להוכיח נזק, ובשנים האחרונות הוגשו בישראל לא מעט תביעות ומכתבי דרישה נגד עסקים שהאתר שלהם לא הונגש. הסכומים שנדרשים יכולים להגיע לעשרות אלפי שקלים, הרבה יותר ממה שעולה להנגיש את האתר מראש.",
+        "אבל יש גם צד עסקי פשוט. אחוז לא קטן מהאוכלוסייה מתמודד עם מוגבלות כלשהי, זמנית או קבועה, ועוד יותר אנשים גולשים בטלפון בשמש או עם משקפיים שנשכחו בבית. אתר נגיש פשוט נוח יותר לכולם, ולקוח שלא מצליח למלא טופס הוא לקוח שהלך.",
+        "ואם הגיע מכתב דרישה, לא כדאי להתעלם ממנו. נכון יותר להתייעץ עם גורם משפטי, ובמקביל להתחיל לתקן את האתר. הנגשה שנעשתה אחרי המכתב לא תמיד מבטלת אותו, אבל היא מונעת את המכתב הבא."
+      ]
+    },
+    {
+      "heading": "נגישות וגוגל",
+      "paragraphs": [
+        "יש חפיפה גדולה בין מה שהופך אתר לנגיש לבין מה שגוגל אוהב לראות. טקסט חלופי לתמונות, כותרות מסודרות, קישורים עם טקסט ברור ומהירות טעינה טובה עוזרים גם לקורא מסך וגם למנוע חיפוש להבין את העמוד.",
+        "זה לא אומר שהנגשה לבד תקפיץ אתכם בתוצאות, אבל היא בדרך כלל לא פוגעת, והיא חלק ממה שנקרא אתר שבנוי נכון. אם האתר שלכם גם לא נגיש וגם לא מופיע בגוגל, יש סיכוי טוב ששתי הבעיות מגיעות מאותו מקור.",
+        "ועוד נקודה: הרבה מהתיקונים הם עבודה חד פעמית. אחרי שהתבנית של האתר נגישה, כל עמוד חדש שנבנה עליה נגיש כמעט אוטומטית, וצריך רק לזכור טקסט חלופי לתמונות וכתוביות לסרטונים."
+      ]
+    },
+    {
+      "heading": "כמה זה עולה",
+      "paragraphs": [
+        "העלות תלויה מאוד במצב האתר. אתר חדש שנבנה נכון מההתחלה כולל נגישות כחלק מהעבודה, ובדרך כלל בלי תוספת משמעותית. אצלי נגישות היא חלק מהבנייה, לא שירות נפרד, כי קשה מאוד להוסיף אותה כמו שצריך אחרי שהאתר כבר גמור.",
+        "אתר קיים שלא נבנה עם נגישות בראש הוא סיפור אחר. לפעמים מספיקים תיקונים נקודתיים, ולפעמים מתברר שהמבנה של האתר כל כך בעייתי שהנגשה שלו יקרה כמעט כמו בנייה מחדש. אם האתר ישן גם מבחינות אחרות, כדאי לקרוא את [המדריך על סימנים שהאתר צריך עיצוב מחדש](/guides/signs-you-need-a-redesign) לפני שמחליטים.",
+        "ויש גם עלות שוטפת. כל תוכן חדש שעולה לאתר, תמונה, סרטון או טופס, צריך להיות נגיש. זה חלק מתחזוקה טובה, ופירטתי מה עוד כלול בה ב[מדריך כמה עולה תחזוקת אתר](/guides/website-maintenance-cost)."
+      ]
+    },
+    {
+      "heading": "איך בודקים את האתר שלכם",
+      "paragraphs": [
+        "בדיקה ראשונית אפשר לעשות לבד. נסו לנווט באתר רק עם מקש Tab, בלי עכבר: האם רואים איפה אתם נמצאים? האם אפשר להגיע לכל כפתור ולמלא את הטופס? נסו להגדיל את הטקסט בדפדפן: האם העמוד נשבר? ובדקו אם יש באתר עמוד הצהרת נגישות.",
+        "יש גם כלים חינמיים שסורקים את העמוד ומצביעים על בעיות נפוצות, כמו תמונות בלי טקסט חלופי או ניגודיות נמוכה. הם לא מחליפים בדיקה מקצועית, אבל הם נותנים מושג מהיר על המצב. אם מוצאים הרבה בעיות כבר בבדיקה הזאת, כנראה שיש עבודה רצינית."
+      ]
+    },
+    {
+      "heading": "מה לעשות עכשיו",
+      "paragraphs": [
+        "אם אתם בונים אתר חדש, תוודאו שהנגישות כלולה בהצעה, ושהיא לא מסתכמת בתוסף. שאלו את המפתח איך הוא בודק נגישות, והאם האתר יגיע עם הצהרת נגישות מוכנה. טווחי מחירים כלליים לבניית אתר פירטתי ב[מדריך כמה עולה לבנות אתר](/guides/website-cost-guide-2026).",
+        "אם יש לכם אתר קיים, התחילו מהבדיקה הפשוטה למעלה. אם יש הרבה בעיות, כדאי לקבל הערכה מקצועית לפני שמחליטים אם לתקן או לבנות מחדש. ואם אתם רוצים לדבר על זה, אפשר לקרוא עוד ב[עמוד בניית האתרים](/services/web-design)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "האם כל אתר עסקי חייב להיות נגיש?",
+      "a": "רוב האתרים של עסקים שנותנים שירות לציבור נדרשים בכך לפי התקנות. יש פטורים מסוימים לעסקים קטנים מאוד, וכדאי לבדוק מול גורם מוסמך אם הם חלים עליכם."
+    },
+    {
+      "q": "תוסף נגישות מספיק כדי לעמוד בחוק?",
+      "a": "ברוב המקרים לא. התוסף לא מתקן בעיות בקוד כמו תמונות בלי טקסט חלופי או טפסים בלי תוויות. נגישות אמיתית נבנית בתוך האתר עצמו."
+    },
+    {
+      "q": "מה זה הצהרת נגישות?",
+      "a": "עמוד באתר שמפרט מה הונגש, מה עדיין לא, ואיך לפנות לרכז הנגישות של העסק אם משהו לא עובד. אתר שחייב בנגישות צריך להציג אותה."
+    },
+    {
+      "q": "כמה עולה להנגיש אתר?",
+      "a": "באתר חדש שנבנה נכון, הנגישות היא חלק מהעבודה. באתר קיים, זה תלוי במצב שלו: לפעמים מספיקים תיקונים, ולפעמים זה קרוב לבנייה מחדש."
+    },
+    {
+      "q": "נגישות עוזרת לקידום בגוגל?",
+      "a": "יש חפיפה גדולה בין נגישות לבין מה שגוגל אוהב: טקסט חלופי, כותרות מסודרות ומהירות. היא לא מקפיצה לבד, אבל היא חלק מאתר שבנוי נכון."
+    }
+  ],
+  "en": {
+    "title": "Does my website have to be accessible by law: what it requires and what it costs",
+    "excerpt": "Does a business website in Israel have to be accessible: what the regulations require, why an accessibility plugin is not enough, what happens if the site is not accessible, the cost, and how to check yours.",
+    "category": "Websites & Development",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "The short answer",
+        "paragraphs": [
+          "In most cases, yes. In Israel, the website of a business serving the public must be accessible to people with disabilities, under accessibility regulations that came into force more than a decade ago. The requirement applies to most business websites, from a small brochure site to an online shop, and there are certain exemptions for very small businesses that are worth checking.",
+          "In this guide I explain what the regulations actually require, why an accessibility plugin alone does not solve the problem, what happens when a site is not accessible, and what it usually costs. To say it up front: this is not legal advice. If you have a specific question about your business's obligations, check with a qualified professional."
+        ]
+      },
+      {
+        "heading": "What the law actually requires",
+        "paragraphs": [
+          "The regulations refer to an Israeli standard based on international web accessibility guidelines. Put simply, the site must be usable by someone using a screen reader, by someone navigating with the keyboard only, by someone with low vision, and by someone who struggles to tell colours apart.",
+          "In practice that means things like: alternative text for images, sufficient contrast between text and background, headings in a logical structure, forms with clear labels, the ability to navigate the whole site without a mouse, and videos with captions. Most of these are invisible to people who do not need them, but they decide whether the site works for those who do.",
+          "In addition, a site required to be accessible must show an accessibility statement: a page setting out what has been made accessible, what has not yet, and how to reach the business's accessibility coordinator if something does not work."
+        ]
+      },
+      {
+        "heading": "Why an accessibility plugin is not enough",
+        "paragraphs": [
+          "Many business owners have installed an accessibility button, a small icon in the corner that lets visitors enlarge text, change contrast or stop animations. It can help, but in most cases it does not make a site accessible. The plugin does not add alternative text to images, does not fix a form without labels, and does not sort out headings that were built wrong.",
+          "Real accessibility lives in the site's own code. A site built properly from the start, with valid HTML and attention to contrast and structure, is accessible even without any plugin. A site built with no thought for accessibility stays inaccessible even with the most expensive plugin.",
+          "That does not mean you should remove the plugin, only not rely on it as the only fix. If you were given an offer that says \"we will install a plugin and the site will be accessible\", it is worth asking more questions."
+        ]
+      },
+      {
+        "heading": "What happens when the site is not accessible",
+        "paragraphs": [
+          "The main risk is a lawsuit. The law allows a claim for compensation even without proof of damage, and in recent years many lawsuits and demand letters have been filed in Israel against businesses whose site was not accessible. The amounts demanded can reach tens of thousands of shekels, far more than making the site accessible in advance costs.",
+          "But there is a simple business side too. A significant share of the population lives with some disability, temporary or permanent, and even more people browse on a phone in the sun or with their glasses left at home. An accessible site is simply more comfortable for everyone, and a customer who cannot fill in a form is a customer who left.",
+          "And if a demand letter arrives, do not ignore it. It is better to consult a legal professional, and at the same time start fixing the site. Accessibility work done after the letter does not always cancel it, but it prevents the next one."
+        ]
+      },
+      {
+        "heading": "Accessibility and Google",
+        "paragraphs": [
+          "There is a large overlap between what makes a site accessible and what Google likes to see. Alternative text for images, orderly headings, links with clear text and good loading speed help both a screen reader and a search engine understand the page.",
+          "That does not mean accessibility alone will lift you in the results, but it usually does not hurt, and it is part of what a well built site means. If your site is both inaccessible and absent from Google, there is a good chance both problems come from the same source.",
+          "One more point: many of the fixes are one off work. Once the site's template is accessible, every new page built on it is accessible almost automatically, and you only need to remember alternative text for images and captions for videos."
+        ]
+      },
+      {
+        "heading": "What it costs",
+        "paragraphs": [
+          "The cost depends heavily on the state of the site. A new site built properly from the start includes accessibility as part of the work, usually without a significant extra. With me, accessibility is part of the build, not a separate service, because it is very hard to add properly once the site is finished.",
+          "An existing site not built with accessibility in mind is a different story. Sometimes targeted fixes are enough, and sometimes it turns out the site's structure is so problematic that making it accessible costs almost as much as rebuilding. If the site is old in other ways too, read the [guide to signs your website needs a redesign](/en/guides/signs-you-need-a-redesign) before deciding.",
+          "There is an ongoing cost too. Every new piece of content that goes on the site, an image, a video or a form, needs to be accessible. That is part of good maintenance, and I set out what else it includes in the [guide to how much website maintenance costs](/en/guides/website-maintenance-cost)."
+        ]
+      },
+      {
+        "heading": "How to check your site",
+        "paragraphs": [
+          "You can do a first check yourself. Try navigating the site with the Tab key only, without a mouse: can you see where you are? Can you reach every button and fill in the form? Try enlarging the text in the browser: does the page break? And check whether the site has an accessibility statement page.",
+          "There are also free tools that scan the page and point out common problems, such as images without alternative text or low contrast. They do not replace a professional check, but they give a quick sense of the state. If this check already finds many problems, there is probably serious work to do."
+        ]
+      },
+      {
+        "heading": "What to do now",
+        "paragraphs": [
+          "If you are building a new site, make sure accessibility is included in the offer, and that it does not come down to a plugin. Ask the developer how they test accessibility, and whether the site will arrive with an accessibility statement ready. I set out general price ranges for building a website in the [guide to how much a website costs](/en/guides/website-cost-guide-2026).",
+          "If you have an existing site, start with the simple check above. If there are many problems, get a professional assessment before deciding whether to fix or rebuild. And if you want to talk about it, you can read more on the [web design page](/en/services/web-design)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does every business website have to be accessible?",
+        "a": "Most sites of businesses serving the public are required to be under the regulations. There are certain exemptions for very small businesses, and it is worth checking with a qualified professional whether they apply to you."
+      },
+      {
+        "q": "Is an accessibility plugin enough to comply with the law?",
+        "a": "In most cases no. The plugin does not fix problems in the code such as images without alternative text or forms without labels. Real accessibility is built into the site itself."
+      },
+      {
+        "q": "What is an accessibility statement?",
+        "a": "A page on the site setting out what has been made accessible, what has not yet, and how to reach the business's accessibility coordinator if something does not work. A site required to be accessible must show one."
+      },
+      {
+        "q": "How much does it cost to make a site accessible?",
+        "a": "On a new site built properly, accessibility is part of the work. On an existing site, it depends on its state: sometimes fixes are enough, and sometimes it is close to rebuilding."
+      },
+      {
+        "q": "Does accessibility help with Google ranking?",
+        "a": "There is a large overlap between accessibility and what Google likes: alternative text, orderly headings and speed. It does not lift you on its own, but it is part of a well built site."
+      }
+    ]
+  }
+}
