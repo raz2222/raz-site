@@ -283,7 +283,7 @@ table is out of reach from a scheduled session); none is live under another slug
 ## Question and comparison queries (added 2026-12-08)
 
 - [x] האם האתר שלי חייב להיות נגיש לפי החוק: מה זה דורש ומה זה עולה
-- [ ] כמה עולה דומיין לעסק: co.il מול com ומה כדאי לבחור
+- [x] כמה עולה דומיין לעסק: co.il מול com ומה כדאי לבחור
 - [ ] איך יודעים אם פרסומת AI עובדת: אילו מספרים באמת לבדוק
 - [ ] מה עדיף סרטון AI ארוך אחד או כמה סרטונים קצרים
 - [ ] האם פרסומת AI פוגעת באמינות של העסק
