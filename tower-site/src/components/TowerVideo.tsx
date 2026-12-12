@@ -108,28 +108,6 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     }
   }, [])
 
-  /* the turn: a slow drift, plus whatever the pointer asks for */
-  useEffect(() => {
-    if (reduce.current) return
-    let raf = 0
-    const t0 = performance.now()
-    const tick = (now: number) => {
-      raf = requestAnimationFrame(tick)
-      const el = tilt.current
-      const t = turn.current
-      if (!el || t.still) return
-      const s = (now - t0) / 1000
-      const driftY = Math.sin(s * 0.11) * 1.6
-      const driftX = Math.sin(s * 0.07 + 1) * 0.6
-      const k = t.hold ? 0.18 : 0.035
-      t.x += (t.tx - t.x) * k
-      t.y += (t.ty - t.y) * k
-      el.style.transform = `rotateY(${t.y + driftY}deg) rotateX(${t.x + driftX}deg) scale(1.12)`
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
   /* the sharp crop of the tower arrives after the page has painted */
   useEffect(() => {
     const go = () => {
@@ -168,7 +146,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         if (!down.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
           down.moved = true
           t.hold = true
-          el.style.cursor = "grabbing"
+          el.style.cursor = ""
         }
         if (down.moved) {
           t.ty = Math.max(-TURN_Y, Math.min(TURN_Y, down.ty + (dx / r.width) * TURN_Y * 2.4))
@@ -183,7 +161,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       const f = floorOf(e)
       setHover(f)
       cb.current.onHover(f, e.clientX, e.clientY)
-      el.style.cursor = f ? "pointer" : "grab"
+      el.style.cursor = f ? "pointer" : ""
     }
     const up = (e: PointerEvent) => {
       const was = down
@@ -288,10 +266,9 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   return (
     <div
       ref={host}
-      className="absolute inset-0 cursor-grab touch-pan-y overflow-hidden bg-[#8fb3cf] select-none"
-      style={{ perspective: "1500px", perspectiveOrigin: "35% 45%" }}
+      className="absolute inset-0 touch-pan-y overflow-hidden bg-[#8fb3cf] select-none"
     >
-      <div ref={stage} className="absolute top-0 left-0 will-change-transform" style={{ transformStyle: "preserve-3d" }}>
+      <div ref={stage} className="absolute top-0 left-0 will-change-transform">
         <div ref={tilt} className="absolute inset-0 will-change-transform" style={{ transformOrigin: "35% 45%" }}>
           <div ref={breathe} className="absolute inset-0 will-change-transform">
             <img
@@ -318,6 +295,37 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
                 }}
               />
             )}
+            {/* the floor's lights: only its glass, as if the rooms behind it were lit */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute transition-opacity duration-500"
+              style={{
+                left: `${TOWER_HI.left * 100}%`,
+                top: `${TOWER_HI.top * 100}%`,
+                width: `${TOWER_HI.width * 100}%`,
+                height: `${TOWER_HI.height * 100}%`,
+                opacity: flying ? 0 : 1,
+                mixBlendMode: "screen",
+                WebkitMaskImage: "url(/tower/glass-mask.webp)",
+                maskImage: "url(/tower/glass-mask.webp)",
+                WebkitMaskSize: "100% 100%",
+                maskSize: "100% 100%",
+              }}
+            >
+              <svg
+                viewBox={`${TOWER_HI.left} ${TOWER_HI.top} ${TOWER_HI.width} ${TOWER_HI.height}`}
+                preserveAspectRatio="none"
+                className="absolute inset-0 h-full w-full"
+              >
+                <defs>
+                  <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor={free ? "#ffcf6a" : "#f2f6f9"} stopOpacity={free ? 1 : 0.8} />
+                    <stop offset="1" stopColor={free ? "#ffab3d" : "#ffffff"} stopOpacity={free ? 1 : 0.7} />
+                  </linearGradient>
+                </defs>
+                <path d={floorPath(band)} fill="url(#lit)" />
+              </svg>
+            </div>
             {/* the floor, drawn on the arch of its two slabs; every floor is also its own hit area */}
             <svg
               aria-hidden
@@ -325,19 +333,6 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 h-full w-full"
             >
-              <path
-                d={floorPath(band)}
-                fill={free ? "rgba(242,193,78,.34)" : "rgba(235,235,235,.26)"}
-                stroke={free ? "#f6d27a" : "rgba(245,245,245,.85)"}
-                strokeWidth={1.25}
-                vectorEffect="non-scaling-stroke"
-                className="transition-opacity duration-500"
-                style={{
-                  mixBlendMode: "screen",
-                  opacity: flying ? 0 : 1,
-                  filter: `drop-shadow(0 0 10px ${free ? "rgba(242,193,78,.75)" : "rgba(235,235,235,.6)"})`,
-                }}
-              />
               {!flying &&
                 floors.map((f) => <path key={f} d={floorPath(f)} data-floor={f} fill="transparent" style={{ pointerEvents: "all", cursor: "pointer" }} />)}
             </svg>
