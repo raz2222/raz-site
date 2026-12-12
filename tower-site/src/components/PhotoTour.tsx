@@ -192,7 +192,8 @@ export function PhotoTour({
     const drop = () => setLayers((prev) => (prev.length > 1 ? prev.filter((l) => l.id >= newest.id) : prev))
     if (layers.length === 1) {
       // the first room: in place when the tour fades up, held close until then
-      gsap.set(el, { opacity: 1, scale: introRef.current && !reduce.current ? 1.03 : 1 })
+      // held well forward: the camera is still diving through the glass as it shows
+      gsap.set(el, { opacity: 1, scale: introRef.current && !reduce.current ? 1.22 : 1 })
     } else {
       gsap.fromTo(
         el,
@@ -208,7 +209,7 @@ export function PhotoTour({
   useEffect(() => {
     if (intro) return
     const el = top()
-    if (el && !el.dataset.leaving) gsap.to(el, { scale: 1, duration: reduce.current ? 0 : 2.4, ease: "power3.out" })
+    if (el && !el.dataset.leaving) gsap.to(el, { scale: 1, duration: reduce.current ? 0 : 2.2, ease: "power2.out" })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [intro])
 

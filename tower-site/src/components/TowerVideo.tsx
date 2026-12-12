@@ -1,11 +1,11 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
-import { floorAt, floorCentre, floorPath, slabY, TOWER, TOWER_HI } from "@/lib/tower"
+import { FLOOR_COUNT, floorCentre, floorPath, slabY, TOWER, TOWER_HI } from "@/lib/tower"
 
 export type TowerHandle = {
   /** Kept for the callers that move the band from elsewhere on the page. */
   focus: (floor: number) => void
-  /** Pushes in on the chosen floor and through its glass; resolves as the room arrives. */
+  /** Flies in on the chosen floor and through its glass; resolves as the room should start to show. */
   enter: (floor: number) => Promise<void>
   /** Pulls back out of the glass to the marina. */
   exit: () => Promise<void>
@@ -18,16 +18,15 @@ type Props = {
   onPick: (floor: number, viaTouch: boolean) => void
 }
 
-/** The render is 16:9, like the clip. */
+/** The render is 16:9. */
 const RATIO = 5440 / 3072
-/** How close the push gets: about seven floors fill the screen, which is
- * where the glass clip picks up. */
+/** The push: about seven floors fill the screen. */
 const PUSH = 3.4
-/** The glass clip is 1.2s of the Kling flight (3.4s to 4.6s), slowed down.
- * The room behind the glass is clear from 0.45s in; the tour starts to
- * dissolve over it there, so it is whole before the camera passes the frame. */
-const CLIP_RATE = 0.72
-const CLIP_ARRIVE = 0.45
+/** The dive: past the glass, where the room takes over. */
+const DIVE = 11
+/** How far a drag turns the view, in degrees. */
+const TURN_Y = 7
+const TURN_X = 3
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const tween = (target: gsap.TweenTarget, vars: gsap.TweenVars) =>
@@ -44,34 +43,32 @@ const breatheOn = (el: HTMLElement) => {
  * golden light, a floor lit on the facade, and choosing it flies the camera
  * to that floor and in through its glass.
  *
- * At rest it is the 4K render, breathing very slowly, with the floor drawn on
- * the measured arch of its slabs. Entering pushes in on the still itself, to
- * the floor chosen (a 5440px crop of the tower keeps it sharp), then dissolves
- * into a short clip of the camera passing the glass, and the tour dissolves in
- * over that. The camera never leaves the chosen floor, and nothing cuts. */
+ * At rest the 4K render drifts slowly, as if held from a drone, and a drag
+ * turns it in perspective so the tower can be seen a little from the side.
+ * Hit testing is done by the floor paths themselves, so it stays exact at any
+ * angle. Entering is one move: the camera pushes in on the chosen floor and
+ * keeps going through its glass, and the room fades up as the camera passes
+ * it, still moving forward. No clip in between, so nothing changes mid-way. */
 export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ availability, selected, onHover, onPick }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const tilt = useRef<HTMLDivElement>(null)
   const breathe = useRef<HTMLDivElement>(null)
-  const video = useRef<HTMLVideoElement>(null)
   const [hover, setHover] = useState<number | null>(null)
   /** the camera is moving: the band and its number step aside */
   const [flying, setFlying] = useState(false)
-  /** the glass clip is over the still */
-  const [clip, setClip] = useState(false)
   const [hi, setHi] = useState(false)
-  const [small, setSmall] = useState(false)
   const cb = useRef({ onHover, onPick })
   cb.current = { onHover, onPick }
   const flyingRef = useRef(false)
   flyingRef.current = flying
   const breath = useRef<gsap.core.Tween | null>(null)
   const reduce = useRef(false)
+  /** the turn: where the pointer wants it, and where it is */
+  const turn = useRef({ tx: 0, ty: 0, x: 0, y: 0, hold: false, still: false })
 
   useLayoutEffect(() => {
     reduce.current = matchMedia("(prefers-reduced-motion: reduce)").matches
-    // the frame covers the screen, so what matters is the drawn height in device pixels
-    setSmall(Math.max(window.innerWidth / RATIO, window.innerHeight) * Math.min(devicePixelRatio, 2) < 760)
   }, [])
 
   /* lay the stage out: a wide screen shows the frame as composed, the tower
@@ -111,6 +108,28 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     }
   }, [])
 
+  /* the turn: a slow drift, plus whatever the pointer asks for */
+  useEffect(() => {
+    if (reduce.current) return
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick)
+      const el = tilt.current
+      const t = turn.current
+      if (!el || t.still) return
+      const s = (now - t0) / 1000
+      const driftY = Math.sin(s * 0.11) * 1.6
+      const driftX = Math.sin(s * 0.07 + 1) * 0.6
+      const k = t.hold ? 0.18 : 0.035
+      t.x += (t.tx - t.x) * k
+      t.y += (t.ty - t.y) * k
+      el.style.transform = `rotateY(${t.y + driftY}deg) rotateX(${t.x + driftX}deg) scale(1.12)`
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
   /* the sharp crop of the tower arrives after the page has painted */
   useEffect(() => {
     const go = () => {
@@ -125,52 +144,90 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     return () => clearTimeout(id)
   }, [])
 
-  /* pointer: hover lights a floor, a click picks it */
+  /* pointer: hover lights a floor, a drag turns the view, a tap picks */
   useEffect(() => {
     const el = host.current
     if (!el) return
-    const pick = (e: PointerEvent) => {
-      const s = breathe.current
-      if (!s || flyingRef.current) return null
-      const r = s.getBoundingClientRect()
-      return floorAt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
+    const floorOf = (e: PointerEvent) => {
+      if (flyingRef.current) return null
+      const hit = (e.target as Element | null)?.closest?.("[data-floor]")
+      return hit ? Number(hit.getAttribute("data-floor")) : null
+    }
+    let down: { x: number; y: number; ty: number; tx: number; moved: boolean } | null = null
+    const t = turn.current
+    const start = (e: PointerEvent) => {
+      if ((e.target as HTMLElement).closest("button, a, input")) return
+      if (e.pointerType === "mouse" && e.button !== 0) return
+      down = { x: e.clientX, y: e.clientY, ty: t.ty, tx: t.tx, moved: false }
     }
     const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      if (down) {
+        const dx = e.clientX - down.x
+        const dy = e.clientY - down.y
+        if (!down.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          down.moved = true
+          t.hold = true
+          el.style.cursor = "grabbing"
+        }
+        if (down.moved) {
+          t.ty = Math.max(-TURN_Y, Math.min(TURN_Y, down.ty + (dx / r.width) * TURN_Y * 2.4))
+          t.tx = Math.max(-TURN_X, Math.min(TURN_X, down.tx - (dy / r.height) * TURN_X * 2))
+          return
+        }
+      }
       if (e.pointerType !== "mouse") return
-      const f = pick(e)
+      // a mouse at rest leans the view a little toward itself
+      t.ty = ((e.clientX - r.left) / r.width - 0.5) * 2.4
+      t.tx = -((e.clientY - r.top) / r.height - 0.5) * 1.2
+      const f = floorOf(e)
       setHover(f)
       cb.current.onHover(f, e.clientX, e.clientY)
-      el.style.cursor = f ? "pointer" : ""
+      el.style.cursor = f ? "pointer" : "grab"
     }
     const up = (e: PointerEvent) => {
-      if ((e.target as HTMLElement).closest("button, a, input")) return
-      const f = pick(e)
+      const was = down
+      down = null
+      t.hold = false
+      el.style.cursor = ""
+      if (!was) return
+      if (was.moved) {
+        // let go: the view eases back toward where it was held from
+        t.ty *= 0.35
+        t.tx *= 0.35
+        return
+      }
+      const f = floorOf(e)
       if (f) cb.current.onPick(f, e.pointerType !== "mouse")
     }
     const leave = () => {
+      if (down) return
+      t.ty = 0
+      t.tx = 0
       setHover(null)
       cb.current.onHover(null, 0, 0)
     }
+    el.addEventListener("pointerdown", start)
     el.addEventListener("pointermove", move)
-    el.addEventListener("pointerup", up)
+    window.addEventListener("pointerup", up)
+    window.addEventListener("pointercancel", up)
     el.addEventListener("pointerleave", leave)
     return () => {
+      el.removeEventListener("pointerdown", start)
       el.removeEventListener("pointermove", move)
-      el.removeEventListener("pointerup", up)
+      window.removeEventListener("pointerup", up)
+      window.removeEventListener("pointercancel", up)
       el.removeEventListener("pointerleave", leave)
     }
   }, [])
 
-  /* the clip has to be playable before the camera reaches the glass */
-  const loaded = useCallback(async () => {
-    const v = video.current
-    if (!v) return false
-    if (v.readyState >= 3) return true
-    v.load()
-    return Promise.race([
-      new Promise<boolean>((r) => v.addEventListener("canplaythrough", () => r(true), { once: true })),
-      wait(5000).then(() => v.readyState >= 3),
-    ])
+  /* stop the turn and square the view up before the camera moves */
+  const square = useCallback(async () => {
+    const t = turn.current
+    const el = tilt.current
+    t.still = true
+    t.tx = t.ty = t.x = t.y = 0
+    if (el) await tween(el, { rotationY: 0, rotationX: 0, scale: 1, duration: 0.5, ease: "power2.out" })
   }, [])
 
   useImperativeHandle(
@@ -180,136 +237,120 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         setHover(null)
       },
       async enter(f) {
-        const v = video.current
         const b = breathe.current
         setHover(null)
         cb.current.onHover(null, 0, 0)
         if (reduce.current || !b) return
-        const ready = loaded()
-        // settle the breathing, and let the chosen floor glow a beat before the move
         breath.current?.kill()
-        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" })
+        await Promise.all([square(), tween(b, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" })])
         const box = layout()
         if (!box) return
         const p = floorCentre(f)
         gsap.set(b, { transformOrigin: `${p.x * 100}% ${p.y * 100}%` })
-        // bring the floor to the middle of the screen as the camera closes in on it
-        const push = tween(b, {
-          x: box.W / 2 - box.left - p.x * box.sw,
-          y: box.H / 2 - box.top - p.y * box.sh,
-          scale: PUSH,
-          duration: 2.3,
-          ease: "power2.inOut",
-        })
-        await wait(300)
+        const cx = box.W / 2 - box.left - p.x * box.sw
+        const cy = box.H / 2 - box.top - p.y * box.sh
         setFlying(true)
-        await wait(1300)
-        if (!v || !(await ready)) {
-          await push
-          return
-        }
-        // the glass clip picks up where the push is heading, and dissolves in over its end
-        v.currentTime = 0
-        v.playbackRate = CLIP_RATE
-        await v.play().catch(() => undefined)
-        setClip(true)
-        await push
-        await new Promise<void>((resolve) => {
-          const check = () => (v.currentTime >= CLIP_ARRIVE || v.ended || v.paused ? resolve() : requestAnimationFrame(check))
-          check()
-        })
+        // one move: close in on the floor, and without stopping, on through its glass
+        const tl = gsap.timeline()
+        tl.to(b, { x: cx, y: cy, scale: PUSH, duration: 2.1, ease: "power2.inOut" })
+        tl.to(b, { scale: DIVE, duration: 1.3, ease: "power2.in" }, "-=0.15")
+        // the room starts to show as the camera reaches the glass
+        await wait(2100 + 450)
       },
       async exit() {
-        const v = video.current
         const b = breathe.current
         if (!b || reduce.current) {
-          setClip(false)
           setFlying(false)
           return
         }
-        // back off the glass: the clip fades to the still, held close on the floor
-        v?.pause()
-        setClip(false)
-        await wait(450)
-        await tween(b, { x: 0, y: 0, scale: 1, duration: 1.9, ease: "power2.inOut" })
+        // back out of the glass, then off the floor to the marina
+        const tl = gsap.timeline()
+        tl.to(b, { scale: PUSH, duration: 1.1, ease: "power2.out" })
+        tl.to(b, { x: 0, y: 0, scale: 1, duration: 1.8, ease: "power2.inOut" }, "-=0.2")
+        await wait(1500)
         setFlying(false)
+        await tl.then()
         breath.current = breatheOn(b)
+        const el = tilt.current
+        if (el) gsap.set(el, { clearProps: "transform" })
+        turn.current.still = false
       },
     }),
-    [loaded, layout]
+    [layout, square]
   )
 
   const band = hover ?? selected
   const free = (availability[band - 1] ?? 0) > 0
   // the number sits off the tower's right edge, level with the floor's middle there
   const tagY = (slabY(17 - band, TOWER.right) + slabY(18 - band, TOWER.right)) / 2
+  const floors = Array.from({ length: FLOOR_COUNT }, (_, i) => i + 1)
 
   return (
-    <div ref={host} className="absolute inset-0 touch-pan-y overflow-hidden bg-[#8fb3cf] select-none">
-      <div ref={stage} className="absolute top-0 left-0 will-change-transform">
-        <div ref={breathe} className="absolute inset-0 will-change-transform">
-          <img
-            src="/tower/marina.webp"
-            srcSet="/tower/marina-sm.webp 1600w, /tower/marina.webp 3200w"
-            sizes="(min-aspect-ratio: 16/9) 100vw, 178vh"
-            alt="הדמיית מגדל נוף, מגדל זכוכית מעוגל מעל המרינה בשעת זהב"
-            fetchPriority="high"
-            draggable={false}
-            className="absolute inset-0 h-full w-full"
-          />
-          {hi && (
+    <div
+      ref={host}
+      className="absolute inset-0 cursor-grab touch-pan-y overflow-hidden bg-[#8fb3cf] select-none"
+      style={{ perspective: "1500px", perspectiveOrigin: "35% 45%" }}
+    >
+      <div ref={stage} className="absolute top-0 left-0 will-change-transform" style={{ transformStyle: "preserve-3d" }}>
+        <div ref={tilt} className="absolute inset-0 will-change-transform" style={{ transformOrigin: "35% 45%" }}>
+          <div ref={breathe} className="absolute inset-0 will-change-transform">
             <img
-              src="/tower/tower-hi.webp"
-              alt=""
-              aria-hidden
+              src="/tower/marina.webp"
+              srcSet="/tower/marina-sm.webp 1600w, /tower/marina.webp 3200w"
+              sizes="(min-aspect-ratio: 16/9) 100vw, 178vh"
+              alt="הדמיית מגדל נוף, מגדל זכוכית מעוגל מעל המרינה בשעת זהב"
+              fetchPriority="high"
               draggable={false}
-              className="absolute"
-              style={{
-                left: `${TOWER_HI.left * 100}%`,
-                top: `${TOWER_HI.top * 100}%`,
-                width: `${TOWER_HI.width * 100}%`,
-                height: `${TOWER_HI.height * 100}%`,
-              }}
+              className="absolute inset-0 h-full w-full"
             />
-          )}
-          {/* the floor, drawn on the arch of its two slabs */}
-          <svg
-            aria-hidden
-            viewBox="0 0 1 1"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-500"
-            style={{
-              opacity: flying && !clip ? 0.55 : clip ? 0 : 1,
-              filter: `drop-shadow(0 0 10px ${free ? "rgba(242,193,78,.75)" : "rgba(235,235,235,.6)"})`,
-            }}
-          >
-            <path
-              d={floorPath(band)}
-              fill={free ? "rgba(242,193,78,.34)" : "rgba(235,235,235,.26)"}
-              stroke={free ? "#f6d27a" : "rgba(245,245,245,.85)"}
-              strokeWidth={1.25}
-              vectorEffect="non-scaling-stroke"
-              style={{ mixBlendMode: "screen" }}
-            />
-          </svg>
-          <div
-            aria-hidden
-            className={`pointer-events-none absolute flex items-center gap-2.5 transition-opacity duration-300 ${flying ? "opacity-0" : "opacity-100"}`}
-            style={{ left: `${(TOWER.right + 0.006) * 100}%`, top: `${tagY * 100}%`, transform: "translateY(-50%)" }}
-          >
-            <span className="block h-px w-7 bg-[#f4ecd2]/80" />
-            <span className="num text-[30px] leading-none font-extralight text-[#f4ecd2] [text-shadow:0_1px_12px_rgba(20,30,45,.35)]">{band}</span>
+            {hi && (
+              <img
+                src="/tower/tower-hi.webp"
+                alt=""
+                aria-hidden
+                draggable={false}
+                className="absolute"
+                style={{
+                  left: `${TOWER_HI.left * 100}%`,
+                  top: `${TOWER_HI.top * 100}%`,
+                  width: `${TOWER_HI.width * 100}%`,
+                  height: `${TOWER_HI.height * 100}%`,
+                }}
+              />
+            )}
+            {/* the floor, drawn on the arch of its two slabs; every floor is also its own hit area */}
+            <svg
+              aria-hidden
+              viewBox="0 0 1 1"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <path
+                d={floorPath(band)}
+                fill={free ? "rgba(242,193,78,.34)" : "rgba(235,235,235,.26)"}
+                stroke={free ? "#f6d27a" : "rgba(245,245,245,.85)"}
+                strokeWidth={1.25}
+                vectorEffect="non-scaling-stroke"
+                className="transition-opacity duration-500"
+                style={{
+                  mixBlendMode: "screen",
+                  opacity: flying ? 0 : 1,
+                  filter: `drop-shadow(0 0 10px ${free ? "rgba(242,193,78,.75)" : "rgba(235,235,235,.6)"})`,
+                }}
+              />
+              {!flying &&
+                floors.map((f) => <path key={f} d={floorPath(f)} data-floor={f} fill="transparent" style={{ pointerEvents: "all", cursor: "pointer" }} />)}
+            </svg>
+            <div
+              aria-hidden
+              className={`pointer-events-none absolute flex items-center gap-2.5 transition-opacity duration-300 ${flying ? "opacity-0" : "opacity-100"}`}
+              style={{ left: `${(TOWER.right + 0.006) * 100}%`, top: `${tagY * 100}%`, transform: "translateY(-50%)" }}
+            >
+              <span className="block h-px w-7 bg-[#f4ecd2]/80" />
+              <span className="num text-[30px] leading-none font-extralight text-[#f4ecd2] [text-shadow:0_1px_12px_rgba(20,30,45,.35)]">{band}</span>
+            </div>
           </div>
         </div>
-        <video
-          ref={video}
-          src={small ? "/tower/glass-sm.mp4" : "/tower/glass.mp4"}
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${clip ? "opacity-100" : "opacity-0"}`}
-        />
       </div>
 
       {/* the panel's side darkens a little so its type stays readable */}

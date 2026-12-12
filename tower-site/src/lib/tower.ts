@@ -38,6 +38,9 @@ const droop = (x: number) => {
 /** The arch flattens toward the lobby: full at the roof, 6% of it at the bottom. */
 const flat = (k: number) => 0.06 + 0.94 * (1 - k / 17)
 
+/** Glazed storeys over the lobby, as drawn in the render. */
+export const FLOOR_COUNT = 17
+
 /** Height of slab k at image column x. */
 export const slabY = (k: number, x: number) => SLAB0 + SLAB_STEP * k + droop(x) * flat(k)
 
