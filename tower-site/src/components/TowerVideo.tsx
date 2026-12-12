@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
-import { FLOOR_COUNT, floorCentre, floorPath, slabY, TOWER, TOWER_HI } from "@/lib/tower"
+import { FLOOR_COUNT, floorCentre, floorPath, glassPath, slabY, TOWER, TOWER_HI } from "@/lib/tower"
 
 export type TowerHandle = {
   /** Kept for the callers that move the band from elsewhere on the page. */
@@ -323,7 +323,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
                     <stop offset="1" stopColor={free ? "#ffab3d" : "#ffffff"} stopOpacity={free ? 1 : 0.7} />
                   </linearGradient>
                 </defs>
-                <path d={floorPath(band)} fill="url(#lit)" />
+                <path d={glassPath(band)} fill="url(#lit)" />
               </svg>
             </div>
             {/* the floor, drawn on the arch of its two slabs; every floor is also its own hit area */}
@@ -333,6 +333,16 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 h-full w-full"
             >
+              <path
+                d={glassPath(band)}
+                fill="none"
+                stroke={free ? "#ffd27a" : "rgba(255,255,255,.9)"}
+                strokeWidth={1.5}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                className="transition-opacity duration-500"
+                style={{ opacity: flying ? 0 : 1, filter: `drop-shadow(0 0 6px ${free ? "rgba(255,190,80,.8)" : "rgba(255,255,255,.6)"})` }}
+              />
               {!flying &&
                 floors.map((f) => <path key={f} d={floorPath(f)} data-floor={f} fill="transparent" style={{ pointerEvents: "all", cursor: "pointer" }} />)}
             </svg>
