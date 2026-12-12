@@ -960,11 +960,14 @@ and the panel's font and design did not match the reel:
   `floorPath`, `floorAt` in `src/lib/tower.ts`, measured from the slab edges
   in five columns of the 5440px original), gold when something is free. Hover
   uses the same geometry, so what lights is what clicks.
-- Entering pushes in on the still itself to the chosen floor (a 5440px crop,
-  `tower-hi.webp`, keeps it sharp), then dissolves into `glass.mp4`: 1.2s of
-  the Kling flight (3.4s to 4.6s) re-encoded at crf 17, played at 0.72x,
-  the camera passing the glass. The tour dissolves in over it. The full
-  six-second clip is gone: it rose to an arbitrary floor and cut at 4.3s.
+- Entering is one move on the still (a 5440px crop, `tower-hi.webp`, keeps
+  it sharp): push to the floor, then dive on through its glass while the
+  living room fades up, itself still settling forward. `glass.mp4` was
+  removed 2026-12-12: Raz saw it as a picture swapping mid-way. A true
+  seamless entry needs a Kling clip whose last frame is the room still.
+- At rest the hero drifts like a held drone and a drag turns it in
+  perspective (up to 7°). Floors are hit-tested by their own SVG paths, so
+  the pick stays exact at any angle.
 - The panel copies the reel: blue-grey glass, a light cream title, the floor
   as a hairline (weight 100) gold number, a hairline slider with a gold
   thumb, a small cream button. **The font is Noto Sans Hebrew** (variable,
