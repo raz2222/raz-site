@@ -55,7 +55,7 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
               textAnchor="middle"
               fontSize="10"
               fill={on ? "#ffffff" : "rgba(255,255,255,.6)"}
-              fontFamily="Heebo, sans-serif"
+              fontFamily="Noto Sans Hebrew Variable, sans-serif"
             >
               {room.label}
             </text>

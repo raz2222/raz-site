@@ -1,16 +1,13 @@
 @import "tailwindcss";
-@import "@fontsource/heebo/hebrew-300.css";
-@import "@fontsource/heebo/hebrew-400.css";
-@import "@fontsource/heebo/hebrew-500.css";
-@import "@fontsource/heebo/latin-400.css";
-@import "@fontsource/heebo/hebrew-600.css";
-@import "@fontsource/heebo/hebrew-700.css";
+@import "@fontsource-variable/noto-sans-hebrew/wght.css";
 
 /* Design read: carasso-nadlan.co.il, measured, chosen by Raz on 2026-12-06
    ("the design line, fonts, sizes, spacing, everything from there").
    Light: white and #F6F6F6 sections in turn, #2A2A2A type, #6B7280 for the
    quiet line, and no accent colour at all · the one pressable thing is a dark
-   pill. One family (Heebo standing in for their licensed Ploni), and headlines
+   pill. One family: Noto Sans Hebrew (2026-12-12, replacing Heebo, which stood in for
+   their licensed Ploni: Raz said the font did not match the reel; Noto is the
+   free neo-grotesk closest to the SF type in it, and it goes down to a hairline 100), and headlines
    mix a light run with a semibold one: "מגדל אחד. **שורה ראשונה לים.**".
    Their sizes: body 18/1.4 at 300, H2 36·42·50 at 1.1, card titles 22,
    big numbers 80 at 500 with -4px tracking. Sections 80px tall padding, 90px
@@ -31,8 +28,8 @@
   --color-free: #2c7a44;
   --color-gold: #a3620e;
   --color-coral: #b3261e;
-  --font-display: "Heebo", system-ui, sans-serif;
-  --font-sans: "Heebo", system-ui, sans-serif;
+  --font-display: "Noto Sans Hebrew Variable", system-ui, sans-serif;
+  --font-sans: "Noto Sans Hebrew Variable", system-ui, sans-serif;
 }
 
 .on-dark {
@@ -70,45 +67,63 @@
   border: 1px solid rgba(255, 255, 255, 0.32);
   box-shadow: 0 30px 80px rgba(10, 25, 45, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
+/* the reel's pane: a blue-grey frosted glass, a hairline edge, square-ish */
+.glass-pane {
+  background: linear-gradient(180deg, rgba(92, 118, 142, 0.42), rgba(70, 92, 114, 0.5));
+  -webkit-backdrop-filter: saturate(130%) blur(20px);
+  backdrop-filter: saturate(130%) blur(20px);
+  border: 1px solid rgba(244, 236, 210, 0.22);
+  box-shadow: 0 30px 70px rgba(10, 25, 45, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-pane {
+    background: #4f6680;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* a hairline with a gold thumb, as in the reel */
 .floor-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 28px;
+  height: 26px;
   background: transparent;
   cursor: pointer;
 }
 .floor-range::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 4px;
-  background: linear-gradient(to right, #fff var(--p), rgba(255, 255, 255, 0.3) var(--p));
+  height: 1px;
+  background: linear-gradient(to right, rgba(244, 236, 210, 0.9) var(--p), rgba(244, 236, 210, 0.35) var(--p));
 }
 .floor-range::-moz-range-track {
-  height: 4px;
-  border-radius: 4px;
-  background: linear-gradient(to right, #fff var(--p), rgba(255, 255, 255, 0.3) var(--p));
+  height: 1px;
+  background: linear-gradient(to right, rgba(244, 236, 210, 0.9) var(--p), rgba(244, 236, 210, 0.35) var(--p));
 }
 .floor-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  margin-top: -9px;
+  width: 16px;
+  height: 16px;
+  margin-top: -7.5px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  background: #f2c14e;
+  box-shadow: 0 0 0 5px rgba(242, 193, 78, 0.18), 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.2s;
 }
 .floor-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  background: #f2c14e;
+  box-shadow: 0 0 0 5px rgba(242, 193, 78, 0.18), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.floor-range:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 8px rgba(242, 193, 78, 0.22), 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 .floor-range:focus-visible {
-  outline: 2px solid #fff;
+  outline: 1px solid #f4ecd2;
   outline-offset: 4px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 /* the small spaced label over every headline */

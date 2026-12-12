@@ -120,14 +120,14 @@ function NeighbourhoodMap() {
       {PLACES.map((p) => (
         <g key={p.n}>
           <circle cx={p.x} cy={p.y} r="5" fill="#2a2a2a" />
-          <text x={p.x} y={p.y - 13} textAnchor="middle" fill="#2a2a2a" fontSize="15" fontFamily="Heebo, sans-serif" style={label}>
+          <text x={p.x} y={p.y - 13} textAnchor="middle" fill="#2a2a2a" fontSize="15" fontFamily="Noto Sans Hebrew Variable, sans-serif" style={label}>
             {p.n}
           </text>
         </g>
       ))}
       <circle cx={tx} cy={ty} r="26" fill="#2a2a2a" fillOpacity=".12" />
       <circle cx={tx} cy={ty} r="9" fill="#2a2a2a" />
-      <text x={tx} y={ty + 38} textAnchor="middle" fill="#2a2a2a" fontSize="17" fontWeight="600" fontFamily="Heebo, sans-serif" style={label}>
+      <text x={tx} y={ty + 38} textAnchor="middle" fill="#2a2a2a" fontSize="17" fontWeight="600" fontFamily="Noto Sans Hebrew Variable, sans-serif" style={label}>
         מגדל נוף
       </text>
     </svg>
@@ -227,7 +227,7 @@ function Plan({ kind }: { kind: Kind }) {
   const wall = { stroke: "currentColor", strokeWidth: 3, fill: "none" }
   const thin = { stroke: "currentColor", strokeWidth: 1.5, fill: "none" }
   const txt = (x: number, y: number, s: string) => (
-    <text x={x} y={y} textAnchor="middle" fontSize="11" fill="currentColor" opacity=".7" fontFamily="Heebo, sans-serif">
+    <text x={x} y={y} textAnchor="middle" fontSize="11" fill="currentColor" opacity=".7" fontFamily="Noto Sans Hebrew Variable, sans-serif">
       {s}
     </text>
   )

@@ -953,17 +953,30 @@ the floor as a big number, what is on it, a slider 1 to 17, and the way in.
 The picture is one Kling 4K still (`public/tower/marina.webp`, 12 credits for
 two candidates), held with a slow breathing zoom. `TOWER` in `src/lib/tower.ts`
 is its facade, measured off a grid: exactly 17 glazed storeys over the lobby,
-so the band sits on real floors. Entering crossfades to `public/tower/flyin.mp4`
-(Kling `kling-video-v4_0`, 6s 1080p, 90 credits): first frame the still, last
-frame the 4-room living room, so the camera crosses the water and flies in
-through the glass, and the tour dissolves in over its last frames. Leaving
-seeks it backwards (keyframe every 6 frames for that). `FOCUS` is where the
-tower stands every half second, for the crop on an upright phone. **A new
-still means re-measuring `TOWER`; a new clip, `FOCUS`.** The drone orbit, the
-dusk render and the hero headline are gone. An ambient clip of the marina (a
-locked camera, water moving) was planned and not made: Kling ran out of
-credits (55 left on 2026-12-08).
-
+so the band sits on real floors. **Rebuilt 2026-12-12** after Raz said the
+entry jumped, landed on the wrong floor, the band did not sit on the building,
+and the panel's font and design did not match the reel:
+- The floor is drawn as an SVG path on the arch of its two slabs (`slabY`,
+  `floorPath`, `floorAt` in `src/lib/tower.ts`, measured from the slab edges
+  in five columns of the 5440px original), gold when something is free. Hover
+  uses the same geometry, so what lights is what clicks.
+- Entering pushes in on the still itself to the chosen floor (a 5440px crop,
+  `tower-hi.webp`, keeps it sharp), then dissolves into `glass.mp4`: 1.2s of
+  the Kling flight (3.4s to 4.6s) re-encoded at crf 17, played at 0.72x,
+  the camera passing the glass. The tour dissolves in over it. The full
+  six-second clip is gone: it rose to an arbitrary floor and cut at 4.3s.
+- The panel copies the reel: blue-grey glass, a light cream title, the floor
+  as a hairline (weight 100) gold number, a hairline slider with a gold
+  thumb, a small cream button. **The font is Noto Sans Hebrew** (variable,
+  local via fontsource), replacing Heebo across the site: the closest free
+  match to the SF type in the reel, and it goes down to 100.
+- Continuity: every room is now one light, the sunset of the 3-room living
+  room that the glass clip also shows. Seven stills were relit with Kling
+  `image_to_image` (2 credits each at 4K; image 1 the room, image 2 the 3-room
+  living room as the light reference): 4, 5, ph, kitchen, kids, bath,
+  view-low. 14 credits; about 39 left.
+- Every room reaches every other in two clicks; where a door leads to the
+  hall, the rooms beyond it are stacked on it.
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`
 is the room map:
@@ -1060,7 +1073,7 @@ keep them. Re-run after the cinematic rebuild the same day, again
 after the light redesign and hotspots on 2026-12-06, again after the 4K
 stills and the drone clip the same day, and after the marina hero on 2026-12-08: no new write path or endpoint, every asset local (the
 stills are served from `public/rooms`, never from Kling's URLs, which expire),
-nothing new in the CSP.
+nothing new in the CSP. Again on 2026-12-12 (new hero, fonts, relit stills): no new endpoint or write path, all local.
 
 ## The one thing that needs a deploy
 

@@ -1,14 +1,13 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
-import { FLOORS } from "@/lib/units"
-import { TOWER } from "@/lib/tower"
+import { floorAt, floorCentre, floorPath, slabY, TOWER, TOWER_HI } from "@/lib/tower"
 
 export type TowerHandle = {
   /** Kept for the callers that move the band from elsewhere on the page. */
   focus: (floor: number) => void
-  /** Flies from the marina into the living room; resolves as the room arrives. */
+  /** Pushes in on the chosen floor and through its glass; resolves as the room arrives. */
   enter: (floor: number) => Promise<void>
-  /** Flies back out of the glass to the marina. */
+  /** Pulls back out of the glass to the marina. */
   exit: () => Promise<void>
 }
 
@@ -19,47 +18,54 @@ type Props = {
   onPick: (floor: number, viaTouch: boolean) => void
 }
 
-/** The render and the clip are both 16:9; the clip's first frame is the render. */
+/** The render is 16:9, like the clip. */
 const RATIO = 5440 / 3072
-/** The flight is six seconds; the room is on screen for its last two. */
-const ARRIVE = 4.6
-/** Where the tower stands across the frame every half second of the flight
- * (a share of the width): it holds left of centre while the drone crosses
- * the water, and the glass fills the frame from about three seconds in. */
-const FOCUS = [0.355, 0.355, 0.355, 0.37, 0.36, 0.35, 0.42, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
-const focusAt = (t: number) => {
-  const p = Math.max(0, Math.min(FOCUS.length - 1, t * 2))
-  const i = Math.min(FOCUS.length - 2, Math.floor(p))
-  return FOCUS[i] + (FOCUS[i + 1] - FOCUS[i]) * (p - i)
-}
-
-const floorBox = (f: number) => {
-  const h = (TOWER.bottom - TOWER.top) / FLOORS
-  return { top: TOWER.bottom - f * h, h }
-}
+/** How close the push gets: about seven floors fill the screen, which is
+ * where the glass clip picks up. */
+const PUSH = 3.4
+/** The glass clip is 1.2s of the Kling flight (3.4s to 4.6s), slowed down.
+ * The room behind the glass is clear from 0.45s in; the tour starts to
+ * dissolve over it there, so it is whole before the camera passes the frame. */
+const CLIP_RATE = 0.72
+const CLIP_ARRIVE = 0.45
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+const tween = (target: gsap.TweenTarget, vars: gsap.TweenVars) =>
+  new Promise<void>((resolve) => {
+    gsap.to(target, { ...vars, onComplete: () => resolve() })
+  })
+
+const breatheOn = (el: HTMLElement) => {
+  gsap.set(el, { transformOrigin: "35% 55%", x: 0, y: 0 })
+  return gsap.fromTo(el, { scale: 1 }, { scale: 1.035, duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 })
+}
 
 /** The hero, after the reference Raz picked: a glass tower on a marina in
  * golden light, a floor lit on the facade, and choosing it flies the camera
- * across the water and in through the glass to the living room.
+ * to that floor and in through its glass.
  *
- * At rest it is the 4K render, breathing very slowly, with the floor band
- * on the measured facade. Entering crossfades to the clip (whose first frame
- * is the same render) and plays it; the tour dissolves in over its last
- * frames, so there is no cut. Leaving plays the flight backwards. */
+ * At rest it is the 4K render, breathing very slowly, with the floor drawn on
+ * the measured arch of its slabs. Entering pushes in on the still itself, to
+ * the floor chosen (a 5440px crop of the tower keeps it sharp), then dissolves
+ * into a short clip of the camera passing the glass, and the tour dissolves in
+ * over that. The camera never leaves the chosen floor, and nothing cuts. */
 export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ availability, selected, onHover, onPick }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const breathe = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [hover, setHover] = useState<number | null>(null)
+  /** the camera is moving: the band and its number step aside */
   const [flying, setFlying] = useState(false)
+  /** the glass clip is over the still */
+  const [clip, setClip] = useState(false)
+  const [hi, setHi] = useState(false)
   const [small, setSmall] = useState(false)
   const cb = useRef({ onHover, onPick })
   cb.current = { onHover, onPick }
   const flyingRef = useRef(false)
   flyingRef.current = flying
+  const breath = useRef<gsap.core.Tween | null>(null)
   const reduce = useRef(false)
 
   useLayoutEffect(() => {
@@ -68,71 +74,77 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     setSmall(Math.max(window.innerWidth / RATIO, window.innerHeight) * Math.min(devicePixelRatio, 2) < 760)
   }, [])
 
-  /* lay the stage out around the tower: on an upright phone the crop follows it */
-  useEffect(() => {
-    let raf = 0
-    const tick = () => {
-      raf = requestAnimationFrame(tick)
-      const s = stage.current
-      const h = host.current
-      if (!s || !h) return
-      const W = h.clientWidth
-      const H = h.clientHeight
-      let sw: number, sh: number
-      if (W / H > RATIO) {
-        sw = W
-        sh = W / RATIO
-      } else {
-        sh = H
-        sw = H * RATIO
-      }
-      const t = flyingRef.current ? (video.current?.currentTime ?? 0) : 0
-      // a wide screen shows the frame as composed, the tower left of centre and
-      // the sky free for the panel; an upright one follows the tower
-      const anchor = W / H > 1.2 ? 0.5 : focusAt(t)
-      const left = Math.max(W - sw, Math.min(0, W / 2 - anchor * sw))
-      const top = Math.max(H - sh, Math.min(0, H * 0.45 - 0.45 * sh))
-      s.style.width = `${sw}px`
-      s.style.height = `${sh}px`
-      s.style.transform = `translate3d(${left}px, ${top}px, 0)`
-    }
-    tick()
-    return () => cancelAnimationFrame(raf)
+  /* lay the stage out: a wide screen shows the frame as composed, the tower
+     left of centre and the sky free for the panel; an upright one centres
+     the tower */
+  const layout = useCallback(() => {
+    const s = stage.current
+    const h = host.current
+    if (!s || !h) return null
+    const W = h.clientWidth
+    const H = h.clientHeight
+    const sw = W / H > RATIO ? W : H * RATIO
+    const sh = sw / RATIO
+    const anchor = W / H > 1.2 ? 0.5 : (TOWER.left + TOWER.right) / 2
+    const left = Math.max(W - sw, Math.min(0, W / 2 - anchor * sw))
+    const top = Math.max(H - sh, Math.min(0, H * 0.45 - 0.45 * sh))
+    s.style.width = `${sw}px`
+    s.style.height = `${sh}px`
+    s.style.transform = `translate3d(${left}px, ${top}px, 0)`
+    return { W, H, sw, sh, left, top }
   }, [])
+
+  useEffect(() => {
+    layout()
+    const ro = new ResizeObserver(() => layout())
+    if (host.current) ro.observe(host.current)
+    return () => ro.disconnect()
+  }, [layout])
 
   /* the render is never quite still: a slow push in and out, like a held drone */
   useEffect(() => {
     const el = breathe.current
     if (!el || reduce.current) return
-    const tw = gsap.fromTo(el, { scale: 1 }, { scale: 1.035, duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 })
+    breath.current = breatheOn(el)
     return () => {
-      tw.kill()
+      breath.current?.kill()
     }
+  }, [])
+
+  /* the sharp crop of the tower arrives after the page has painted */
+  useEffect(() => {
+    const go = () => {
+      const img = new Image()
+      img.src = "/tower/tower-hi.webp"
+      img
+        .decode()
+        .then(() => setHi(true))
+        .catch(() => undefined)
+    }
+    const id = window.setTimeout(go, 900)
+    return () => clearTimeout(id)
   }, [])
 
   /* pointer: hover lights a floor, a click picks it */
   useEffect(() => {
     const el = host.current
     if (!el) return
-    const floorAt = (e: PointerEvent) => {
+    const pick = (e: PointerEvent) => {
       const s = breathe.current
       if (!s || flyingRef.current) return null
       const r = s.getBoundingClientRect()
-      const x = (e.clientX - r.left) / r.width
-      const y = (e.clientY - r.top) / r.height
-      if (x < TOWER.left || x > TOWER.right || y < TOWER.top || y > TOWER.bottom) return null
-      return Math.min(FLOORS, Math.max(1, Math.ceil(((TOWER.bottom - y) / (TOWER.bottom - TOWER.top)) * FLOORS)))
+      return floorAt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
     }
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return
-      const f = floorAt(e)
+      const f = pick(e)
       setHover(f)
       cb.current.onHover(f, e.clientX, e.clientY)
       el.style.cursor = f ? "pointer" : ""
     }
     const up = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("button, a, input")) return
-      const f = floorAt(e)
+      const f = pick(e)
       if (f) cb.current.onPick(f, e.pointerType !== "mouse")
     }
     const leave = () => {
@@ -149,7 +161,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     }
   }, [])
 
-  /* the clip has to be playable before the flight starts */
+  /* the clip has to be playable before the camera reaches the glass */
   const loaded = useCallback(async () => {
     const v = video.current
     if (!v) return false
@@ -172,64 +184,70 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const b = breathe.current
         setHover(null)
         cb.current.onHover(null, 0, 0)
-        if (b) {
-          // settle the breathing and let the chosen floor glow a beat before take-off
-          gsap.killTweensOf(b)
-          gsap.to(b, { scale: 1, duration: reduce.current ? 0 : 0.6, ease: "power2.out" })
-        }
-        const ok = !reduce.current && (await loaded())
-        await wait(reduce.current ? 0 : 650)
-        if (!v || !ok) return
-        void f
-        v.currentTime = 0
+        if (reduce.current || !b) return
+        const ready = loaded()
+        // settle the breathing, and let the chosen floor glow a beat before the move
+        breath.current?.kill()
+        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" })
+        const box = layout()
+        if (!box) return
+        const p = floorCentre(f)
+        gsap.set(b, { transformOrigin: `${p.x * 100}% ${p.y * 100}%` })
+        // bring the floor to the middle of the screen as the camera closes in on it
+        const push = tween(b, {
+          x: box.W / 2 - box.left - p.x * box.sw,
+          y: box.H / 2 - box.top - p.y * box.sh,
+          scale: PUSH,
+          duration: 2.3,
+          ease: "power2.inOut",
+        })
+        await wait(300)
         setFlying(true)
+        await wait(1300)
+        if (!v || !(await ready)) {
+          await push
+          return
+        }
+        // the glass clip picks up where the push is heading, and dissolves in over its end
+        v.currentTime = 0
+        v.playbackRate = CLIP_RATE
         await v.play().catch(() => undefined)
-        // resolve as the room comes in, so the tour dissolves over the last frames
+        setClip(true)
+        await push
         await new Promise<void>((resolve) => {
-          const check = () => (v.currentTime >= ARRIVE || v.ended || v.paused ? resolve() : requestAnimationFrame(check))
+          const check = () => (v.currentTime >= CLIP_ARRIVE || v.ended || v.paused ? resolve() : requestAnimationFrame(check))
           check()
         })
       },
       async exit() {
         const v = video.current
-        if (!v || !flyingRef.current) {
+        const b = breathe.current
+        if (!b || reduce.current) {
+          setClip(false)
           setFlying(false)
           return
         }
-        v.pause()
-        // there is no reverse playback: seek backwards, one keyframe at a time
-        const from = v.currentTime
-        const len = reduce.current ? 0 : 2600
-        const t0 = performance.now()
-        await new Promise<void>((resolve) => {
-          const step = () => {
-            const k = len ? Math.min(1, (performance.now() - t0) / len) : 1
-            const e = 1 - Math.pow(1 - k, 2.2)
-            const t = from * (1 - e)
-            if (!v.seeking) v.currentTime = t
-            if (k < 1) requestAnimationFrame(step)
-            else resolve()
-          }
-          step()
-        })
-        v.currentTime = 0
-        await wait(120)
+        // back off the glass: the clip fades to the still, held close on the floor
+        v?.pause()
+        setClip(false)
+        await wait(450)
+        await tween(b, { x: 0, y: 0, scale: 1, duration: 1.9, ease: "power2.inOut" })
         setFlying(false)
-        const b = breathe.current
-        if (b && !reduce.current) gsap.fromTo(b, { scale: 1 }, { scale: 1.035, duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 })
+        breath.current = breatheOn(b)
       },
     }),
-    [loaded]
+    [loaded, layout]
   )
 
   const band = hover ?? selected
   const free = (availability[band - 1] ?? 0) > 0
-  const box = floorBox(band)
+  // the number sits off the tower's right edge, level with the floor's middle there
+  const tagY = (slabY(17 - band, TOWER.right) + slabY(18 - band, TOWER.right)) / 2
 
   return (
     <div ref={host} className="absolute inset-0 touch-pan-y overflow-hidden bg-[#8fb3cf] select-none">
       <div ref={stage} className="absolute top-0 left-0 will-change-transform">
-        <div ref={breathe} className="absolute inset-0 origin-[35%_55%] will-change-transform">
+        <div ref={breathe} className="absolute inset-0 will-change-transform">
           <img
             src="/tower/marina.webp"
             srcSet="/tower/marina-sm.webp 1600w, /tower/marina.webp 3200w"
@@ -239,44 +257,68 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
             draggable={false}
             className="absolute inset-0 h-full w-full"
           />
-          {/* the floor band, on the measured facade */}
-          <div
+          {hi && (
+            <img
+              src="/tower/tower-hi.webp"
+              alt=""
+              aria-hidden
+              draggable={false}
+              className="absolute"
+              style={{
+                left: `${TOWER_HI.left * 100}%`,
+                top: `${TOWER_HI.top * 100}%`,
+                width: `${TOWER_HI.width * 100}%`,
+                height: `${TOWER_HI.height * 100}%`,
+              }}
+            />
+          )}
+          {/* the floor, drawn on the arch of its two slabs */}
+          <svg
             aria-hidden
-            className={`pointer-events-none absolute transition-[opacity,top] duration-300 ${flying ? "opacity-0" : "opacity-100"}`}
+            viewBox="0 0 1 1"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-500"
             style={{
-              left: `${TOWER.left * 100}%`,
-              width: `${(TOWER.right - TOWER.left) * 100}%`,
-              top: `${box.top * 100}%`,
-              height: `${box.h * 100}%`,
-              borderRadius: "40% / 50%",
-              background: free ? "rgba(140,230,170,.34)" : "rgba(240,180,90,.36)",
-              boxShadow: `0 0 0 1.5px ${free ? "#9be6b2" : "#f0b45a"}, 0 0 30px ${free ? "rgba(140,230,170,.55)" : "rgba(240,180,90,.55)"}`,
-              mixBlendMode: "screen",
+              opacity: flying && !clip ? 0.55 : clip ? 0 : 1,
+              filter: `drop-shadow(0 0 10px ${free ? "rgba(242,193,78,.75)" : "rgba(235,235,235,.6)"})`,
             }}
-          />
+          >
+            <path
+              d={floorPath(band)}
+              fill={free ? "rgba(242,193,78,.34)" : "rgba(235,235,235,.26)"}
+              stroke={free ? "#f6d27a" : "rgba(245,245,245,.85)"}
+              strokeWidth={1.25}
+              vectorEffect="non-scaling-stroke"
+              style={{ mixBlendMode: "screen" }}
+            />
+          </svg>
           <div
             aria-hidden
-            className={`pointer-events-none absolute flex items-center gap-2 transition-[opacity,top] duration-300 ${flying ? "opacity-0" : "opacity-100"}`}
-            style={{ left: `${TOWER.right * 100}%`, top: `${(box.top + box.h / 2) * 100}%`, transform: "translateY(-50%)" }}
+            className={`pointer-events-none absolute flex items-center gap-2.5 transition-opacity duration-300 ${flying ? "opacity-0" : "opacity-100"}`}
+            style={{ left: `${(TOWER.right + 0.006) * 100}%`, top: `${tagY * 100}%`, transform: "translateY(-50%)" }}
           >
-            <span className="block h-px w-8 bg-white/80" />
-            <span className="num glass-light rounded-full px-2.5 py-0.5 text-[15px] font-medium text-white">{band}</span>
+            <span className="block h-px w-7 bg-[#f4ecd2]/80" />
+            <span className="num text-[30px] leading-none font-extralight text-[#f4ecd2] [text-shadow:0_1px_12px_rgba(20,30,45,.35)]">{band}</span>
           </div>
         </div>
         <video
           ref={video}
-          src={small ? "/tower/flyin-sm.mp4" : "/tower/flyin.mp4"}
+          src={small ? "/tower/glass-sm.mp4" : "/tower/glass.mp4"}
           muted
           playsInline
           preload="auto"
           aria-hidden
-          className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${flying ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${clip ? "opacity-100" : "opacity-0"}`}
         />
       </div>
 
-      {/* the panel's side darkens a little so its white type stays readable */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_left,rgba(10,20,35,.28),rgba(10,20,35,0)_45%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(to_top,rgba(10,20,35,.35),transparent)]" />
+      {/* the panel's side darkens a little so its type stays readable */}
+      <div
+        className={`pointer-events-none absolute inset-0 bg-[linear-gradient(to_left,rgba(10,20,35,.26),rgba(10,20,35,0)_45%)] transition-opacity duration-700 ${flying ? "opacity-0" : ""}`}
+      />
+      <div
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(to_top,rgba(10,20,35,.3),transparent)] transition-opacity duration-700 ${flying ? "opacity-0" : ""}`}
+      />
     </div>
   )
 })
