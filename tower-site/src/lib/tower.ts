@@ -65,15 +65,18 @@ export function floorPath(f: number) {
   return `M${upper.join(" L")} L${lower.join(" L")} Z`
 }
 
-/** Just a floor's glass: from under the white slab above it (whose fascia
- * runs from slabY down about 0.0072) to the top of the slab below. Measured
- * on the slab bands of the 5440px crop. This is the strip that lights up. */
+/** Just a floor's windows: from under the white slab above it (whose fascia
+ * runs from slabY down about 0.0072) to the handrail of the glass railing in
+ * front of them (0.0145 above the slab below), and only across the glazed
+ * core, not the balcony that runs past it on both sides. Measured on the
+ * 5440px crop. This is what lights up (Raz: "only on the windows"). */
 const GLASS_TOP = 0.0072
-const GLASS_BOTTOM = -0.0004
+const GLASS_BOTTOM = -0.0145
+const CORE = { left: 0.263, right: 0.4435 }
 export function glassPath(f: number) {
   const top = 17 - f
   const n = 48
-  const xs = Array.from({ length: n + 1 }, (_, i) => TOWER.left + 0.001 + ((TOWER.right - TOWER.left - 0.002) * i) / n)
+  const xs = Array.from({ length: n + 1 }, (_, i) => CORE.left + ((CORE.right - CORE.left) * i) / n)
   const upper = xs.map((x) => `${x.toFixed(4)} ${(slabY(top, x) + GLASS_TOP).toFixed(4)}`)
   const lower = [...xs].reverse().map((x) => `${x.toFixed(4)} ${(slabY(top + 1, x) + GLASS_BOTTOM).toFixed(4)}`)
   return `M${upper.join(" L")} L${lower.join(" L")} Z`
