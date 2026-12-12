@@ -965,9 +965,11 @@ and the panel's font and design did not match the reel:
   living room fades up, itself still settling forward. `glass.mp4` was
   removed 2026-12-12: Raz saw it as a picture swapping mid-way. A true
   seamless entry needs a Kling clip whose last frame is the room still.
-- At rest the hero drifts like a held drone and a drag turns it in
-  perspective (up to 7°). Floors are hit-tested by their own SVG paths, so
-  the pick stays exact at any angle.
+- A lit floor lights only its glass, never the slabs (Raz, 2026-12-12):
+  `public/tower/glass-mask.webp` is the glass of `tower-hi.webp` (blue minus
+  red), and the warm fill is masked by it. Floors are hit-tested by their own
+  SVG paths. A perspective tilt on drag was tried and rejected as fake; a real
+  turn needs a Kling orbit clip from the marina still.
 - The panel copies the reel: blue-grey glass, a light cream title, the floor
   as a hairline (weight 100) gold number, a hairline slider with a gold
   thumb, a small cream button. **The font is Noto Sans Hebrew** (variable,
