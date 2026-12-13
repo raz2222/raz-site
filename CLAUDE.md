@@ -965,10 +965,12 @@ and the panel's font and design did not match the reel:
   living room fades up, itself still settling forward. `glass.mp4` was
   removed 2026-12-12: Raz saw it as a picture swapping mid-way. A true
   seamless entry needs a Kling clip whose last frame is the room still.
-- A lit floor lights only its glass, never the slabs (Raz, 2026-12-12):
-  `public/tower/glass-mask.webp` is the glass of `tower-hi.webp` (blue minus
-  red), and the warm fill is masked by it, inside `glassPath` (only the windows: under the slab fascia down to the railing handrail, across the glazed core), outlined. Floors are hit-tested by their own
-  SVG paths. A perspective tilt on drag was tried and rejected as fake; a real
+- A lit floor lights its whole row of windows as one band (Raz,
+  2026-12-12/13): `glassPath` in `src/lib/tower.ts`, from under the slab
+  fascia down to the slab below (the window runs on behind the railing),
+  across the glazed core only, never pane by pane and never the slabs or
+  the balcony ends. Floors are hit-tested by their own SVG paths. A
+  perspective tilt on drag was tried and rejected as fake; a real
   turn needs a Kling orbit clip from the marina still.
 - The panel copies the reel: blue-grey glass, a light cream title, the floor
   as a hairline (weight 100) gold number, a hairline slider with a gold

@@ -65,13 +65,13 @@ export function floorPath(f: number) {
   return `M${upper.join(" L")} L${lower.join(" L")} Z`
 }
 
-/** Just a floor's windows: from under the white slab above it (whose fascia
- * runs from slabY down about 0.0072) to the handrail of the glass railing in
- * front of them (0.0145 above the slab below), and only across the glazed
- * core, not the balcony that runs past it on both sides. Measured on the
- * 5440px crop. This is what lights up (Raz: "only on the windows"). */
+/** A floor's row of windows: from under the white slab above it (whose
+ * fascia runs from slabY down about 0.0072) all the way down to the slab
+ * below (the window carries on behind the glass railing), and only across
+ * the glazed core, not the balcony that runs past it on both sides. Lit as
+ * one row, never pane by pane (Raz, 2026-12-13). Measured on the 5440px crop. */
 const GLASS_TOP = 0.0072
-const GLASS_BOTTOM = -0.0145
+const GLASS_BOTTOM = -0.0004
 const CORE = { left: 0.263, right: 0.4435 }
 export function glassPath(f: number) {
   const top = 17 - f

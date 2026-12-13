@@ -295,7 +295,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
                 }}
               />
             )}
-            {/* the floor's lights: only its glass, as if the rooms behind it were lit */}
+            {/* the floor's lights: its whole row of windows, as one band */}
             <div
               aria-hidden
               className="pointer-events-none absolute transition-opacity duration-500"
@@ -306,10 +306,6 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
                 height: `${TOWER_HI.height * 100}%`,
                 opacity: flying ? 0 : 1,
                 mixBlendMode: "screen",
-                WebkitMaskImage: "url(/tower/glass-mask.webp)",
-                maskImage: "url(/tower/glass-mask.webp)",
-                WebkitMaskSize: "100% 100%",
-                maskSize: "100% 100%",
               }}
             >
               <svg
@@ -319,8 +315,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               >
                 <defs>
                   <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor={free ? "#ffcf6a" : "#f2f6f9"} stopOpacity={free ? 1 : 0.8} />
-                    <stop offset="1" stopColor={free ? "#ffab3d" : "#ffffff"} stopOpacity={free ? 1 : 0.7} />
+                    <stop offset="0" stopColor={free ? "#ffcf6a" : "#f2f6f9"} stopOpacity={free ? 0.62 : 0.5} />
+                    <stop offset="1" stopColor={free ? "#ffab3d" : "#ffffff"} stopOpacity={free ? 0.55 : 0.42} />
                   </linearGradient>
                 </defs>
                 <path d={glassPath(band)} fill="url(#lit)" />
