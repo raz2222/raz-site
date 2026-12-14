@@ -81,7 +81,10 @@ export type RoomKey = "living" | "kitchen" | "master" | "kids" | "bath" | "balco
 /** A doorway drawn on the render: x and y are fractions of the image, and
  * clicking it walks into `to`. Measured off a grid laid over each render. */
 export type Hotspot = { to: RoomKey; x: number; y: number }
-export type Room = { key: RoomKey; label: string; src: string; hotspots: Hotspot[] }
+/** A room you can turn around in: a 360° panorama under `/pano`, the angle it
+ * opens at, and its doorways as angles (degrees; yaw 0 is the picture's centre). */
+export type Pano = { src: string; yaw: number; spots: { to: RoomKey; yaw: number; pitch: number }[] }
+export type Room = { key: RoomKey; label: string; src: string; hotspots: Hotspot[]; pano?: Pano }
 export type Tour = { kind: "3" | "4" | "5" | "ph"; title: string; view: string; rooms: Room[] }
 
 /** The balcony faces the sea, and what it sees depends on the height. */
@@ -112,8 +115,21 @@ export function tourFor(units: Unit[], floor: number): Tour {
     "5": [{ to: "balcony", x: 0.55, y: 0.36 }, { to: "kitchen", x: 0.88, y: 0.5 }, { to: "master", x: 0.14, y: 0.4 }, { to: "kids", x: 0.14, y: 0.58 }],
     ph: [{ to: "terrace", x: 0.3, y: 0.42 }, { to: "master", x: 0.66, y: 0.46 }, { to: "kids", x: 0.66, y: 0.64 }, { to: "kitchen", x: 0.88, y: 0.5 }],
   }
+  // Dusk, with the palm garden outside the glass: the same hour and the same
+  // surroundings as the building in the hero. One living room so far, shown
+  // for every flat type while the 360° rooms are on trial.
+  const livingPano: Pano = {
+      src: "/pano/4",
+      yaw: 95,
+      spots: [
+        { to: "balcony", yaw: -75, pitch: -6 },
+        { to: "master", yaw: 119, pitch: 0 },
+        { to: "kids", yaw: 119, pitch: -11 },
+        { to: "kitchen", yaw: 158, pitch: -6 },
+      ],
+  }
   const rooms: Room[] = [
-    { key: "living", label: "סלון", src: `/rooms/${kind}`, hotspots: living[kind] },
+    { key: "living", label: "סלון", src: `/rooms/${kind}`, hotspots: living[kind], pano: livingPano },
     {
       key: "kitchen",
       label: "מטבח",

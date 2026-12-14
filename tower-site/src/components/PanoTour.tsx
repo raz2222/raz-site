@@ -1,0 +1,269 @@
+import { useEffect, useRef } from "react"
+import gsap from "gsap"
+
+export type PanoSpot = { id: string; yaw: number; pitch: number; label: string }
+
+const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p; gl_Position = vec4(p, 0., 1.); }`
+/* one screen-filling quad; every pixel is a ray into the sphere */
+const FRAG = `precision highp float;
+varying vec2 v;
+uniform sampler2D a; uniform sampler2D b; uniform float mixv;
+uniform float yaw; uniform float pitch; uniform float tanf; uniform float aspect;
+const float PI = 3.141592653589793;
+void main(){
+  vec3 d = normalize(vec3(v.x * tanf * aspect, v.y * tanf, 1.));
+  float cp = cos(pitch), sp = sin(pitch), cy = cos(yaw), sy = sin(yaw);
+  vec3 e = vec3(d.x, d.y * cp + d.z * sp, -d.y * sp + d.z * cp);
+  vec3 w = vec3(e.x * cy + e.z * sy, e.y, -e.x * sy + e.z * cy);
+  vec2 uv = vec2(atan(w.x, w.z) / (2. * PI) + .5, .5 - asin(clamp(w.y, -1., 1.)) / PI);
+  gl_FragColor = mix(texture2D(a, uv), texture2D(b, uv), mixv);
+}`
+
+const rad = (d: number) => (d * Math.PI) / 180
+
+/** Inside the apartment, a room you turn around in: a true 360° panorama
+ * (equirectangular, 2:1) drawn by a small WebGL shader, no library.
+ *
+ * `src` is the path without extension: `.webp` is 8192 wide, `-sm.webp` 4096
+ * for phones and for cards that cannot hold the large one. A finger or the
+ * mouse turns the room all the way round. Doorways are hotspots given as
+ * angles, so they stay on the door wherever you look. A new room is decoded
+ * first and dissolves over the old one: never through black.
+ *
+ * `yaw` is where the room opens. The flight clip that brings the visitor in
+ * ends on the flat view cut out of this same panorama at that angle, which is
+ * why there is no jump between the clip and the room. */
+export function PanoTour({
+  src,
+  yaw,
+  spots,
+  alt,
+  onSpot,
+  onLoad,
+}: {
+  src: string
+  yaw: number
+  spots: PanoSpot[]
+  alt: string
+  onSpot: (id: string) => void
+  onLoad?: () => void
+}) {
+  const host = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const spotEls = useRef(new Map<string, HTMLButtonElement>())
+  const view = useRef({ yaw: rad(yaw), pitch: 0, fov: 72, mix: 0 })
+  const spotsRef = useRef(spots)
+  spotsRef.current = spots
+  const loaded = useRef(onLoad)
+  loaded.current = onLoad
+  const dragged = useRef(false)
+  const api = useRef<{ show: (img: HTMLImageElement, first: boolean) => void } | null>(null)
+
+  useEffect(() => {
+    const el = host.current
+    const cv = canvas.current
+    if (!el || !cv) return
+    const gl = cv.getContext("webgl", { antialias: false, alpha: false })
+    if (!gl) return
+    const sh = (type: number, code: string) => {
+      const s = gl.createShader(type)!
+      gl.shaderSource(s, code)
+      gl.compileShader(s)
+      return s
+    }
+    const prog = gl.createProgram()!
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT))
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG))
+    gl.linkProgram(prog)
+    gl.useProgram(prog)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+    const loc = gl.getAttribLocation(prog, "p")
+    gl.enableVertexAttribArray(loc)
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+    const u = (n: string) => gl.getUniformLocation(prog, n)
+    const tex = [gl.createTexture(), gl.createTexture()]
+    const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number
+    const put = (slot: number, img: HTMLImageElement) => {
+      let source: TexImageSource = img
+      if (img.naturalWidth > maxTex) {
+        const c = document.createElement("canvas")
+        c.width = maxTex
+        c.height = maxTex / 2
+        c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height)
+        source = c
+      }
+      gl.activeTexture(gl.TEXTURE0 + slot)
+      gl.bindTexture(gl.TEXTURE_2D, tex[slot])
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source)
+    }
+    gl.uniform1i(u("a"), 0)
+    gl.uniform1i(u("b"), 1)
+
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const v = view.current
+    let front = 0 // which texture slot is the room on screen
+    api.current = {
+      show(img, first) {
+        if (first) {
+          put(0, img)
+          put(1, img)
+          return
+        }
+        const back = 1 - front
+        put(back, img)
+        gsap.killTweensOf(v)
+        gsap.fromTo(v, { mix: front === 0 ? 0 : 1 }, { mix: back, duration: reduce ? 0.15 : 1.1, ease: "power2.inOut" })
+        gsap.fromTo(v, { fov: 62 }, { fov: 72, duration: reduce ? 0 : 1.6, ease: "power2.out" })
+        front = back
+      },
+    }
+
+    let W = 0
+    let H = 0
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio, 2)
+      W = el.clientWidth
+      H = el.clientHeight
+      cv.width = Math.round(W * dpr)
+      cv.height = Math.round(H * dpr)
+      gl.viewport(0, 0, cv.width, cv.height)
+    }
+    size()
+    const ro = new ResizeObserver(size)
+    ro.observe(el)
+
+    /* turning: drag, with a little glide after the finger lifts */
+    let down: { x: number; y: number } | null = null
+    let vel = 0
+    const perPx = () => (2 * Math.atan(Math.tan(rad(v.fov) / 2))) / Math.max(1, H)
+    const start = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return
+      dragged.current = false
+      down = { x: e.clientX, y: e.clientY }
+      vel = 0
+    }
+    const move = (e: PointerEvent) => {
+      if (!down) return
+      const dx = e.clientX - down.x
+      const dy = e.clientY - down.y
+      if (Math.abs(dx) + Math.abs(dy) > 6) dragged.current = true
+      down = { x: e.clientX, y: e.clientY }
+      const k = perPx()
+      vel = -dx * k
+      v.yaw += vel
+      v.pitch = Math.max(-1, Math.min(1, v.pitch + dy * k))
+    }
+    const end = () => {
+      down = null
+    }
+    el.addEventListener("pointerdown", start)
+    window.addEventListener("pointermove", move)
+    window.addEventListener("pointerup", end)
+    window.addEventListener("pointercancel", end)
+
+    let raf = 0
+    const tick = () => {
+      raf = requestAnimationFrame(tick)
+      if (!down && !reduce) {
+        v.yaw += vel
+        vel *= 0.93
+      }
+      // an upright phone sees less to the sides, so it gets a taller angle
+      const fov = W < H ? v.fov + 18 : v.fov
+      const tanf = Math.tan(rad(fov) / 2)
+      const aspect = W / Math.max(1, H)
+      gl.uniform1f(u("yaw"), v.yaw)
+      gl.uniform1f(u("pitch"), v.pitch)
+      gl.uniform1f(u("tanf"), tanf)
+      gl.uniform1f(u("aspect"), aspect)
+      gl.uniform1f(u("mixv"), v.mix)
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch)
+      for (const s of spotsRef.current) {
+        const b = spotEls.current.get(s.id)
+        if (!b) continue
+        const a = rad(s.yaw), p = rad(s.pitch)
+        const wx = Math.sin(a) * Math.cos(p), wy = Math.sin(p), wz = Math.cos(a) * Math.cos(p)
+        const x1 = wx * cy - wz * sy, z1 = wx * sy + wz * cy
+        const y2 = wy * cp - z1 * sp, z2 = wy * sp + z1 * cp
+        if (z2 < 0.15) {
+          b.style.visibility = "hidden"
+          continue
+        }
+        b.style.visibility = "visible"
+        const px = W / 2 + (x1 / z2 / (tanf * aspect)) * (W / 2)
+        const py = H / 2 - (y2 / z2 / tanf) * (H / 2)
+        b.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -22px)`
+      }
+    }
+    tick()
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      gsap.killTweensOf(v)
+      el.removeEventListener("pointerdown", start)
+      window.removeEventListener("pointermove", move)
+      window.removeEventListener("pointerup", end)
+      window.removeEventListener("pointercancel", end)
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+    }
+  }, [])
+
+  /* a new room: decode it first, then let it dissolve in, facing its own way in */
+  const first = useRef(true)
+  useEffect(() => {
+    let live = true
+    const small = window.innerWidth * Math.min(devicePixelRatio, 2) < 1600
+    const img = new Image()
+    img.src = `${src}${small ? "-sm" : ""}.webp`
+    void img
+      .decode()
+      .catch(() => undefined)
+      .then(() => {
+        if (!live || !img.naturalWidth) return
+        const v = view.current
+        if (first.current) {
+          v.yaw = rad(yaw)
+          v.pitch = 0
+        } else {
+          gsap.to(v, { pitch: 0, duration: 1.1, ease: "power2.inOut" })
+        }
+        api.current?.show(img, first.current)
+        first.current = false
+        loaded.current?.()
+      })
+    return () => {
+      live = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [src])
+
+  return (
+    <div ref={host} className="absolute inset-0 cursor-grab touch-none overflow-hidden bg-[#0f1420] select-none active:cursor-grabbing">
+      <canvas ref={canvas} className="absolute inset-0 h-full w-full" role="img" aria-label={alt} />
+      {spots.map((s) => (
+        <button
+          key={s.id}
+          ref={(el) => {
+            if (el) spotEls.current.set(s.id, el)
+            else spotEls.current.delete(s.id)
+          }}
+          onClick={() => {
+            if (!dragged.current) onSpot(s.id)
+          }}
+          className="hotspot absolute top-0 left-0"
+          style={{ visibility: "hidden" }}
+          aria-label={`מעבר ל${s.label}`}
+        >
+          <span className="hotspot-dot" aria-hidden />
+          <span className="hotspot-label">{s.label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}

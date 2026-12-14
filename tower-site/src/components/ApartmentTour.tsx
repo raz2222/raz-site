@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { PhotoTour, type Spot } from "@/components/PhotoTour"
+import { PanoTour } from "@/components/PanoTour"
+
+/* The 360° rooms are on trial: only with ?360 in the address, until a whole
+ * flat has them and the flight in ends on the room's first view. */
+const USE_360 = typeof location !== "undefined" && new URLSearchParams(location.search).has("360")
 import { formatPrice, type RoomKey, type Tour, type Unit } from "@/lib/units"
 
 type Props = {
@@ -118,14 +123,27 @@ export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props
       aria-label={`סיור בדירה · ${caption}`}
       aria-hidden={!visible}
     >
-      <PhotoTour
-        src={room.src}
-        spots={spots}
-        alt={`${tour.title} · ${room.label} · הדמיה`}
-        intro={!visible}
-        onSpot={onSpot}
-        onLoad={() => setReady(true)}
-      />
+      {USE_360 && room.pano ? (
+        <PanoTour
+          src={room.pano.src}
+          yaw={room.pano.yaw}
+          spots={room.pano.spots
+            .filter((s) => tour.rooms.some((r) => r.key === s.to))
+            .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "" }))}
+          alt={`${tour.title} · ${room.label} · הדמיה`}
+          onSpot={onSpot}
+          onLoad={() => setReady(true)}
+        />
+      ) : (
+        <PhotoTour
+          src={room.src}
+          spots={spots}
+          alt={`${tour.title} · ${room.label} · הדמיה`}
+          intro={!visible}
+          onSpot={onSpot}
+          onLoad={() => setReady(true)}
+        />
+      )}
 
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,rgba(0,0,0,.7),transparent)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[linear-gradient(to_top,rgba(0,0,0,.8),transparent)]" />

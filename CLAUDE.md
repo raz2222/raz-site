@@ -1009,6 +1009,26 @@ a seven-floor building with curved balconies and wanted that building.
   `FLOORS = 7` in `src/lib/units.ts`; balcony views are low to 2, mid to 5.
 - Kling credits after this: about 250.
 
+**360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken
+drone shot: outside, in through the glass, through the rooms, with a full turn
+in each room, and the inside matching the outside (same hour, same view).
+- `PanoTour.tsx` is the viewer: a raw WebGL shader over an equirectangular
+  picture, no library. `Room.pano` in `src/lib/units.ts` holds the picture, the
+  angle it opens at and the doorways as angles. `ApartmentTour` uses it only
+  when the address has `?360`; without it the live site is unchanged.
+- Kling `image_to_image` at 8K (5 credits) does give a true 2:1 panorama
+  (11776x5888) from a room still. It drew a camera on a tripod in the room;
+  a second edit removed it. A third, with the hero still as image 2, relit it
+  to the building's dusk and put the palm garden outside the glass:
+  `public/pano/4.webp` (8192) and `4-sm.webp` (4096).
+- **No jump rule:** a flight clip's last frame must be the flat view cut out of
+  the panorama at its opening angle (yaw 95 for the living room). Not done yet:
+  `enter.mp4` still ends on the old sunset still, which is why this is on trial.
+- Day and night as a switch (sun and moon, outside and inside) is wanted later;
+  it doubles every picture and clip. Whole package was quoted at about 1,500
+  credits for one light, 3,000 for both; a 6s 1080p clip is 90.
+- Kling credits after this: about 125.
+
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`
 is the room map:
