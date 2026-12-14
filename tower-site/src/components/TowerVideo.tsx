@@ -31,10 +31,14 @@ const ROOF_TO_GROUND = 0.84
 const FLY_X = 0.4
 /* the 360° rooms and the flight that ends on their first view; ?classic brings the old stills back */
 const USE_360 = typeof location === "undefined" || !new URLSearchParams(location.search).has("classic")
-/** The one flat the flight clip really enters: the fifth floor of the right wing. */
-const CLIP_FLAT: { floor: number; side: Side } = { floor: 5, side: "r" }
-/** Whether the clip is the way into this flat; every other flat is entered on the still, at its own floor. */
-export const flownInto = (floor: number, side: Side) => USE_360 && floor === CLIP_FLAT.floor && side === CLIP_FLAT.side
+/** The flats a flight clip really enters, each with its own shot. Kling chose
+ * the right wing both times, whatever the prompt said about the left. */
+const CLIPS: Record<string, string> = { "5r": "/tower/enter360.mp4", "6r": "/tower/enter6r.mp4" }
+const clipFor = (floor: number, side: Side): string | undefined => (USE_360 ? CLIPS[`${floor}${side}`] : undefined)
+/** Whether a clip is the way into this flat; every other flat is entered on the still, at its own floor. */
+export const flownInto = (floor: number, side: Side) => !!clipFor(floor, side)
+/** Dragging sideways scrubs a drone shot that arcs round the building's right side; this much of the screen is the whole arc. */
+const ORBIT_DRAG = 0.55
 /** The push: the chosen floor fills most of the screen. */
 const PUSH = 3.2
 /** The dive: past the glass, where the room takes over. */
@@ -77,13 +81,21 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   useEffect(() => {
     if (!intro) cb.current.onSettled?.()
   }, [intro])
-  const busy = useRef(false)
-  busy.current = flying || intro
   const breath = useRef<gsap.core.Tween | null>(null)
   const reduce = useRef(false)
   const box = useRef<{ W: number; H: number; sw: number; sh: number; left: number; top: number } | null>(null)
   const sheetH = useRef(250)
   const frozen = useRef(false)
+  /** the visitor is turning round the building: the still gives way to the orbit shot */
+  const [orbit, setOrbit] = useState(false)
+  const busy = useRef(false)
+  busy.current = flying || intro || orbit
+  const orb = useRef<HTMLVideoElement>(null)
+  const turn = useRef({ p: 0 })
+  // the clip for the flat now chosen, loaded ahead of the click
+  const src = clipFor(selected, side)
+  const lastSrc = useRef(src)
+  if (src) lastSrc.current = src
 
   useLayoutEffect(() => {
     reduce.current = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -173,8 +185,32 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       if (e.pointerType === "mouse" && e.button !== 0) return
       down = { x: e.clientX, y: e.clientY }
     }
+    let turning = false
+    const seek = () => {
+      const v = orb.current
+      if (!v || !v.duration || v.seeking) return
+      // the shot barely moves for its first 2.4s, so the first bit of the drag runs through it
+      const p = turn.current.p
+      const t = (p < 0.15 ? (p / 0.15) * 0.4 : 0.4 + ((p - 0.15) / 0.85) * 0.6) * (v.duration - 0.05)
+      if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t
+    }
+    const drag = (e: PointerEvent) => {
+      if (!down || !orb.current || (busy.current && !turning)) return
+      const dx = e.clientX - down.x
+      const dy = e.clientY - down.y
+      if (!turning) {
+        if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return
+        turning = true
+        gsap.killTweensOf(turn.current)
+        setHover(null)
+        cb.current.onHover(null, 0, 0)
+        setOrbit(true)
+      }
+      turn.current.p = Math.max(0, Math.min(1, Math.abs(dx) / (el.clientWidth * ORBIT_DRAG)))
+      seek()
+    }
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return
+      if (e.pointerType !== "mouse" || turning) return
       const f = floorOf(e)
       setHover((h) => (h?.f === f?.f && h?.s === f?.s ? h : f))
       cb.current.onHover(f?.f ?? null, e.clientX, e.clientY, f?.s)
@@ -183,6 +219,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     const up = (e: PointerEvent) => {
       const was = down
       down = null
+      if (turning) {
+        // let go: the camera swings back to the front, where the floors can be picked
+        turning = false
+        gsap.to(turn.current, { p: 0, duration: 0.9, ease: "power2.inOut", onUpdate: seek, onComplete: () => setOrbit(false) })
+        return
+      }
       // a finger that travelled was scrolling the page, not picking a floor
       if (!was || Math.hypot(e.clientX - was.x, e.clientY - was.y) > 10) return
       const f = floorOf(e)
@@ -195,11 +237,15 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     el.addEventListener("pointerdown", start)
     el.addEventListener("pointermove", move)
     window.addEventListener("pointerup", up)
+    window.addEventListener("pointercancel", up)
+    window.addEventListener("pointermove", drag)
     el.addEventListener("pointerleave", leave)
     return () => {
       el.removeEventListener("pointerdown", start)
       el.removeEventListener("pointermove", move)
       window.removeEventListener("pointerup", up)
+      window.removeEventListener("pointercancel", up)
+      window.removeEventListener("pointermove", drag)
       el.removeEventListener("pointerleave", leave)
     }
   }, [])
@@ -227,7 +273,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         // the flight clip is one real shot into one flat; it plays only for that flat,
         // and only if it is already loaded, so nothing waits on the network mid-move
         const clip = fly.current
-        const v = clip && flownInto(f, s) && clip.readyState >= 3 ? clip : null
+        const want = clipFor(f, s)
+        const v = clip && want && clip.getAttribute("src") === want && clip.readyState >= 3 ? clip : null
         // meanwhile the still grows to where the clip's first frame will sit
         const vw = Math.max(box.W, box.H * RATIO)
         const vh = vw / RATIO
@@ -304,7 +351,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const free = (availability[band - 1] ?? 0) > 0
   const tag = floorTag(geo, band)
   const floors = Array.from({ length: FLOOR_COUNT }, (_, i) => i + 1)
-  const quiet = flying || intro
+  const quiet = flying || intro || orbit
 
   return (
     <div ref={host} className="absolute inset-0 touch-pan-y overflow-hidden bg-[linear-gradient(#27386e,#1a2238_60%)] select-none">
@@ -388,14 +435,26 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700 ${intro ? "opacity-100" : "opacity-0"}`}
             />
           )}
+          {/* the way round the building: scrubbed by a sideways drag, never played */}
+          {!reduce.current && !intro && (
+            <video
+              ref={orb}
+              src="/tower/orbit.mp4"
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden
+              className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ${orbit ? "opacity-100" : "opacity-0"}`}
+            />
+          )}
         </div>
       </div>
 
       {/* the flight into the flat, laid over the still it starts on */}
-      {USE_360 && !reduce.current && !intro && (
+      {lastSrc.current && !reduce.current && !intro && (
         <video
           ref={fly}
-          src="/tower/enter360.mp4"
+          src={lastSrc.current}
           muted
           playsInline
           preload="auto"

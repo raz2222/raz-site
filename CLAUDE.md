@@ -1007,7 +1007,10 @@ a seven-floor building with curved balconies and wanted that building.
 - Data: `tower_reshape_to_7_floors` left floors 1 to 6 with units A to D and one
   penthouse on 7 (`PH16`, id kept because a test lead points at it), 25 units.
   `FLOORS = 7` in `src/lib/units.ts`; balcony views are low to 2, mid to 5.
-- Kling credits after this: about 250.
+- **Orbit (12-14):** `public/tower/orbit.mp4` (Kling drone arc, all keyframes) sits in the hero stage. A sideways drag scrubs it (`ORBIT_DRAG`), floors are hidden meanwhile, release eases back to frame 0. Never played, only scrubbed.
+- **Flight clips per flat:** `CLIPS` in `TowerVideo.tsx`: `5r` → `enter360.mp4`, `6r` → `enter6r.mp4`. Kling flew into the right wing both times despite "left" in the prompt, so the left wing has no clip. `enter.mp4` was deleted.
+- **Panorama seams (12-14):** each pano was shifted by half, re-edited in Kling (only partly fixed the join), then tone-matched and feathered across the join in `scratchpad seam.py` and shifted back. The balcony now shows the living room through the glass, with a drawn frame post on the join. Kids and living still show a faint line if you look for it.
+- Kling credits after this: about 135.
 
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken
 drone shot: outside, in through the glass, through the rooms, with a full turn
