@@ -634,7 +634,7 @@ export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePat
         <div
           key={filter}
           ref={carouselRef}
-          className="mt-16 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible animate-[fadeIn_0.3s_ease]"
+          className="mt-16 flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible animate-[fadeIn_0.3s_ease]"
         >
           {filtered.map((p, i) => (
             <Reveal
@@ -646,7 +646,7 @@ export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePat
               )}
             >
               {p.project_type === "website" ? (
-                <BrowserProjectCard project={p} href={`${workBasePath}/${p.slug}`} className="h-full sm:h-auto" />
+                <BrowserProjectCard project={p} fill href={`${workBasePath}/${p.slug}`} className="h-full sm:h-auto" />
               ) : (
                 <Link
                   to={`${workBasePath}/${p.slug}`}

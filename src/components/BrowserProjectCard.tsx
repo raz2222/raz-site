@@ -3,7 +3,11 @@ import type { ProjectRow } from "@/lib/supabase"
 import { ProjectCover, hasCover } from "./ProjectCover"
 import { cn } from "@/lib/utils"
 
-export function BrowserProjectCard({ project, href, className }: { project: ProjectRow; href?: string; className?: string }) {
+// `fill`: the card sits in a box of fixed height (the homepage carousel), so the
+// picture takes what is left rather than its own 16:10, which overflowed that
+// box and made the carousel scroll up and down on a phone. Elsewhere the card
+// sizes itself, and without the ratio the picture collapsed to nothing.
+export function BrowserProjectCard({ project, href, className, fill }: { project: ProjectRow; href?: string; className?: string; fill?: boolean }) {
   return (
     <Link
       to={href ?? `/work/${project.slug}`}
@@ -20,7 +24,7 @@ export function BrowserProjectCard({ project, href, className }: { project: Proj
           {project.live_url ? project.live_url.replace(/^https?:\/\//, "") : "madebyraz.co.il"}
         </span>
       </div>
-      <div className="relative flex-auto min-h-0 aspect-[16/10] sm:flex-none bg-neutral-900 overflow-hidden">
+      <div className={cn("relative bg-neutral-900 overflow-hidden", fill ? "flex-1 min-h-0 sm:flex-none sm:aspect-[16/10]" : "flex-none aspect-[16/10]")}>
         {hasCover(project) ? (
           <ProjectCover
             project={project}
