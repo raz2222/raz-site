@@ -53,6 +53,9 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   /** the opening shot is still playing */
   const [intro, setIntro] = useState(true)
   const [hi, setHi] = useState(false)
+  /** the flight into the flat is on screen */
+  const [flight, setFlight] = useState(false)
+  const fly = useRef<HTMLVideoElement>(null)
   const cb = useRef({ onHover, onPick })
   cb.current = { onHover, onPick }
   const busy = useRef(false)
@@ -184,17 +187,40 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         breath.current?.kill()
         setFlying(true)
         await tween(b, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" })
+        // the real flight: a clip that starts on this still and ends on the living room
+        const v = fly.current
+        if (v && v.readyState >= 2 && v.duration) {
+          v.currentTime = 0
+          setFlight(true)
+          try {
+            await v.play()
+            await new Promise<void>((resolve) => {
+              const done = () => {
+                v.removeEventListener("timeupdate", tick)
+                v.removeEventListener("ended", done)
+                resolve()
+              }
+              // the room starts to show as the camera settles
+              const tick = () => v.currentTime >= v.duration - 0.45 && done()
+              v.addEventListener("timeupdate", tick)
+              v.addEventListener("ended", done)
+              setTimeout(done, (v.duration + 2) * 1000)
+            })
+            return
+          } catch {
+            setFlight(false)
+          }
+        }
+        // no clip: push in on the floor and dive through its glass on the still
         const box = layout()
         if (!box) return
         const p = floorCentre(f)
         gsap.set(b, { transformOrigin: `${p.x * 100}% ${p.y * 100}%` })
         const cx = box.W / 2 - box.left - p.x * box.sw
         const cy = box.H / 2 - box.top - p.y * box.sh
-        // one move: close in on the floor, and without stopping, on through its glass
         const tl = gsap.timeline()
         tl.to(b, { x: cx, y: cy, scale: PUSH, duration: 2.1, ease: "power2.inOut" })
         tl.to(b, { scale: DIVE, duration: 1.3, ease: "power2.in" }, "-=0.15")
-        // the room starts to show as the camera reaches the glass
         await wait(2100 + 450)
       },
       async exit() {
@@ -203,7 +229,14 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           setFlying(false)
           return
         }
-        // back out of the glass, then off the floor to the street
+        if (flight) {
+          // the clip fades off the still, which never moved
+          setFlight(false)
+          await wait(700)
+          setFlying(false)
+          breath.current = breatheOn(b)
+          return
+        }
         const tl = gsap.timeline()
         tl.to(b, { scale: PUSH, duration: 1.1, ease: "power2.out" })
         tl.to(b, { x: 0, y: 0, scale: 1, duration: 1.8, ease: "power2.inOut" }, "-=0.2")
@@ -213,7 +246,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         breath.current = breatheOn(b)
       },
     }),
-    [layout]
+    [layout, flight]
   )
 
   const geo = CENTRE
@@ -299,6 +332,18 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               onEnded={() => setIntro(false)}
               onError={() => setIntro(false)}
               className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700 ${intro ? "opacity-100" : "opacity-0"}`}
+            />
+          )}
+          {/* the flight into the flat, laid over the still it starts on */}
+          {!reduce.current && !intro && (
+            <video
+              ref={fly}
+              src="/tower/enter.mp4"
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden
+              className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700 ${flight ? "opacity-100" : "opacity-0"}`}
             />
           )}
         </div>
