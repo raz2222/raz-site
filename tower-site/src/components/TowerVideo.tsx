@@ -20,6 +20,11 @@ type Props = {
 
 /** The render is 16:9. */
 const RATIO = 16 / 9
+/** Where the building's middle is across the still, and how far down its lobby ends. */
+const MIDDLE = TOWER_HI.left + TOWER_HI.width / 2
+const ROOF_TO_GROUND = 0.84
+/** The flight clip covers the screen, held a little left of centre where the building is. */
+const FLY_X = 0.4
 /** The push: the chosen floor fills most of the screen. */
 const PUSH = 3.2
 /** The dive: past the glass, where the room takes over. */
@@ -56,6 +61,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   /** the flight into the flat is on screen */
   const [flight, setFlight] = useState(false)
   const fly = useRef<HTMLVideoElement>(null)
+  const inFlight = useRef(false)
   const cb = useRef({ onHover, onPick })
   cb.current = { onHover, onPick }
   const busy = useRef(false)
@@ -75,12 +81,18 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     if (!s || !h) return null
     const W = h.clientWidth
     const H = h.clientHeight
-    const sw = W / H > RATIO ? W : H * RATIO
-    const sh = sw / RATIO
-    // an upright screen centres the building, which sits left of the frame's middle
-    const anchor = W / H > 1.2 ? 0.5 : TOWER_HI.left + TOWER_HI.width / 2
-    const left = Math.max(W - sw, Math.min(0, W / 2 - anchor * sw))
-    const top = Math.max(H - sh, Math.min(0, H * 0.5 - 0.5 * sh))
+    let sw = W / H > RATIO ? W : H * RATIO
+    let sh = sw / RATIO
+    let left = Math.max(W - sw, Math.min(0, W / 2 - 0.5 * sw))
+    let top = Math.max(H - sh, Math.min(0, H * 0.5 - 0.5 * sh))
+    if (W < H) {
+      // an upright phone: the whole building, roof to lobby, between the header and the sheet
+      const sheet = h.parentElement?.querySelector<HTMLElement>("aside")?.offsetHeight ?? 250
+      sh = Math.max(360, (H - sheet - 20) / ROOF_TO_GROUND)
+      sw = sh * RATIO
+      left = W / 2 - MIDDLE * sw
+      top = 0
+    }
     s.style.width = `${sw}px`
     s.style.height = `${sh}px`
     s.style.transform = `translate3d(${left}px, ${top}px, 0)`
@@ -186,34 +198,57 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         if (reduce.current || !b) return
         breath.current?.kill()
         setFlying(true)
-        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" })
-        // the real flight: a clip that starts on this still and ends on the living room
-        const v = fly.current
-        if (v && v.readyState >= 2 && v.duration) {
-          v.currentTime = 0
-          setFlight(true)
-          try {
-            await v.play()
-            await new Promise<void>((resolve) => {
-              const done = () => {
-                v.removeEventListener("timeupdate", tick)
-                v.removeEventListener("ended", done)
-                resolve()
-              }
-              // the room starts to show as the camera settles
-              const tick = () => v.currentTime >= v.duration - 0.45 && done()
-              v.addEventListener("timeupdate", tick)
-              v.addEventListener("ended", done)
-              setTimeout(done, (v.duration + 2) * 1000)
-            })
-            return
-          } catch {
-            setFlight(false)
-          }
-        }
-        // no clip: push in on the floor and dive through its glass on the still
+        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
         const box = layout()
         if (!box) return
+        // the real flight: a clip that starts on this still and ends in the living room
+        const v = fly.current
+        const playing = v
+          ? new Promise<boolean>((resolve) => {
+              const t = setTimeout(() => resolve(false), 3500)
+              const ok = () => {
+                clearTimeout(t)
+                resolve(true)
+              }
+              v.addEventListener("playing", ok, { once: true })
+              v.currentTime = 0
+              v.play().catch(() => {
+                clearTimeout(t)
+                resolve(false)
+              })
+            })
+          : Promise.resolve(false)
+        // meanwhile the still grows to where the clip's first frame will sit
+        const vw = Math.max(box.W, box.H * RATIO)
+        const vh = vw / RATIO
+        gsap.set(b, { transformOrigin: "0 0" })
+        const grow = tween(b, { scale: vw / box.sw, x: (box.W - vw) * FLY_X - box.left, y: (box.H - vh) / 2 - box.top, duration: 0.8, ease: "power2.inOut" })
+        if (v && (await playing)) {
+          v.pause()
+          v.currentTime = 0
+          await grow
+          setFlight(true)
+          inFlight.current = true
+          await v.play().catch(() => undefined)
+          await new Promise<void>((resolve) => {
+            let over = false
+            const done = () => {
+              if (over) return
+              over = true
+              v.removeEventListener("timeupdate", tick)
+              resolve()
+            }
+            // the room starts to show as the camera settles
+            const tick = () => v.currentTime >= v.duration - 0.45 && done()
+            v.addEventListener("timeupdate", tick)
+            v.addEventListener("ended", done, { once: true })
+            setTimeout(done, ((v.duration || 6) + 2) * 1000)
+          })
+          return
+        }
+        await grow
+        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
+        // no clip: push in on the floor and dive through its glass on the still
         const p = floorCentre(f)
         gsap.set(b, { transformOrigin: `${p.x * 100}% ${p.y * 100}%` })
         const cx = box.W / 2 - box.left - p.x * box.sw
@@ -229,10 +264,11 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           setFlying(false)
           return
         }
-        if (flight) {
-          // the clip fades off the still, which never moved
+        if (inFlight.current) {
+          // the clip fades off the still, which settles back to where it rests
+          inFlight.current = false
           setFlight(false)
-          await wait(700)
+          await tween(b, { scale: 1, x: 0, y: 0, duration: 0.9, ease: "power2.inOut" })
           setFlying(false)
           breath.current = breatheOn(b)
           return
@@ -246,7 +282,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         breath.current = breatheOn(b)
       },
     }),
-    [layout, flight]
+    [layout]
   )
 
   const geo = CENTRE
@@ -257,7 +293,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const quiet = flying || intro
 
   return (
-    <div ref={host} className="absolute inset-0 touch-pan-y overflow-hidden bg-[#141d36] select-none">
+    <div ref={host} className="absolute inset-0 touch-pan-y overflow-hidden bg-[linear-gradient(#27386e,#1a2238_60%)] select-none">
       <div ref={stage} className="absolute top-0 left-0 will-change-transform">
         <div ref={breathe} className="absolute inset-0 will-change-transform">
           <img
@@ -334,21 +370,22 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700 ${intro ? "opacity-100" : "opacity-0"}`}
             />
           )}
-          {/* the flight into the flat, laid over the still it starts on */}
-          {!reduce.current && !intro && (
-            <video
-              ref={fly}
-              src="/tower/enter.mp4"
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden
-              className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-700 ${flight ? "opacity-100" : "opacity-0"}`}
-            />
-          )}
         </div>
       </div>
 
+      {/* the flight into the flat, laid over the still it starts on */}
+      {!reduce.current && !intro && (
+        <video
+          ref={fly}
+          src="/tower/enter.mp4"
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden
+          style={{ objectPosition: `${FLY_X * 100}% 50%` }}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
       {/* the panel's side darkens a little so its type stays readable */}
       <div
         className={`pointer-events-none absolute inset-0 bg-[linear-gradient(to_left,rgba(10,20,35,.26),rgba(10,20,35,0)_45%)] transition-opacity duration-700 ${flying ? "opacity-0" : ""}`}
