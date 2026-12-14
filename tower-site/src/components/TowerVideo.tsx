@@ -70,6 +70,9 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   busy.current = flying || intro
   const breath = useRef<gsap.core.Tween | null>(null)
   const reduce = useRef(false)
+  const box = useRef<{ W: number; H: number; sw: number; sh: number; left: number; top: number } | null>(null)
+  const sheetH = useRef(250)
+  const frozen = useRef(false)
 
   useLayoutEffect(() => {
     reduce.current = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -81,6 +84,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     const s = stage.current
     const h = host.current
     if (!s || !h) return null
+    // in flight the sheet is gone; laying out again would make the building jump
+    if (frozen.current && box.current) return box.current
     const W = h.clientWidth
     const H = h.clientHeight
     let sw = W / H > RATIO ? W : H * RATIO
@@ -89,7 +94,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     let top = Math.max(H - sh, Math.min(0, H * 0.5 - 0.5 * sh))
     if (W < H) {
       // an upright phone: the whole building, roof to lobby, between the header and the sheet
-      const sheet = h.parentElement?.querySelector<HTMLElement>("aside")?.offsetHeight ?? 250
+      const sheet = h.parentElement?.querySelector<HTMLElement>("aside")?.offsetHeight || sheetH.current
+      sheetH.current = sheet
       sh = Math.max(360, (H - sheet - 20) / ROOF_TO_GROUND)
       sw = sh * RATIO
       left = W / 2 - MIDDLE * sw
@@ -98,7 +104,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     s.style.width = `${sw}px`
     s.style.height = `${sh}px`
     s.style.transform = `translate3d(${left}px, ${top}px, 0)`
-    return { W, H, sw, sh, left, top }
+    box.current = { W, H, sw, sh, left, top }
+    return box.current
   }, [])
 
   useEffect(() => {
@@ -199,6 +206,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         setIntro(false)
         if (reduce.current || !b) return
         breath.current?.kill()
+        layout()
+        frozen.current = true
         setFlying(true)
         await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
         const box = layout()
@@ -264,6 +273,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       async exit() {
         const b = breathe.current
         if (!b || reduce.current) {
+          frozen.current = false
           setFlying(false)
           return
         }
@@ -272,7 +282,9 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           inFlight.current = false
           setFlight(false)
           await tween(b, { scale: 1, x: 0, y: 0, duration: 0.9, ease: "power2.inOut" })
+          frozen.current = false
           setFlying(false)
+          layout()
           breath.current = breatheOn(b)
           return
         }
@@ -280,7 +292,9 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         tl.to(b, { scale: PUSH, duration: 1.1, ease: "power2.out" })
         tl.to(b, { x: 0, y: 0, scale: 1, duration: 1.8, ease: "power2.inOut" }, "-=0.2")
         await wait(1500)
+        frozen.current = false
         setFlying(false)
+        layout()
         await tl.then()
         breath.current = breatheOn(b)
       },
