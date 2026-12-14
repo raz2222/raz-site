@@ -3,8 +3,9 @@ import { Link } from "react-router-dom"
 import type { ProjectRow } from "@/lib/supabase"
 import { Reveal } from "@/components/Reveal"
 import { Breadcrumbs } from "@/components/Breadcrumbs"
-import { AutoVideo } from "@/components/AutoVideo"
 import { VideoPlayer } from "@/components/VideoPlayer"
+import { ProjectCover } from "@/components/ProjectCover"
+import { posterFor } from "@/lib/videoPosters"
 
 function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -41,7 +42,13 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
         </div>
       </section>
 
-      {project.video && (
+      {project.thumb_image ? (
+        <Reveal delay={150} className="mt-2 md:mt-6">
+          <div className="relative w-full aspect-[16/10] md:aspect-[21/9] overflow-hidden bg-neutral-900">
+            <img src={project.thumb_image} alt={project.title} fetchPriority="high" className="w-full h-full object-cover" />
+          </div>
+        </Reveal>
+      ) : project.video && (
         <Reveal delay={150} className="mt-2 md:mt-6">
           <div className="relative w-full aspect-[16/10] md:aspect-[21/9] overflow-hidden bg-neutral-900">
             <VideoPlayer src={project.video} className="w-full h-full object-cover" />
@@ -54,6 +61,13 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
           <p className="text-2xl md:text-4xl font-display font-light leading-[1.3] max-w-4xl text-foreground/90">
             {project.overview}
           </p>
+        </Reveal>
+      )}
+
+      {project.thumb_image && project.video && (
+        <Reveal delay={220} className="container mt-16 md:mt-24">
+          <div className="font-mono text-xs uppercase tracking-wide text-dim mb-6">הדגמה</div>
+          <VideoPlayer src={project.video} poster={posterFor(project.video)} className="block mx-auto h-[75vh] max-h-[820px] w-auto max-w-full rounded-2xl bg-neutral-900" />
         </Reveal>
       )}
 
@@ -171,9 +185,9 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
       )}
 
       <section className="relative overflow-hidden section-divider py-20 md:py-28 text-center">
-        {project.video && (
+        {(project.thumb_image || project.video) && (
           <>
-            <AutoVideo src={project.video} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.35]" />
+            <ProjectCover project={project} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.35]" />
             <div className="absolute inset-0 bg-background/70" />
           </>
         )}
@@ -189,8 +203,8 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
 
       {next && (
         <Link to={`/work/${next.slug}`} className="group relative block overflow-hidden section-divider py-16 md:py-24">
-          {next.video && (
-            <AutoVideo src={next.video} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.4] transition-transform duration-500 group-hover:scale-105" />
+          {(next.thumb_image || next.video) && (
+            <ProjectCover project={next} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.4] transition-transform duration-500 group-hover:scale-105" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
           <div className="container relative">

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import type { ProjectRow } from "@/lib/supabase"
-import { AutoVideo } from "./AutoVideo"
+import { ProjectCover } from "./ProjectCover"
 
 export function ProjectVideoCard({ project }: { project: ProjectRow }) {
   return (
@@ -8,12 +8,10 @@ export function ProjectVideoCard({ project }: { project: ProjectRow }) {
       to={`/work/${project.slug}`}
       className="group block relative overflow-hidden rounded-2xl surface-raised aspect-[4/3] transition-colors duration-200 hover:bg-white/[0.08]"
     >
-      {project.video && (
-        <AutoVideo
-          src={project.video}
-          className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
-        />
-      )}
+      <ProjectCover
+        project={project}
+        className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 
       <div className="absolute bottom-4 right-4 left-4">

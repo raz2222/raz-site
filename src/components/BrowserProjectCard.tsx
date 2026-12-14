@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import type { ProjectRow } from "@/lib/supabase"
-import { AutoVideo } from "./AutoVideo"
+import { ProjectCover, hasCover } from "./ProjectCover"
 import { cn } from "@/lib/utils"
 
 export function BrowserProjectCard({ project, href, className }: { project: ProjectRow; href?: string; className?: string }) {
@@ -21,9 +21,9 @@ export function BrowserProjectCard({ project, href, className }: { project: Proj
         </span>
       </div>
       <div className="relative flex-1 min-h-0 sm:flex-none sm:aspect-[16/10] bg-neutral-900 overflow-hidden">
-        {project.video ? (
-          <AutoVideo
-            src={project.video}
+        {hasCover(project) ? (
+          <ProjectCover
+            project={project}
             className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.9] transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

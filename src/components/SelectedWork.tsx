@@ -4,7 +4,7 @@ import { useProjects } from "@/hooks/useProjects"
 import { Reveal } from "./Reveal"
 import { Eyebrow } from "./Eyebrow"
 import { BrowserProjectCard } from "./BrowserProjectCard"
-import { AutoVideo } from "./AutoVideo"
+import { ProjectCover } from "./ProjectCover"
 import { useCarouselProgress, CarouselProgressBar } from "./CarouselProgress"
 import { cn } from "@/lib/utils"
 
@@ -89,12 +89,10 @@ export function SelectedWork() {
                         : "sm:aspect-auto"
                   )}
                 >
-                  {p.video && (
-                    <AutoVideo
-                      src={p.video}
-                      className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
+                  <ProjectCover
+                    project={p}
+                    className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 
                   <div className="absolute top-4 inset-x-4 flex items-start justify-between gap-4">

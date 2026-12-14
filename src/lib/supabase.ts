@@ -49,6 +49,11 @@ export type ProjectRow = {
   disciplines: string[]
   year: string
   video: string | null
+  // A designed still for the hero and the cards. Set, it takes the hero and the
+  // video moves to its own demo block in its natural shape (HEY RONI's reel is
+  // vertical, and a 21:9 frame would crop it to a strip). Null keeps every
+  // project exactly as it was.
+  thumb_image?: string | null
   thumb_class: string
   concept: boolean
   featured: boolean
