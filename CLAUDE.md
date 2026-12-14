@@ -1010,6 +1010,8 @@ a seven-floor building with curved balconies and wanted that building.
 - **Orbit (12-14):** `public/tower/orbit.mp4` (Kling drone arc, all keyframes) sits in the hero stage. A sideways drag scrubs it (`ORBIT_DRAG`), floors are hidden meanwhile, release eases back to frame 0. Never played, only scrubbed.
 - **Flight clips per flat:** `CLIPS` in `TowerVideo.tsx`: `5r` → `enter360.mp4`, `6r` → `enter6r.mp4`. Kling flew into the right wing both times despite "left" in the prompt, so the left wing has no clip. `enter.mp4` was deleted.
 - **Panorama seams (12-14):** each pano was shifted by half, re-edited in Kling (only partly fixed the join), then tone-matched and feathered across the join in `scratchpad seam.py` and shifted back. The balcony now shows the living room through the glass, with a drawn frame post on the join. Kids and living still show a faint line if you look for it.
+- **Black rooms on phones (12-14, fixed):** the 6144 phone panorama is not a power of two, and WebGL1 draws such a texture black under `REPEAT`. `PanoTour` wraps with `CLAMP_TO_EDGE` now; never go back to `REPEAT`. Desktop (8192) hid it. Any pano change must be checked at phone size.
+- **Intro on phones:** `intro-sm.mp4` (1280 wide, 1.9MB) under 800px, started by `play()` as well as autoplay, and skipped if it has not moved after 4s.
 - Kling credits after this: about 135.
 
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken

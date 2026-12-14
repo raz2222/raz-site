@@ -71,6 +71,9 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const [flying, setFlying] = useState(false)
   /** the opening shot is still playing */
   const [intro, setIntro] = useState(true)
+  const introEl = useRef<HTMLVideoElement>(null)
+  // a phone gets the lighter file, so the shot starts sooner on mobile data
+  const introSrc = useRef(typeof window !== "undefined" && window.innerWidth < 800 ? "/tower/intro-sm.mp4" : "/tower/intro.mp4")
   const [hi, setHi] = useState(false)
   /** the flight into the flat is on screen */
   const [flight, setFlight] = useState(false)
@@ -145,6 +148,22 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     breath.current = breatheOn(el)
     return () => {
       breath.current?.kill()
+    }
+  }, [intro])
+
+  /* start the opening shot by hand as well: a phone can ignore autoplay. One that
+   * still has not moved after a few seconds is skipped, not waited for. */
+  useEffect(() => {
+    const v = introEl.current
+    if (!v || !intro) return
+    v.muted = true
+    const go = () => void v.play().catch(() => undefined)
+    go()
+    window.addEventListener("pointerdown", go, { once: true })
+    const id = window.setTimeout(() => v.currentTime < 0.1 && setIntro(false), 4000)
+    return () => {
+      window.removeEventListener("pointerdown", go)
+      clearTimeout(id)
     }
   }, [intro])
 
@@ -424,11 +443,13 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           {/* the opening shot: down from above the palms to the entrance, ending on the still */}
           {!reduce.current && (
             <video
-              src="/tower/intro.mp4"
+              ref={introEl}
+              src={introSrc.current}
               poster="/tower/intro.webp"
               muted
               autoPlay
               playsInline
+              preload="auto"
               aria-hidden
               onEnded={() => setIntro(false)}
               onError={() => setIntro(false)}
