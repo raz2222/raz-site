@@ -42,6 +42,7 @@ describe("share image and short description", () => {
     const long = "One short sentence. " + "x".repeat(200) + "."
     expect(shortDescription(long)).toBe("One short sentence.")
     expect(shortDescription("Short.")).toBe("Short.")
+    expect(shortDescription("heyroni.app is the site of HEY RONI. " + "y".repeat(200) + ".")).toBe("heyroni.app is the site of HEY RONI.")
     expect(shortDescription("word ".repeat(60))!.length).toBeLessThanOrEqual(160)
   })
 })

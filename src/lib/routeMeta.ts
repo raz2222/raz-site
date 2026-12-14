@@ -40,7 +40,7 @@ export function shortDescription(text?: string | null, max = 160): string | unde
   const t = text?.trim()
   if (!t) return undefined
   if (t.length <= max) return t
-  const sentences = t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? []
+  const sentences = t.match(/[\s\S]*?[.!?]+(?:\s+|$)/g) ?? []
   let out = ""
   for (const s of sentences) {
     if ((out + s).trim().length > max) break
