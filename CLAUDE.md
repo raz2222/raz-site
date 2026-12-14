@@ -1013,6 +1013,7 @@ a seven-floor building with curved balconies and wanted that building.
 - **Black rooms on phones (12-14, fixed):** the 6144 phone panorama is not a power of two, and WebGL1 draws such a texture black under `REPEAT`. `PanoTour` wraps with `CLAMP_TO_EDGE` now; never go back to `REPEAT`. Desktop (8192) hid it. Any pano change must be checked at phone size.
 - **Intro on phones:** `intro-sm.mp4` (1280 wide, 1.9MB) under 800px, started by `play()` as well as autoplay, and skipped if it has not moved after 4s.
 - **Raz's phone recording, 12-14 evening:** his iPhone was in Low Power Mode, which blocks autoplay and draws a play button on the frozen intro. A refused `play()` now skips the intro at once. The panel fades (and is `inert`) on entry instead of `hidden`, which had exposed the bare strip under the building.
+- **Low Power Mode, second round (12-14):** the flight clip was also refused (its `play()` came 1.2s after the tap), leaving a frozen frame with a play button for 8s. The clip is now started inside the tap itself and held; if the real start is still refused the still's push takes over. The intro has no `autoPlay` attribute (only `play()`), skips after 1.5s, and `index.css` hides iOS's start-playback button on every video.
 - Kling credits after this: about 135.
 
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken

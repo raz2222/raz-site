@@ -159,7 +159,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     if (!v || !intro) return
     v.muted = true
     void v.play().catch(() => setIntro(false))
-    const id = window.setTimeout(() => v.currentTime < 0.1 && setIntro(false), 4000)
+    const id = window.setTimeout(() => v.currentTime < 0.05 && setIntro(false), 1500)
     return () => clearTimeout(id)
   }, [intro])
 
@@ -277,6 +277,13 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         cb.current.onHover(null, 0, 0)
         setIntro(false)
         if (reduce.current || !b) return
+        // a phone saving battery only lets a video play from inside the tap itself, so the
+        // clip is started here, hidden, and held; the real start below is then allowed
+        const held = fly.current
+        if (held && clipFor(f, s) === held.getAttribute("src") && held.readyState >= 3) {
+          held.muted = true
+          void held.play().then(() => !inFlight.current && held.pause(), () => undefined)
+        }
         breath.current?.kill()
         layout()
         frozen.current = true
@@ -295,12 +302,21 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const vh = vw / RATIO
         gsap.set(b, { transformOrigin: "0 0" })
         const grow = !v ? Promise.resolve() : tween(b, { scale: vw / box.sw, x: (box.W - vw) * FLY_X - box.left, y: (box.H - vh) / 2 - box.top, duration: 0.8, ease: "power2.inOut" })
+        let played = false
         if (v) {
-          v.currentTime = 0
           await grow
-          setFlight(true)
+          v.pause()
+          v.currentTime = 0
           inFlight.current = true
-          await v.play().catch(() => undefined)
+          played = await v.play().then(() => true, () => false)
+          if (!played) {
+            // refused after all: no frozen frame with a play button, the still takes over
+            inFlight.current = false
+            gsap.set(b, { scale: 1, x: 0, y: 0 })
+          }
+        }
+        if (v && played) {
+          setFlight(true)
           await new Promise<void>((resolve) => {
             let over = false
             const done = () => {
@@ -443,7 +459,6 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               src={introSrc.current}
               poster="/tower/intro.webp"
               muted
-              autoPlay
               playsInline
               preload="auto"
               aria-hidden

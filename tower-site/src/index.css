@@ -380,3 +380,10 @@ h3 {
     clip-path: none;
   }
 }
+
+/* iOS draws its own play button on a video it refused to start; these are scenery, never players */
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none;
+}
