@@ -1058,6 +1058,11 @@ in each room, and the inside matching the outside (same hour, same view).
   floor, the camera lands on an isometric cutaway of the flat, each room is
   a dot that opens its 360 in a card, with a day and night slider. Offered
   to him as the next direction; not built.
+- The panoramas were re-exported sharper the same day: 8192 at quality 90, and
+  the phone size is 6144 (4096 was soft on a phone: about 1,000 source pixels
+  for a 1,700 pixel screen). The flat chips in the panel appear only once the
+  opening shot has ended. Raz still wants to move around the building; that
+  is a Kling orbit clip (90 credits), never a tilt of the still.
 - Kling credits after this: about 15.
 
 **Every room, and the view by height.** Raz said there was a 360° only in the

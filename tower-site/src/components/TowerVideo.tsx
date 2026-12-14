@@ -18,6 +18,8 @@ type Props = {
   side: Side
   onHover: (floor: number | null, x: number, y: number, side?: Side) => void
   onPick: (floor: number, viaTouch: boolean, side: Side) => void
+  /** the opening shot is over and the building stands still */
+  onSettled?: () => void
 }
 
 /** The render is 16:9. */
@@ -56,7 +58,7 @@ const breatheOn = (el: HTMLElement) => {
  * It opens on a drone shot that comes down from above the palms and ends on
  * the still the floors are picked on. At rest the still breathes. Choosing a
  * floor pushes in on it and dives through its glass while the room fades up. */
-export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ availability, selected, side, onHover, onPick }, ref) {
+export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ availability, selected, side, onHover, onPick, onSettled }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const breathe = useRef<HTMLDivElement>(null)
@@ -70,8 +72,11 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const [flight, setFlight] = useState(false)
   const fly = useRef<HTMLVideoElement>(null)
   const inFlight = useRef(false)
-  const cb = useRef({ onHover, onPick })
-  cb.current = { onHover, onPick }
+  const cb = useRef({ onHover, onPick, onSettled })
+  cb.current = { onHover, onPick, onSettled }
+  useEffect(() => {
+    if (!intro) cb.current.onSettled?.()
+  }, [intro])
   const busy = useRef(false)
   busy.current = flying || intro
   const breath = useRef<gsap.core.Tween | null>(null)

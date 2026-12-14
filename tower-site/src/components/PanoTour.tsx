@@ -31,7 +31,7 @@ const CLIP_X = 0.4
 /** Inside the apartment, a room you turn around in: a true 360° panorama
  * (equirectangular, 2:1) drawn by a small WebGL shader, no library.
  *
- * `src` is the path without extension: `.webp` is 8192 wide, `-sm.webp` 4096
+ * `src` is the path without extension: `.webp` is 8192 wide, `-sm.webp` 6144
  * for phones and for cards that cannot hold the large one. A finger or the
  * mouse turns the room all the way round. Doorways are hotspots given as
  * angles, so they stay on the door wherever you look. A new room is decoded

@@ -20,6 +20,8 @@ export function App() {
   // is loaded by the time the camera reaches the glass; `shown` fades it up
   const [tour, setTour] = useState<{ floor: number; tour: Tour; unit?: Unit; flown: boolean; shown: boolean } | null>(null)
   const [busy, setBusy] = useState(false)
+  // the flats are named only once the opening shot has landed on the still
+  const [settled, setSettled] = useState(false)
   const [tip, setTip] = useState<{ floor: number; x: number; y: number; side?: Side } | null>(null)
   const [interest, setInterest] = useState<string>("")
   const [rooms, setRooms] = useState<RoomKey>("all")
@@ -103,6 +105,7 @@ export function App() {
               availability={availability}
               selected={floor}
               side={side}
+              onSettled={() => setSettled(true)}
               onHover={onHover}
               onPick={(f, touch, s) => {
                 setTip(null)
@@ -122,6 +125,7 @@ export function App() {
               error={error}
               floor={floor}
               flat={flat}
+              settled={settled}
               onFlat={(u) => setPick({ side: sideOf(units, u), id: u.id })}
               inside={false}
               busy={busy}

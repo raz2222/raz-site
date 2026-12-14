@@ -7,6 +7,8 @@ type Props = {
   floor: number
   /** the flat on the floor the way in leads to */
   flat?: Unit
+  /** the opening shot is over: the flats can be named */
+  settled: boolean
   onFlat: (u: Unit) => void
   inside: boolean
   busy: boolean
@@ -48,7 +50,7 @@ function floorLine(on: Unit[]) {
  * slider with a gold thumb, and a small cream button at the bottom.
  * On a phone it is a sheet along the bottom with the same parts, minus the
  * sentences. */
-export function FloorPanel({ units, loading, error, floor, flat, onFlat, busy, onFloor, onEnter }: Props) {
+export function FloorPanel({ units, loading, error, floor, flat, settled, onFlat, busy, onFloor, onEnter }: Props) {
   const on = units.filter((u) => u.floor === floor)
   const pct = `${((floor - 1) / (FLOORS - 1)) * 100}%`
 
@@ -77,7 +79,7 @@ export function FloorPanel({ units, loading, error, floor, flat, onFlat, busy, o
       </div>
 
       {on.length > 1 && (
-        <div className="mt-2.5 flex gap-1.5 sm:mt-4" dir="ltr" role="radiogroup" aria-label="בחירת דירה בקומה">
+        <div className={`mt-2.5 flex gap-1.5 transition-opacity duration-700 sm:mt-4 ${settled ? "opacity-100" : "pointer-events-none opacity-0"}`} dir="ltr" role="radiogroup" aria-label="בחירת דירה בקומה">
           {on.map((u) => {
             const chosen = u.id === flat?.id
             return (
