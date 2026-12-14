@@ -12,9 +12,19 @@ export type CaseStudyFacts = {
   role?: string | null
   tech_stack?: string[] | null
   ai_tools?: string[] | null
+  thumb_image?: string | null
+  gallery?: { url: string; type?: string | null }[] | null
 }
 
 const SITE = "https://madebyraz.co.il"
+
+/** The picture that stands for a project when it is shared or described to a
+ *  machine: its cover, else its first gallery still. Absolute, or undefined. */
+export function caseStudyImage(project: Pick<CaseStudyFacts, "thumb_image" | "gallery">): string | undefined {
+  const still = project.thumb_image || project.gallery?.find((g) => g.type !== "video" && g.url)?.url
+  if (!still) return undefined
+  return still.startsWith("http") ? still : `${SITE}${still}`
+}
 
 // The six project pages shipped with no structured data at all, while every
 // other page type on the site carries some. A case study is a described piece
@@ -35,6 +45,7 @@ export function caseStudyJsonLd(project: CaseStudyFacts, lang: "he" | "en") {
     name: project.title,
     ...(project.overview ? { description: project.overview } : {}),
     url: `${SITE}${path}`,
+    ...(caseStudyImage(project) ? { image: caseStudyImage(project) } : {}),
     inLanguage: lang,
     creator: { "@type": "Person", name: "Raz Avramov", url: SITE },
     ...(project.year ? { dateCreated: String(project.year) } : {}),

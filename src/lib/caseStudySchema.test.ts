@@ -28,3 +28,20 @@ describe("caseStudyJsonLd", () => {
     expect(ld.creditText).toBe("ייעוץ ואפיון")
   })
 })
+
+import { caseStudyImage } from "./caseStudySchema"
+import { shortDescription } from "./routeMeta"
+
+describe("share image and short description", () => {
+  it("prefers the cover, then the first still, absolute", () => {
+    expect(caseStudyImage({ thumb_image: "/a.webp", gallery: [{ url: "/b.webp" }] })).toBe("https://madebyraz.co.il/a.webp")
+    expect(caseStudyImage({ gallery: [{ url: "/v.mp4", type: "video" }, { url: "/b.webp", type: "image" }] })).toBe("https://madebyraz.co.il/b.webp")
+    expect(caseStudyImage({ gallery: [] })).toBeUndefined()
+  })
+  it("keeps whole sentences under 160", () => {
+    const long = "One short sentence. " + "x".repeat(200) + "."
+    expect(shortDescription(long)).toBe("One short sentence.")
+    expect(shortDescription("Short.")).toBe("Short.")
+    expect(shortDescription("word ".repeat(60))!.length).toBeLessThanOrEqual(160)
+  })
+})

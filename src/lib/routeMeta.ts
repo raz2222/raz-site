@@ -1,3 +1,4 @@
+import { caseStudyImage } from "./caseStudySchema"
 import { publishedGuidesEn } from "./guidesEn"
 import { findSubServiceEn, findServiceHubEn } from "./servicesEn"
 import { getProjectTranslation, translateProjectTitle } from "./projectTranslations"
@@ -30,6 +31,24 @@ export type RouteMeta = {
   alternates?: { he: string; en: string }
   lang: "he" | "en"
   dir: "rtl" | "ltr"
+}
+
+/** The English mirror's description is the whole overview, often 300+
+ *  characters; a search result shows about 160. Whole sentences that fit,
+ *  else the first sentence cut at a word. */
+export function shortDescription(text?: string | null, max = 160): string | undefined {
+  const t = text?.trim()
+  if (!t) return undefined
+  if (t.length <= max) return t
+  const sentences = t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? []
+  let out = ""
+  for (const s of sentences) {
+    if ((out + s).trim().length > max) break
+    out += s
+  }
+  if (out.trim()) return out.trim()
+  const cut = t.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,:;·\s]+$/, "")}…`
 }
 
 function absoluteImage(image?: string | null): string | undefined {
@@ -285,7 +304,7 @@ export function resolveRouteMeta(pathname: string, data: SsrData = {}): RouteMet
     // admin; they were read by the page's hook only, so Google never saw them.
     // Hebrew only: the English mirror's copy lives in the bundle.
     const description = isEn
-      ? (getProjectTranslation(slug)?.overview ?? undefined)
+      ? shortDescription(getProjectTranslation(slug)?.overview)
       : (project.meta_description?.trim() || project.overview || undefined)
     const title = isEn ? translateProjectTitle(slug, project.title) : project.title
     const ownTitle = isEn ? "" : project.meta_title?.trim()
@@ -294,6 +313,7 @@ export function resolveRouteMeta(pathname: string, data: SsrData = {}): RouteMet
       title: ownTitle || `${title} · RAZ`,
       description,
       alternates: { he: `/work/${slug}`, en: `/en/work/${slug}` },
+      ...(caseStudyImage(project) ? { image: caseStudyImage(project) } : {}),
     }
   }
 

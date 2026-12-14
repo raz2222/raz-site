@@ -6,6 +6,7 @@
 
 - AI Creative: AI commercials, product films, campaign visuals, social content, AI photography, creative direction, concept development.
 - Web Design: web design, creative development, e-commerce, landing pages, interactive websites.
+- Apps: iPhone apps designed and built end to end, for example HEY RONI, an AI personal assistant that lives in the Dynamic Island (/work/hey-roni-iphone-app).
 - Development: WordPress development, custom development, AI-powered functionality, React/Next.js.
 
 ## Pages
