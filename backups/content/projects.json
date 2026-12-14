@@ -584,6 +584,283 @@
   },
   {
     "ai_tools": [
+      "Claude",
+      "ElevenLabs"
+    ],
+    "categories": [
+      "דפי נחיתה",
+      "אתרי AI"
+    ],
+    "category": "מכשיר · דף נחיתה",
+    "challenges": [
+      {
+        "title": "עוזר בלי מסך גדול",
+        "description": "על מסך של סנטימטרים בודדים אין מקום לצ׳אט, לכפתורים או להקלדה. כל האינטראקציה הייתה צריכה לעבור דרך כפתור אחד, מיקרופון ורמקול, ועדיין להרגיש כמו לדבר עם מישהו."
+      },
+      {
+        "title": "התקנה שלא מבריחה",
+        "description": "מכשיר שצריך תוכנות, מנהלי התקנים ושורת פקודה כדי להתקין עליו קושחה מאבד את רוב האנשים כבר בשלב הראשון. ההתקנה הייתה צריכה לעבוד מהדפדפן, בלי להוריד כלום."
+      },
+      {
+        "title": "מכשיר שזז בין רשתות",
+        "description": "ה-Stick עובר מהבית למשרד ולבית קפה. מכשיר שצריך להגדיר מחדש את הוויפי בכל מקום חדש לא ייצא מהמגירה."
+      },
+      {
+        "title": "דף שמסביר מכשיר שעוד אין לך ביד",
+        "description": "קשה למכור משהו פיזי שהמבקר לא מחזיק. הדף היה צריך להראות את ה-Stick, להסביר בדיוק מה צריך כדי להפעיל אותו, ולהביא להרשמה בלי עוגיות ובלי מעקב."
+      }
+    ],
+    "client_name": "מוצר עצמאי שלי",
+    "concept": false,
+    "created_at": "2026-12-14T09:16:58.224047+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח",
+      "AI"
+    ],
+    "draft": false,
+    "duration": "מנובמבר 2026, בפיתוח שוטף",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/roni-stick/01.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-stick/02.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-stick/03.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-stick/04.webp",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "ac807ec9-99f8-4d4d-a66c-1f19bbb221fe",
+    "live_url": "https://stick.heyroni.app",
+    "meta_description": "איך בניתי את Roni Stick: עוזר AI קולי על מכשיר קטן ליד המחשב, קושחה שנכנסת בלחיצה אחת מהדפדפן, ודף נחיתה להרשמה מוקדמת עם Stick תלת-ממדי שאפשר לסובב.",
+    "meta_title": "Roni Stick · עוזר AI קולי על מכשיר ודף נחיתה",
+    "number": "PROJECT 13",
+    "overview": "Roni Stick הוא רוני, העוזר האישי שלי, על מכשיר בגודל אגודל שיושב ליד המחשב. מחזיקים כפתור, מדברים, ורוני עונה בקול. בניתי את הקושחה, אשף ההתקנה בדפדפן ואת stick.heyroni.app, דף נחיתה עם מטרה אחת: הרשמה מוקדמת.",
+    "project_type": "website",
+    "results": [
+      "מכשיר עובד: מחזיקים, מדברים, ורוני עונה בקול",
+      "התקנה של כעשרים דקות מהדפדפן, בלי להוריד תוכנה",
+      "דף נחיתה דו-לשוני עם הרשמה מוקדמת פתוחה ב-stick.heyroni.app",
+      "נבנה בעבודה צמודה עם AI, בשיטה שאני מסביר ב[מה זה Vibe Coding](/guides/what-is-vibe-coding)"
+    ],
+    "role": "אפיון, פיתוח הקושחה ודף הנחיתה",
+    "slug": "roni-stick",
+    "solutions": [
+      {
+        "title": "כפתור אחד, קול אחד",
+        "description": "מחזיקים את הכפתור ומדברים, ורוני עונה בקול. הוא גם מדבר ראשון כשצריך: סיכום בוקר, תזכורת בזמן. על המסך הקטן רק הפנים של רוני, שזזות לפי מה שהוא עושה · מקשיב, חושב, מדבר."
+      },
+      {
+        "title": "קושחה בלחיצה מהדפדפן",
+        "description": "אשף בדפדפן מוביל את כל ההתקנה בכעשרים דקות. הקושחה נכנסת למכשיר בכבל, בלחיצה אחת ובלי תוכנות, דרך Web Serial."
+      },
+      {
+        "title": "ויפי שמסתדר לבד",
+        "description": "ה-Stick זוכר כמה רשתות ועובר לבד בין הוויפי של הבית להוטספוט של הטלפון. אבד או נגנב? לחיצה אחת והוא מצלצל, או נמחק."
+      },
+      {
+        "title": "דף נחיתה עם מטרה אחת",
+        "description": "stick.heyroni.app הוא [דף נחיתה](/services/web-design/landing-pages) שכל מה שבו מוביל להרשמה המוקדמת: Stick תלת-ממדי שאפשר ללחוץ עליו ולסובב אותו, סרטון של המכשיר ביד, שלושה צעדים להתקנה, רשימה ברורה של מה צריך, טופס של ארבעה שלבים, בלי עוגיות ובלי מעקב, בעברית ובאנגלית, עם הצהרת נגישות."
+      }
+    ],
+    "sort_order": -2,
+    "tech_stack": [
+      "ESP32-S3",
+      "C++",
+      "Web Serial",
+      "Three.js",
+      "Python"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/roni-stick/hero.webp",
+    "title": "Roni Stick · עוזר AI קולי על מכשיר ודף נחיתה להרשמה מוקדמת",
+    "video": "/videos/roni-stick-demo.mp4",
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
+      "Claude",
+      "ElevenLabs",
+      "Groq"
+    ],
+    "categories": [
+      "אפליקציות",
+      "אתרי AI"
+    ],
+    "category": "אפליקציית אייפון",
+    "challenges": [
+      {
+        "title": "עוד צ׳אט זה לא הפתרון",
+        "description": "המייל באפליקציה אחת, היומן בשנייה, הלקוחות בראש וה-AI מפוזר בעוד כמה צ׳אטים. עוזר שצריך לפתוח, להקליד לו ולהעתיק ממנו הוא עוד אפליקציה, לא עוזר. האתגר היה להגיע לנקודה שבה מבקשים משהו בלחיצה אחת, בלי לפתוח כלום."
+      },
+      {
+        "title": "AI שעושה צריך גבולות",
+        "description": "עוזר שרק עונה הוא בטוח. עוזר ששולח מייל או קובע פגישה בשם המשתמש יכול לעלות ביוקר עם טעות אחת. היה צריך שהוא יעשה את כל העבודה, ובכל זאת ששום דבר לא יצא החוצה בלי אישור מפורש."
+      },
+      {
+        "title": "האייפון לא אוהב אפליקציות שחיות ברקע",
+        "description": "iOS סוגר אפליקציות ברקע, כרטיס באי הדינמי נגמר אחרי שמונה שעות, והקלטה מהאי בלי לפתוח את האפליקציה דורשת עבודה מדויקת מול המגבלות של אפל. עוזר שנעלם בדיוק כשצריכים אותו לא שווה כלום."
+      },
+      {
+        "title": "עברית אמיתית, לא תרגום",
+        "description": "מימין לשמאל בכל מסך, תאריכים ושעות כמו שמדברים בארץ, ומשתמש שמתקן את עצמו באמצע משפט (״לשבע, לא, לשבע וחצי״). עוזר שמבין רק אנגלית מסודרת לא מחזיק יום אחד אצל משתמש ישראלי."
+      },
+      {
+        "title": "עמידה בדרישות של App Store",
+        "description": "אפליקציה ששולחת מידע ל-AI חייבת לבקש הסכמה מפורשת, לאפשר מחיקת חשבון מתוך האפליקציה, לספק דרך לדווח על תשובה ולמכור מנויים דרך אפל. כל אחד מאלה הוא סיבה לדחייה אם הוא חסר."
+      }
+    ],
+    "client_name": "מוצר עצמאי שלי",
+    "concept": false,
+    "created_at": "2026-12-14T07:44:37.001797+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח",
+      "AI"
+    ],
+    "draft": false,
+    "duration": "מאוקטובר 2026, בפיתוח שוטף",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/roni/roni-app-morning.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-waiting.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-paid.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-whatsapp.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-draft.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-calendar.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-meeting.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-focus.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-reminder.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-weather.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-pasta.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni/roni-app-package.webp",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "ae8c5812-2763-4d1a-ac28-4ec7b8235a18",
+    "live_url": "https://heyroni.app",
+    "meta_description": "איך בניתי את HEY RONI: אפליקציית אייפון לעוזר אישי AI שגר באי הדינמי ובמסך הנעילה. מייל, יומן, תזכורות ולקוחות, עם אישור לפני כל שליחה.",
+    "meta_title": "פיתוח אפליקציית אייפון עם AI · HEY RONI",
+    "number": "PROJECT 12",
+    "overview": "HEY RONI היא אפליקציית אייפון לעוזר אישי מבוסס AI שאפיינתי, עיצבתי ופיתחתי מאפס. רוני גר באי הדינמי ובמסך הנעילה: מדברים איתו כמו עם בן אדם, בעברית או באנגלית, והוא מזכיר, קורא את המייל והיומן, מכיר את הלקוחות ומנסח תשובות · ושום דבר לא יוצא בשם המשתמש בלי ה״כן״ שלו.",
+    "project_type": "website",
+    "results": [
+      "אפליקציית אייפון מלאה, עם Live Activity באי הדינמי ובמסך הנעילה, ווידג׳טים ואפליקציית Apple Watch, בעברית ובאנגלית",
+      "עוזר אחד למייל, ליומן, לתזכורות וללקוחות, עם אישור לפני כל דבר שיוצא",
+      "תשובות, תזכורות, טיימרים ותשלומים שמגיעים ישר לאי הדינמי, בלי לפתוח את האפליקציה",
+      "גרסה שעברה את הבדיקה של App Store, עם מנויים דרך StoreKit 2",
+      "כל המוצר נבנה בעבודה צמודה עם AI, בשיטה שאני מסביר ב[מה זה Vibe Coding](/guides/what-is-vibe-coding)"
+    ],
+    "role": "אפיון, עיצוב UI/UX ופיתוח",
+    "slug": "hey-roni-iphone-app",
+    "solutions": [
+      {
+        "title": "רוני גר באי הדינמי",
+        "description": "כפתור דיבור במסך הנעילה, באי הדינמי, בכפתור הפעולה ובמרכז הבקרה. לוחצים, אומרים מה צריך, והתשובה מגיעה לשם בלי לפתוח את האפליקציה. הפנים של רוני זזות לפי מה שהוא עושה · מקשיב, חושב, מדבר · וגם השעון מציג את התשובות, היומן והתזכורות."
+      },
+      {
+        "title": "כל מה שיוצא בשמך מחכה ל״כן״",
+        "description": "רוני קורא את המייל, מסכם מה חשוב ומנסח תשובה בטון של המשתמש, אבל הטיוטה מוצגת במלואה עם כן, שלח או לא לאשר. אותו אישור עובד ישירות מהאי הדינמי. זה העיקרון שעליו בניתי את [פונקציונליות ה-AI](/services/web-design/ai-functionality) כולה: ה-AI עושה, האדם מחליט."
+      },
+      {
+        "title": "מוח בענן, אפליקציה דקה",
+        "description": "הצד החכם רץ על שרת בענן ולא על הטלפון, כך שרוני ממשיך לעבוד גם כשהאייפון בכיס. המסכים עצמם בנויים כאפליקציית ווב בתוך מעטפת נייטיב, וקוד נייטיב נכתב רק איפה שאין ברירה: האי הדינמי, ההקלטה, ה-Keychain, ההתראות, Sign in with Apple והמנויים. כך שינוי במסך מגיע למשתמשים בלי לחכות לגרסה חדשה בחנות."
+      },
+      {
+        "title": "זיכרון ולקוחות במקום אחד",
+        "description": "״מה המצב עם סטודיו כרמל?״ מחזיר כרטיס אחד מהמייל, מהיומן, מהעבודה הפתוחה ומהפתקים. רוני מזהה לבד על איזה לקוח מדובר, זוכר מה נכתב ונשלח, ובודק שמייל עוד לא יצא לפני שהוא מציע לשלוח אותו שוב. זה מה ש[אוטומציה לעסק](/guides/business-automation-save-hours) אמורה להיות: פחות דברים לזכור, לא עוד מערכת לתחזק."
+      },
+      {
+        "title": "בנוי לבדיקה של אפל מהיום הראשון",
+        "description": "מסך הסכמה שמפרט מי מקבל מה (Anthropic, Groq לתמלול, ElevenLabs לקול) לפני ההודעה הראשונה, מחיקת חשבון וכל המידע מתוך האפליקציה, דיווח על תשובה, privacy manifest לכל רכיב ומנויים דרך StoreKit 2. העיצוב עצמו עבר את אותו תהליך שאני מתאר ב[תכנון UX/UI עם AI](/guides/ux-ui-design-with-ai): מהר, אבל מול משתמש אמיתי."
+      }
+    ],
+    "sort_order": -3,
+    "tech_stack": [
+      "Swift",
+      "SwiftUI",
+      "Live Activities",
+      "WidgetKit",
+      "watchOS",
+      "StoreKit 2",
+      "Python",
+      "Supabase"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/roni/roni-app-hero.webp",
+    "title": "HEY RONI · אפליקציית אייפון לעוזר אישי AI",
+    "video": "/videos/roni-app-demo.mp4",
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
       "Higgsfield",
       "Seedance 2.5",
       "Kling 3.0",
@@ -754,6 +1031,116 @@
     "thumb_class": "",
     "thumb_image": null,
     "title": "סרטון קונספט AI לחברת תכשיטים",
+    "video": null,
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
+      "Claude"
+    ],
+    "categories": [
+      "אתרי AI",
+      "דפי נחיתה"
+    ],
+    "category": "אתר מוצר",
+    "challenges": [
+      {
+        "title": "מוצר שאין לו עדיין שם בראש",
+        "description": "״עוזר אישי באי הדינמי״ זה משפט שאף אחד לא חיפש. האתר היה צריך להסביר מה רוני עושה בשורה הראשונה, לפני שהמבקר ממשיך הלאה."
+      },
+      {
+        "title": "להראות, לא לתאר",
+        "description": "אפליקציה שגרה באי הדינמי קשה להסביר במילים. המבקר היה צריך לראות אותה עובדת, ואם אפשר גם לנסות בעצמו."
+      },
+      {
+        "title": "״במה זה שונה מ-ChatGPT?״",
+        "description": "זו השאלה הראשונה של כל מי שמגיע. בלי תשובה ישירה עליה, הכפתור של רשימת ההמתנה לא נלחץ."
+      }
+    ],
+    "client_name": "מוצר עצמאי שלי",
+    "concept": false,
+    "created_at": "2026-12-14T09:16:58.224047+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח"
+    ],
+    "draft": false,
+    "duration": "נובמבר 2026",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/roni-site/01.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-site/02.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-site/03.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-site/04.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-site/05.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/roni-site/06.webp",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "f4f0d9c8-7381-4ada-a703-6ffa5e90b741",
+    "live_url": "https://heyroni.app",
+    "meta_description": "איך בניתי את heyroni.app: אתר מוצר לאפליקציית AI עם הדגמה חיה של האי הדינמי, צילומי מסך אמיתיים, מחיר כתוב בפשטות ורשימת המתנה.",
+    "meta_title": "אתר מוצר לאפליקציית AI · heyroni.app",
+    "number": "PROJECT 14",
+    "overview": "heyroni.app הוא אתר המוצר של HEY RONI, אפליקציית האייפון שלי לעוזר אישי AI. האתר צריך להסביר מוצר חדש במבט אחד, להראות אותו עובד, ולהביא לרשימת ההמתנה · בעברית ובאנגלית.",
+    "project_type": "website",
+    "results": [
+      "אתר מוצר דו-לשוני, עברית ואנגלית, עם רשימת המתנה פתוחה",
+      "הדגמה של האי הדינמי שאפשר ללחוץ עליה, וצילומי מסך אמיתיים מהאפליקציה",
+      "מבנה של [דף נחיתה](/services/web-design/landing-pages): כל חלק מוביל לאותה פעולה אחת"
+    ],
+    "role": "אפיון, קופי, עיצוב ופיתוח",
+    "slug": "heyroni-app-website",
+    "solutions": [
+      {
+        "title": "כותרת שאומרת את הכאב",
+        "description": "״תפסיקו לקפוץ בין צ׳אטים. רוני אחד, שמכיר אתכם.״ מתחת לה אייפון עם רוני באי, והכפתור לרשימת ההמתנה כבר במסך הראשון."
+      },
+      {
+        "title": "הדגמה חיה",
+        "description": "״לחצו על כרטיס״: המבקר בוחר מזג אוויר, יומן, תזכורת או תשלום, והאי הדינמי בעמוד מתחלף כמו בטלפון. אחריה צילומי מסך אמיתיים מהאפליקציה, לא הדמיות."
+      },
+      {
+        "title": "השוואה ומחיר בלי אותיות קטנות",
+        "description": "טבלה של רוני מול ChatGPT, Siri ומזכירה, המחיר כתוב בפשטות עם מה שכלול בכל מסלול, ושאלות נפוצות שעונות על מה שמבקרים באמת שואלים. העיצוב עבר את התהליך שאני מתאר ב[תכנון UX/UI עם AI](/guides/ux-ui-design-with-ai)."
+      }
+    ],
+    "sort_order": -1,
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vercel"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/roni-site/hero.webp",
+    "title": "heyroni.app · אתר מוצר לאפליקציית AI",
     "video": null,
     "year": "2026"
   },
