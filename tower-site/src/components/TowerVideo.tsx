@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
-import { ANGLES, CENTRE, FLOOR_COUNT, REST, STRIP_TOP, TOWER_HI, floorCentre, floorPath, floorTag, glassPath, type FrameGeo } from "@/lib/tower"
+import { CENTRE, FLOOR_COUNT, TOWER_HI, floorCentre, floorPath, floorTag, glassPath } from "@/lib/tower"
 
 export type TowerHandle = {
   /** Kept for the callers that move the band from elsewhere on the page. */
@@ -20,13 +20,15 @@ type Props = {
 
 /** The render is 16:9. */
 const RATIO = 16 / 9
+/** Where the building's middle is across the still, and how far down its lobby ends. */
+const MIDDLE = TOWER_HI.left + TOWER_HI.width / 2
+const ROOF_TO_GROUND = 0.84
+/** The flight clip covers the screen, held a little left of centre where the building is. */
+const FLY_X = 0.4
 /** The push: the chosen floor fills most of the screen. */
 const PUSH = 3.2
 /** The dive: past the glass, where the room takes over. */
 const DIVE = 11
-/** A drag across the whole screen turns the view this many frames. */
-const SWEEP = 70
-const frameSrc = (i: number) => `/tower/orbit/${String(i).padStart(2, "0")}.webp`
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const tween = (target: gsap.TweenTarget, vars: gsap.TweenVars) =>
@@ -40,32 +42,26 @@ const breatheOn = (el: HTMLElement) => {
 }
 
 
-/** The hero: the seven-floor building at blue hour, rendered in Blender
- * (Raz, 2026-12-14), so the camera can really move.
+/** The hero: the seven-floor building at blue hour, one photographed-looking
+ * still (Raz's reference, widened by Kling, 2026-12-14).
  *
- * It opens on a crane shot that comes down from above the street to the
- * entrance and ends on the still the floors are picked on. At rest the street
- * moves (a strip of video laid over the still). A drag turns the view round
- * the building through pre-rendered frames; the floor outlines come from the
- * same scene for every frame, so the lit floor stays on the building at any
- * angle. Choosing a floor squares the view up, pushes in on that floor and
- * dives through its glass while the room fades up. */
+ * It opens on a drone shot that comes down from above the palms and ends on
+ * the still the floors are picked on. At rest the still breathes. Choosing a
+ * floor pushes in on it and dives through its glass while the room fades up. */
 export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ availability, selected, onHover, onPick }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const breathe = useRef<HTMLDivElement>(null)
-  const canvas = useRef<HTMLCanvasElement>(null)
   const [hover, setHover] = useState<number | null>(null)
   /** the camera is moving: the band and its number step aside */
   const [flying, setFlying] = useState(false)
   /** the opening shot is still playing */
   const [intro, setIntro] = useState(true)
   const [hi, setHi] = useState(false)
-  /** which frame of the turn is showing */
-  const [ang, setAng] = useState(REST)
-  const angRef = useRef(REST)
-  const frames = useRef<(HTMLImageElement | undefined)[]>([])
-  const geos = useRef<FrameGeo[] | null>(null)
+  /** the flight into the flat is on screen */
+  const [flight, setFlight] = useState(false)
+  const fly = useRef<HTMLVideoElement>(null)
+  const inFlight = useRef(false)
   const cb = useRef({ onHover, onPick })
   cb.current = { onHover, onPick }
   const busy = useRef(false)
@@ -85,12 +81,18 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     if (!s || !h) return null
     const W = h.clientWidth
     const H = h.clientHeight
-    const sw = W / H > RATIO ? W : H * RATIO
-    const sh = sw / RATIO
-    // an upright screen centres the building, which sits left of the frame's middle
-    const anchor = W / H > 1.2 ? 0.5 : TOWER_HI.left + TOWER_HI.width / 2
-    const left = Math.max(W - sw, Math.min(0, W / 2 - anchor * sw))
-    const top = Math.max(H - sh, Math.min(0, H * 0.5 - 0.5 * sh))
+    let sw = W / H > RATIO ? W : H * RATIO
+    let sh = sw / RATIO
+    let left = Math.max(W - sw, Math.min(0, W / 2 - 0.5 * sw))
+    let top = Math.max(H - sh, Math.min(0, H * 0.5 - 0.5 * sh))
+    if (W < H) {
+      // an upright phone: the whole building, roof to lobby, between the header and the sheet
+      const sheet = h.parentElement?.querySelector<HTMLElement>("aside")?.offsetHeight ?? 250
+      sh = Math.max(360, (H - sheet - 20) / ROOF_TO_GROUND)
+      sw = sh * RATIO
+      left = W / 2 - MIDDLE * sw
+      top = 0
+    }
     s.style.width = `${sw}px`
     s.style.height = `${sh}px`
     s.style.transform = `translate3d(${left}px, ${top}px, 0)`
@@ -121,7 +123,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     return () => clearTimeout(id)
   }, [intro])
 
-  /* after the opening: the sharp crop, then the frames of the turn and their outlines */
+  /* after the opening: the sharp crop */
   useEffect(() => {
     if (intro) return
     let alive = true
@@ -131,51 +133,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       .decode()
       .then(() => alive && setHi(true))
       .catch(() => undefined)
-    fetch("/tower/orbit.json")
-      .then((r) => r.json())
-      .then((j: { frames: FrameGeo[] }) => {
-        if (alive) geos.current = j.frames
-      })
-      .catch(() => undefined)
-    // nearest the resting view first, so a short drag works at once
-    const order = Array.from({ length: ANGLES }, (_, i) => i).sort((a, b) => Math.abs(a - REST) - Math.abs(b - REST))
-    let k = 0
-    const next = () => {
-      if (!alive || k >= order.length) return
-      const i = order[k++]
-      const f = new Image()
-      f.src = frameSrc(i)
-      f.decode()
-        .then(() => {
-          frames.current[i] = f
-        })
-        .catch(() => undefined)
-        .finally(next)
-    }
-    next()
-    next()
     return () => {
       alive = false
     }
   }, [intro])
 
-  /* show a frame of the turn: the nearest one that has arrived */
-  const show = useCallback((want: number) => {
-    let i = Math.max(0, Math.min(ANGLES - 1, Math.round(want)))
-    if (i !== REST && (!frames.current[i] || !geos.current)) {
-      const step = i > REST ? -1 : 1
-      while (i !== REST && !frames.current[i]) i += step
-      if (!geos.current) i = REST
-    }
-    if (i === angRef.current) return
-    angRef.current = i
-    const cv = canvas.current
-    const f = frames.current[i]
-    if (cv && f && i !== REST) cv.getContext("2d")?.drawImage(f, 0, 0, cv.width, cv.height)
-    setAng(i)
-  }, [])
-
-  /* pointer: hover lights a floor, a drag turns the view, a tap picks */
+  /* pointer: hover lights a floor, a tap picks it */
   useEffect(() => {
     const el = host.current
     if (!el) return
@@ -184,27 +147,13 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       const hit = (e.target as Element | null)?.closest?.("[data-floor]")
       return hit ? Number(hit.getAttribute("data-floor")) : null
     }
-    let down: { x: number; y: number; a: number; moved: boolean } | null = null
+    let down: { x: number; y: number } | null = null
     const start = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("button, a, input")) return
       if (e.pointerType === "mouse" && e.button !== 0) return
-      down = { x: e.clientX, y: e.clientY, a: angRef.current, moved: false }
+      down = { x: e.clientX, y: e.clientY }
     }
     const move = (e: PointerEvent) => {
-      if (down && !busy.current) {
-        const dx = e.clientX - down.x
-        const dy = e.clientY - down.y
-        if (!down.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-          down.moved = true
-          setHover(null)
-          cb.current.onHover(null, 0, 0)
-          el.style.cursor = "grabbing"
-        }
-        if (down.moved) {
-          show(down.a - (dx / el.clientWidth) * SWEEP)
-          return
-        }
-      }
       if (e.pointerType !== "mouse") return
       const f = floorOf(e)
       setHover(f)
@@ -214,37 +163,26 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     const up = (e: PointerEvent) => {
       const was = down
       down = null
-      el.style.cursor = ""
-      if (!was || was.moved) return
+      // a finger that travelled was scrolling the page, not picking a floor
+      if (!was || Math.hypot(e.clientX - was.x, e.clientY - was.y) > 10) return
       const f = floorOf(e)
       if (f) cb.current.onPick(f, e.pointerType !== "mouse")
     }
     const leave = () => {
-      if (down) return
       setHover(null)
       cb.current.onHover(null, 0, 0)
     }
     el.addEventListener("pointerdown", start)
     el.addEventListener("pointermove", move)
     window.addEventListener("pointerup", up)
-    window.addEventListener("pointercancel", up)
     el.addEventListener("pointerleave", leave)
     return () => {
       el.removeEventListener("pointerdown", start)
       el.removeEventListener("pointermove", move)
       window.removeEventListener("pointerup", up)
-      window.removeEventListener("pointercancel", up)
       el.removeEventListener("pointerleave", leave)
     }
-  }, [show])
-
-  /* turn back to the resting view before the camera moves */
-  const square = useCallback(async () => {
-    if (angRef.current === REST) return
-    const o = { v: angRef.current }
-    await tween(o, { v: REST, duration: 0.25 + Math.abs(o.v - REST) * 0.02, ease: "power2.inOut", onUpdate: () => show(o.v) })
-    show(REST)
-  }, [show])
+  }, [])
 
   useImperativeHandle(
     ref,
@@ -260,18 +198,64 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         if (reduce.current || !b) return
         breath.current?.kill()
         setFlying(true)
-        await Promise.all([square(), tween(b, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" })])
+        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
         const box = layout()
         if (!box) return
+        // the real flight: a clip that starts on this still and ends in the living room
+        const v = fly.current
+        const playing = v
+          ? new Promise<boolean>((resolve) => {
+              const t = setTimeout(() => resolve(false), 3500)
+              const ok = () => {
+                clearTimeout(t)
+                resolve(true)
+              }
+              v.addEventListener("playing", ok, { once: true })
+              v.currentTime = 0
+              v.play().catch(() => {
+                clearTimeout(t)
+                resolve(false)
+              })
+            })
+          : Promise.resolve(false)
+        // meanwhile the still grows to where the clip's first frame will sit
+        const vw = Math.max(box.W, box.H * RATIO)
+        const vh = vw / RATIO
+        gsap.set(b, { transformOrigin: "0 0" })
+        const grow = tween(b, { scale: vw / box.sw, x: (box.W - vw) * FLY_X - box.left, y: (box.H - vh) / 2 - box.top, duration: 0.8, ease: "power2.inOut" })
+        if (v && (await playing)) {
+          v.pause()
+          v.currentTime = 0
+          await grow
+          setFlight(true)
+          inFlight.current = true
+          await v.play().catch(() => undefined)
+          await new Promise<void>((resolve) => {
+            let over = false
+            const done = () => {
+              if (over) return
+              over = true
+              v.removeEventListener("timeupdate", tick)
+              resolve()
+            }
+            // the room starts to show as the camera settles
+            const tick = () => v.currentTime >= v.duration - 0.45 && done()
+            v.addEventListener("timeupdate", tick)
+            v.addEventListener("ended", done, { once: true })
+            setTimeout(done, ((v.duration || 6) + 2) * 1000)
+          })
+          return
+        }
+        await grow
+        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
+        // no clip: push in on the floor and dive through its glass on the still
         const p = floorCentre(f)
         gsap.set(b, { transformOrigin: `${p.x * 100}% ${p.y * 100}%` })
         const cx = box.W / 2 - box.left - p.x * box.sw
         const cy = box.H / 2 - box.top - p.y * box.sh
-        // one move: close in on the floor, and without stopping, on through its glass
         const tl = gsap.timeline()
         tl.to(b, { x: cx, y: cy, scale: PUSH, duration: 2.1, ease: "power2.inOut" })
         tl.to(b, { scale: DIVE, duration: 1.3, ease: "power2.in" }, "-=0.15")
-        // the room starts to show as the camera reaches the glass
         await wait(2100 + 450)
       },
       async exit() {
@@ -280,7 +264,15 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           setFlying(false)
           return
         }
-        // back out of the glass, then off the floor to the street
+        if (inFlight.current) {
+          // the clip fades off the still, which settles back to where it rests
+          inFlight.current = false
+          setFlight(false)
+          await tween(b, { scale: 1, x: 0, y: 0, duration: 0.9, ease: "power2.inOut" })
+          setFlying(false)
+          breath.current = breatheOn(b)
+          return
+        }
         const tl = gsap.timeline()
         tl.to(b, { scale: PUSH, duration: 1.1, ease: "power2.out" })
         tl.to(b, { x: 0, y: 0, scale: 1, duration: 1.8, ease: "power2.inOut" }, "-=0.2")
@@ -290,11 +282,10 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         breath.current = breatheOn(b)
       },
     }),
-    [layout, square]
+    [layout]
   )
 
-  const rest = ang === REST
-  const geo = rest ? CENTRE : (geos.current?.[ang] ?? CENTRE)
+  const geo = CENTRE
   const band = hover ?? selected
   const free = (availability[band - 1] ?? 0) > 0
   const tag = floorTag(geo, band)
@@ -302,12 +293,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const quiet = flying || intro
 
   return (
-    <div ref={host} className="absolute inset-0 touch-pan-y overflow-hidden bg-[#1b2440] select-none">
+    <div ref={host} className="absolute inset-0 touch-pan-y overflow-hidden bg-[linear-gradient(#27386e,#1a2238_60%)] select-none">
       <div ref={stage} className="absolute top-0 left-0 will-change-transform">
         <div ref={breathe} className="absolute inset-0 will-change-transform">
           <img
             src="/tower/still.webp"
-            alt="הדמיית מגדל נוף, בניין מגורים בן שבע קומות עם מרפסות מעוגלות מוארות, בשעת דמדומים"
+            alt="מגדל נוף, בניין מגורים בן שבע קומות עם מרפסות מעוגלות מוארות ודקלים, בשעת דמדומים"
             draggable={false}
             className="absolute inset-0 h-full w-full"
           />
@@ -326,26 +317,6 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               }}
             />
           )}
-          {/* the street: cars passing, as a strip of video over the still */}
-          {!intro && !reduce.current && (
-            <video
-              src="/tower/life.mp4"
-              muted
-              loop
-              autoPlay
-              playsInline
-              aria-hidden
-              className="absolute left-0 w-full object-fill"
-              style={{
-                top: `${STRIP_TOP * 100}%`,
-                height: `${(1 - STRIP_TOP) * 100}%`,
-                maskImage: "linear-gradient(to bottom, transparent, #000 22%)",
-                WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 22%)",
-              }}
-            />
-          )}
-          {/* the turn: a frame from another angle, over everything above */}
-          <canvas ref={canvas} width={1280} height={720} aria-hidden className="absolute inset-0 h-full w-full" style={{ visibility: rest ? "hidden" : "visible" }} />
           {/* the floor's lights: its whole row of windows, as one band */}
           <svg
             aria-hidden
@@ -385,7 +356,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
             <span className="block h-px w-7 bg-[#f4ecd2]/80" />
             <span className="num text-[30px] leading-none font-extralight text-[#f4ecd2] [text-shadow:0_1px_12px_rgba(20,30,45,.35)]">{band}</span>
           </div>
-          {/* the opening shot: down from above the street to the entrance, ending on the still */}
+          {/* the opening shot: down from above the palms to the entrance, ending on the still */}
           {!reduce.current && (
             <video
               src="/tower/intro.mp4"
@@ -402,6 +373,19 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         </div>
       </div>
 
+      {/* the flight into the flat, laid over the still it starts on */}
+      {!reduce.current && !intro && (
+        <video
+          ref={fly}
+          src="/tower/enter.mp4"
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden
+          style={{ objectPosition: `${FLY_X * 100}% 50%` }}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
       {/* the panel's side darkens a little so its type stays readable */}
       <div
         className={`pointer-events-none absolute inset-0 bg-[linear-gradient(to_left,rgba(10,20,35,.26),rgba(10,20,35,0)_45%)] transition-opacity duration-700 ${flying ? "opacity-0" : ""}`}

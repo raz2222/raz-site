@@ -51,30 +51,29 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
 
   return (
     <aside
-      className="glass-pane absolute inset-x-3 bottom-3 z-20 flex flex-col rounded-[10px] px-5 pt-5 pb-5 text-[#f4ecd2] sm:inset-x-auto sm:top-24 sm:right-[4.5vw] sm:bottom-10 sm:w-[372px] sm:px-8 sm:pt-9 sm:pb-8"
+      className="glass-pane absolute inset-x-3 bottom-3 z-20 flex flex-col rounded-[10px] px-5 pt-4 pb-4 text-[#f4ecd2] sm:inset-x-auto sm:top-24 sm:right-[4.5vw] sm:bottom-10 sm:w-[372px] sm:px-8 sm:pt-9 sm:pb-8"
       aria-label="בחירת קומה"
     >
-      <h1 className="text-[30px] leading-[1.04] font-light tracking-[-0.01em] sm:text-[54px]">
-        בחרו את
-        <br />
+      <h1 className="text-[22px] leading-[1.04] font-light tracking-[-0.01em] sm:text-[54px]">
+        בחרו את <br className="hidden sm:block" />
         הקומה שלכם
       </h1>
       <p className="mt-4 hidden max-w-[34ch] text-[15px] text-balance leading-[1.55] font-light text-[#f4ecd2]/80 sm:block">
         סמנו קומה על המגדל או גררו את הסליידר. המצלמה תטוס אל הקומה ותיכנס דרך הזכוכית.
       </p>
 
-      <div className="mt-4 sm:mt-auto" aria-live="polite">
+      <div className="mt-2 flex items-end justify-between gap-4 sm:mt-auto sm:block" aria-live="polite">
         <div className="flex items-baseline gap-3.5">
           <span className="text-[15px] font-light text-[#f4ecd2]/85 sm:text-[17px]">{isPenthouseFloor(floor) ? "פנטהאוז" : "קומה"}</span>
-          <span className="num text-[76px] leading-[0.86] font-[100] tracking-[-0.04em] text-[#f2c14e] sm:text-[120px]">{floor}</span>
+          <span className="num text-[56px] leading-[0.86] font-[100] tracking-[-0.04em] text-[#f2c14e] sm:text-[120px]">{floor}</span>
         </div>
-        <p className="mt-3 text-[19px] font-normal sm:mt-5 sm:text-[22px]">{floorKind(floor, on)}</p>
+        <p className="text-[17px] font-normal sm:mt-5 sm:text-[22px]">{floorKind(floor, on)}</p>
         <p className="mt-1.5 hidden min-h-[3em] text-[14px] leading-[1.55] font-light text-[#f4ecd2]/75 sm:block">
           {loading ? "טוען את מצב הדירות…" : error ? "לא הצלחנו לטעון את מצב הדירות כרגע. נסו לרענן בעוד רגע." : floorLine(on)}
         </p>
       </div>
 
-      <div className="mt-4 sm:mt-7" dir="ltr">
+      <div className="mt-3 sm:mt-7" dir="ltr">
         <input
           type="range"
           min={1}
@@ -93,7 +92,7 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-5 sm:mt-auto sm:pt-8">
+      <div className="mt-3 flex items-center gap-5 sm:mt-auto sm:pt-8">
         <button
           onClick={onEnter}
           disabled={busy}
