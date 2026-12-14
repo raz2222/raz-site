@@ -1,3 +1,5 @@
+import { useState } from "react"
+import { ImageLightbox } from "@/components/ImageLightbox"
 import { LinkedText } from "@/components/LinkedText"
 import { Link } from "react-router-dom"
 import type { ProjectRow } from "@/lib/supabase"
@@ -17,6 +19,10 @@ function MetaItem({ label, children }: { label: string; children: React.ReactNod
 }
 
 export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next: ProjectRow | null }) {
+  const [lightbox, setLightbox] = useState<number | null>(null)
+  const galleryImages = project.gallery
+    .filter((g) => g.type !== "video")
+    .map((g) => ({ url: g.url, alt: g.caption || project.title }))
   const allTags = [...project.tech_stack, ...project.ai_tools]
   // An app rides on the website template (live link, tech stack), but calling it a site is wrong.
   const isApp = project.categories?.includes("אפליקציות")
@@ -155,7 +161,9 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
                   {item.type === "video" ? (
                     <VideoPlayer src={item.url} className="absolute inset-0 w-full h-full object-cover" />
                   ) : (
-                    <img src={item.url} alt={item.caption || project.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    <button type="button" onClick={() => setLightbox(galleryImages.findIndex((g) => g.url === item.url))} aria-label={`פתיחה במסך מלא`} className="absolute inset-0 w-full h-full cursor-zoom-in">
+                      <img src={item.url} alt={item.caption || project.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    </button>
                   )}
                   {item.caption && (
                     <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 pointer-events-none">
@@ -166,6 +174,7 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
               ))}
             </div>
           </div>
+          <ImageLightbox images={galleryImages} index={lightbox} onIndex={setLightbox} onClose={() => setLightbox(null)} />
         </section>
       )}
 

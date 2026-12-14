@@ -1,3 +1,5 @@
+import { useState } from "react"
+import { ImageLightbox } from "@/components/ImageLightbox"
 import { LinkedText } from "@/components/LinkedText"
 import { Link } from "react-router-dom"
 import type { ProjectRow } from "@/lib/supabase"
@@ -32,6 +34,10 @@ export function EnglishCaseStudyWebsite({
   basePath?: string
   hideSalesCTA?: boolean
 }) {
+  const [lightbox, setLightbox] = useState<number | null>(null)
+  const galleryImages = project.gallery
+    .filter((g) => g.type !== "video")
+    .map((g) => ({ url: g.url, alt: g.caption || translateProjectTitle(project.slug, project.title) }))
   const allTags = translateLabels([...project.tech_stack, ...project.ai_tools])
   const isApp = project.categories?.includes("אפליקציות")
 
@@ -169,7 +175,9 @@ export function EnglishCaseStudyWebsite({
                   {item.type === "video" ? (
                     <VideoPlayer src={item.url} lang="en" className="absolute inset-0 w-full h-full object-cover" />
                   ) : (
-                    <img src={item.url} alt={item.caption || translateProjectTitle(project.slug, project.title)} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    <button type="button" onClick={() => setLightbox(galleryImages.findIndex((g) => g.url === item.url))} aria-label={`Open full screen`} className="absolute inset-0 w-full h-full cursor-zoom-in">
+                      <img src={item.url} alt={item.caption || translateProjectTitle(project.slug, project.title)} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    </button>
                   )}
                   {item.caption && (
                     <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 pointer-events-none">
@@ -180,6 +188,7 @@ export function EnglishCaseStudyWebsite({
               ))}
             </div>
           </div>
+          <ImageLightbox images={galleryImages} index={lightbox} onIndex={setLightbox} onClose={() => setLightbox(null)} lang="en" />
         </section>
       )}
 
