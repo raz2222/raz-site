@@ -67,7 +67,8 @@ export function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={t.label}
-      className="fixed inset-0 z-[200] bg-black/95 flex items-center justify-center"
+      className="fixed inset-0 z-[200] flex items-center justify-center backdrop-blur-md"
+      style={{ backgroundColor: "rgba(0,0,0,0.94)" }}
       onClick={onClose}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
