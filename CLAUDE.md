@@ -1048,6 +1048,16 @@ in each room, and the inside matching the outside (same hour, same view).
 - On a phone the stage layout is frozen while flying (`frozen` in
   `TowerVideo`), or the building jumps when the sheet leaves. The three clips
   are 1920x1080 crf 20; the Kling source is 1080p, sharper needs a 4K clip.
+- **The 360 rooms are the default since 2026-12-14** (`?classic` brings the
+  old stills back). Raz filmed the live site: a stall before the clip, the
+  wrong floor, and a clip ending on a picture the tour did not start on. So
+  the clip now plays only for the one flat it really enters (`flownInto`,
+  fifth floor, right wing) and only if already loaded; every other flat is
+  the push and dive on the still at its own floor. `enter.mp4` is unused.
+- The same day he sent a reel (Dg0Vjp_NdU4, "floor plans are dead"): pick a
+  floor, the camera lands on an isometric cutaway of the flat, each room is
+  a dot that opens its 360 in a card, with a day and night slider. Offered
+  to him as the next direction; not built.
 - Kling credits after this: about 15.
 
 **Every room, and the view by height.** Raz said there was a 360° only in the

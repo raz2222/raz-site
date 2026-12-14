@@ -1,11 +1,11 @@
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react"
-import { CLIP_SIDE, TowerVideo, type TowerHandle } from "@/components/TowerVideo"
+import { flownInto, TowerVideo, type TowerHandle } from "@/components/TowerVideo"
 import { Header } from "@/components/Header"
 import { FloorPanel } from "@/components/FloorPanel"
 import { UnitsSection, type RoomKey } from "@/components/UnitsSection"
 import { ContactSection } from "@/components/ContactSection"
 import { ApartmentsSection, Footer, ImageBand, IntroSection, LifestyleSection, ProgressSection, SpecSection } from "@/components/Sections"
-import { floorAvailability, floorForKind, STATUS_LABEL, isPenthouseFloor, sideOf, sideUnit, tourFor, unitName, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
+import { floorAvailability, floorForKind, STATUS_LABEL, sideOf, sideUnit, tourFor, unitName, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
 
 const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) => ({ default: m.ApartmentTour })))
 
@@ -14,7 +14,7 @@ export function App() {
   const availability = useMemo(() => floorAvailability(units), [units])
   const [floor, setFloor] = useState(5)
   // the flat chosen on the floor: a wing of the building, or one flat by name from the panel
-  const [pick, setPick] = useState<{ side: Side; id?: string }>({ side: CLIP_SIDE })
+  const [pick, setPick] = useState<{ side: Side; id?: string }>({ side: "r" })
   const [inside, setInside] = useState(false)
   // the tour is mounted, invisible, when the flight starts, so its first room
   // is loaded by the time the camera reaches the glass; `shown` fades it up
@@ -43,7 +43,7 @@ export function App() {
       setTip(null)
       setBusy(true)
       setInside(true)
-      setTour({ floor: f, tour: tourFor(units, f, unit), unit, flown: side === CLIP_SIDE || isPenthouseFloor(f), shown: false })
+      setTour({ floor: f, tour: tourFor(units, f, unit), unit, flown: flownInto(f, side), shown: false })
       await tower.current?.enter(f, side)
       setTour((t) => t && { ...t, shown: true })
       setBusy(false)

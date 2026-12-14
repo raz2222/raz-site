@@ -4,7 +4,7 @@ import { PanoTour } from "@/components/PanoTour"
 
 /* The 360° rooms are on trial: only with ?360 in the address, until a whole
  * flat has them and the flight in ends on the room's first view. */
-const USE_360 = typeof location !== "undefined" && new URLSearchParams(location.search).has("360")
+const USE_360 = typeof location === "undefined" || !new URLSearchParams(location.search).has("classic")
 import { formatPrice, type RoomKey, type Tour, type Unit } from "@/lib/units"
 
 type Props = {

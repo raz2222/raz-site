@@ -27,10 +27,12 @@ const MIDDLE = TOWER_HI.left + TOWER_HI.width / 2
 const ROOF_TO_GROUND = 0.84
 /** The flight clip covers the screen, held a little left of centre where the building is. */
 const FLY_X = 0.4
-/* on trial with ?360: a flight that ends on the first view of the 360° room */
-const TRIAL_360 = typeof location !== "undefined" && new URLSearchParams(location.search).has("360")
-/** The wing the flight clip goes into; the other wing is entered on the still. */
-export const CLIP_SIDE: Side = TRIAL_360 ? "r" : "l"
+/* the 360° rooms and the flight that ends on their first view; ?classic brings the old stills back */
+const USE_360 = typeof location === "undefined" || !new URLSearchParams(location.search).has("classic")
+/** The one flat the flight clip really enters: the fifth floor of the right wing. */
+const CLIP_FLAT: { floor: number; side: Side } = { floor: 5, side: "r" }
+/** Whether the clip is the way into this flat; every other flat is entered on the still, at its own floor. */
+export const flownInto = (floor: number, side: Side) => USE_360 && floor === CLIP_FLAT.floor && side === CLIP_FLAT.side
 /** The push: the chosen floor fills most of the screen. */
 const PUSH = 3.2
 /** The dive: past the glass, where the room takes over. */
@@ -217,29 +219,16 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const box = layout()
         if (!box) return
         // the real flight: a clip that starts on this still and ends in the living room
-        const v = s === CLIP_SIDE || wings(CENTRE, f).length < 2 ? fly.current : null
-        const playing = v
-          ? new Promise<boolean>((resolve) => {
-              const t = setTimeout(() => resolve(false), 3500)
-              const ok = () => {
-                clearTimeout(t)
-                resolve(true)
-              }
-              v.addEventListener("playing", ok, { once: true })
-              v.currentTime = 0
-              v.play().catch(() => {
-                clearTimeout(t)
-                resolve(false)
-              })
-            })
-          : Promise.resolve(false)
+        // the flight clip is one real shot into one flat; it plays only for that flat,
+        // and only if it is already loaded, so nothing waits on the network mid-move
+        const clip = fly.current
+        const v = clip && flownInto(f, s) && clip.readyState >= 3 ? clip : null
         // meanwhile the still grows to where the clip's first frame will sit
         const vw = Math.max(box.W, box.H * RATIO)
         const vh = vw / RATIO
         gsap.set(b, { transformOrigin: "0 0" })
         const grow = !v ? Promise.resolve() : tween(b, { scale: vw / box.sw, x: (box.W - vw) * FLY_X - box.left, y: (box.H - vh) / 2 - box.top, duration: 0.8, ease: "power2.inOut" })
-        if (v && (await playing)) {
-          v.pause()
+        if (v) {
           v.currentTime = 0
           await grow
           setFlight(true)
@@ -255,16 +244,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
             }
             // the room starts to show as the camera settles
             // (the 360° room is the clip's own last frame, so it waits for it)
-            const tick = () => v.currentTime >= v.duration - (TRIAL_360 ? 0.08 : 0.45) && done()
+            const tick = () => v.currentTime >= v.duration - 0.08 && done()
             v.addEventListener("timeupdate", tick)
             v.addEventListener("ended", done, { once: true })
             setTimeout(done, ((v.duration || 6) + 2) * 1000)
           })
           return
-        }
-        if (v) {
-          await grow
-          await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
         }
         // no clip: push in on the floor and dive through its glass on the still
         const p = floorCentre(f, s)
@@ -402,10 +387,10 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       </div>
 
       {/* the flight into the flat, laid over the still it starts on */}
-      {!reduce.current && !intro && (
+      {USE_360 && !reduce.current && !intro && (
         <video
           ref={fly}
-          src={TRIAL_360 ? "/tower/enter360.mp4" : "/tower/enter.mp4"}
+          src="/tower/enter360.mp4"
           muted
           playsInline
           preload="auto"
