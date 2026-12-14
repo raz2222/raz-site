@@ -151,20 +151,16 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     }
   }, [intro])
 
-  /* start the opening shot by hand as well: a phone can ignore autoplay. One that
-   * still has not moved after a few seconds is skipped, not waited for. */
+  /* start the opening shot by hand as well. A phone that refuses to play it
+   * (iPhone in Low Power Mode) would show a play button over a frozen frame,
+   * so there the shot is skipped at once and the building is simply there. */
   useEffect(() => {
     const v = introEl.current
     if (!v || !intro) return
     v.muted = true
-    const go = () => void v.play().catch(() => undefined)
-    go()
-    window.addEventListener("pointerdown", go, { once: true })
+    void v.play().catch(() => setIntro(false))
     const id = window.setTimeout(() => v.currentTime < 0.1 && setIntro(false), 4000)
-    return () => {
-      window.removeEventListener("pointerdown", go)
-      clearTimeout(id)
-    }
+    return () => clearTimeout(id)
   }, [intro])
 
   /* an opening shot that cannot play must not hold the page */

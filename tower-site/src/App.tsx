@@ -118,7 +118,8 @@ export function App() {
               }}
             />
 
-          <div className={inside ? "hidden" : undefined}>
+          {/* it fades while the picture grows over it; popping away showed the bare strip under the building on a phone */}
+          <div className={`transition-opacity duration-700 ${inside ? "pointer-events-none opacity-0" : ""}`} inert={inside}>
             <FloorPanel
               units={units}
               loading={loading}
