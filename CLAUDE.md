@@ -1192,8 +1192,16 @@ description and the structured data. The English mirror's text in
 HEY RONI (`hey-roni-iphone-app`, 2026-12-14) is the first app in the portfolio.
 It rides on the website template for its live link and tech stack; the
 category `אפליקציות` is what makes that template say אפליקציה / App instead of
-אתר / Website. Its clip and gallery are Raz's own assets (Roni's idle face from
-tabby's `assets/roni`, the screenshots published on heyroni.app), nothing generated.
+אתר / Website, and gives the gallery a 4:5 grid for phone-shaped designs. Raz
+asked the same day for three separate projects, never one: the app, Roni Stick
+with its landing page (`roni-stick`) and the site (`heyroni-app-website`). The
+app's images are his own Instagram designs; its video is a slideshow of them
+until he sends a real demo.
+
+A project's `thumb_image`, when set, is its cover: the website template's hero,
+the cards and the next-project backdrop show it (`ProjectCover`), and `video`
+then plays as a demo under the overview. Empty, the video is the cover, as
+before. Every gallery image opens full screen (`ImageLightbox`).
 
 ## Video posters
 
