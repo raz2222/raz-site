@@ -155,9 +155,9 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
         <section className="py-16 border-t border-white/10">
           <div className="container">
             <div className="font-mono text-xs uppercase tracking-wide text-dim mb-8">עוד מהפרויקט</div>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className={isApp ? "grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4" : "grid sm:grid-cols-2 gap-4"}>
               {project.gallery.map((item, i) => (
-                <Reveal key={i} delay={i * 60} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-neutral-900">
+                <Reveal key={i} delay={i * 60} className={`relative ${isApp ? "aspect-[4/5]" : "aspect-[4/3]"} rounded-lg overflow-hidden bg-neutral-900`}>
                   {item.type === "video" ? (
                     <VideoPlayer src={item.url} className="absolute inset-0 w-full h-full object-cover" />
                   ) : (
