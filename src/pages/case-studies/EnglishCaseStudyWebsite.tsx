@@ -32,6 +32,7 @@ export function EnglishCaseStudyWebsite({
   hideSalesCTA?: boolean
 }) {
   const allTags = translateLabels([...project.tech_stack, ...project.ai_tools])
+  const isApp = project.categories?.includes("אפליקציות")
 
   return (
     <>
@@ -40,7 +41,7 @@ export function EnglishCaseStudyWebsite({
           <Breadcrumbs items={[{ label: "Home", to: basePath || "/" }, { label: "Selected Work", to: `${basePath}/work` }, { label: translateProjectTitle(project.slug, project.title) }]} />
           <Reveal className="font-mono text-xs uppercase tracking-wide text-dim mb-4 flex flex-wrap items-center gap-3">
             <span>{project.number}</span>
-            <span className="surface-raised rounded-full px-3 py-0.5">Website</span>
+            <span className="surface-raised rounded-full px-3 py-0.5">{isApp ? "App" : "Website"}</span>
             {project.concept && <span className="surface-raised rounded-full px-3 py-0.5">Independent concept project</span>}
           </Reveal>
           <Reveal>

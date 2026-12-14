@@ -1180,6 +1180,21 @@ Five screens are deliberately bespoke and stay that way: the call teleprompter,
 the client detail page, the contract editor, the price book's item form and the
 quote builder. Each is a workspace, not a list.
 
+## Links inside a case study
+
+A project's challenges, solutions and results take internal links written as
+`[the words](/path)` (`src/components/LinkedText.tsx`, tested): only a path on
+this site becomes a link, anything else prints as typed, so the admin's text
+fields cannot send a visitor off the site. Keep `overview` plain: it is the meta
+description and the structured data. The English mirror's text in
+`projectTranslations.ts` links to `/en/...`.
+
+HEY RONI (`hey-roni-iphone-app`, 2026-12-14) is the first app in the portfolio.
+It rides on the website template for its live link and tech stack; the
+category `אפליקציות` is what makes that template say אפליקציה / App instead of
+אתר / Website. Its clip and gallery are Raz's own assets (Roni's idle face from
+tabby's `assets/roni`, the screenshots published on heyroni.app), nothing generated.
+
 ## Video posters
 
 Every clip in `public/videos` has an extracted frame in

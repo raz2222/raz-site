@@ -17,6 +17,8 @@ function MetaItem({ label, children }: { label: string; children: React.ReactNod
 
 export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next: ProjectRow | null }) {
   const allTags = [...project.tech_stack, ...project.ai_tools]
+  // An app rides on the website template (live link, tech stack), but calling it a site is wrong.
+  const isApp = project.categories?.includes("אפליקציות")
 
   return (
     <>
@@ -25,7 +27,7 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
           <Breadcrumbs items={[{ label: "בית", to: "/" }, { label: "עבודות נבחרות", to: "/work" }, { label: project.title }]} />
           <Reveal className="font-mono text-xs uppercase tracking-wide text-dim mb-4 flex flex-wrap items-center gap-3">
             <span>{project.number}</span>
-            <span className="surface-raised rounded-full px-3 py-0.5">אתר</span>
+            <span className="surface-raised rounded-full px-3 py-0.5">{isApp ? "אפליקציה" : "אתר"}</span>
             {project.concept && <span className="surface-raised rounded-full px-3 py-0.5">פרויקט קונספט עצמאי</span>}
           </Reveal>
           <Reveal>
@@ -176,7 +178,7 @@ export function CaseStudyWebsite({ project, next }: { project: ProjectRow; next:
           </>
         )}
         <div className="container relative">
-          <Reveal><p className="font-display text-2xl md:text-3xl font-light mb-8 max-w-xl mx-auto">רוצים אתר דומה לעסק שלכם?</p></Reveal>
+          <Reveal><p className="font-display text-2xl md:text-3xl font-light mb-8 max-w-xl mx-auto">{isApp ? "רוצים מוצר דיגיטלי עם AI לעסק שלכם?" : "רוצים אתר דומה לעסק שלכם?"}</p></Reveal>
           <Reveal delay={80}>
             <Link to="/services/web-design" className="inline-block font-mono text-sm font-bold uppercase tracking-wide bg-[#D1FE17] text-black rounded-[8px] px-7 py-3.5 hover:scale-105 transition-transform">
               לשירותי בניית אתרים ←
