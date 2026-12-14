@@ -127,6 +127,7 @@ export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props
         <PanoTour
           src={room.pano.src}
           yaw={room.pano.yaw}
+          flown={at === 0}
           spots={room.pano.spots
             .filter((s) => tour.rooms.some((r) => r.key === s.to))
             .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "" }))}

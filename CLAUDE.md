@@ -1022,12 +1022,15 @@ in each room, and the inside matching the outside (same hour, same view).
   to the building's dusk and put the palm garden outside the glass:
   `public/pano/4.webp` (8192) and `4-sm.webp` (4096).
 - **No jump rule:** a flight clip's last frame must be the flat view cut out of
-  the panorama at its opening angle (yaw 95 for the living room). Not done yet:
-  `enter.mp4` still ends on the old sunset still, which is why this is on trial.
+  the panorama at its opening angle (yaw 95 for the living room).
+  `enter360.mp4` (90 credits) does that: its tail image was cut from the
+  panorama 72° tall, and `PanoTour` opens framed exactly as that frame sits on
+  the screen (`flown`, `lead`), then eases to its own view. Checked frame by
+  frame at 1280x720: the hand-off is not visible.
 - Day and night as a switch (sun and moon, outside and inside) is wanted later;
   it doubles every picture and clip. Whole package was quoted at about 1,500
   credits for one light, 3,000 for both; a 6s 1080p clip is 90.
-- Kling credits after this: about 125.
+- Kling credits after this: about 35.
 
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`

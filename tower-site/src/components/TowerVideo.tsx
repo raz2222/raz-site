@@ -25,6 +25,8 @@ const MIDDLE = TOWER_HI.left + TOWER_HI.width / 2
 const ROOF_TO_GROUND = 0.84
 /** The flight clip covers the screen, held a little left of centre where the building is. */
 const FLY_X = 0.4
+/* on trial with ?360: a flight that ends on the first view of the 360° room */
+const TRIAL_360 = typeof location !== "undefined" && new URLSearchParams(location.search).has("360")
 /** The push: the chosen floor fills most of the screen. */
 const PUSH = 3.2
 /** The dive: past the glass, where the room takes over. */
@@ -239,7 +241,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               resolve()
             }
             // the room starts to show as the camera settles
-            const tick = () => v.currentTime >= v.duration - 0.45 && done()
+            // (the 360° room is the clip's own last frame, so it waits for it)
+            const tick = () => v.currentTime >= v.duration - (TRIAL_360 ? 0.08 : 0.45) && done()
             v.addEventListener("timeupdate", tick)
             v.addEventListener("ended", done, { once: true })
             setTimeout(done, ((v.duration || 6) + 2) * 1000)
@@ -377,7 +380,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       {!reduce.current && !intro && (
         <video
           ref={fly}
-          src="/tower/enter.mp4"
+          src={TRIAL_360 ? "/tower/enter360.mp4" : "/tower/enter.mp4"}
           muted
           playsInline
           preload="auto"

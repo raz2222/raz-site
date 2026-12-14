@@ -8,10 +8,10 @@ const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p; gl_Position 
 const FRAG = `precision highp float;
 varying vec2 v;
 uniform sampler2D a; uniform sampler2D b; uniform float mixv;
-uniform float yaw; uniform float pitch; uniform float tanf; uniform float aspect;
+uniform float yaw; uniform float pitch; uniform float tanf; uniform float aspect; uniform float shift;
 const float PI = 3.141592653589793;
 void main(){
-  vec3 d = normalize(vec3(v.x * tanf * aspect, v.y * tanf, 1.));
+  vec3 d = normalize(vec3(v.x * tanf * aspect + shift, v.y * tanf, 1.));
   float cp = cos(pitch), sp = sin(pitch), cy = cos(yaw), sy = sin(yaw);
   vec3 e = vec3(d.x, d.y * cp + d.z * sp, -d.y * sp + d.z * cp);
   vec3 w = vec3(e.x * cy + e.z * sy, e.y, -e.x * sy + e.z * cy);
@@ -20,6 +20,11 @@ void main(){
 }`
 
 const rad = (d: number) => (d * Math.PI) / 180
+/* the flight clip: 16:9, its last frame cut from the panorama 72° tall, and
+ * laid over the screen as object-cover at 40% across (FLY_X in TowerVideo) */
+const CLIP = 16 / 9
+const CLIP_TAN = Math.tan(rad(36))
+const CLIP_X = 0.4
 
 /** Inside the apartment, a room you turn around in: a true 360° panorama
  * (equirectangular, 2:1) drawn by a small WebGL shader, no library.
@@ -38,9 +43,13 @@ export function PanoTour({
   yaw,
   spots,
   alt,
+  flown,
   onSpot,
   onLoad,
 }: {
+  /** the visitor arrives on the flight clip: open framed exactly as its last
+   * frame sits on this screen, then ease out to the room's own view */
+  flown?: boolean
   src: string
   yaw: number
   spots: PanoSpot[]
@@ -51,7 +60,7 @@ export function PanoTour({
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const spotEls = useRef(new Map<string, HTMLButtonElement>())
-  const view = useRef({ yaw: rad(yaw), pitch: 0, fov: 72, mix: 0 })
+  const view = useRef({ yaw: rad(yaw), pitch: 0, fov: 72, mix: 0, lead: flown ? 1 : 0 })
   const spotsRef = useRef(spots)
   spotsRef.current = spots
   const loaded = useRef(onLoad)
@@ -112,6 +121,7 @@ export function PanoTour({
         if (first) {
           put(0, img)
           put(1, img)
+          if (v.lead) gsap.to(v, { lead: 0, duration: reduce ? 0 : 2.4, delay: 1.3, ease: "power2.inOut" })
           return
         }
         const back = 1 - front
@@ -175,8 +185,19 @@ export function PanoTour({
       }
       // an upright phone sees less to the sides, so it gets a taller angle
       const fov = W < H ? v.fov + 18 : v.fov
-      const tanf = Math.tan(rad(fov) / 2)
       const aspect = W / Math.max(1, H)
+      let tanf = Math.tan(rad(fov) / 2)
+      let shift = 0
+      if (v.lead > 0) {
+        // where the clip's last frame sits on this screen
+        const wide = aspect >= CLIP
+        const from = wide ? (CLIP_TAN * CLIP) / aspect : CLIP_TAN
+        const vw = H * CLIP
+        const cx = wide ? 0.5 : (CLIP_X * (vw - W) + W / 2) / vw
+        tanf = from + (tanf - from) * (1 - v.lead)
+        shift = (2 * cx - 1) * CLIP_TAN * CLIP * v.lead
+      }
+      gl.uniform1f(u("shift"), shift)
       gl.uniform1f(u("yaw"), v.yaw)
       gl.uniform1f(u("pitch"), v.pitch)
       gl.uniform1f(u("tanf"), tanf)
@@ -196,7 +217,7 @@ export function PanoTour({
           continue
         }
         b.style.visibility = "visible"
-        const px = W / 2 + (x1 / z2 / (tanf * aspect)) * (W / 2)
+        const px = W / 2 + ((x1 / z2 - shift) / (tanf * aspect)) * (W / 2)
         const py = H / 2 - (y2 / z2 / tanf) * (H / 2)
         b.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -22px)`
       }
