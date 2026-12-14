@@ -281,13 +281,17 @@ export function resolveRouteMeta(pathname: string, data: SsrData = {}): RouteMet
     const slug = path[1]
     const project = data.projects?.find((p) => p.slug === slug)
     if (!project) return null
+    // meta_title / meta_description are the project's own SEO fields in the
+    // admin; they were read by the page's hook only, so Google never saw them.
+    // Hebrew only: the English mirror's copy lives in the bundle.
     const description = isEn
       ? (getProjectTranslation(slug)?.overview ?? undefined)
-      : (project.overview ?? undefined)
+      : (project.meta_description?.trim() || project.overview || undefined)
     const title = isEn ? translateProjectTitle(slug, project.title) : project.title
+    const ownTitle = isEn ? "" : project.meta_title?.trim()
     return {
       ...meta,
-      title: `${title} · RAZ`,
+      title: ownTitle || `${title} · RAZ`,
       description,
       alternates: { he: `/work/${slug}`, en: `/en/work/${slug}` },
     }
