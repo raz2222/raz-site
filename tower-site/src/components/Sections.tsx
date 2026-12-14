@@ -29,8 +29,8 @@ export function Lead({ eyebrow, title, sub, center = false }: { eyebrow: string;
 }
 
 const FACTS = [
-  { n: "17", l: "קומות מגורים" },
-  { n: "62", l: "דירות ופנטהאוזים" },
+  { n: "7", l: "קומות מגורים" },
+  { n: "25", l: "דירות ופנטהאוז" },
   { n: "3 עד 6", l: "חדרים" },
   { n: "2028", l: "מסירה מתוכננת" },
 ]

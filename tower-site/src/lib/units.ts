@@ -15,10 +15,10 @@ export type Unit = {
   status: UnitStatus
 }
 
-export const FLOORS = 17
+export const FLOORS = 7
 
-/** Floors whose single unit is a penthouse. */
-export const isPenthouseFloor = (f: number) => f >= FLOORS - 1
+/** The floor whose single unit is the penthouse. */
+export const isPenthouseFloor = (f: number) => f >= FLOORS
 
 export const STATUS_LABEL: Record<UnitStatus, string> = {
   available: "פנויה",
@@ -86,8 +86,8 @@ export type Tour = { kind: "3" | "4" | "5" | "ph"; title: string; view: string; 
 
 /** The balcony faces the sea, and what it sees depends on the height. */
 export function viewForFloor(floor: number): { src: string; label: string } {
-  if (floor <= 5) return { src: "/rooms/view-low", label: "נוף לטיילת ולדקלים" }
-  if (floor <= 11) return { src: "/rooms/view-mid", label: "נוף לים ולחוף" }
+  if (floor <= 2) return { src: "/rooms/view-low", label: "נוף לטיילת ולדקלים" }
+  if (floor <= 5) return { src: "/rooms/view-mid", label: "נוף לים ולחוף" }
   return { src: "/rooms/view-high", label: "נוף ים פתוח" }
 }
 
@@ -145,5 +145,5 @@ export function floorForKind(units: Unit[], kind: Tour["kind"]): number {
   const match = units
     .filter((u) => u.unit_code !== "PH" && Math.round(u.rooms) === Number(kind))
     .sort((a, b) => (a.status === "available" ? 0 : 1) - (b.status === "available" ? 0 : 1) || b.floor - a.floor)
-  return match[0]?.floor ?? 12
+  return match[0]?.floor ?? 5
 }
