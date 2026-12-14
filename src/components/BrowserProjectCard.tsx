@@ -20,7 +20,7 @@ export function BrowserProjectCard({ project, href, className }: { project: Proj
           {project.live_url ? project.live_url.replace(/^https?:\/\//, "") : "madebyraz.co.il"}
         </span>
       </div>
-      <div className="relative flex-1 min-h-0 sm:flex-none sm:aspect-[16/10] bg-neutral-900 overflow-hidden">
+      <div className="relative flex-auto min-h-0 aspect-[16/10] sm:flex-none bg-neutral-900 overflow-hidden">
         {hasCover(project) ? (
           <ProjectCover
             project={project}
