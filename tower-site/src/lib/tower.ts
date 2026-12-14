@@ -1,26 +1,22 @@
 import centre from "./towerGeo.json"
 
-/** The hero is a Blender render of the seven-floor building (Raz, 2026-12-14),
- * so nothing here is measured off a picture any more: the same script that
- * renders the frames projects every floor into them and writes the outlines
- * out. `towerGeo.json` is the frame the page rests on; `/tower/orbit.json`
- * holds the same for every angle a drag can reach. Rebuilding the scene
- * rewrites both (`bl3d/build2.py`, then `bl3d/pack.py`). */
+/** The hero is one photographed-looking still of the seven-floor building:
+ * Raz's own reference picture, widened to 16:9 by Kling (2026-12-14). The
+ * Blender render that stood here before was dropped because it read as
+ * animation. The outlines in `towerGeo.json` are measured off a grid over the
+ * still (the left wing has seven floors, the right wing six; the balconies of
+ * the left wing curve down toward the core). A new picture needs them measured
+ * again. */
 
 /** One closed outline, as x y pairs in fractions of the frame. */
 export type Poly = number[]
-/** A floor is two outlines, the left wing and the right. */
+/** A floor is its outlines: the left wing and, below the top floor, the right. */
 export type FrameGeo = { glass: Poly[][]; hit: Poly[][] }
 
 export const FLOOR_COUNT: number = centre.floors
-/** How many angles a drag moves through, and the one the page rests on. */
-export const ANGLES: number = centre.angles
-export const REST: number = (centre.angles - 1) / 2
 export const CENTRE: FrameGeo = centre.frame
 /** The 4K crop of the building laid over the still so the push in stays sharp. */
 export const TOWER_HI = { left: centre.hi[0], top: centre.hi[1], width: centre.hi[2] - centre.hi[0], height: centre.hi[3] - centre.hi[1] }
-/** Where the strip of street that moves begins, as a fraction of the height. */
-export const STRIP_TOP: number = centre.strip_top
 
 const path = (polys: Poly[]) =>
   polys
@@ -55,6 +51,7 @@ export const floorCentre = (f: number) => {
 
 /** Where the floor's number sits: off the building's right edge, level with the floor. */
 export const floorTag = (g: FrameGeo, f: number) => {
-  const b = box(g.hit[f - 1][1])
-  return { x: b.x1, y: (b.y0 + b.y1) / 2 }
+  const polys = g.hit[f - 1]
+  const b = box(polys[polys.length - 1])
+  return { x: Math.max(b.x1, 0.435), y: (b.y0 + b.y1) / 2 }
 }

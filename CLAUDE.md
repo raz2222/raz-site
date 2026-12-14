@@ -984,6 +984,31 @@ and the panel's font and design did not match the reel:
   view-low. 14 credits; about 39 left.
 - Every room reaches every other in two clicks; where a door leads to the
   hall, the rooms beyond it are stacked on it.
+**Rebuilt 2026-12-14: seven floors, Raz's own reference picture.** Everything
+above about the marina tower and 17 floors is history. Raz sent a reference of
+a seven-floor building with curved balconies and wanted that building.
+- A Blender scene of it went live for a few hours and was rejected: "it looks
+  like animation, not real, what we did with the pictures was much better".
+  Converting the Blender render with Kling was rejected too: **never feed our
+  own renders to Kling; send it his original reference.** "הבניין הנמוך" means
+  this seven-floor building, not an older picture.
+- The hero is that reference widened to 16:9 at 4K by Kling `image_to_image`
+  (2 credits): `public/tower/still.webp`, with `hi.webp` as the sharp crop for
+  the push in. The frame is slid down 8% (top strip mirrored into more sky, the
+  same strip cut off the pavement) so the roof clears the header.
+- `src/lib/towerGeo.json` holds the floor outlines, measured off a grid over
+  the still: the left wing has seven floors, the right wing six, and the left
+  balconies curve down toward the core. The measuring script was
+  scratch (`geo.py`); a new picture needs them measured again.
+- It opens on `intro.mp4`, a Kling drone shot (v4_0, 6s, 1080p, tail frame =
+  the still, **90 credits**) that comes down through the palms and ends on the
+  still. No orbit and no street video. Floor choice and the push and dive into
+  the flat are as before.
+- Data: `tower_reshape_to_7_floors` left floors 1 to 6 with units A to D and one
+  penthouse on 7 (`PH16`, id kept because a test lead points at it), 25 units.
+  `FLOORS = 7` in `src/lib/units.ts`; balcony views are low to 2, mid to 5.
+- Kling credits after this: about 250.
+
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`
 is the room map:
