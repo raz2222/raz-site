@@ -12,7 +12,7 @@ const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) =
 export function App() {
   const { units, loading, error } = useUnits()
   const availability = useMemo(() => floorAvailability(units), [units])
-  const [floor, setFloor] = useState(12)
+  const [floor, setFloor] = useState(5)
   const [inside, setInside] = useState(false)
   // the tour is mounted, invisible, when the flight starts, so its first room
   // is loaded by the time the camera reaches the glass; `shown` fades it up
