@@ -1014,6 +1014,8 @@ a seven-floor building with curved balconies and wanted that building.
 - **Intro on phones:** `intro-sm.mp4` (1280 wide, 1.9MB) under 800px, started by `play()` as well as autoplay, and skipped if it has not moved after 4s.
 - **Raz's phone recording, 12-14 evening:** his iPhone was in Low Power Mode, which blocks autoplay and draws a play button on the frozen intro. A refused `play()` now skips the intro at once. The panel fades (and is `inert`) on entry instead of `hidden`, which had exposed the bare strip under the building.
 - **Low Power Mode, second round (12-14):** the flight clip was also refused (its `play()` came 1.2s after the tap), leaving a frozen frame with a play button for 8s. The clip is now started inside the tap itself and held; if the real start is still refused the still's push takes over. The intro has no `autoPlay` attribute (only `play()`), skips after 1.5s, and `index.css` hides iOS's start-playback button on every video.
+- **Room to room (12-14 night):** Raz saw a fade between rooms. `PanoTour`'s shader now has a camera per picture (`va`, `vb`): the room being left keeps zooming through its door while the new one arrives from fov 112 to 72, with a 0.5s cross-fade in the middle. `ApartmentTour` preloads every other room's panorama once the first has loaded (`panoUrl`). Still an in-viewer move; a true walk is a Kling clip per doorway (90 credits each).
+- **Balcony join, second repair:** `seam_b.py` blends ceiling and floor widely across the join and draws a taller frame post.
 - Kling credits after this: about 135.
 
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken

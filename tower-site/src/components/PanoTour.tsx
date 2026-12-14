@@ -8,16 +8,21 @@ const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p; gl_Position 
 const FRAG = `precision highp float;
 varying vec2 v;
 uniform sampler2D a; uniform sampler2D b; uniform float mixv;
-uniform float yaw; uniform float pitch; uniform float tanf; uniform float aspect; uniform float shift;
+uniform vec3 va; uniform vec3 vb; uniform float aspect; uniform float shift;
 const float PI = 3.141592653589793;
-void main(){
-  vec3 d = normalize(vec3(v.x * tanf * aspect + shift, v.y * tanf, 1.));
-  float cp = cos(pitch), sp = sin(pitch), cy = cos(yaw), sy = sin(yaw);
+vec2 look(vec3 c){
+  vec3 d = normalize(vec3(v.x * c.z * aspect + shift, v.y * c.z, 1.));
+  float cp = cos(c.y), sp = sin(c.y), cy = cos(c.x), sy = sin(c.x);
   vec3 e = vec3(d.x, d.y * cp + d.z * sp, -d.y * sp + d.z * cp);
   vec3 w = vec3(e.x * cy + e.z * sy, e.y, -e.x * sy + e.z * cy);
-  vec2 uv = vec2(atan(w.x, w.z) / (2. * PI) + .5, .5 - asin(clamp(w.y, -1., 1.)) / PI);
-  gl_FragColor = mix(texture2D(a, uv), texture2D(b, uv), mixv);
+  return vec2(atan(w.x, w.z) / (2. * PI) + .5, .5 - asin(clamp(w.y, -1., 1.)) / PI);
+}
+void main(){
+  gl_FragColor = mix(texture2D(a, look(va)), texture2D(b, look(vb)), mixv);
 }`
+
+/** the picture a screen this size gets: phones the lighter one */
+export const panoUrl = (src: string) => `${src}${window.innerWidth * Math.min(devicePixelRatio, 2) < 1600 ? "-sm" : ""}.webp`
 
 const rad = (d: number) => (d * Math.PI) / 180
 /** the same angle as `to`, written as the nearest one to `from` */
@@ -119,6 +124,7 @@ export function PanoTour({
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
     const v = view.current
     let front = 0 // which texture slot is the room on screen
+    const old = { yaw: v.yaw, pitch: 0, fov: 72 } // the camera of the room being left
     api.current = {
       show(img, first) {
         if (first) {
@@ -130,9 +136,16 @@ export function PanoTour({
         const back = 1 - front
         put(back, img)
         gsap.killTweensOf(v)
+        gsap.killTweensOf(old)
         v.lead = 0
-        gsap.fromTo(v, { mix: front === 0 ? 0 : 1 }, { mix: back, duration: reduce ? 0.15 : 1.1, ease: "power2.inOut" })
-        gsap.fromTo(v, { fov: 54 }, { fov: 72, duration: reduce ? 0 : 1.8, ease: "power2.out" })
+        // the room being left keeps moving on through its door...
+        old.yaw = v.yaw
+        old.pitch = v.pitch
+        old.fov = v.fov
+        gsap.to(old, { fov: Math.max(14, v.fov * 0.5), duration: reduce ? 0 : 0.9, ease: "power1.out" })
+        // ...and the next one arrives still moving forward, from wide to its own view: one walk, not a dissolve
+        gsap.fromTo(v, { mix: front === 0 ? 0 : 1 }, { mix: back, duration: reduce ? 0.15 : 0.5, ease: "power1.inOut" })
+        gsap.fromTo(v, { fov: 112 }, { fov: 72, duration: reduce ? 0 : 1.5, ease: "power3.out" })
         front = back
       },
     }
@@ -202,9 +215,9 @@ export function PanoTour({
         shift = (2 * cx - 1) * CLIP_TAN * CLIP * v.lead
       }
       gl.uniform1f(u("shift"), shift)
-      gl.uniform1f(u("yaw"), v.yaw)
-      gl.uniform1f(u("pitch"), v.pitch)
-      gl.uniform1f(u("tanf"), tanf)
+      const oldTan = Math.tan(rad(W < H ? old.fov + 18 : old.fov) / 2)
+      gl.uniform3f(u(front === 0 ? "va" : "vb"), v.yaw, v.pitch, tanf)
+      gl.uniform3f(u(front === 0 ? "vb" : "va"), old.yaw, old.pitch, oldTan)
       gl.uniform1f(u("aspect"), aspect)
       gl.uniform1f(u("mixv"), v.mix)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
@@ -252,9 +265,8 @@ export function PanoTour({
       return
     }
     let live = true
-    const small = window.innerWidth * Math.min(devicePixelRatio, 2) < 1600
     const img = new Image()
-    img.src = `${src}${small ? "-sm" : ""}.webp`
+    img.src = panoUrl(src)
     void img
       .decode()
       .catch(() => undefined)
@@ -278,8 +290,9 @@ export function PanoTour({
     const v = view.current
     gsap.killTweensOf(v)
     v.lead = 0
-    gsap.to(v, { yaw: near(v.yaw, rad(s.yaw)), pitch: rad(s.pitch) * 0.5, fov: 50, duration: 0.9, ease: "power2.in" })
-    window.setTimeout(() => onSpot(s.id), 650)
+    gsap.to(v, { yaw: near(v.yaw, rad(s.yaw)), pitch: rad(s.pitch) * 0.5, duration: 0.55, ease: "power2.inOut" })
+    gsap.to(v, { fov: 34, duration: 1, ease: "power2.in" })
+    window.setTimeout(() => onSpot(s.id), 780)
   }
 
   return (

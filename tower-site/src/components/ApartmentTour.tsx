@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { PhotoTour, type Spot } from "@/components/PhotoTour"
-import { PanoTour } from "@/components/PanoTour"
+import { PanoTour, panoUrl } from "@/components/PanoTour"
 
 /* The 360° rooms are on trial: only with ?360 in the address, until a whole
  * flat has them and the flight in ends on the room's first view. */
@@ -80,6 +80,18 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
  * dissolves in. Nothing here ever goes to black. */
 export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }: Props) {
   const [at, setAt] = useState(0)
+  /* once the first room is up, fetch the others, so walking through a door never waits on the network */
+  const [warm, setWarm] = useState(false)
+  useEffect(() => {
+    if (!warm || !USE_360) return
+    const srcs = [...new Set(tour.rooms.map((r) => r.pano?.src).filter((x): x is string => !!x))]
+    const keep = srcs.map((src) => {
+      const img = new Image()
+      img.src = panoUrl(src)
+      return img
+    })
+    return () => keep.forEach((img) => (img.src = ""))
+  }, [warm, tour])
   const [ready, setReady] = useState(false)
   const visible = shown && ready
 
@@ -135,7 +147,10 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
             .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "" }))}
           alt={`${tour.title} · ${room.label} · הדמיה`}
           onSpot={onSpot}
-          onLoad={() => setReady(true)}
+          onLoad={() => {
+            setReady(true)
+            setWarm(true)
+          }}
         />
       ) : (
         <PhotoTour
