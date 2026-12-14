@@ -23,6 +23,7 @@ export const CATEGORY_EN: Record<string, string> = {
   "דפי נחיתה": "Landing Pages",
   "אתרי WordPress": "WordPress Sites",
   "אתרי AI": "AI Websites",
+  "אפליקציות": "Apps",
   "פרסומות AI": "AI Ads",
   "סרטוני AI": "AI Videos",
   "תמונות מוצר": "Product Images",
@@ -264,6 +265,35 @@ export const projectTranslations: ProjectTranslation[] = [
       { title: "An enquiry form that stays within reach", description: "A short form alongside the project page, with a direct WhatsApp route on mobile. Someone interested should not have to hunt for how to get in touch." },
     ],
     results: [],
+  },
+  {
+    slug: "hey-roni-iphone-app",
+    title: "HEY RONI · An AI Personal Assistant iPhone App",
+    category: "iPhone app · AI",
+    overview: "HEY RONI is an iPhone app I specified, designed and built from scratch: an AI personal assistant that lives in the Dynamic Island and on the Lock Screen. You talk to it like a person, in Hebrew or English, and it reminds you, reads your mail and calendar, knows your clients and drafts replies, and nothing goes out in your name until you say yes.",
+    duration: "Since October 2026, in active development",
+    clientName: "My own product",
+    role: "Product specification, UI/UX design and development",
+    challenges: [
+      { title: "Another chat is not the answer", description: "Mail in one app, the calendar in another, clients in your head and AI spread across a few more chats. An assistant you have to open, type to and copy from is one more app, not an assistant. The goal was a request in one press, without opening anything." },
+      { title: "An AI that acts needs limits", description: "An assistant that only answers is safe. One that sends mail or books meetings in your name can be expensive with a single mistake. It had to do all the work and still let nothing leave without an explicit yes." },
+      { title: "iOS does not like apps living in the background", description: "iOS closes background apps, a Dynamic Island card ends after eight hours, and recording from the Island without opening the app takes precise work against Apple's limits. An assistant that disappears exactly when you need it is worth nothing." },
+      { title: "Real Hebrew, not a translation", description: "Right to left on every screen, dates and times the way people say them in Israel, and a user who corrects themselves mid-sentence (\"at seven, no, half past seven\"). An assistant that only understands tidy English does not last a day with an Israeli user." },
+      { title: "Meeting the App Store's rules", description: "An app that sends data to AI must ask for explicit consent, let people delete their account inside the app, offer a way to report an answer and sell subscriptions through Apple. Any one of these missing is a reason for rejection." },
+    ],
+    solutions: [
+      { title: "Roni lives in the Dynamic Island", description: "A talk button on the Lock Screen, in the Dynamic Island, on the Action Button and in Control Center. Press, say what you need, and the answer arrives right there without opening the app. Roni's face moves with what he is doing (listening, thinking, speaking), and the Apple Watch shows answers, the agenda and reminders." },
+      { title: "Everything in your name waits for a yes", description: "Roni reads the mail, sums up what matters and drafts a reply in the user's tone, but the draft is shown whole with Yes, send or Don't allow. The same approval works straight from the Dynamic Island. It is the principle behind all of my [AI-powered functionality](/en/services/web-design/ai-functionality): the AI acts, the person decides." },
+      { title: "A brain in the cloud, a thin app", description: "The smart part runs on a cloud server, not on the phone, so Roni keeps working with the iPhone in a pocket. The screens are a web app inside a native shell, and native code is written only where there is no choice: the Dynamic Island, recording, the Keychain, notifications, Sign in with Apple and subscriptions. A change to a screen reaches users without waiting for a new store version." },
+      { title: "Memory and clients in one place", description: "\"Where are we with Studio Carmel?\" returns one card from the mail, the calendar, open work and notes. Roni works out which client is meant, remembers what was written and sent, and checks that a mail has not already gone before offering to send it again. That is what [business automation](/en/guides/business-automation-save-hours) should be: fewer things to remember, not another system to maintain." },
+      { title: "Built for Apple's review from day one", description: "A consent screen that says who gets what (Anthropic, Groq for transcription, ElevenLabs for the voice) before the first message, deleting the account and all data from inside the app, reporting an answer, a privacy manifest for every target and subscriptions through StoreKit 2. The design went through the process I describe in [UX/UI design with AI](/en/guides/ux-ui-design-with-ai): fast, but tested against a real user." },
+    ],
+    results: [
+      "A complete iPhone app with a Live Activity in the Dynamic Island and on the Lock Screen, widgets and an Apple Watch app, in Hebrew and English",
+      "One assistant for mail, calendar, reminders and clients, with an approval before anything goes out",
+      "A build that passed App Store review, with subscriptions and a product site at heyroni.app",
+      "The whole product was built working closely with AI, the method I explain in [what vibe coding is](/en/guides/what-is-vibe-coding)",
+    ],
   },
 ]
 

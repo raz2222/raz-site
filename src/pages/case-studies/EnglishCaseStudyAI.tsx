@@ -1,3 +1,4 @@
+import { LinkedText } from "@/components/LinkedText"
 import { Link } from "react-router-dom"
 import type { ProjectRow } from "@/lib/supabase"
 import type { ProjectTranslation } from "@/lib/projectTranslations"
@@ -115,7 +116,7 @@ export function EnglishCaseStudyAI({
                 {t.challenges.map((c, i) => (
                   <Reveal key={i}>
                     <div className="font-display font-medium text-lg mb-2">{c.title}</div>
-                    <p className="text-base leading-relaxed text-foreground/85">{c.description}</p>
+                    <p className="text-base leading-relaxed text-foreground/85"><LinkedText text={c.description} /></p>
                   </Reveal>
                 ))}
               </div>
@@ -129,7 +130,7 @@ export function EnglishCaseStudyAI({
                 {t.solutions.map((s, i) => (
                   <Reveal key={i}>
                     <div className="font-display font-medium text-lg mb-2">{s.title}</div>
-                    <p className="text-base leading-relaxed text-foreground/85">{s.description}</p>
+                    <p className="text-base leading-relaxed text-foreground/85"><LinkedText text={s.description} /></p>
                   </Reveal>
                 ))}
               </div>
@@ -143,7 +144,7 @@ export function EnglishCaseStudyAI({
                 {t.results.map((r, i) => (
                   <Reveal key={i} as="li" className="flex gap-3 text-lg md:text-xl leading-relaxed font-display font-light text-foreground/90">
                     <span className="text-[#D1FE17]">•</span>
-                    <span>{r}</span>
+                    <span><LinkedText text={r} /></span>
                   </Reveal>
                 ))}
               </ul>

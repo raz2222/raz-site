@@ -607,6 +607,7 @@ export const PROJECT_CATEGORIES = [
   "דפי נחיתה",
   "אתרי WordPress",
   "אתרי AI",
+  "אפליקציות",
   "פרסומות AI",
   "סרטוני AI",
   "תמונות מוצר",
