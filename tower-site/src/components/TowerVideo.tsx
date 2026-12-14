@@ -1,12 +1,12 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
-import { CENTRE, FLOOR_COUNT, TOWER_HI, floorCentre, floorPath, floorTag, glassPath } from "@/lib/tower"
+import { CENTRE, FLOOR_COUNT, TOWER_HI, floorCentre, floorPath, floorTag, glassPath, wings, type Side } from "@/lib/tower"
 
 export type TowerHandle = {
   /** Kept for the callers that move the band from elsewhere on the page. */
   focus: (floor: number) => void
   /** Flies in on the chosen floor and through its glass; resolves as the room should start to show. */
-  enter: (floor: number) => Promise<void>
+  enter: (floor: number, side?: Side) => Promise<void>
   /** Pulls back out of the glass to the street. */
   exit: () => Promise<void>
 }
@@ -14,8 +14,10 @@ export type TowerHandle = {
 type Props = {
   availability: number[]
   selected: number
-  onHover: (floor: number | null, x: number, y: number) => void
-  onPick: (floor: number, viaTouch: boolean) => void
+  /** the wing whose flat is chosen */
+  side: Side
+  onHover: (floor: number | null, x: number, y: number, side?: Side) => void
+  onPick: (floor: number, viaTouch: boolean, side: Side) => void
 }
 
 /** The render is 16:9. */
@@ -27,6 +29,8 @@ const ROOF_TO_GROUND = 0.84
 const FLY_X = 0.4
 /* on trial with ?360: a flight that ends on the first view of the 360° room */
 const TRIAL_360 = typeof location !== "undefined" && new URLSearchParams(location.search).has("360")
+/** The wing the flight clip goes into; the other wing is entered on the still. */
+export const CLIP_SIDE: Side = TRIAL_360 ? "r" : "l"
 /** The push: the chosen floor fills most of the screen. */
 const PUSH = 3.2
 /** The dive: past the glass, where the room takes over. */
@@ -50,11 +54,11 @@ const breatheOn = (el: HTMLElement) => {
  * It opens on a drone shot that comes down from above the palms and ends on
  * the still the floors are picked on. At rest the still breathes. Choosing a
  * floor pushes in on it and dives through its glass while the room fades up. */
-export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ availability, selected, onHover, onPick }, ref) {
+export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ availability, selected, side, onHover, onPick }, ref) {
   const host = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const breathe = useRef<HTMLDivElement>(null)
-  const [hover, setHover] = useState<number | null>(null)
+  const [hover, setHover] = useState<{ f: number; s: Side } | null>(null)
   /** the camera is moving: the band and its number step aside */
   const [flying, setFlying] = useState(false)
   /** the opening shot is still playing */
@@ -154,7 +158,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     const floorOf = (e: PointerEvent) => {
       if (busy.current) return null
       const hit = (e.target as Element | null)?.closest?.("[data-floor]")
-      return hit ? Number(hit.getAttribute("data-floor")) : null
+      return hit ? { f: Number(hit.getAttribute("data-floor")), s: (hit.getAttribute("data-side") as Side) || "l" } : null
     }
     let down: { x: number; y: number } | null = null
     const start = (e: PointerEvent) => {
@@ -165,8 +169,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return
       const f = floorOf(e)
-      setHover(f)
-      cb.current.onHover(f, e.clientX, e.clientY)
+      setHover((h) => (h?.f === f?.f && h?.s === f?.s ? h : f))
+      cb.current.onHover(f?.f ?? null, e.clientX, e.clientY, f?.s)
       el.style.cursor = f ? "pointer" : ""
     }
     const up = (e: PointerEvent) => {
@@ -175,7 +179,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       // a finger that travelled was scrolling the page, not picking a floor
       if (!was || Math.hypot(e.clientX - was.x, e.clientY - was.y) > 10) return
       const f = floorOf(e)
-      if (f) cb.current.onPick(f, e.pointerType !== "mouse")
+      if (f) cb.current.onPick(f.f, e.pointerType !== "mouse", f.s)
     }
     const leave = () => {
       setHover(null)
@@ -199,7 +203,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       focus() {
         setHover(null)
       },
-      async enter(f) {
+      async enter(f, s = "l") {
         const b = breathe.current
         setHover(null)
         cb.current.onHover(null, 0, 0)
@@ -213,7 +217,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const box = layout()
         if (!box) return
         // the real flight: a clip that starts on this still and ends in the living room
-        const v = fly.current
+        const v = s === CLIP_SIDE || wings(CENTRE, f).length < 2 ? fly.current : null
         const playing = v
           ? new Promise<boolean>((resolve) => {
               const t = setTimeout(() => resolve(false), 3500)
@@ -233,7 +237,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const vw = Math.max(box.W, box.H * RATIO)
         const vh = vw / RATIO
         gsap.set(b, { transformOrigin: "0 0" })
-        const grow = tween(b, { scale: vw / box.sw, x: (box.W - vw) * FLY_X - box.left, y: (box.H - vh) / 2 - box.top, duration: 0.8, ease: "power2.inOut" })
+        const grow = !v ? Promise.resolve() : tween(b, { scale: vw / box.sw, x: (box.W - vw) * FLY_X - box.left, y: (box.H - vh) / 2 - box.top, duration: 0.8, ease: "power2.inOut" })
         if (v && (await playing)) {
           v.pause()
           v.currentTime = 0
@@ -258,10 +262,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           })
           return
         }
-        await grow
-        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
+        if (v) {
+          await grow
+          await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
+        }
         // no clip: push in on the floor and dive through its glass on the still
-        const p = floorCentre(f)
+        const p = floorCentre(f, s)
         gsap.set(b, { transformOrigin: `${p.x * 100}% ${p.y * 100}%` })
         const cx = box.W / 2 - box.left - p.x * box.sw
         const cy = box.H / 2 - box.top - p.y * box.sh
@@ -303,7 +309,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   )
 
   const geo = CENTRE
-  const band = hover ?? selected
+  const band = hover?.f ?? selected
+  const wingOn = hover?.s ?? side
   const free = (availability[band - 1] ?? 0) > 0
   const tag = floorTag(geo, band)
   const floors = Array.from({ length: FLOOR_COUNT }, (_, i) => i + 1)
@@ -348,12 +355,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
                 <stop offset="1" stopColor={free ? "#ffab3d" : "#ffffff"} stopOpacity={free ? 0.42 : 0.34} />
               </linearGradient>
             </defs>
-            <path d={glassPath(geo, band)} fill="url(#lit)" />
+            <path d={glassPath(geo, band, wingOn)} fill="url(#lit)" />
           </svg>
           {/* its outline, and every floor as its own hit area */}
           <svg aria-hidden viewBox="0 0 1 1" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
             <path
-              d={glassPath(geo, band)}
+              d={glassPath(geo, band, wingOn)}
               fill="none"
               stroke={free ? "#ffd27a" : "rgba(255,255,255,.9)"}
               strokeWidth={1.5}
@@ -363,7 +370,11 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
               style={{ opacity: quiet ? 0 : 1, filter: `drop-shadow(0 0 6px ${free ? "rgba(255,190,80,.8)" : "rgba(255,255,255,.6)"})` }}
             />
             {!quiet &&
-              floors.map((f) => <path key={f} d={floorPath(geo, f)} data-floor={f} fill="transparent" style={{ pointerEvents: "all", cursor: "pointer" }} />)}
+              floors.flatMap((f) =>
+                wings(geo, f).map((s) => (
+                  <path key={`${f}${s}`} d={floorPath(geo, f, s)} data-floor={f} data-side={s} fill="transparent" style={{ pointerEvents: "fill", cursor: "pointer" }} />
+                ))
+              )}
           </svg>
           <div
             aria-hidden

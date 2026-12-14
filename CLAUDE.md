@@ -1030,7 +1030,25 @@ in each room, and the inside matching the outside (same hour, same view).
 - Day and night as a switch (sun and moon, outside and inside) is wanted later;
   it doubles every picture and clip. Whole package was quoted at about 1,500
   credits for one light, 3,000 for both; a 6s 1080p clip is 90.
-- Kling credits after this: about 35.
+- Every room has its panorama now (master, kids, bath, balcony: four more
+  8K edits, 20 credits), all at the building's dusk with the palm garden
+  outside. The kitchen is the living room's panorama turned. A doorway click
+  turns to the door, leans in and dissolves; not a video. The penthouse
+  terrace still falls back to its old still.
+- **Flat choice (Raz, 2026-12-14):** each wing of a floor is its own hit area
+  and lights alone; flats A and B are the left wing, C and D the right
+  (`sideOf`, `sideUnit` in `src/lib/units.ts`), and the panel has a chip per
+  flat. `TowerVideo.enter(floor, side)` plays the clip only for the wing the
+  clip really enters (`CLIP_SIDE`: right under `?360`, left without); the
+  other wing is the push and dive on the still. A clip per wing or per floor
+  is 90 credits each.
+- The hit areas use `pointer-events: fill`. With `all`, the default 1-unit
+  stroke of the last path covered the whole frame and every click landed on
+  floor 7.
+- On a phone the stage layout is frozen while flying (`frozen` in
+  `TowerVideo`), or the building jumps when the sheet leaves. The three clips
+  are 1920x1080 crf 20; the Kling source is 1080p, sharper needs a 4K clip.
+- Kling credits after this: about 15.
 
 **Every room, and the view by height.** Raz said there was a 360° only in the
 living room and every floor looked the same. `tourFor` in `src/lib/units.ts`

@@ -13,6 +13,8 @@ type Props = {
   tour: Tour
   floor: number
   unit?: Unit
+  /** the flight clip brought the visitor in, so the room opens on its last frame */
+  flown: boolean
   onExit: () => void
   onAsk: (unitId: string) => void
 }
@@ -76,7 +78,7 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
  * balcony looking out at what that floor really sees. The doorways in each
  * still are hotspots; a click zooms toward the door and the next room
  * dissolves in. Nothing here ever goes to black. */
-export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props) {
+export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }: Props) {
   const [at, setAt] = useState(0)
   const [ready, setReady] = useState(false)
   const visible = shown && ready
@@ -127,7 +129,7 @@ export function ApartmentTour({ shown, tour, floor, unit, onExit, onAsk }: Props
         <PanoTour
           src={room.pano.src}
           yaw={room.pano.yaw}
-          flown={at === 0}
+          flown={at === 0 && flown}
           spots={room.pano.spots
             .filter((s) => tour.rooms.some((r) => r.key === s.to))
             .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "" }))}

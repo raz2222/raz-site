@@ -71,6 +71,19 @@ export function floorAvailability(units: Unit[]): number[] {
   })
 }
 
+/** The flats of one wing of a floor: as the units are lettered, the first half (A, B)
+ * is on the left of the building and the second half (C, D) on the right. */
+export type Side = "l" | "r"
+export const sideOf = (units: Unit[], u: Unit): Side => {
+  const on = units.filter((x) => x.floor === u.floor)
+  return on.length > 1 && on.indexOf(u) >= on.length / 2 ? "r" : "l"
+}
+/** The flat a click on a wing goes into: its first still for sale, else its first. */
+export function sideUnit(units: Unit[], floor: number, side: Side): Unit | undefined {
+  const on = units.filter((u) => u.floor === floor && sideOf(units, u) === side)
+  return on.find((x) => x.status === "available") ?? on[0] ?? tourUnit(units, floor)
+}
+
 /** The unit a floor's tour shows: the first still for sale, else its first. */
 export function tourUnit(units: Unit[], floor: number): Unit | undefined {
   const on = units.filter((u) => u.floor === floor)
@@ -103,9 +116,9 @@ export function viewForFloor(floor: number): { src: string; label: string } {
  * Every room reaches every other in at most two clicks (Raz, 2026-12-08: "you
  * can't really move through the whole flat"); where one doorway leads to the
  * hall, the rooms beyond it are stacked on it. */
-export function tourFor(units: Unit[], floor: number): Tour {
+export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
   const ph = isPenthouseFloor(floor)
-  const u = tourUnit(units, floor)
+  const u = pick ?? tourUnit(units, floor)
   const r = ph ? 6 : Math.min(5, Math.max(3, Math.round(u?.rooms ?? 4)))
   const kind: Tour["kind"] = ph ? "ph" : (String(r) as "3" | "4" | "5")
   const view = viewForFloor(floor)
@@ -116,20 +129,44 @@ export function tourFor(units: Unit[], floor: number): Tour {
     ph: [{ to: "terrace", x: 0.3, y: 0.42 }, { to: "master", x: 0.66, y: 0.46 }, { to: "kids", x: 0.66, y: 0.64 }, { to: "kitchen", x: 0.88, y: 0.5 }],
   }
   // Dusk, with the palm garden outside the glass: the same hour and the same
-  // surroundings as the building in the hero. One living room so far, shown
-  // for every flat type while the 360° rooms are on trial.
-  const livingPano: Pano = {
+  // surroundings as the building in the hero. Angles are degrees across the
+  // picture (yaw 0 is its centre), read off each panorama. The kitchen is open
+  // to the living room, so it is the same panorama, turned to face it.
+  const D = { master: { yaw: 119, pitch: 0 }, kids: { yaw: 119, pitch: -11 } }
+  const panos: Partial<Record<RoomKey, Pano>> = {
+    living: {
       src: "/pano/4",
       yaw: 95,
-      spots: [
-        { to: "balcony", yaw: -75, pitch: -6 },
-        { to: "master", yaw: 119, pitch: 0 },
-        { to: "kids", yaw: 119, pitch: -11 },
-        { to: "kitchen", yaw: 158, pitch: -6 },
-      ],
+      spots: [{ to: "balcony", yaw: -75, pitch: -6 }, { to: "master", ...D.master }, { to: "kids", ...D.kids }, { to: "kitchen", yaw: 158, pitch: -6 }],
+    },
+    kitchen: {
+      src: "/pano/4",
+      yaw: 160,
+      spots: [{ to: "living", yaw: 40, pitch: -10 }, { to: "balcony", yaw: -75, pitch: -6 }, { to: "master", ...D.master }, { to: "kids", ...D.kids }],
+    },
+    master: {
+      src: "/pano/bed",
+      yaw: 10,
+      spots: [{ to: "living", yaw: -158, pitch: -2 }, { to: "kids", yaw: -158, pitch: -13 }, { to: "bath", yaw: 151, pitch: -3 }, { to: "balcony", yaw: -90, pitch: -4 }],
+    },
+    kids: {
+      src: "/pano/kids",
+      yaw: 60,
+      spots: [{ to: "living", yaw: -68, pitch: -2 }, { to: "master", yaw: -68, pitch: -13 }],
+    },
+    bath: {
+      src: "/pano/bath",
+      yaw: 40,
+      spots: [{ to: "master", yaw: -79, pitch: -3 }, { to: "living", yaw: -79, pitch: -14 }],
+    },
+    balcony: {
+      src: "/pano/balcony",
+      yaw: -60,
+      spots: [{ to: "living", yaw: 126, pitch: -3 }, { to: "kitchen", yaw: 126, pitch: -14 }],
+    },
   }
   const rooms: Room[] = [
-    { key: "living", label: "סלון", src: `/rooms/${kind}`, hotspots: living[kind], pano: livingPano },
+    { key: "living", label: "סלון", src: `/rooms/${kind}`, hotspots: living[kind], },
     {
       key: "kitchen",
       label: "מטבח",
@@ -149,7 +186,10 @@ export function tourFor(units: Unit[], floor: number): Tour {
   if (ph) rooms.push({ key: "terrace", label: "מרפסת גג", src: "/rooms/terrace", hotspots: [{ to: "living", x: 0.1, y: 0.42 }, { to: "master", x: 0.1, y: 0.6 }] })
   // a doorway only leads somewhere this apartment has
   const keys = new Set(rooms.map((x) => x.key))
-  for (const room of rooms) room.hotspots = room.hotspots.filter((h) => keys.has(h.to))
+  for (const room of rooms) {
+    room.hotspots = room.hotspots.filter((h) => keys.has(h.to))
+    room.pano = panos[room.key]
+  }
   const title = ph ? "פנטהאוז" : `דירת ${r} חדרים`
   return { kind, title, view: view.label, rooms }
 }

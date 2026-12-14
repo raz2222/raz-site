@@ -20,6 +20,8 @@ void main(){
 }`
 
 const rad = (d: number) => (d * Math.PI) / 180
+/** the same angle as `to`, written as the nearest one to `from` */
+const near = (from: number, to: number) => from + (((to - from + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI
 /* the flight clip: 16:9, its last frame cut from the panorama 72° tall, and
  * laid over the screen as object-cover at 40% across (FLY_X in TowerVideo) */
 const CLIP = 16 / 9
@@ -127,8 +129,9 @@ export function PanoTour({
         const back = 1 - front
         put(back, img)
         gsap.killTweensOf(v)
+        v.lead = 0
         gsap.fromTo(v, { mix: front === 0 ? 0 : 1 }, { mix: back, duration: reduce ? 0.15 : 1.1, ease: "power2.inOut" })
-        gsap.fromTo(v, { fov: 62 }, { fov: 72, duration: reduce ? 0 : 1.6, ease: "power2.out" })
+        gsap.fromTo(v, { fov: 54 }, { fov: 72, duration: reduce ? 0 : 1.8, ease: "power2.out" })
         front = back
       },
     }
@@ -235,9 +238,18 @@ export function PanoTour({
     }
   }, [])
 
-  /* a new room: decode it first, then let it dissolve in, facing its own way in */
+  /* a new room: decode it first, then let it dissolve in, facing its own way in.
+   * The same picture again (the kitchen, open to the living room) is a turn. */
   const first = useRef(true)
+  const shownSrc = useRef("")
   useEffect(() => {
+    const v = view.current
+    if (shownSrc.current === src) {
+      gsap.killTweensOf(v)
+      v.lead = 0
+      gsap.to(v, { yaw: near(v.yaw, rad(yaw)), pitch: 0, fov: 72, duration: 1.4, ease: "power2.inOut" })
+      return
+    }
     let live = true
     const small = window.innerWidth * Math.min(devicePixelRatio, 2) < 1600
     const img = new Image()
@@ -247,14 +259,10 @@ export function PanoTour({
       .catch(() => undefined)
       .then(() => {
         if (!live || !img.naturalWidth) return
-        const v = view.current
-        if (first.current) {
-          v.yaw = rad(yaw)
-          v.pitch = 0
-        } else {
-          gsap.to(v, { pitch: 0, duration: 1.1, ease: "power2.inOut" })
-        }
+        shownSrc.current = src
         api.current?.show(img, first.current)
+        v.yaw = rad(yaw)
+        v.pitch = 0
         first.current = false
         loaded.current?.()
       })
@@ -262,7 +270,16 @@ export function PanoTour({
       live = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [src])
+  }, [src, yaw])
+
+  /* walking to a door: turn to it and lean in, while the next room loads */
+  const walk = (s: PanoSpot) => {
+    const v = view.current
+    gsap.killTweensOf(v)
+    v.lead = 0
+    gsap.to(v, { yaw: near(v.yaw, rad(s.yaw)), pitch: rad(s.pitch) * 0.5, fov: 50, duration: 0.9, ease: "power2.in" })
+    window.setTimeout(() => onSpot(s.id), 650)
+  }
 
   return (
     <div ref={host} className="absolute inset-0 cursor-grab touch-none overflow-hidden bg-[#0f1420] select-none active:cursor-grabbing">
@@ -275,7 +292,7 @@ export function PanoTour({
             else spotEls.current.delete(s.id)
           }}
           onClick={() => {
-            if (!dragged.current) onSpot(s.id)
+            if (!dragged.current) walk(s)
           }}
           className="hotspot absolute top-0 left-0"
           style={{ visibility: "hidden" }}
