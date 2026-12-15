@@ -31,9 +31,14 @@ const ROOF_TO_GROUND = 0.84
 const FLY_X = 0.4
 /* the 360° rooms and the flight that ends on their first view; ?classic brings the old stills back */
 const USE_360 = typeof location === "undefined" || !new URLSearchParams(location.search).has("classic")
-/** The flats a flight clip really enters, each with its own shot. Kling chose
- * the right wing both times, whatever the prompt said about the left. */
-const CLIPS: Record<string, string> = { "5r": "/tower/enter360.mp4", "6r": "/tower/enter6r.mp4" }
+/** The flats a flight clip really enters, each with its own shot. Given the
+ * whole still, Kling flies to the right wing whatever the prompt says (it is
+ * what sits in the middle of the frame), so the left wing's shot starts on a
+ * crop of the still with its balcony in the middle. */
+const CLIPS: Record<string, string> = { "5r": "/tower/enter360.mp4", "6r": "/tower/enter6r.mp4", "2l": "/tower/enter2l.mp4" }
+/** A clip that starts on part of the still: where that part begins, how much of the width it is, and where it is held. */
+const CROPS: Record<string, { x: number; y: number; w: number; at: number }> = { "/tower/enter2l.mp4": { x: 0.075, y: 0.215, w: 0.5, at: FLY_X } }
+const frameOf = (src?: string | null) => (src && CROPS[src]) || { x: 0, y: 0, w: 1, at: FLY_X }
 const clipFor = (floor: number, side: Side): string | undefined => (USE_360 ? CLIPS[`${floor}${side}`] : undefined)
 /** Whether a clip is the way into this flat; every other flat is entered on the still, at its own floor. */
 export const flownInto = (floor: number, side: Side) => !!clipFor(floor, side)
@@ -301,7 +306,9 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const vw = Math.max(box.W, box.H * RATIO)
         const vh = vw / RATIO
         gsap.set(b, { transformOrigin: "0 0" })
-        const grow = !v ? Promise.resolve() : tween(b, { scale: vw / box.sw, x: (box.W - vw) * FLY_X - box.left, y: (box.H - vh) / 2 - box.top, duration: 0.8, ease: "power2.inOut" })
+        const fr = frameOf(want)
+        const k = vw / (box.sw * fr.w)
+        const grow = !v ? Promise.resolve() : tween(b, { scale: k, x: (box.W - vw) * fr.at - box.left - fr.x * box.sw * k, y: (box.H - vh) / 2 - box.top - fr.y * box.sh * k, duration: fr.w < 1 ? 1.2 : 0.8, ease: "power2.inOut" })
         let played = false
         if (v) {
           await grow
@@ -491,7 +498,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           playsInline
           preload="auto"
           aria-hidden
-          style={{ objectPosition: `${FLY_X * 100}% 50%` }}
+          style={{ objectPosition: `${frameOf(lastSrc.current).at * 100}% 50%` }}
           className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight ? "opacity-100" : "opacity-0"}`}
         />
       )}
