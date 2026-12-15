@@ -1,49 +1,104 @@
 @import "tailwindcss";
 @import "@fontsource-variable/noto-sans-hebrew/wght.css";
 
-/* Design read: carasso-nadlan.co.il, measured, chosen by Raz on 2026-12-06
-   ("the design line, fonts, sizes, spacing, everything from there").
-   Light: white and #F6F6F6 sections in turn, #2A2A2A type, #6B7280 for the
-   quiet line, and no accent colour at all · the one pressable thing is a dark
-   pill. One family: Noto Sans Hebrew (2026-12-12, replacing Heebo, which stood in for
-   their licensed Ploni: Raz said the font did not match the reel; Noto is the
-   free neo-grotesk closest to the SF type in it, and it goes down to a hairline 100), and headlines
-   mix a light run with a semibold one: "מגדל אחד. **שורה ראשונה לים.**".
-   Their sizes: body 18/1.4 at 300, H2 36·42·50 at 1.1, card titles 22,
-   big numbers 80 at 500 with -4px tracking. Sections 80px tall padding, 90px
-   sides, 1440 wide. Cards round at 20px; links are text with an arrow.
-   The hero and the tour are photographs, so they sit inside .on-dark, which
-   re-points the same role tokens for white type on an image. A hardcoded
-   white/black class breaks that; use the tokens. */
+/* The design language · "דמדומים" (dusk), set 2026-12-15 when Raz said the
+   site had no real one. It is taken from the hero he approved, the building at
+   blue hour behind a glass pane with cream type and a gold hairline number,
+   and carried down the whole page, which until then was a second language
+   (white, grey and black, measured off carasso-nadlan.co.il).
+   Colour: cream paper and a deeper cream in turn, navy ink, and one accent,
+   gold, kept for hairlines, numbers and the active state, never a fill at rest.
+   The page opens and closes on dusk: hero, then the form and footer in navy.
+   Type: Noto Sans Hebrew only. Headlines 200 with the words that matter in 500;
+   body 17/1.55 at 300; labels 13 at 500; big numbers hairline, as the floor is.
+   Shape: 4px on anything pressed, 6px on anything framed, round only for dots.
+   Buttons: one filled (.btn-brass), one hairline (.btn-ghost), one text link
+   (.arrow-link); 48px tall, .btn-sm 40px.
+   Space: .sec is every section's padding, .h2 every section headline's size.
+   Tokens are named by role and re-pointed inside .on-dark; a hardcoded
+   white/black class breaks that, use the tokens. */
 @theme {
-  --color-night: #ffffff;
-  --color-night-2: #f6f6f6;
-  --color-night-3: #ededed;
-  --color-ink: #2a2a2a;
-  --color-mute: #6b7280;
-  --color-line: #2a2a2a;
-  --color-aqua: #2a2a2a;
-  --color-brass: #2a2a2a;
-  --color-on-brass: #ffffff;
+  --color-night: #f7f3ea;
+  --color-night-2: #efe9db;
+  --color-night-3: #e4dcca;
+  --color-ink: #18203a;
+  --color-mute: #5c6478;
+  --color-line: #18203a;
+  --color-aqua: #18203a;
+  --color-brass: #18203a;
+  --color-on-brass: #f4ecd2;
+  --color-accent: #a9791c;
   --color-free: #2c7a44;
   --color-gold: #a3620e;
   --color-coral: #b3261e;
   --font-display: "Noto Sans Hebrew Variable", system-ui, sans-serif;
   --font-sans: "Noto Sans Hebrew Variable", system-ui, sans-serif;
 }
+:root {
+  --r-ctl: 4px;
+  --r-frame: 6px;
+}
 
 .on-dark {
-  --color-night: #0e0d0b;
-  --color-night-2: #171512;
-  --color-ink: #ffffff;
-  --color-mute: rgba(255, 255, 255, 0.74);
-  --color-line: #ffffff;
-  --color-brass: #ffffff;
-  --color-on-brass: #2a2a2a;
+  --color-night: #131a30;
+  --color-night-2: #1b2440;
+  --color-night-3: #243052;
+  --color-ink: #f4ecd2;
+  --color-mute: rgba(244, 236, 210, 0.72);
+  --color-line: #f4ecd2;
+  --color-brass: #f1e6bf;
+  --color-on-brass: #1b2230;
+  --color-accent: #f2c14e;
   --color-free: #7fd49a;
   --color-gold: #e0a84a;
   --color-coral: #ef8a78;
   color: var(--color-ink);
+}
+/* a section in the hero's own navy */
+.dusk {
+  background: var(--color-night);
+}
+.dusk select option {
+  color: #18203a;
+}
+
+/* every section's padding, and its sides alone */
+.sec,
+.sec-x {
+  padding-inline: 20px;
+}
+.sec {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+@media (min-width: 640px) {
+  .sec,
+  .sec-x {
+    padding-inline: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .sec,
+  .sec-x {
+    padding-inline: max(40px, 6vw);
+  }
+}
+.h2 {
+  font-size: clamp(32px, 3.5vw, 52px);
+}
+/* the label over a section headline: a gold hairline, then the word */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-mute);
+}
+.kicker::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--color-accent);
 }
 
 /* the grey sections between the white ones */
@@ -128,36 +183,36 @@
 
 /* the small spaced label over every headline */
 .eyebrow {
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
 }
 
 /* headlines: light, with the words that matter in semibold */
 .headline {
-  font-weight: 300;
-  line-height: 1.1;
+  font-weight: 200;
+  line-height: 1.12;
   letter-spacing: -0.01em;
 }
 .headline b {
-  font-weight: 600;
+  font-weight: 500;
 }
 .big-num {
-  font-size: clamp(56px, 6vw, 80px);
-  font-weight: 500;
-  letter-spacing: -4px;
+  font-size: clamp(56px, 6vw, 88px);
+  font-weight: 200;
+  letter-spacing: -2px;
   line-height: 0.9;
 }
 .card {
-  border-radius: 20px;
+  border-radius: var(--r-frame);
   overflow: hidden;
 }
 .arrow-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   color: var(--color-ink);
 }
 .arrow-link::after {
@@ -179,40 +234,46 @@
   font-weight: 600;
 }
 
-.btn-brass {
+.btn-brass,
+.btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 48px;
-  padding: 0 1.5rem;
-  border-radius: 7px;
+  padding: 0 1.75rem;
+  border-radius: var(--r-ctl);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.15s;
+}
+.btn-brass {
   background: var(--color-brass);
   color: var(--color-on-brass);
-  font-size: 18px;
-  font-weight: 600;
-  transition: opacity 0.3s;
 }
 .btn-brass:hover {
-  opacity: 0.86;
+  background: #f2c14e;
+  color: #18203a;
+}
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, var(--color-line) 28%, transparent);
+  color: var(--color-ink);
+}
+.btn-ghost:hover {
+  border-color: var(--color-accent);
+}
+.btn-brass:active,
+.btn-ghost:active {
+  transform: scale(0.98);
 }
 .btn-brass:disabled {
   opacity: 0.55;
 }
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1.25rem;
-  border-radius: 7px;
-  border: 1px solid color-mix(in srgb, var(--color-line) 30%, transparent);
-  color: var(--color-ink);
-  font-size: 16px;
-  font-weight: 500;
-  transition: border-color 0.3s, background 0.3s;
-}
-.btn-ghost:hover {
-  border-color: var(--color-ink);
+.btn-sm {
+  min-height: 40px;
+  padding: 0 1rem;
+  font-size: 15px;
 }
 
 /* the floating "יצירת קשר" in the corner, as on every Carasso page */
@@ -221,7 +282,7 @@
   bottom: 24px;
   left: 24px;
   z-index: 35;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 30px rgba(19, 26, 48, 0.25);
 }
 
 /* a doorway inside the tour */
@@ -340,9 +401,9 @@ body {
   background: var(--color-night);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 300;
-  line-height: 1.4;
+  line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -353,10 +414,10 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
-  font-weight: 300;
+  font-weight: 200;
 }
 :focus-visible {
-  outline: 2px solid var(--color-brass);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 .num {

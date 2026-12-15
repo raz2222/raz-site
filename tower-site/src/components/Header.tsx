@@ -30,8 +30,8 @@ export function Header({ hidden }: { hidden: boolean }) {
   return (
     <>
       <header
-        className={`fixed inset-x-5 top-4 z-40 rounded-2xl backdrop-blur-xl transition-[background,box-shadow,opacity,transform] duration-500 md:inset-x-10 md:top-5 ${
-          solid ? "bg-white/90 shadow-[0_8px_30px_rgba(0,0,0,.08)]" : "bg-white/60"
+        className={`fixed inset-x-5 top-4 z-40 rounded-[6px] backdrop-blur-xl transition-[background,box-shadow,opacity,transform] duration-500 md:inset-x-10 md:top-5 ${
+          solid ? "bg-night/90 shadow-[0_8px_30px_rgba(19,26,48,.10)]" : "bg-night/60"
         } ${hidden ? "pointer-events-none -translate-y-[140%] opacity-0" : ""}`}
       >
         <div className="relative flex h-[64px] items-center justify-between gap-4 px-4 md:h-[72px] md:px-6">
@@ -46,10 +46,10 @@ export function Header({ hidden }: { hidden: boolean }) {
             <span className="block h-[1.5px] w-6 bg-ink shadow-[0_7px_0_var(--color-ink),0_-7px_0_var(--color-ink)]" />
           </button>
           <a href="#top" className="flex flex-col items-center leading-none xl:absolute xl:left-1/2 xl:-translate-x-1/2">
-            <span className="text-[24px] font-semibold tracking-tight md:text-[26px]">מגדל נוף</span>
+            <span className="text-[24px] font-medium tracking-tight md:text-[26px]">מגדל נוף</span>
             <span className="mt-1 hidden text-[12px] text-mute sm:block">שדרות הים 12</span>
           </a>
-          <a href="#contact" className="btn-brass !min-h-10 !px-4 !text-[16px]">
+          <a href="#contact" className="btn-brass btn-sm">
             תיאום פגישה
           </a>
         </div>
@@ -65,7 +65,7 @@ export function Header({ hidden }: { hidden: boolean }) {
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col bg-night px-6 pt-7 pb-10" role="dialog" aria-modal="true" aria-label="תפריט">
           <div className="flex items-center justify-between">
-            <span className="text-[24px] font-semibold">מגדל נוף</span>
+            <span className="text-[24px] font-medium">מגדל נוף</span>
             <button onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center text-[28px] leading-none" aria-label="סגירה">
               ×
             </button>

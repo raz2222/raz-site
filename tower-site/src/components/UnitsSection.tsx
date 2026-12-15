@@ -46,13 +46,13 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
   const minPrice = free.length ? Math.min(...free.filter((u) => u.unit_code !== "PH").map((u) => u.price)) : 0
 
   return (
-    <section id="units" className="px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+    <section id="units" className="sec">
       <div className="mx-auto max-w-[1260px]">
         <Reveal>
-          <p className="eyebrow text-mute">
+          <p className="kicker">
             מה פנוי
           </p>
-          <h2 className="headline mt-3 text-[36px] md:text-[42px] lg:text-[50px]">
+          <h2 className="headline h2 mt-4">
             {loading || error ? "הדירות במגדל." : <><b className="num">{free.length}</b> דירות <b>עדיין פנויות.</b></>}
           </h2>
           <p className="mt-6 max-w-[52ch] text-mute">
@@ -77,7 +77,7 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
                 }}
                 aria-pressed={rooms === f.key}
                 className={`-mb-px min-h-12 flex-none border-b-2 px-4 text-[15px] transition-colors ${
-                  rooms === f.key ? "border-brass text-ink" : "border-transparent text-mute hover:text-ink"
+                  rooms === f.key ? "border-accent text-ink" : "border-transparent text-mute hover:text-ink"
                 }`}
               >
                 {f.label}
@@ -134,7 +134,7 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
                   </span>
                   <span className="col-span-2 mt-2 flex items-center gap-5 lg:col-span-1 lg:mt-0 lg:w-[150px]">
                     {u.status !== "sold" && (
-                      <button onClick={() => onAsk(u.id)} className="min-h-9 border border-brass/60 px-4 text-[14px] text-brass transition hover:bg-brass hover:text-on-brass">
+                      <button onClick={() => onAsk(u.id)} className="btn-ghost btn-sm">
                         לפרטים
                       </button>
                     )}

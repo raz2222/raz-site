@@ -1111,7 +1111,23 @@ and the image model drew 17. The data was reshaped to the picture
 (`tower_reshape_to_17_floors`): floors 1 to 15 with four units, penthouses on
 16 and 17, 62 units. Changing `FLOORS` without the picture breaks the bands.
 
-**It is styled after carasso-nadlan.co.il, measured, in their light
+**The design language is "דמדומים" (dusk), since 2026-12-15.** Raz said the
+site had no real language: the hero he approved (navy dusk, cream type, gold
+hairline) and the page under it (Carasso's white, grey and black) were two.
+The hero's language now runs the whole page, written down at the top of
+`tower-site/src/index.css`: cream paper `#F7F3EA` and `#EFE9DB` in turn, navy
+ink `#18203A`, one accent, gold (`--color-accent`), for hairlines, numbers and
+the active state; the form and footer close the page in navy (`.on-dark .dusk`).
+Headlines 200 with 500 for the words that matter, body 17/1.55, labels 13.
+4px on anything pressed, 6px on anything framed. Three buttons only
+(`.btn-brass`, `.btn-ghost`, `.arrow-link`; `.btn-sm` is 40px). `.sec` is every
+section's padding, `.h2` its headline size, `.kicker` the label over it. The
+Carasso paragraph below is history for colour, weight, radius and spacing; the
+page structure it describes still holds. Not done: the band and lifestyle
+pictures are still the old 17-floor tower and the sea, and the copy still
+speaks of the sea; both are content, left for Raz.
+
+**It was styled after carasso-nadlan.co.il, measured, in their light
 system** (Raz, 2026-12-06: "the design line, fonts, sizes, spacing,
 everything from there"). This replaced a dark cinematic version from the day
 before. The language is written down in `tower-site/src/index.css`:

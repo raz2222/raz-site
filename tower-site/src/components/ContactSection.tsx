@@ -7,7 +7,7 @@ type Props = { units: Unit[]; interest: string; onInterest: (id: string) => void
 type Status = "idle" | "sending" | "sent" | "error"
 
 const field =
-  "w-full min-h-[52px] border-0 border-b border-line/30 bg-transparent px-0 text-[17px] font-normal tracking-normal normal-case text-ink transition focus:border-brass focus:outline-none"
+  "w-full min-h-[52px] border-0 border-b border-line/30 bg-transparent px-0 text-[17px] font-normal tracking-normal normal-case text-ink transition focus:border-accent focus:outline-none"
 
 /** Writes straight into tower_leads with the publishable key. What holds is in
  * the database: RLS lets the public insert and nothing else, field checks, and
@@ -52,13 +52,13 @@ export function ContactSection({ units, interest, onInterest }: Props) {
   }
 
   return (
-    <section id="contact" className="paper px-5 py-[75px] sm:px-10 md:py-20 lg:px-[90px]">
+    <section id="contact" className="on-dark dusk sec">
       <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-24">
         <Reveal>
-          <p className="eyebrow text-mute">
+          <p className="kicker">
             צור קשר
           </p>
-          <h2 className="headline mt-3 text-[36px] md:text-[42px] lg:text-[50px]">בואו לראות את הים <b>מהקומה שלכם.</b></h2>
+          <h2 className="headline h2 mt-4">בואו לראות את הים <b>מהקומה שלכם.</b></h2>
           <p className="mt-6 max-w-[44ch] text-mute">
             השאירו פרטים ונחזור אליכם עד סוף יום העסקים הבא, עם תוכניות הדירה, מחיר עדכני ומועד לסיור בדירה לדוגמה.
           </p>
@@ -92,7 +92,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
 
         {status === "sent" ? (
           <div className="grid content-center border border-line/15 p-8 text-center md:p-12" role="status">
-            <h3 className="text-[36px] font-semibold">קיבלנו, תודה {name.trim().split(" ")[0]}</h3>
+            <h3 className="text-[36px] font-medium">קיבלנו, תודה {name.trim().split(" ")[0]}</h3>
             <p className="mx-auto mt-3 max-w-[40ch] text-mute">
               נציג ממשרד המכירות יתקשר עד סוף יום העסקים הבא
               {interest ? ` עם הפרטים על ${unitName(units.find((u) => u.id === interest) ?? ({ id: interest, unit_code: "", floor: 0 } as Unit))}` : ""}.
