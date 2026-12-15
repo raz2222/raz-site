@@ -1,0 +1,187 @@
+{
+  "slug": "website-for-architects-and-interior-designers",
+  "format": "informative",
+  "title": "אתר לאדריכלים ומעצבי פנים: כשהתמונות הן כל הסיפור",
+  "excerpt": "איך בונים אתר לאדריכלים ומעצבי פנים: פחות פרויקטים עם יותר עומק, כל פרויקט כסיפור, תמונות חדות שנטענות מהר ועיצוב שלא מתחרה בעבודה.",
+  "meta_description": "אתר לאדריכלים ומעצבי פנים: איך מציגים פרויקטים כסיפור, שומרים על תמונות חדות באתר מהיר, ובונים עיצוב שקט שמביא פניות ולא רק מחמאות.",
+  "category": "אתרים ופיתוח",
+  "related_service_slug": "web-design",
+  "read_time": "4 דקות קריאה",
+  "date_published": "2026-12-29",
+  "sections": [
+    {
+      "heading": "למה אצל אדריכלים התמונות הן האתר",
+      "paragraphs": [
+        "לקוח שמחפש אדריכל או מעצב פנים לא קונה שירות שאפשר לתאר במילים. הוא קונה טעם, סגנון ויכולת להפוך חלל רגיל למשהו שהוא רוצה לחיות בו. את כל אלה הוא בודק דרך העיניים. לכן באתר של אדריכל או מעצב, התמונות הן לא קישוט ליד הטקסט: הן התוכן עצמו.",
+        "המשמעות היא שהאתר צריך להיבנות סביב התמונות ולא להפך. הרבה אתרים של משרדי אדריכלות נראים יפה בעמוד הראשון ומאכזבים ברגע שנכנסים לפרויקט: גלריה קטנה, תמונות דחוסות ובלי שום הסבר. במדריך הזה אפרט מה הופך אתר כזה לכלי שמביא פניות, ולא רק לאלבום יפה.",
+        "החדשות הטובות הן שרוב מה שנדרש לא מסובך. צריך לבחור נכון מה מציגים, לבנות את הפרויקטים כסיפור, ולדאוג שהכול ייטען מהר. מי שעושה את שלושת הדברים האלה כבר נמצא לפני רוב המתחרים."
+      ]
+    },
+    {
+      "heading": "פחות פרויקטים, יותר עומק",
+      "paragraphs": [
+        "הטעות הנפוצה ביותר היא להעלות כל פרויקט שאי פעם נעשה. עשרים פרויקטים עם שלוש תמונות בכל אחד נותנים תחושה של כמות, אבל לא של איכות. עדיף להציג שישה או שמונה פרויקטים חזקים, שכל אחד מהם מקבל עמוד משלו עם עשר עד חמש עשרה תמונות טובות.",
+        "הבחירה צריכה לשקף את העבודה שאתם רוצים לקבל, לא רק את מה שעשיתם. אם אתם רוצים יותר דירות יוקרה ופחות משרדים, הפרויקטים שבחזית צריכים להיות דירות יוקרה. האתר הוא לא ארכיון. הוא מסנן שמושך את הלקוח הנכון ומרחיק את מי שלא מתאים.",
+        "פרויקט שהתמונות שלו בינוניות עדיף להוריד, גם אם הוא היה מוצלח במציאות. מבקר באתר שופט לפי מה שהוא רואה, ותמונה חלשה אחת מורידה את הרושם של כל השאר."
+      ]
+    },
+    {
+      "heading": "כל פרויקט הוא סיפור קצר",
+      "paragraphs": [
+        "עמוד פרויקט טוב לא מסתפק בגלריה. הוא מתחיל בכמה משפטים על הנקודה שממנה יצאתם: מה היה בחלל, מה הלקוח ביקש ומה היה האתגר. אחר כך באות התמונות, ובסוף כמה מילים על הפתרון ועל מה שהשתנה. מבקר שקורא את זה מבין לא רק איך נראה הפרויקט, אלא איך אתם חושבים.",
+        "אם יש תמונות לפני, זה נכס גדול. השוואה בין החלל הישן לחדש מראה את היכולת שלכם בצורה שאף תיאור לא יכול. גם תוכנית קומה פשוטה או סקיצה מוסיפות עומק, ומראות ללקוח פוטנציאלי שיש תהליך מקצועי מאחורי התוצאה.",
+        "את הטקסט כדאי לכתוב בשפה של הלקוח, לא בשפה של המקצוע. משפט כמו \"פתחנו את הקיר בין המטבח לסלון כדי שהאור מהמרפסת יגיע לכל הבית\" אומר יותר מכל מונח טכני."
+      ]
+    },
+    {
+      "heading": "איכות תמונה בלי אתר איטי",
+      "paragraphs": [
+        "כאן נמצא המתח הגדול של אתר כזה. התמונות צריכות להיות חדות וגדולות, אבל תמונות כבדות הופכות את האתר לאיטי, ואתר איטי מאבד מבקרים לפני שהם ראו משהו. הפתרון הוא טכני ולא מסובך: פורמטים מודרניים כמו WebP, גדלים שונים לטלפון ולמחשב, וטעינה של כל תמונה רק כשהמבקר מגיע אליה.",
+        "בצורה הזו אפשר להציג תמונה ברוחב מלא שנראית מצוין על מסך גדול, בלי שהטלפון יוריד קובץ של כמה מגה. על הסיבות הנפוצות לאתר איטי ואיך מתקנים אותן כתבתי במדריך [למה האתר שלי איטי](/guides/why-is-my-website-slow).",
+        "שווה לבדוק את האתר בטלפון, בחיבור סלולרי ולא רק ב-Wi-Fi. רוב המבקרים יגיעו משם, והרושם הראשון שלהם נקבע בשניות הראשונות."
+      ]
+    },
+    {
+      "heading": "עיצוב שלא מתחרה בעבודה",
+      "paragraphs": [
+        "אדריכלים ומעצבים נוטים לרצות אתר שמראה את הטעם שלהם גם בעיצוב עצמו. זה הגיוני, אבל יש גבול. אתר עם אנימציות מורכבות, פונטים מיוחדים ורקעים כבדים מתחרה בתמונות על תשומת הלב. העיצוב הטוב ביותר לאתר כזה הוא שקט: הרבה מרווח לבן, טיפוגרפיה נקייה ומעט צבע.",
+        "זה לא אומר שהאתר צריך להיות משעמם. פרטים קטנים, כמו מעבר עדין בין תמונות או סדר מפתיע בגלריה, יכולים לתת לו אופי בלי להסתיר את העבודה. על האיזון הזה בין אתר שזוכרים לאתר שעובד כתבתי במדריך [עיצוב אתר שזוכרים](/guides/memorable-website-design-2026)."
+      ]
+    },
+    {
+      "heading": "מה עוד צריך להיות באתר",
+      "paragraphs": [
+        "מעבר לפרויקטים, יש כמה עמודים שהלקוח מחפש. עמוד אודות עם תמונה אמיתית שלכם ושל הצוות, כי לקוח שעומד לעבוד איתכם חודשים רוצה לדעת עם מי. הסבר קצר על תהליך העבודה, מהפגישה הראשונה ועד המסירה. ומידע על סוגי הפרויקטים שאתם לוקחים ועל האזורים שבהם אתם עובדים.",
+        "על מחירים אין חובה לכתוב מספרים מדויקים, אבל טווח כללי או הסבר על אופן התמחור חוסכים שיחות עם לקוחות שהתקציב שלהם לא מתאים. מי שמגיע לשיחה כבר יודע בערך למה לצפות, והשיחה מתחילה ממקום טוב יותר.",
+        "ולבסוף, דרך פשוטה ליצור קשר: טופס קצר, מספר טלפון וקישור לוואטסאפ. לקוח שהתלהב מפרויקט צריך להיות במרחק לחיצה אחת מפנייה."
+      ]
+    },
+    {
+      "heading": "אינסטגרם לא מחליף אתר",
+      "paragraphs": [
+        "הרבה מעצבים מסתפקים בעמוד אינסטגרם, ושם באמת נמצא חלק גדול מהקהל. אבל אינסטגרם בנוי לגלילה מהירה, לא להחלטה. אין בו מקום לסיפור של פרויקט, הוא לא מופיע טוב בחיפוש בגוגל, והחשבון שייך לפלטפורמה ולא לכם.",
+        "החיבור הנכון הוא ששניהם עובדים יחד. אינסטגרם מביא אנשים חדשים ומראה עבודה שוטפת, והאתר הוא המקום שבו הם מבינים את העומק ומשאירים פרטים. קישור לפרויקט המלא בכל פוסט הוא דרך פשוטה להעביר אותם מאחד לשני."
+      ]
+    },
+    {
+      "heading": "לסיכום",
+      "paragraphs": [
+        "אתר לאדריכלים ומעצבי פנים צריך לעשות דבר אחד היטב: להציג את העבודה בצורה שגורמת ללקוח הנכון לרצות לדבר איתכם. פחות פרויקטים עם יותר עומק, תמונות חדות שנטענות מהר, עיצוב שקט שלא מתחרה בהן, ודרך קצרה ליצירת קשר.",
+        "אם אתם רוצים לראות איך זה נראה בתחום קרוב, כתבתי גם על [אתר לנדל\"ן ומתווכים](/guides/website-for-real-estate-agents). ואם הגיע הזמן לבנות או לחדש את האתר שלכם, אפשר לקרוא עוד על [בניית אתרים](/services/web-design) או לשלוח הודעה עם קישור לעבודות שלכם."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "כמה פרויקטים כדאי להציג באתר?",
+      "a": "בדרך כלל שישה עד שמונה פרויקטים חזקים עדיפים על עשרים חלשים. כל פרויקט צריך לקבל עמוד משלו עם מספיק תמונות כדי להבין אותו."
+    },
+    {
+      "q": "צריך צלם מקצועי לפרויקטים?",
+      "a": "כמעט תמיד כן. אצל אדריכלים ומעצבים התמונות הן מה שמוכר, וצילום מקצועי של פרויקט מוגמר הוא השקעה שמחזירה את עצמה."
+    },
+    {
+      "q": "איך שומרים על אתר מהיר עם הרבה תמונות?",
+      "a": "משתמשים בפורמטים מודרניים כמו WebP, בגדלים שונים לטלפון ולמחשב, ובטעינה של כל תמונה רק כשמגיעים אליה."
+    },
+    {
+      "q": "כדאי לכתוב מחירים באתר?",
+      "a": "לא חייבים מספרים מדויקים, אבל טווח כללי או הסבר על אופן התמחור חוסכים שיחות עם לקוחות שלא מתאימים."
+    },
+    {
+      "q": "אם יש לי אינסטגרם פעיל, צריך גם אתר?",
+      "a": "כן. אינסטגרם מביא קהל, אבל האתר הוא המקום שבו מציגים פרויקט לעומק, מופיעים בגוגל ומקבלים פניות."
+    }
+  ],
+  "en": {
+    "title": "A website for architects and interior designers: when the images are the whole story",
+    "excerpt": "How to build a website for architects and interior designers: fewer projects with more depth, each project as a story, sharp images that load fast, and a design that does not compete with the work.",
+    "category": "Websites & Development",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "Why for architects the images are the website",
+        "paragraphs": [
+          "A client looking for an architect or interior designer is not buying a service that can be described in words. They are buying taste, style and the ability to turn an ordinary space into something they want to live in. They judge all of that with their eyes. So on an architect's or designer's website the images are not decoration beside the text: they are the content itself.",
+          "That means the site has to be built around the images, not the other way round. Many architecture firm websites look good on the first page and disappoint once you open a project: a small gallery, cramped images and no explanation at all. In this guide I set out what turns such a site into a tool that brings enquiries, not just a pretty album.",
+          "The good news is that most of what is needed is not complicated. You need to choose well what you show, build projects as a story, and make sure everything loads fast. Whoever does those three things is already ahead of most competitors."
+        ]
+      },
+      {
+        "heading": "Fewer projects, more depth",
+        "paragraphs": [
+          "The most common mistake is uploading every project ever done. Twenty projects with three images each give a sense of quantity, not quality. It is better to show six or eight strong projects, each with its own page and ten to fifteen good images.",
+          "The choice should reflect the work you want to get, not only what you have done. If you want more luxury apartments and fewer offices, the projects at the front should be luxury apartments. The site is not an archive. It is a filter that draws the right client and keeps away the one who does not fit.",
+          "A project with mediocre images is better removed, even if it was a success in real life. A visitor judges by what they see, and one weak image lowers the impression of all the rest."
+        ]
+      },
+      {
+        "heading": "Every project is a short story",
+        "paragraphs": [
+          "A good project page does not stop at a gallery. It opens with a few sentences on where you started: what the space was, what the client asked for and what the challenge was. Then come the images, and at the end a few words on the solution and what changed. A visitor who reads this understands not only how the project looks, but how you think.",
+          "If you have before photos, that is a big asset. Comparing the old space with the new one shows your ability in a way no description can. A simple floor plan or a sketch also adds depth, and shows a prospective client that there is a professional process behind the result.",
+          "Write the text in the client's language, not the profession's. A sentence like \"we opened the wall between the kitchen and the living room so the light from the balcony reaches the whole flat\" says more than any technical term."
+        ]
+      },
+      {
+        "heading": "Image quality without a slow site",
+        "paragraphs": [
+          "Here lies the big tension of such a site. The images need to be sharp and large, but heavy images make a site slow, and a slow site loses visitors before they have seen anything. The fix is technical and not complicated: modern formats like WebP, different sizes for phone and desktop, and loading each image only when the visitor reaches it.",
+          "That way you can show a full width image that looks excellent on a large screen, without the phone downloading a file of several megabytes. I wrote about the common reasons for a slow site and how to fix them in [why is my website slow](/en/guides/why-is-my-website-slow).",
+          "It is worth testing the site on a phone, on a mobile connection and not only on Wi-Fi. Most visitors will arrive from there, and their first impression is formed in the first seconds."
+        ]
+      },
+      {
+        "heading": "Design that does not compete with the work",
+        "paragraphs": [
+          "Architects and designers tend to want a site that shows their taste in its own design too. That makes sense, but there is a limit. A site with complex animations, special fonts and heavy backgrounds competes with the images for attention. The best design for such a site is quiet: lots of white space, clean typography and little colour.",
+          "That does not mean the site has to be dull. Small details, like a gentle transition between images or a surprising order in the gallery, can give it character without hiding the work. I wrote about this balance between a site people remember and a site that works in [memorable website design](/en/guides/memorable-website-design-2026)."
+        ]
+      },
+      {
+        "heading": "What else the site needs",
+        "paragraphs": [
+          "Beyond the projects, there are a few pages a client looks for. An about page with a real photo of you and the team, because a client about to work with you for months wants to know with whom. A short explanation of how you work, from the first meeting to handover. And information on the kinds of projects you take and the areas you work in.",
+          "There is no need to publish exact prices, but a general range or an explanation of how you price saves calls with clients whose budget does not fit. Whoever reaches the call already knows roughly what to expect, and the conversation starts from a better place.",
+          "And finally, a simple way to get in touch: a short form, a phone number and a WhatsApp link. A client excited by a project should be one click away from an enquiry."
+        ]
+      },
+      {
+        "heading": "Instagram does not replace a website",
+        "paragraphs": [
+          "Many designers make do with an Instagram page, and a large part of the audience really is there. But Instagram is built for fast scrolling, not for decisions. It has no room for a project's story, it does not show up well in Google search, and the account belongs to the platform, not to you.",
+          "The right link is for both to work together. Instagram brings new people and shows ongoing work, and the site is where they understand the depth and leave their details. A link to the full project in every post is a simple way to move them from one to the other."
+        ]
+      },
+      {
+        "heading": "In summary",
+        "paragraphs": [
+          "A website for architects and interior designers needs to do one thing well: present the work in a way that makes the right client want to talk to you. Fewer projects with more depth, sharp images that load fast, a quiet design that does not compete with them, and a short way to get in touch.",
+          "If you want to see how this looks in a related field, I also wrote about [a website for real estate agents](/en/guides/website-for-real-estate-agents). And if it is time to build or renew your site, you can read more about [website design](/en/services/web-design) or send a message with a link to your work."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many projects should the site show?",
+        "a": "Usually six to eight strong projects are better than twenty weak ones. Each project should get its own page with enough images to understand it."
+      },
+      {
+        "q": "Do I need a professional photographer for the projects?",
+        "a": "Almost always yes. For architects and designers the images are what sells, and professional photography of a finished project is an investment that pays for itself."
+      },
+      {
+        "q": "How do you keep a site fast with many images?",
+        "a": "Use modern formats like WebP, different sizes for phone and desktop, and load each image only when the visitor reaches it."
+      },
+      {
+        "q": "Should I publish prices on the site?",
+        "a": "Exact numbers are not required, but a general range or an explanation of how you price saves calls with clients who are not a fit."
+      },
+      {
+        "q": "If I have an active Instagram, do I also need a website?",
+        "a": "Yes. Instagram brings an audience, but the website is where a project is shown in depth, where you appear in Google and where enquiries arrive."
+      }
+    ]
+  }
+}
