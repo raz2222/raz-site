@@ -1,9 +1,9 @@
 {
-  "taken_at": "2026-12-14T18:58:15.446Z",
+  "taken_at": "2026-12-15T22:55:25.077Z",
   "read_as": "anon",
   "known_gap": "Read with the public anon key, so guides dated in the future are excluded by RLS. Scheduled, unpublished articles are not backed up here.",
   "tables": {
-    "guides": 91,
+    "guides": 92,
     "projects": 16,
     "sub_services": 23,
     "service_hubs": 2,
