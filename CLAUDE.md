@@ -1018,6 +1018,14 @@ a seven-floor building with curved balconies and wanted that building.
 - **Balcony join, second repair:** `seam_b.py` blends ceiling and floor widely across the join and draws a taller frame post.
 - **Left wing clip (12-15):** `enter2l.mp4`, second floor, left wing. Given the whole still Kling flies to the right wing because that is what sits mid-frame; so the first frame was a 16:9 crop of the still (`CROPS` in `TowerVideo.tsx`: x 0.075, y 0.215, half the width) with the left balcony in the middle, and the still grows to exactly that crop before the clip takes over. Tail image as for `enter360`. Any further clip: crop first, target in the centre.
 - Kling credits after this: about 45.
+- Rooms made to agree with each other (2026-12-15, Raz: the balcony had two
+  tables, looking back at a room showed a different room). Three Kling edits,
+  5 credits each, each with the neighbouring room's panorama as `image_2`:
+  the balcony (one white table, the living room behind the glass, palm garden
+  and no sea), the master bedroom (its doorway shows the travertine bathroom)
+  and the bathroom (its doorway shows the slat wall bed). Not done: the living
+  room still shows a strip of sea behind its balcony. The bathroom's cove
+  line steps a little at the wrap join. Kling credits after this: about 30.
 
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken
 drone shot: outside, in through the glass, through the rooms, with a full turn
