@@ -147,7 +147,7 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
     master: {
       src: "/pano/bed",
       yaw: 10,
-      spots: [{ to: "living", yaw: -158, pitch: -2 }, { to: "kids", yaw: -158, pitch: -13 }, { to: "bath", yaw: 151, pitch: -3 }, { to: "balcony", yaw: -90, pitch: -4 }],
+      spots: [{ to: "living", yaw: -158, pitch: -2 }, { to: "kids", yaw: -158, pitch: -13 }, { to: "bath", yaw: 151, pitch: -3 }],
     },
     kids: {
       src: "/pano/kids",
@@ -177,7 +177,7 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
       key: "master",
       label: "חדר הורים",
       src: "/rooms/bed",
-      hotspots: [{ to: "bath", x: 0.12, y: 0.36 }, { to: "living", x: 0.12, y: 0.54 }, { to: "kids", x: 0.12, y: 0.7 }, { to: "balcony", x: 0.9, y: 0.42 }],
+      hotspots: [{ to: "bath", x: 0.12, y: 0.36 }, { to: "living", x: 0.12, y: 0.54 }, { to: "kids", x: 0.12, y: 0.7 }],
     },
   ]
   if (kind !== "3") rooms.push({ key: "kids", label: "חדר ילדים", src: "/rooms/kids", hotspots: [{ to: "living", x: 0.11, y: 0.4 }, { to: "master", x: 0.11, y: 0.58 }] })
