@@ -42,6 +42,8 @@ const frameOf = (src?: string | null) => (src && CROPS[src]) || { x: 0, y: 0, w:
 const clipFor = (floor: number, side: Side): string | undefined => (USE_360 ? CLIPS[`${floor}${side}`] : undefined)
 /** Whether a clip is the way into this flat; every other flat is entered on the still, at its own floor. */
 export const flownInto = (floor: number, side: Side) => !!clipFor(floor, side)
+/** A floor is chosen whole (Raz, 2026-12-16); this is the wing its way in leads to: the one a drone clip enters, else the right wing where there is one. */
+export const entrySide = (floor: number): Side => (clipFor(floor, "r") ? "r" : clipFor(floor, "l") ? "l" : wings(CENTRE, floor).includes("r") ? "r" : "l")
 /** Dragging sideways scrubs a drone shot that arcs round the building's right side; this much of the screen is the whole arc. */
 const ORBIT_DRAG = 0.55
 /** The push: the chosen floor fills most of the screen. */
@@ -385,7 +387,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
 
   const geo = CENTRE
   const band = hover?.f ?? selected
-  const wingOn = hover?.s ?? side
+  // the whole floor lights, both wings
+  const wingOn = undefined
   const free = (availability[band - 1] ?? 0) > 0
   const tag = floorTag(geo, band)
   const floors = Array.from({ length: FLOOR_COUNT }, (_, i) => i + 1)

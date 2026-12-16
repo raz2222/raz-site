@@ -1030,6 +1030,12 @@ a seven-floor building with curved balconies and wanted that building.
   scratch `warp.py` did (measure the edge row each side, shear each side half
   the offset, fade by distance and below the cove). The living room's join
   still shows in the kitchen cabinets. Kling credits after this: about 20.
+- **Back to choosing a floor, not a flat (Raz, 2026-12-16).** The flat chips
+  are gone from the panel and a floor lights whole, both wings. `entrySide`
+  in `TowerVideo.tsx` picks the wing the way in leads to: the one a drone
+  clip enters, else the right wing. He wants a drone clip into every floor
+  of the right wing (floors 1 to 4 are missing, 90 credits each, 360), no
+  zoom and fade; that waits on credits (20.8 left).
 
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken
 drone shot: outside, in through the glass, through the rooms, with a full turn
