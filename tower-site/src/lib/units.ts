@@ -188,7 +188,9 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
   const keys = new Set(rooms.map((x) => x.key))
   for (const room of rooms) {
     room.hotspots = room.hotspots.filter((h) => keys.has(h.to))
-    room.pano = panos[room.key]
+    // the penthouse has its own living room, which exists only as a still;
+    // the shared 360 is the 4-room flat's and would show the wrong home
+    room.pano = ph && (room.key === "living" || room.key === "kitchen") ? undefined : panos[room.key]
   }
   const title = ph ? "פנטהאוז" : `דירת ${r} חדרים`
   return { kind, title, view: view.label, rooms }
