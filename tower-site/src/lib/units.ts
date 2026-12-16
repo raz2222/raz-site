@@ -157,7 +157,7 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
     bath: {
       src: "/pano/bath",
       yaw: 40,
-      spots: [{ to: "master", yaw: -79, pitch: -3 }, { to: "living", yaw: -79, pitch: -14 }],
+      spots: [{ to: "master", yaw: -88, pitch: -3 }, { to: "living", yaw: -88, pitch: -14 }],
     },
     balcony: {
       src: "/pano/balcony",

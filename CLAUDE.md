@@ -1023,9 +1023,13 @@ a seven-floor building with curved balconies and wanted that building.
   5 credits each, each with the neighbouring room's panorama as `image_2`:
   the balcony (one white table, the living room behind the glass, palm garden
   and no sea), the master bedroom (its doorway shows the travertine bathroom)
-  and the bathroom (its doorway shows the slat wall bed). Not done: the living
-  room still shows a strip of sea behind its balcony. The bathroom's cove
-  line steps a little at the wrap join. Kling credits after this: about 30.
+  and the bathroom (its doorway shows the slat wall bed; its door moved, so
+  the hotspot yaw is -88). A fourth edit took the sea out of the living
+  room's view. A fifth, asking Kling to mend the bathroom's stepped cove line
+  at the wrap join, changed nothing; a vertical warp near the join in
+  scratch `warp.py` did (measure the edge row each side, shear each side half
+  the offset, fade by distance and below the cove). The living room's join
+  still shows in the kitchen cabinets. Kling credits after this: about 20.
 
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken
 drone shot: outside, in through the glass, through the rooms, with a full turn
