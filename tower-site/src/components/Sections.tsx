@@ -260,10 +260,61 @@ function Plan({ kind }: { kind: Kind }) {
   )
 }
 
+/** The flat seen from above, cut open: a rendered still with a point on each
+ * room that gives its name, what it is and its size. Only the types that have
+ * a still are here; the rest keep the line plan. */
+const CUTS: Partial<Record<Kind, { src: string; rooms: { x: number; y: number; name: string; size: string; note: string }[] }>> = {
+  "3": {
+    src: "/cut/3",
+    rooms: [
+      { x: 36, y: 52, name: "סלון", size: "5.2 × 4.6 מ׳", note: "פתוח למטבח ולמרפסת, חלון זכוכית לכל הרוחב" },
+      { x: 39, y: 69, name: "פינת אוכל", size: "3.4 × 2.8 מ׳", note: "שולחן לשישה, צמוד ליציאה למרפסת" },
+      { x: 40, y: 33, name: "מטבח", size: "4.6 × 2.4 מ׳", note: "קיר ארונות מלא ואי עבודה עם כיריים" },
+      { x: 55.5, y: 26, name: "חדר", size: "3.0 × 3.2 מ׳", note: "חדר ילדים או חדר עבודה" },
+      { x: 61.5, y: 35, name: "חדר הורים", size: "3.8 × 4.2 מ׳", note: "מיטה זוגית וכניסה ישירה לחדר הרחצה" },
+      { x: 74, y: 41, name: "חדר רחצה", size: "2.2 × 2.6 מ׳", note: "אמבטיה עומדת ומקלחון זכוכית" },
+      { x: 61, y: 76, name: "מרפסת", size: "9.5 × 2.2 מ׳", note: "מעקה זכוכית מעוגל, שולחן לשישה" },
+    ],
+  },
+}
+
+function Cutaway({ kind }: { kind: Kind }) {
+  const cut = CUTS[kind]!
+  const [on, setOn] = useState(0)
+  const room = cut.rooms[on]
+  return (
+    <div className="w-full">
+      <div className="relative">
+        <picture>
+          <source media="(max-width: 640px)" srcSet={`${cut.src}-sm.webp`} />
+          <img src={`${cut.src}.webp`} alt={`הדירה במבט מלמעלה · ${KINDS.find((k) => k.kind === kind)?.label}`} width={2400} height={1355} loading="lazy" className="block h-auto w-full" />
+        </picture>
+        {cut.rooms.map((r, i) => (
+          <button
+            key={r.name}
+            onClick={() => setOn(i)}
+            aria-label={`${r.name} · ${r.size}`}
+            aria-pressed={i === on}
+            style={{ left: `${r.x}%`, top: `${r.y}%` }}
+            className="absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center"
+          >
+            <span className={`num grid place-items-center rounded-full border text-[12px] transition-all duration-300 ${i === on ? "h-8 w-8 border-accent bg-accent text-[#131a30]" : "h-6 w-6 border-white/70 bg-[#131a30]/70 text-white hover:scale-110"}`}>{i + 1}</span>
+          </button>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-line/15 px-5 py-4" aria-live="polite">
+        <p className="font-display text-[20px]">{room.name}</p>
+        <p className="num text-accent">{room.size}</p>
+        <p className="basis-full text-[15px] text-mute">{room.note}</p>
+      </div>
+    </div>
+  )
+}
+
 const range = (a: number, b: number) => (a === b ? `${a}` : `${a} עד ${b}`)
 
 export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; onTour: (kind: Kind) => void; onFilter: (kind: Kind) => void }) {
-  const [kind, setKind] = useState<Kind>("4")
+  const [kind, setKind] = useState<Kind>("3")
   const stats = useMemo(() => {
     const on = units.filter((u) => kindOf(u) === kind)
     if (!on.length) return null
@@ -300,8 +351,8 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
         </div>
 
         <div key={kind} className="mt-14 grid gap-10 rounded-[6px] border border-line/12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
-          <Reveal className="grid place-items-center bg-night-2 p-6 sm:p-10">
-            <Plan kind={kind} />
+          <Reveal className={`grid place-items-center bg-night-2 ${CUTS[kind] ? "" : "p-6 sm:p-10"}`}>
+            {CUTS[kind] ? <Cutaway kind={kind} /> : <Plan kind={kind} />}
           </Reveal>
           <Reveal delay={120} className="flex flex-col">
             <h3 className="text-[clamp(30px,3.2vw,44px)] leading-none font-medium">{KINDS.find((k) => k.kind === kind)?.label}</h3>

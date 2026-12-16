@@ -1031,6 +1031,7 @@ a seven-floor building with curved balconies and wanted that building.
   the offset, fade by distance and below the cove). The living room's join
   still shows in the kitchen cabinets. Kling credits after this: about 20.
 - **Back to choosing a floor, not a flat (Raz, 2026-12-16).** The flat chips
+- **The flat from above (Raz, 2026-12-16, "מה שהכי איכותי" = the photoreal Kling route):** the apartments section shows a Kling isometric cutaway with numbered points (name, size, a line of explanation) in place of the line plan. `CUTS` and `Cutaway` in `Sections.tsx`; stills in `public/cut/{kind}.webp` and `-sm`. Only the 3-room still exists (living, kitchen, one room, master, bath, balcony); 4, 5 and penthouse still show the SVG `Plan`. Three Kling images at 2 credits each got there (source `kl7/dl2/cut3.png`); about 15 credits left. Still owed: stills for 4, 5, ph (2 credits each) and the 360 turn clip scrubbed by drag (90 credits per type), both waiting on his go-ahead. Room sizes are invented for the demo.
   are gone from the panel and a floor lights whole, both wings. `entrySide`
   in `TowerVideo.tsx` picks the wing the way in leads to: the one a drone
   clip enters, else the right wing. He wants a drone clip into every floor
