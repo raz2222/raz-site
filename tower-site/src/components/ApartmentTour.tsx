@@ -151,7 +151,8 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
 
   const en = getLang() === "en"
   const render = L("הדמיה", "Rendering")
-  const caption = [tour.title, L(`קומה ${floor}`, `Level ${floor}`), room.label, room.key === "balcony" ? tour.view : null, render].filter(Boolean).join(" · ")
+  const lobby = tour.kind === "lobby"
+  const caption = [tour.title, lobby ? null : L(`קומה ${floor}`, `Level ${floor}`), lobby ? null : room.label, room.key === "balcony" ? tour.view : null, render].filter(Boolean).join(" · ")
 
   return (
     <div
@@ -196,7 +197,7 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
         {/* the room's name and one line about it; in English plain white type on a soft gradient, no pane */}
         <div className={en ? "rounded-[6px] bg-linear-to-r from-black/50 to-transparent px-4 py-3 text-left text-white sm:px-5" : "glass-dark rounded-2xl px-4 py-3 sm:px-5"}>
           <p className={`text-[14px] ${en ? "text-white/80" : "text-mute"}`}>
-            {L("סיור בדירה", "Apartment tour")} · {tour.title}
+            {lobby ? tour.title : `${L("סיור בדירה", "Apartment tour")} · ${tour.title}`}
           </p>
           <h2 className={`headline h3 mt-1 ${en ? "text-white" : "text-ink"}`} aria-live="polite">
             <b>{room.label}</b>
@@ -220,7 +221,7 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
                 <span aria-hidden>←</span> Back to the building
               </button>
             )}
-            <div className="flex items-center gap-2">
+            <div className={`items-center gap-2 ${lobby ? "hidden" : "flex"}`}>
               <button onClick={() => go(at - 1)} className="tour-arrow" aria-label={L("לחדר הקודם", "Previous room")}>
                 {L("›", "‹")}
               </button>
@@ -246,8 +247,8 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
             <p className="mt-3 hidden text-[13px] text-mute sm:block">{L("לחצו על נקודה כדי לעבור חדר · Esc חוזר למגדל", "Click a point to change rooms · Esc returns to the building")}</p>
           </div>
 
-          <div className="glass-dark hidden w-[240px] flex-none rounded-sm p-4 lg:block">
-            <MiniPlan tour={tour} at={at} go={go} />
+          <div className={`glass-dark hidden w-[240px] flex-none rounded-sm p-4 ${lobby ? "" : "lg:block"}`}>
+            {!lobby && <MiniPlan tour={tour} at={at} go={go} />}
             {unit && (
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-line/15 pt-3 text-[13px]">
                 <span className="text-mute">

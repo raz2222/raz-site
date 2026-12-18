@@ -130,7 +130,8 @@ export type Hotspot = { to: RoomKey; x: number; y: number }
 export type Pano = { src: string; yaw: number; spots: { to: RoomKey; yaw: number; pitch: number }[] }
 /** `label` names the room, `short` fits the small plan, `desc` is the one line under the name. */
 export type Room = { key: RoomKey; label: string; short: string; desc: string; src: string; hotspots: Hotspot[]; pano?: Pano }
-export type Tour = { kind: "3" | "4" | "5" | "ph"; title: string; view: string; rooms: Room[] }
+export type FlatKind = "3" | "4" | "5" | "ph"
+export type Tour = { kind: FlatKind | "lobby"; title: string; view: string; rooms: Room[] }
 
 /** The balcony faces the sea, and what it sees depends on the height. */
 export function viewForFloor(floor: number): { src: string; label: string } {
@@ -152,9 +153,9 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
   const ph = isPenthouseFloor(floor)
   const u = pick ?? tourUnit(units, floor)
   const r = ph ? 6 : Math.min(5, Math.max(3, Math.round(u?.rooms ?? 4)))
-  const kind: Tour["kind"] = ph ? "ph" : (String(r) as "3" | "4" | "5")
+  const kind: FlatKind = ph ? "ph" : (String(r) as "3" | "4" | "5")
   const view = viewForFloor(floor)
-  const living: Record<Tour["kind"], Hotspot[]> = {
+  const living: Record<FlatKind, Hotspot[]> = {
     "3": [{ to: "kitchen", x: 0.09, y: 0.42 }, { to: "balcony", x: 0.44, y: 0.36 }, { to: "master", x: 0.92, y: 0.36 }],
     "4": [{ to: "balcony", x: 0.24, y: 0.4 }, { to: "master", x: 0.79, y: 0.4 }, { to: "kids", x: 0.79, y: 0.58 }, { to: "kitchen", x: 0.91, y: 0.5 }],
     "5": [{ to: "balcony", x: 0.55, y: 0.36 }, { to: "kitchen", x: 0.88, y: 0.5 }, { to: "master", x: 0.14, y: 0.4 }, { to: "kids", x: 0.14, y: 0.58 }],
@@ -251,4 +252,24 @@ export function floorForKind(units: Unit[], kind: Tour["kind"]): number {
     .filter((u) => u.unit_code !== "PH" && Math.round(u.rooms) === Number(kind))
     .sort((a, b) => (a.status === "available" ? 0 : 1) - (b.status === "available" ? 0 : 1) || b.floor - a.floor)
   return match[0]?.floor ?? 5
+}
+
+/** The ground-floor lobby: one room, its own panorama, entered on its own drone clip. */
+export function lobbyTour(): Tour {
+  return {
+    kind: "lobby",
+    title: L("לובי הדיירים", "Residents' lobby"),
+    view: "",
+    rooms: [
+      {
+        key: "living",
+        label: L("לובי", "Lobby"),
+        short: L("לובי", "Lobby"),
+        desc: L("לובי בגובה כפול מול הגינה", "Double-height lobby facing the garden"),
+        src: "/pano/lobby-sm.webp",
+        hotspots: [],
+        pano: { src: "/pano/lobby", yaw: 0, spots: [] },
+      },
+    ],
+  }
 }

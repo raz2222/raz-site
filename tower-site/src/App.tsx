@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react"
-import { entrySide, flownInto, TowerVideo, type TowerHandle } from "@/components/TowerVideo"
+import { entrySide, flownInto, LOBBY, TowerVideo, type TowerHandle } from "@/components/TowerVideo"
 import { Header } from "@/components/Header"
 import { FloorPanel } from "@/components/FloorPanel"
 import { UnitsSection, type RoomKey } from "@/components/UnitsSection"
@@ -8,7 +8,7 @@ import { ApartmentsSection, Footer, ImageBand, IntroSection, LifestyleSection, P
 import { Legal, LegalBar } from "@/components/Legal"
 import { L } from "@/lib/i18n"
 import { useReveal } from "@/lib/reveal"
-import { floorAvailability, floorForKind, sideUnit, tourFor, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
+import { floorAvailability, floorForKind, lobbyTour, sideUnit, tourFor, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
 
 const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) => ({ default: m.ApartmentTour })))
 
@@ -47,6 +47,16 @@ export function App() {
     },
     [busy, units]
   )
+  const enterLobby = useCallback(async () => {
+    if (busy) return
+    setTip(null)
+    setBusy(true)
+    setInside(true)
+    setTour({ floor: LOBBY, tour: lobbyTour(), flown: flownInto(LOBBY, "r"), shown: false })
+    await tower.current?.enter(LOBBY, "r")
+    setTour((t) => t && { ...t, shown: true })
+    setBusy(false)
+  }, [busy])
   const exit = useCallback(async () => {
     // the room fades off the tower as the camera pulls back from the glass
     setTour((t) => t && { ...t, shown: false })
@@ -135,6 +145,7 @@ export function App() {
                 tower.current?.focus(f)
               }}
               onEnter={() => enter(floor)}
+              onLobby={enterLobby}
               onExit={exit}
               onAsk={ask}
             />

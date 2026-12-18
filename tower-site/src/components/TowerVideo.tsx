@@ -36,16 +36,36 @@ const USE_360 = typeof location === "undefined" || !new URLSearchParams(location
  * whole still, Kling flies to the right wing whatever the prompt says (it is
  * what sits in the middle of the frame), so the left wing's shot starts on a
  * crop of the still with its balcony in the middle. */
-const CLIPS: Record<string, string> = { "1r": "/tower/enter1r.mp4", "2r": "/tower/enter2r.mp4", "3r": "/tower/enter3r.mp4", "4r": "/tower/enter4r.mp4", "5r": "/tower/enter360.mp4", "6r": "/tower/enter6r.mp4", "2l": "/tower/enter2l.mp4" }
+const CLIPS: Record<string, string> = { "0r": "/tower/enter0.mp4", "1r": "/tower/enter1r.mp4", "2r": "/tower/enter2r.mp4", "3r": "/tower/enter3r.mp4", "4r": "/tower/enter4r.mp4", "5r": "/tower/enter360.mp4", "6r": "/tower/enter6r.mp4", "2l": "/tower/enter2l.mp4" }
 /** A clip that starts on part of the still: where that part begins, how much of the width it is, and where it is held. */
 /** Right-wing crops share one column; only the height changes with the floor. */
 const RIGHT = (y: number) => ({ x: 0.243, y, w: 0.5, at: FLY_X })
 const CROPS: Record<string, { x: number; y: number; w: number; at: number }> = {
   "/tower/enter2l.mp4": { x: 0.075, y: 0.215, w: 0.5, at: FLY_X },
+  "/tower/enter0.mp4": { x: 0.164, y: 0.5, w: 0.5, at: FLY_X },
   "/tower/enter4r.mp4": RIGHT(0.2415),
   "/tower/enter3r.mp4": RIGHT(0.3265),
   "/tower/enter2r.mp4": RIGHT(0.409),
   "/tower/enter1r.mp4": RIGHT(0.4885),
+}
+/** The lobby is entered like a floor, as floor 0: its clip flies up the path and through the doors. */
+export const LOBBY = 0
+const LOBBY_CLIP = "/tower/enter0.mp4"
+const LOBBY_AT = { x: 0.414, y: 0.83 }
+/* A clip is fetched whole before it may play, so it can never stall half way in
+ * (Raz, 2026-12-18: "the videos get stuck"); phones get a 1280-wide file. */
+const SMALL = typeof window !== "undefined" && window.innerWidth < 800
+const blobs = new Map<string, Promise<string>>()
+const whole = (clip: string) => {
+  let p = blobs.get(clip)
+  if (!p) {
+    p = fetch(SMALL ? clip.replace(".mp4", "-sm.mp4") : clip)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("clip"))))
+      .then((b) => URL.createObjectURL(b))
+    p.catch(() => blobs.delete(clip))
+    blobs.set(clip, p)
+  }
+  return p
 }
 const frameOf = (src?: string | null) => (src && CROPS[src]) || { x: 0, y: 0, w: 1, at: FLY_X }
 const clipFor = (floor: number, side: Side): string | undefined => (USE_360 ? CLIPS[`${floor}${side}`] : undefined)
@@ -92,8 +112,11 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const introSrc = useRef(typeof window !== "undefined" && window.innerWidth < 800 ? "/tower/intro-sm.mp4" : "/tower/intro.mp4")
   const [hi, setHi] = useState(false)
   /** the flight into the flat is on screen */
-  const [flight, setFlight] = useState(false)
+  const [flight, setFlight] = useState<"" | "fly" | "lobby">("")
   const fly = useRef<HTMLVideoElement>(null)
+  const lobbyFly = useRef<HTMLVideoElement>(null)
+  /** clips already fetched whole: the path, and the blob it plays from */
+  const [got, setGot] = useState<Record<string, string>>({})
   const inFlight = useRef(false)
   const cb = useRef({ onHover, onPick, onSettled })
   cb.current = { onHover, onPick, onSettled }
@@ -115,6 +138,17 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const src = clipFor(selected, side)
   const lastSrc = useRef(src)
   if (src) lastSrc.current = src
+  useEffect(() => {
+    if (intro || reduce.current) return
+    let live = true
+    for (const c of [src, LOBBY_CLIP]) {
+      if (!c || !USE_360) continue
+      whole(c).then((u) => live && setGot((g) => (g[c] ? g : { ...g, [c]: u })), () => undefined)
+    }
+    return () => {
+      live = false
+    }
+  }, [src, intro])
 
   useLayoutEffect(() => {
     reduce.current = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -295,8 +329,8 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         if (reduce.current || !b) return
         // a phone saving battery only lets a video play from inside the tap itself, so the
         // clip is started here, hidden, and held; the real start below is then allowed
-        const held = fly.current
-        if (held && clipFor(f, s) === held.getAttribute("src") && held.readyState >= 3) {
+        const held = f === LOBBY ? lobbyFly.current : fly.current
+        if (held && clipFor(f, s) === held.dataset.clip && held.readyState >= 3) {
           held.muted = true
           void held.play().then(() => !inFlight.current && held.pause(), () => undefined)
         }
@@ -310,9 +344,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         // the real flight: a clip that starts on this still and ends in the living room
         // the flight clip is one real shot into one flat; it plays only for that flat,
         // and only if it is already loaded, so nothing waits on the network mid-move
-        const clip = fly.current
+        const clip = f === LOBBY ? lobbyFly.current : fly.current
         const want = clipFor(f, s)
-        const v = clip && want && clip.getAttribute("src") === want && clip.readyState >= 3 ? clip : null
+        // a clip still on its way gets a moment: the still is growing toward its first frame meanwhile
+        const ok = () => !!(clip && want && clip.dataset.clip === want && clip.readyState >= 3)
+        for (let i = 0; want && !ok() && i < 30; i++) await wait(100)
+        const v = ok() ? clip : null
         // meanwhile the still grows to where the clip's first frame will sit
         const vw = Math.max(box.W, box.H * RATIO)
         const vh = vw / RATIO
@@ -334,7 +371,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           }
         }
         if (v && played) {
-          setFlight(true)
+          setFlight(f === LOBBY ? "lobby" : "fly")
           await new Promise<void>((resolve) => {
             let over = false
             const done = () => {
@@ -353,7 +390,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           return
         }
         // no clip: push in on the floor and dive through its glass on the still
-        const p = floorCentre(f, s)
+        const p = f === LOBBY ? LOBBY_AT : floorCentre(f, s)
         gsap.set(b, { transformOrigin: `${p.x * 100}% ${p.y * 100}%` })
         const cx = box.W / 2 - box.left - p.x * box.sw
         const cy = box.H / 2 - box.top - p.y * box.sh
@@ -372,7 +409,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         if (inFlight.current) {
           // the clip fades off the still, which settles back to where it rests
           inFlight.current = false
-          setFlight(false)
+          setFlight("")
           await tween(b, { scale: 1, x: 0, y: 0, duration: 0.9, ease: "power2.inOut" })
           frozen.current = false
           setFlying(false)
@@ -514,13 +551,27 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       {lastSrc.current && !reduce.current && !intro && (
         <video
           ref={fly}
-          src={lastSrc.current}
+          src={got[lastSrc.current]}
+          data-clip={got[lastSrc.current] ? lastSrc.current : undefined}
           muted
           playsInline
           preload="auto"
           aria-hidden
           style={{ objectPosition: `${frameOf(lastSrc.current).at * 100}% 50%` }}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight === "fly" ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
+      {got[LOBBY_CLIP] && !reduce.current && !intro && (
+        <video
+          ref={lobbyFly}
+          src={got[LOBBY_CLIP]}
+          data-clip={LOBBY_CLIP}
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden
+          style={{ objectPosition: `${frameOf(LOBBY_CLIP).at * 100}% 50%` }}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight === "lobby" ? "opacity-100" : "opacity-0"}`}
         />
       )}
       {/* the panel's side darkens a little so its type stays readable */}

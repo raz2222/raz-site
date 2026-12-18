@@ -10,6 +10,7 @@ type Props = {
   busy: boolean
   onFloor: (f: number) => void
   onEnter: () => void
+  onLobby?: () => void
   onExit: () => void
   onAsk: (unitId: string) => void
 }
@@ -52,7 +53,7 @@ function floorLine(on: Unit[]) {
  * slider with a gold thumb, and a small cream button at the bottom.
  * On a phone it is a sheet along the bottom with the same parts, minus the
  * sentences. */
-export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnter }: Props) {
+export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnter, onLobby }: Props) {
   const on = units.filter((u) => u.floor === floor)
   const pct = `${((floor - 1) / (FLOORS - 1)) * 100}%`
 
@@ -112,6 +113,15 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
         >
           {L(`כניסה לקומה ${floor}`, "Enter apartment")}
         </button>
+        {onLobby && (
+          <button
+            onClick={onLobby}
+            disabled={busy}
+            className="inline-flex min-h-11 flex-none items-center justify-center rounded-full border border-[#f4ecd2]/45 px-5 text-[15px] font-medium text-[#f4ecd2] transition hover:border-[#f4ecd2] active:scale-[0.98] disabled:opacity-60"
+          >
+            {L("הלובי", "Lobby")}
+          </button>
+        )}
         <a href="#units" className="hidden min-h-11 items-center text-[14px] font-light text-[#f4ecd2]/85 hover:text-[#f4ecd2] sm:inline-flex">
           {L("כל הדירות ←", "All apartments →")}
         </a>
