@@ -15,7 +15,12 @@ export const reviewOn = (() => {
 /** What is under the point: the room of an open tour, else the section. */
 function placeAt(x: number, y: number): string {
   const tour = document.querySelector<HTMLElement>('[role="region"][aria-hidden="false"][aria-label]')
-  if (tour) return tour.getAttribute("aria-label") ?? "tour"
+  if (tour) {
+    // in a 360 room the screen point means nothing without where the camera looked
+    const v = (window as unknown as { __pano?: { yaw: number; pitch: number } }).__pano
+    const at = v ? ` · yaw ${Math.round((((v.yaw * 180) / Math.PI + 540) % 360) - 180)} pitch ${Math.round((v.pitch * 180) / Math.PI)}` : ""
+    return ((tour.getAttribute("aria-label") ?? "tour") + at).slice(0, 200)
+  }
   for (const el of document.elementsFromPoint(x, y)) {
     if (el.closest("[data-review]")) continue
     const sec = el.closest("section[id], header, footer")

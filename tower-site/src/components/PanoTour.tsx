@@ -69,6 +69,14 @@ export function PanoTour({
   const canvas = useRef<HTMLCanvasElement>(null)
   const spotEls = useRef(new Map<string, HTMLButtonElement>())
   const view = useRef({ yaw: rad(yaw), pitch: 0, fov: 72, mix: 0, lead: flown ? 1 : 0 })
+  // the marking tool (?review) reads where the camera looks
+  useEffect(() => {
+    const w = window as unknown as { __pano?: unknown }
+    w.__pano = view.current
+    return () => {
+      if (w.__pano === view.current) delete w.__pano
+    }
+  }, [])
   const spotsRef = useRef(spots)
   spotsRef.current = spots
   const loaded = useRef(onLoad)
