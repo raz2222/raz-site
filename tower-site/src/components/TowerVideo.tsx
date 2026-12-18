@@ -36,13 +36,14 @@ const USE_360 = typeof location === "undefined" || !new URLSearchParams(location
  * whole still, Kling flies to the right wing whatever the prompt says (it is
  * what sits in the middle of the frame), so the left wing's shot starts on a
  * crop of the still with its balcony in the middle. */
-const CLIPS: Record<string, string> = { "4r": "/tower/enter4r.mp4", "5r": "/tower/enter360.mp4", "6r": "/tower/enter6r.mp4", "2l": "/tower/enter2l.mp4" }
+const CLIPS: Record<string, string> = { "3r": "/tower/enter3r.mp4", "4r": "/tower/enter4r.mp4", "5r": "/tower/enter360.mp4", "6r": "/tower/enter6r.mp4", "2l": "/tower/enter2l.mp4" }
 /** A clip that starts on part of the still: where that part begins, how much of the width it is, and where it is held. */
 /** Right-wing crops share one column; only the height changes with the floor. */
 const RIGHT = (y: number) => ({ x: 0.243, y, w: 0.5, at: FLY_X })
 const CROPS: Record<string, { x: number; y: number; w: number; at: number }> = {
   "/tower/enter2l.mp4": { x: 0.075, y: 0.215, w: 0.5, at: FLY_X },
   "/tower/enter4r.mp4": RIGHT(0.2415),
+  "/tower/enter3r.mp4": RIGHT(0.3265),
 }
 const frameOf = (src?: string | null) => (src && CROPS[src]) || { x: 0, y: 0, w: 1, at: FLY_X }
 const clipFor = (floor: number, side: Side): string | undefined => (USE_360 ? CLIPS[`${floor}${side}`] : undefined)

@@ -108,7 +108,7 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
         <button
           onClick={onEnter}
           disabled={busy}
-          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[4px] bg-[#f1e6bf] px-5 text-[15px] font-medium text-[#2b2a24] shadow-[0_6px_20px_rgba(10,20,35,.18)] transition hover:bg-[#f7eed0] active:scale-[0.98] disabled:opacity-60 sm:flex-none"
+          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#f1e6bf] px-5 text-[15px] font-medium text-[#2b2a24] shadow-[0_6px_20px_rgba(10,20,35,.18)] transition hover:bg-[#f7eed0] active:scale-[0.98] disabled:opacity-60 sm:flex-none"
         >
           {L(`כניסה לקומה ${floor}`, "Enter apartment")}
         </button>

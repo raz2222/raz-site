@@ -52,7 +52,7 @@ export function IntroSection() {
           />
           <Reveal delay={150} className="mt-10 flex flex-wrap gap-2">
             {tags().map((t) => (
-              <span key={t} className="rounded-[4px] border border-line/20 px-3.5 py-1.5 text-[13px] text-ink/80">
+              <span key={t} className="rounded-full border border-line/20 px-3.5 py-1.5 text-[13px] text-ink/80">
                 {t}
               </span>
             ))}

@@ -31,11 +31,11 @@
   --color-free: #2c7a44;
   --color-gold: #a3620e;
   --color-coral: #b3261e;
-  --font-display: "Noto Sans Hebrew Variable", system-ui, sans-serif;
+  --font-display: "Tel Aviv Modernist", "Noto Sans Hebrew Variable", system-ui, sans-serif;
   --font-sans: "Noto Sans Hebrew Variable", system-ui, sans-serif;
 }
 :root {
-  --r-ctl: 4px;
+  --r-ctl: 9999px;
   --r-frame: 6px;
 }
 
@@ -188,6 +188,25 @@
   letter-spacing: 0;
 }
 
+/* headlines only are set in Tel Aviv Modernist (Fontef, free); it has two
+   weights, so light maps to regular and medium upward to bold */
+@font-face {
+  font-family: "Tel Aviv Modernist";
+  src: url("/fonts/telaviv-modernist-regular.woff") format("woff");
+  font-weight: 100 450;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tel Aviv Modernist";
+  src: url("/fonts/telaviv-modernist-bold.woff") format("woff");
+  font-weight: 451 900;
+  font-display: swap;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
 /* headlines: light, with the words that matter in semibold */
 .headline {
   font-weight: 200;

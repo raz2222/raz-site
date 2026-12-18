@@ -34,7 +34,7 @@ export function Header({ hidden }: { hidden: boolean }) {
   return (
     <>
       <header
-        className={`fixed inset-x-5 top-4 z-40 rounded-[6px] backdrop-blur-xl transition-[background,box-shadow,opacity,transform] duration-500 md:inset-x-10 md:top-5 ${
+        className={`fixed inset-x-5 top-4 z-40 rounded-[28px] backdrop-blur-xl transition-[background,box-shadow,opacity,transform] duration-500 md:inset-x-10 md:top-5 ${
           solid ? "bg-night/90 shadow-[0_8px_30px_rgba(19,26,48,.10)]" : "bg-night/60"
         } ${hidden ? "pointer-events-none -translate-y-[140%] opacity-0" : ""}`}
       >
