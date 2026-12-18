@@ -410,6 +410,15 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
             draggable={false}
             className="absolute inset-0 h-full w-full"
           />
+          {/* an upright phone shows the stage's lower edge once the sheet leaves: the pavement runs on, fading into the dusk */}
+          <img
+            src="/tower/still.webp"
+            alt=""
+            aria-hidden
+            draggable={false}
+            className="absolute top-full left-0 h-full w-full [mask-image:linear-gradient(to_top,#000_70%,transparent_96%)] opacity-80"
+            style={{ transform: "scaleY(-1)" }}
+          />
           {hi && (
             <img
               src="/tower/hi.webp"
