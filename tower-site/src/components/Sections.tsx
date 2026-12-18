@@ -46,8 +46,8 @@ export function IntroSection() {
             eyebrow={L("הפרויקט", "The project")}
             title={L("מגדל אחד.|שורה ראשונה לים.", "One tower.|First row to the sea.")}
             sub={L(
-              "מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן שני פנטהאוזים.",
-              "Nof Tower stands on the last open plot on the seafront. Four apartments per floor, so every apartment has two exposures, with two penthouses above them."
+              "מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן פנטהאוז אחד.",
+              "Nof Tower stands on the last open plot on the seafront. Four apartments per floor, so every apartment has two exposures, with one penthouse above them."
             )}
           />
           <Reveal delay={150} className="mt-10 flex flex-wrap gap-2">
@@ -417,7 +417,7 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
 const spec = () => [
   {
     t: L("מבנה וחזית", "Structure and facade"),
-    items: [L("שלד בטון בשיטה רטובה", "Cast-in-place concrete frame"), L("חזית זכוכית כפולה עם בידוד תרמי", "Double-glazed facade with thermal insulation"), L("גובה תקרה 2.85 מ׳ בדירות, 3.20 מ׳ בפנטהאוזים", "Ceiling height 2.85 m in apartments, 3.20 m in penthouses"), L("ממ״ד בכל דירה", "Safe room (mamad) in every apartment")],
+    items: [L("שלד בטון בשיטה רטובה", "Cast-in-place concrete frame"), L("חזית זכוכית כפולה עם בידוד תרמי", "Double-glazed facade with thermal insulation"), L("גובה תקרה 2.85 מ׳ בדירות, 3.20 מ׳ בפנטהאוז", "Ceiling height 2.85 m in apartments, 3.20 m in the penthouse"), L("ממ״ד בכל דירה", "Safe room (mamad) in every apartment")],
   },
   {
     t: L("מטבח", "Kitchen"),
@@ -490,7 +490,7 @@ const stages = () =>
   [
     { t: L("היתר בנייה", "Building permit"), d: L("התקבל", "Received"), state: "done" },
     { t: L("חפירה ודיפון", "Excavation and shoring"), d: L("הושלמו", "Completed"), state: "done" },
-    { t: L("שלד", "Structure"), d: L("בביצוע · קומה 11", "In progress · Level 11"), state: "now" },
+    { t: L("שלד", "Structure"), d: L("בביצוע · קומה 5", "In progress · Level 5"), state: "now" },
     { t: L("גמרים ומערכות", "Finishes and systems"), d: "2027", state: "next" },
     { t: L("טופס 4", "Occupancy permit (Form 4)"), d: "2028", state: "next" },
     { t: L("מסירת מפתחות", "Key handover"), d: "2028", state: "next" },
