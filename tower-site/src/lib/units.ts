@@ -203,6 +203,7 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
   const phPanos: Partial<Record<RoomKey, Pano>> = {
     living: { src: "/pano/ph", yaw: -40, spots: [{ to: "terrace", ...P.terrace }, { to: "kitchen", yaw: 97, pitch: -5 }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
     kitchen: { src: "/pano/ph", yaw: 97, spots: [{ to: "living", yaw: -10, pitch: -14 }, { to: "terrace", ...P.terrace }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
+    terrace: { src: "/pano/terrace", yaw: -150, spots: [{ to: "living", yaw: -14, pitch: -5 }, { to: "master", yaw: -14, pitch: -16 }] },
   }
   const text: Record<RoomKey, { label: string; short: string; desc: string }> = {
     living: { label: L("סלון", "Living room"), short: L("סלון", "Living"), desc: L("חלל מגורים מרווח עם נוף", "Spacious living space with a view") },
