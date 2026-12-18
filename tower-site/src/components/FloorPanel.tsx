@@ -61,11 +61,11 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
       className="glass-pane absolute inset-x-3 bottom-3 z-20 flex flex-col rounded-[10px] px-5 pt-4 pb-4 text-[#f4ecd2] sm:inset-x-auto sm:top-24 sm:right-[4.5vw] sm:bottom-10 sm:w-[372px] sm:px-8 sm:pt-9 sm:pb-8"
       aria-label={L("בחירת קומה", "Floor picker")}
     >
-      <h1 className="text-[22px] leading-[1.04] font-light tracking-[-0.01em] sm:text-[54px]">
+      <h2 className="headline h3 sm:h2">
         {L("בחרו את ", "Select ")}
         <br className="hidden sm:block" />
         {L("הקומה שלכם", "a floor")}
-      </h1>
+      </h2>
       <p className="mt-4 hidden max-w-[34ch] text-[15px] text-balance leading-[1.55] font-light text-[#f4ecd2]/80 sm:block">
         {L("סמנו קומה על המגדל או גררו את הסליידר. המצלמה תטוס אל הקומה ותיכנס דרך הזכוכית.", "Tap a floor on the building or drag the slider. The camera flies to the floor and goes in through the glass.")}
       </p>

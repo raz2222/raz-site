@@ -1210,6 +1210,28 @@ stills and the drone clip the same day, and after the marina hero on 2026-12-08:
 stills are served from `public/rooms`, never from Kling's URLs, which expire),
 nothing new in the CSP. Again on 2026-12-12 (new hero, fonts, relit stills): no new endpoint or write path, all local.
 
+**Legal pages, accessibility and headers on the tower (2026-12-18).** Raz asked
+for everything his own site has. `tower-site/src/components/Legal.tsx` is the
+privacy policy, the terms and the accessibility statement, in both languages,
+as one dialog opened by `#privacy`, `#terms`, `#accessibility` (no router
+there). The text is true to the demo and must stay so: no cookies, no
+analytics, only the language in localStorage, the form's fields kept by Raz at
+Supabase, contact hello@madebyraz.co.il and nobody else. A new field, cookie or
+tracker changes that text in the same commit. The statement says plainly that
+no licensed accessibility auditor has checked the site and that looking round a
+360 room is drag only. Not vetted by a lawyer.
+
+ship-safe the same day, code and headers only (no database tool in that
+session): still two public write paths, the form (`tower_leads`) and the
+`?review` notes (`tower_notes`), both insert only with their limits in database
+triggers; nothing new. `vercel.json` gained HSTS, a Permissions-Policy that
+turns off camera, microphone, location, motion sensors and payment, COOP
+`same-origin`, and `object-src 'none'` plus `upgrade-insecure-requests` in the
+CSP. `style-src` keeps `'unsafe-inline'` on purpose until someone checks in a
+browser that nothing needs it. No CORP header: the main site may hotlink the
+tower's pictures. Bundle holds only the publishable key; `npm audit --omit=dev`
+is at zero. The policies and triggers themselves were not re-read that day.
+
 ## The one thing that needs a deploy
 
 Prerendered HTML and `dist/sitemap.xml` are both produced at build time. A guide

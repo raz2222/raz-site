@@ -8,7 +8,7 @@ type Props = { units: Unit[]; interest: string; onInterest: (id: string) => void
 type Status = "idle" | "sending" | "sent" | "error"
 
 const field =
-  "w-full min-h-[52px] border-0 border-b border-line/30 bg-transparent px-0 text-[17px] font-normal tracking-normal normal-case text-ink transition focus:border-accent focus:outline-none"
+  "w-full min-h-[52px] border-0 border-b border-line/30 bg-transparent px-0 text-[17px] font-normal tracking-normal normal-case text-ink transition focus:border-accent focus-visible:outline-offset-4"
 
 /** Writes straight into tower_leads with the publishable key. What holds is in
  * the database: RLS lets the public insert and nothing else, field checks, and
@@ -21,16 +21,24 @@ export function ContactSection({ units, interest, onInterest }: Props) {
   const [website, setWebsite] = useState("") // honeypot
   const [status, setStatus] = useState<Status>("idle")
   const [problem, setProblem] = useState("")
+  const [bad, setBad] = useState<"" | "name" | "phone" | "email">("")
 
   const open = units.filter((u) => u.status !== "sold")
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     setProblem("")
+    setBad("")
+    // the field at fault is marked for assistive technology and takes the focus
+    const fail = (which: "name" | "phone" | "email", text: string) => {
+      setBad(which)
+      setProblem(text)
+      document.getElementById(`lead-${which}`)?.focus()
+    }
     const cleanPhone = phone.replace(/[^\d+]/g, "")
-    if (name.trim().length < 2) return setProblem(L("נשמח לדעת איך לפנות אליכם.", "We would like to know how to address you."))
-    if (cleanPhone.replace(/\D/g, "").length < 9) return setProblem(L("נראה שחסרות ספרות במספר הטלפון.", "The phone number seems to be missing digits."))
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setProblem(L("כתובת המייל לא נראית תקינה.", "The email address does not look valid."))
+    if (name.trim().length < 2) return fail("name", L("נשמח לדעת איך לפנות אליכם.", "We would like to know how to address you."))
+    if (cleanPhone.replace(/\D/g, "").length < 9) return fail("phone", L("נראה שחסרות ספרות במספר הטלפון.", "The phone number seems to be missing digits."))
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("email", L("כתובת המייל לא נראית תקינה.", "The email address does not look valid."))
     // A caught bot gets the same success a person does: an error is a hint.
     if (website) return setStatus("sent")
 
@@ -96,7 +104,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
 
         {status === "sent" ? (
           <div className="grid content-center border border-line/15 p-8 text-center md:p-12" role="status">
-            <h3 className="text-[36px] font-medium">{L("קיבלנו, תודה", "Got it, thank you")} {name.trim().split(" ")[0]}</h3>
+            <h3 className="h3">{L("קיבלנו, תודה", "Got it, thank you")} {name.trim().split(" ")[0]}</h3>
             <p className="mx-auto mt-3 max-w-[40ch] text-mute">
               {L("נציג ממשרד המכירות יתקשר עד סוף יום העסקים הבא", "A sales office representative will call by the end of the next business day")}
               {interest ? ` ${L("עם הפרטים על", "with the details on")} ${unitName(units.find((u) => u.id === interest) ?? ({ id: interest, unit_code: "", floor: 0 } as Unit))}` : ""}.
@@ -106,7 +114,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
           <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-7 self-start sm:grid-cols-2">
             <label className="eyebrow grid gap-1 text-mute">
               {L("שם מלא", "Full name")}
-              <input id="lead-name" className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required maxLength={80} />
+              <input id="lead-name" className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required maxLength={80} aria-invalid={bad === "name" || undefined} aria-describedby={bad === "name" ? "lead-problem" : undefined} />
             </label>
             <label className="eyebrow grid gap-1 text-mute">
               {L("טלפון", "Phone")}
@@ -121,11 +129,13 @@ export function ContactSection({ units, interest, onInterest }: Props) {
                 dir="ltr"
                 required
                 maxLength={20}
+                aria-invalid={bad === "phone" || undefined}
+                aria-describedby={bad === "phone" ? "lead-problem" : undefined}
               />
             </label>
             <label className="eyebrow grid gap-1 text-mute sm:col-span-2">
               {L("מייל (לא חובה)", "Email (optional)")}
-              <input id="lead-email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" dir="ltr" maxLength={120} />
+              <input id="lead-email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" dir="ltr" maxLength={120} aria-invalid={bad === "email" || undefined} aria-describedby={bad === "email" ? "lead-problem" : undefined} />
             </label>
             <label className="eyebrow grid gap-1 text-mute sm:col-span-2">
               {L("דירה שמעניינת אתכם", "Apartment you are interested in")}
@@ -154,7 +164,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
             </div>
 
             {(problem || status === "error") && (
-              <p className="text-sm text-coral sm:col-span-2" role="alert">
+              <p id="lead-problem" className="text-sm text-coral sm:col-span-2" role="alert">
                 {problem || L("משהו לא עבר. נסו שוב, או התקשרו אלינו ישירות.", "Something did not go through. Try again, or call us directly.")}
               </p>
             )}
@@ -162,7 +172,13 @@ export function ContactSection({ units, interest, onInterest }: Props) {
               <button type="submit" disabled={status === "sending"} className="btn-brass">
                 {status === "sending" ? L("שולח…", "Sending…") : L("שלחו ונחזור אליכם", "Send and we will get back to you")}
               </button>
-              <span className="text-xs text-mute">{L("הפרטים משמשים רק לחזרה אליכם.", "Your details are used only to get back to you.")}</span>
+              <p className="max-w-[46ch] text-xs text-mute">
+                {L("זהו פרויקט לדוגמה. הפרטים נשמרים אצל בעל האתר ומשמשים רק לחזרה אליכם. בשליחה אתם מאשרים את ", "This is a sample project. Your details are kept by the site owner and used only to get back to you. By sending you accept the ")}
+                <a href="#privacy" className="text-ink underline underline-offset-4 hover:opacity-70">
+                  {L("מדיניות הפרטיות", "privacy policy")}
+                </a>
+                .
+              </p>
             </div>
           </form>
         )}

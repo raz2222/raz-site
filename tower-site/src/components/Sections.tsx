@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { Reveal } from "@/components/Reveal"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
+import { Logo } from "@/components/Logo"
 
 /** Carasso's headline: a light run, then the words that matter in semibold.
  * The title is written "light part|bold part". */
@@ -81,7 +82,7 @@ export function ImageBand() {
         </Reveal>
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(14,13,11,.85),rgba(14,13,11,.1)_60%)]" />
         <Reveal className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-14 md:pb-14">
-          <p className="headline max-w-[18ch] text-[clamp(34px,5vw,64px)]">
+          <p className="headline h1 max-w-[18ch]">
             {L("כל בוקר מתחיל בים,", "Every morning starts with the sea,")} <b>{L("מהקומה שבחרתם.", "from the floor you chose.")}</b>
           </p>
         </Reveal>
@@ -206,7 +207,7 @@ export function LifestyleSection() {
             {!t.img && <span className="absolute bottom-3 left-4 text-xs text-mute">{L("מפה להמחשה בלבד", "Map for illustration only")}</span>}
           </Reveal>
           <Reveal delay={150} className="self-center">
-            <h3 className="text-[clamp(24px,2.4vw,32px)] leading-[1.15] font-medium">{t.title}</h3>
+            <h3 className="h3">{t.title}</h3>
             <p className="mt-5 text-mute">{t.body}</p>
             <ul className="mt-8 border-t border-line/15">
               {t.list.map((x) => (
@@ -373,7 +374,7 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
             {hasCut ? <Cutaway kind={kind} /> : <Plan kind={kind} />}
           </Reveal>
           <Reveal delay={120} className="flex flex-col">
-            <h3 className="text-[clamp(30px,3.2vw,44px)] leading-none font-medium">{kindLabel(kind)}</h3>
+            <h3 className="h3">{kindLabel(kind)}</h3>
             {stats ? (
               <dl className="mt-8 grid grid-cols-2 border-t border-line/15 text-[15px]">
                 {[
@@ -539,7 +540,7 @@ export function Footer() {
     <footer className="on-dark dusk sec-x border-t border-line/10 pt-20 pb-10 text-[14px]">
       <div className="mx-auto grid max-w-[1260px] gap-12 md:grid-cols-3">
         <div>
-          <p className="text-[32px] leading-none font-medium">{L("מגדל נוף", "Nof Tower")}</p>
+          <Logo size={36} />
           <p className="mt-4 text-mute">{L("שדרות הים 12, עיר לדוגמה", "12 HaYam Boulevard, Sample City")}</p>
           <p className="text-mute">{L("נוף יזמות ובנייה", "Nof Development and Construction")}</p>
         </div>

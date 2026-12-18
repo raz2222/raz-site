@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { PhotoTour, type Spot } from "@/components/PhotoTour"
 import { PanoTour, panoUrl } from "@/components/PanoTour"
 
@@ -46,7 +46,21 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
         const on = i === at
         const open = room.key === "balcony" || room.key === "terrace"
         return (
-          <g key={room.key} onClick={() => go(i)} className="cursor-pointer" role="button" aria-label={room.label} aria-pressed={on}>
+          <g
+            key={room.key}
+            onClick={() => go(i)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault()
+                go(i)
+              }
+            }}
+            tabIndex={0}
+            className="cursor-pointer"
+            role="button"
+            aria-label={room.label}
+            aria-pressed={on}
+          >
             <rect
               x={b[0] + 1}
               y={b[1] + 1}
@@ -95,6 +109,11 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
   }, [warm, tour])
   const [ready, setReady] = useState(false)
   const visible = shown && ready
+  // the panel behind goes inert on entry, so the keyboard would be left nowhere; it lands on the tour
+  const root = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (visible) root.current?.focus({ preventScroll: true })
+  }, [visible])
 
   const go = useCallback(
     (i: number) => {
@@ -136,10 +155,13 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
 
   return (
     <div
-      className={`on-dark absolute inset-0 z-30 transition-opacity duration-[1100ms] ease-out ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      ref={root}
+      tabIndex={-1}
+      className={`on-dark absolute inset-0 z-30 outline-none transition-opacity duration-[1100ms] ease-out ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
       role="region"
       aria-label={`${L("סיור בדירה", "Apartment tour")} · ${caption}`}
       aria-hidden={!visible}
+      inert={!visible}
     >
       {USE_360 && room.pano ? (
         <PanoTour
@@ -176,7 +198,7 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
           <p className={`text-[14px] ${en ? "text-white/80" : "text-mute"}`}>
             {L("סיור בדירה", "Apartment tour")} · {tour.title}
           </p>
-          <h2 className={`headline mt-1 text-[clamp(24px,3vw,40px)] ${en ? "text-white" : "text-ink"}`} aria-live="polite">
+          <h2 className={`headline h3 mt-1 ${en ? "text-white" : "text-ink"}`} aria-live="polite">
             <b>{room.label}</b>
             {!en && room.key === "balcony" && <span className="text-mute"> · {tour.view}</span>}
           </h2>

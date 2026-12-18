@@ -5,7 +5,9 @@ import { FloorPanel } from "@/components/FloorPanel"
 import { UnitsSection, type RoomKey } from "@/components/UnitsSection"
 import { ContactSection } from "@/components/ContactSection"
 import { ApartmentsSection, Footer, ImageBand, IntroSection, LifestyleSection, ProgressSection, SpecSection } from "@/components/Sections"
+import { Legal, LegalBar } from "@/components/Legal"
 import { L } from "@/lib/i18n"
+import { useReveal } from "@/lib/reveal"
 import { floorAvailability, floorForKind, sideUnit, tourFor, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
 
 const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) => ({ default: m.ApartmentTour })))
@@ -24,6 +26,7 @@ export function App() {
   const [rooms, setRooms] = useState<RoomKey>("all")
   const tower = useRef<TowerHandle>(null)
   const heroRef = useRef<HTMLElement>(null)
+  useReveal()
 
   // a floor is chosen whole; the way in leads to the wing its drone clip enters
   const side = entrySide(floor)
@@ -57,7 +60,7 @@ export function App() {
   /** From the units table: take the visitor back up to the model, on that floor. */
   const showFloor = useCallback((f: number) => {
     setFloor(f)
-    heroRef.current?.scrollIntoView({ behavior: "smooth" })
+    heroRef.current?.scrollIntoView()
     setTimeout(() => tower.current?.focus(f), 450)
   }, [])
 
@@ -65,7 +68,7 @@ export function App() {
   const tourKind = useCallback(
     (kind: Tour["kind"]) => {
       const f = floorForKind(units, kind)
-      heroRef.current?.scrollIntoView({ behavior: "smooth" })
+      heroRef.current?.scrollIntoView()
       setTimeout(() => enter(f), 650)
     },
     [units, enter]
@@ -73,12 +76,12 @@ export function App() {
 
   const filterKind = useCallback((kind: Tour["kind"]) => {
     setRooms(kind as RoomKey)
-    document.getElementById("units")?.scrollIntoView({ behavior: "smooth" })
+    document.getElementById("units")?.scrollIntoView()
   }, [])
 
   const ask = useCallback((unitId: string) => {
     setInterest(unitId)
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+    document.getElementById("contact")?.scrollIntoView()
   }, [])
 
   const onHover = useCallback((f: number | null, x: number, y: number, s?: Side) => setTip(f ? { floor: f, x, y, side: s } : null), [])
@@ -88,8 +91,11 @@ export function App() {
 
   return (
     <div>
+      <a href="#main" className="btn-brass fixed start-4 top-4 z-[80] -translate-y-[300%] focus-visible:translate-y-0">
+        {L("דילוג לתוכן הראשי", "Skip to main content")}
+      </a>
       <Header hidden={inside} />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <section ref={heroRef} id="top" className="on-dark relative h-[100svh] min-h-[620px] overflow-hidden bg-[#8fb3cf]" aria-label={L("בחירת קומה", "Choose a floor")}>
           <TowerVideo
               ref={tower}
@@ -112,7 +118,7 @@ export function App() {
           <div className={`transition-opacity duration-700 ${inside ? "pointer-events-none opacity-0" : ""}`} inert={inside}>
             {/* the line that says what this screen is for, on the side the panel leaves free */}
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-linear-to-b from-black/50 to-transparent px-5 pt-[92px] pb-14 text-start text-white sm:right-auto sm:text-left sm:w-[560px] sm:bg-radial-[at_0%_38%] sm:from-black/55 sm:to-transparent sm:to-70% sm:pt-[132px] sm:pb-28 sm:pl-[4.5vw]">
-              <h2 className="text-[30px] leading-[1.1] font-medium! tracking-[-0.01em] sm:mr-auto sm:max-w-[250px] sm:text-[40px]">{L("בחרו קומה", "Choose your floor")}</h2>
+              <h1 className="h1 sm:mr-auto sm:max-w-[250px]">{L("בחרו קומה", "Choose your floor")}</h1>
               <p className="mt-2 text-[16px] leading-[1.45] font-normal text-white/90 sm:mr-auto sm:max-w-[250px] sm:text-[17px]">
                 {L("בחרו קומה וטוסו אל תוך הדירה.", "Pick a floor and fly inside the apartment.")}
               </p>
@@ -170,6 +176,8 @@ export function App() {
         <ContactSection units={units} interest={interest} onInterest={setInterest} />
       </main>
       <Footer />
+      <LegalBar />
+      <Legal />
     </div>
   )
 }
