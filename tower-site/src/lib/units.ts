@@ -165,6 +165,13 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
       spots: [{ to: "living", yaw: 126, pitch: -3 }, { to: "kitchen", yaw: 126, pitch: -14 }],
     },
   }
+  // The penthouse has its own living room and open kitchen: one panorama,
+  // turned to the glass for the living room and to the island for the kitchen.
+  const P = { master: { yaw: 155, pitch: -2 }, kids: { yaw: 155, pitch: -13 }, terrace: { yaw: -47, pitch: -6 } }
+  const phPanos: Partial<Record<RoomKey, Pano>> = {
+    living: { src: "/pano/ph", yaw: -40, spots: [{ to: "terrace", ...P.terrace }, { to: "kitchen", yaw: 97, pitch: -5 }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
+    kitchen: { src: "/pano/ph", yaw: 97, spots: [{ to: "living", yaw: -10, pitch: -14 }, { to: "terrace", ...P.terrace }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
+  }
   const rooms: Room[] = [
     { key: "living", label: "סלון", src: `/rooms/${kind}`, hotspots: living[kind], },
     {
@@ -188,9 +195,7 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
   const keys = new Set(rooms.map((x) => x.key))
   for (const room of rooms) {
     room.hotspots = room.hotspots.filter((h) => keys.has(h.to))
-    // the penthouse has its own living room, which exists only as a still;
-    // the shared 360 is the 4-room flat's and would show the wrong home
-    room.pano = ph && (room.key === "living" || room.key === "kitchen") ? undefined : panos[room.key]
+    room.pano = (ph && phPanos[room.key]) || panos[room.key]
   }
   const title = ph ? "פנטהאוז" : `דירת ${r} חדרים`
   return { kind, title, view: view.label, rooms }
