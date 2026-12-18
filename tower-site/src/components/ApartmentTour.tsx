@@ -6,6 +6,7 @@ import { PanoTour, panoUrl } from "@/components/PanoTour"
  * flat has them and the flight in ends on the room's first view. */
 const USE_360 = typeof location === "undefined" || !new URLSearchParams(location.search).has("classic")
 import { formatPrice, type RoomKey, type Tour, type Unit } from "@/lib/units"
+import { getLang, L } from "@/lib/i18n"
 
 type Props = {
   /** false while the camera is still flying in, and again on the way out */
@@ -38,7 +39,7 @@ function planRects(tour: Tour) {
 function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) => void }) {
   const { rects, h } = planRects(tour)
   return (
-    <svg viewBox={`-2 -2 204 ${h + 4}`} className="w-full" role="group" aria-label="תוכנית הדירה">
+    <svg viewBox={`-2 -2 204 ${h + 4}`} className="w-full" role="group" aria-label={L("תוכנית הדירה", "Apartment plan")}>
       {tour.rooms.map((room, i) => {
         const b = rects[room.key]
         if (!b) return null
@@ -64,7 +65,7 @@ function MiniPlan({ tour, at, go }: { tour: Tour; at: number; go: (i: number) =>
               fill={on ? "#ffffff" : "rgba(255,255,255,.6)"}
               fontFamily="Noto Sans Hebrew Variable, sans-serif"
             >
-              {room.label}
+              {room.short}
             </text>
             {on && <circle cx={b[0] + b[2] / 2} cy={b[1] + b[3] / 2 - 10} r="3" fill="#ffffff" />}
           </g>
@@ -119,22 +120,25 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (!visible) return
-      // RTL: the left arrow moves forward
-      if (e.key === "ArrowLeft") go(at + 1)
-      else if (e.key === "ArrowRight") go(at - 1)
+      // in Hebrew the left arrow moves forward, in English the right one
+      const fwd = getLang() === "he" ? "ArrowLeft" : "ArrowRight"
+      if (e.key === fwd) go(at + 1)
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") go(at - 1)
       else if (e.key === "Escape") onExit()
     }
     window.addEventListener("keydown", key)
     return () => window.removeEventListener("keydown", key)
   }, [at, go, onExit, visible])
 
-  const caption = [tour.title, `קומה ${floor}`, room.label, room.key === "balcony" ? tour.view : null, "הדמיה"].filter(Boolean).join(" · ")
+  const en = getLang() === "en"
+  const render = L("הדמיה", "Rendering")
+  const caption = [tour.title, L(`קומה ${floor}`, `Level ${floor}`), room.label, room.key === "balcony" ? tour.view : null, render].filter(Boolean).join(" · ")
 
   return (
     <div
       className={`on-dark absolute inset-0 z-30 transition-opacity duration-[1100ms] ease-out ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
       role="region"
-      aria-label={`סיור בדירה · ${caption}`}
+      aria-label={`${L("סיור בדירה", "Apartment tour")} · ${caption}`}
       aria-hidden={!visible}
     >
       {USE_360 && room.pano ? (
@@ -145,7 +149,7 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
           spots={room.pano.spots
             .filter((s) => tour.rooms.some((r) => r.key === s.to))
             .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "" }))}
-          alt={`${tour.title} · ${room.label} · הדמיה`}
+          alt={`${tour.title} · ${room.label} · ${render}`}
           onSpot={onSpot}
           onLoad={() => {
             setReady(true)
@@ -156,7 +160,7 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
         <PhotoTour
           src={room.src}
           spots={spots}
-          alt={`${tour.title} · ${room.label} · הדמיה`}
+          alt={`${tour.title} · ${room.label} · ${render}`}
           intro={!visible}
           onSpot={onSpot}
           onLoad={() => setReady(true)}
@@ -167,27 +171,38 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[linear-gradient(to_top,rgba(0,0,0,.8),transparent)]" />
 
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 px-4 pt-4 sm:px-[5vw] sm:pt-7">
-        <div className="glass-dark rounded-2xl px-4 py-3 sm:px-5">
-          <p className="text-[14px] text-mute">סיור בדירה · {tour.title}</p>
-          <h2 className="headline mt-1 text-[clamp(24px,3vw,40px)] text-ink" aria-live="polite">
+        {/* the room's name and one line about it; in English plain white type on a soft gradient, no pane */}
+        <div className={en ? "rounded-[6px] bg-linear-to-r from-black/50 to-transparent px-4 py-3 text-left text-white sm:px-5" : "glass-dark rounded-2xl px-4 py-3 sm:px-5"}>
+          <p className={`text-[14px] ${en ? "text-white/80" : "text-mute"}`}>
+            {L("סיור בדירה", "Apartment tour")} · {tour.title}
+          </p>
+          <h2 className={`headline mt-1 text-[clamp(24px,3vw,40px)] ${en ? "text-white" : "text-ink"}`} aria-live="polite">
             <b>{room.label}</b>
-            {room.key === "balcony" && <span className="text-mute"> · {tour.view}</span>}
+            {!en && room.key === "balcony" && <span className="text-mute"> · {tour.view}</span>}
           </h2>
-          <p className="mt-1 hidden text-[13px] text-mute sm:block">{caption}</p>
+          <p className={`mt-1 text-[15px] ${en ? "text-white" : "text-ink/85"}`}>{room.desc}</p>
+          <p className={`mt-1 hidden text-[13px] sm:block ${en ? "text-white/70" : "text-mute"}`}>{caption}</p>
         </div>
-        <button onClick={onExit} className="btn-ghost glass-dark flex-none !rounded-full">
-          חזרה למגדל
-        </button>
+        {!en && (
+          <button onClick={onExit} className="btn-ghost glass-dark flex-none !rounded-full">
+            חזרה למגדל
+          </button>
+        )}
       </div>
 
       <div className="absolute inset-x-0 bottom-0 px-4 pb-4 sm:px-[5vw] sm:pb-7">
         <div className="flex items-end justify-between gap-6">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <button onClick={() => go(at - 1)} className="tour-arrow" aria-label="לחדר הקודם">
-                ›
+            {en && (
+              <button onClick={onExit} className="mb-2 inline-flex min-h-11 items-center gap-2 text-left text-[16px] font-medium text-white hover:underline">
+                <span aria-hidden>←</span> Back to the building
               </button>
-              <div className="flex min-w-0 gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="חדרים">
+            )}
+            <div className="flex items-center gap-2">
+              <button onClick={() => go(at - 1)} className="tour-arrow" aria-label={L("לחדר הקודם", "Previous room")}>
+                {L("›", "‹")}
+              </button>
+              <div className="flex min-w-0 gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label={L("חדרים", "Rooms")}>
                 {tour.rooms.map((r, i) => (
                   <button
                     key={r.key}
@@ -202,11 +217,11 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
                   </button>
                 ))}
               </div>
-              <button onClick={() => go(at + 1)} className="tour-arrow" aria-label="לחדר הבא">
-                ‹
+              <button onClick={() => go(at + 1)} className="tour-arrow" aria-label={L("לחדר הבא", "Next room")}>
+                {L("‹", "›")}
               </button>
             </div>
-            <p className="mt-3 hidden text-[13px] text-mute sm:block">לחצו על נקודה כדי לעבור חדר · Esc חוזר למגדל</p>
+            <p className="mt-3 hidden text-[13px] text-mute sm:block">{L("לחצו על נקודה כדי לעבור חדר · Esc חוזר למגדל", "Click a point to change rooms · Esc returns to the building")}</p>
           </div>
 
           <div className="glass-dark hidden w-[240px] flex-none rounded-sm p-4 lg:block">
@@ -214,11 +229,11 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
             {unit && (
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-line/15 pt-3 text-[13px]">
                 <span className="text-mute">
-                  <span className="num">{unit.area_sqm}</span> מ״ר · מרפסת <span className="num">{unit.balcony_sqm}</span>
+                  <span className="num">{unit.area_sqm}</span> {L("מ״ר · מרפסת", "m² · balcony")} <span className="num">{unit.balcony_sqm}</span>
                 </span>
                 {unit.status !== "sold" && (
                   <button onClick={() => onAsk(unit.id)} className="text-brass hover:underline">
-                    {unit.status === "available" ? formatPrice(unit.price) : "לפרטים"}
+                    {unit.status === "available" ? formatPrice(unit.price) : L("לפרטים", "Details")}
                   </button>
                 )}
               </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { getSupabase } from "./supabase"
+import { getLang, L } from "./i18n"
 
 export type UnitStatus = "available" | "reserved" | "sold"
 
@@ -20,18 +21,48 @@ export const FLOORS = 7
 /** The floor whose single unit is the penthouse. */
 export const isPenthouseFloor = (f: number) => f >= FLOORS
 
-export const STATUS_LABEL: Record<UnitStatus, string> = {
-  available: "פנויה",
-  reserved: "שמורה",
-  sold: "נמכרה",
+export const statusLabel = (s: UnitStatus): string =>
+  ({
+    available: L("פנויה", "Available"),
+    reserved: L("שמורה", "Reserved"),
+    sold: L("נמכרה", "Sold"),
+  })[s]
+
+/** The direction column is Hebrew text in the database ("מערב · ים"). In
+ * English each part is looked up; a part with no entry is left out rather
+ * than shown in Hebrew. */
+const DIRECTION_EN: Record<string, string> = {
+  צפון: "North",
+  דרום: "South",
+  מזרח: "East",
+  מערב: "West",
+  "צפון־מערב": "North-west",
+  "צפון־מזרח": "North-east",
+  "דרום־מערב": "South-west",
+  "דרום־מזרח": "South-east",
+  ים: "sea",
+  עיר: "city",
+  פארק: "park",
+  "ארבעה כיווני אוויר": "Four exposures",
+}
+export function directionLabel(d: string): string {
+  if (getLang() === "he") return d
+  return d
+    .split("·")
+    .map((part) => {
+      const key = part.trim().replace(/-/g, "־")
+      return DIRECTION_EN[key] ?? (/[\u0590-\u05FF]/.test(key) ? "" : key)
+    })
+    .filter(Boolean)
+    .join(" · ")
 }
 
 export const formatPrice = (n: number) => "₪" + n.toLocaleString("en-US")
 
-export const roomsLabel = (r: number) => (Number.isInteger(r) ? String(r) : r.toFixed(1)) + " חד׳"
+export const roomsLabel = (r: number) => (Number.isInteger(r) ? String(r) : r.toFixed(1)) + L(" חד׳", " rooms")
 
 export function unitName(u: Unit) {
-  return u.unit_code === "PH" ? `פנטהאוז · קומה ${u.floor}` : `דירה ${u.id}`
+  return u.unit_code === "PH" ? L(`פנטהאוז · קומה ${u.floor}`, `Penthouse · Level ${u.floor}`) : L(`דירה ${u.id}`, `Apartment ${u.id}`)
 }
 
 export type UnitsState = { units: Unit[]; loading: boolean; error: boolean }
@@ -97,14 +128,15 @@ export type Hotspot = { to: RoomKey; x: number; y: number }
 /** A room you can turn around in: a 360° panorama under `/pano`, the angle it
  * opens at, and its doorways as angles (degrees; yaw 0 is the picture's centre). */
 export type Pano = { src: string; yaw: number; spots: { to: RoomKey; yaw: number; pitch: number }[] }
-export type Room = { key: RoomKey; label: string; src: string; hotspots: Hotspot[]; pano?: Pano }
+/** `label` names the room, `short` fits the small plan, `desc` is the one line under the name. */
+export type Room = { key: RoomKey; label: string; short: string; desc: string; src: string; hotspots: Hotspot[]; pano?: Pano }
 export type Tour = { kind: "3" | "4" | "5" | "ph"; title: string; view: string; rooms: Room[] }
 
 /** The balcony faces the sea, and what it sees depends on the height. */
 export function viewForFloor(floor: number): { src: string; label: string } {
-  if (floor <= 2) return { src: "/rooms/view-low", label: "נוף לטיילת ולדקלים" }
-  if (floor <= 5) return { src: "/rooms/view-mid", label: "נוף לים ולחוף" }
-  return { src: "/rooms/view-high", label: "נוף ים פתוח" }
+  if (floor <= 2) return { src: "/rooms/view-low", label: L("נוף לטיילת ולדקלים", "View of the promenade and the palms") }
+  if (floor <= 5) return { src: "/rooms/view-mid", label: L("נוף לים ולחוף", "View of the sea and the beach") }
+  return { src: "/rooms/view-high", label: L("נוף ים פתוח", "Open sea view") }
 }
 
 /** Which rooms a visitor can stand in, by apartment type and floor. Each room
@@ -172,32 +204,41 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
     living: { src: "/pano/ph", yaw: -40, spots: [{ to: "terrace", ...P.terrace }, { to: "kitchen", yaw: 97, pitch: -5 }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
     kitchen: { src: "/pano/ph", yaw: 97, spots: [{ to: "living", yaw: -10, pitch: -14 }, { to: "terrace", ...P.terrace }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
   }
+  const text: Record<RoomKey, { label: string; short: string; desc: string }> = {
+    living: { label: L("סלון", "Living room"), short: L("סלון", "Living"), desc: L("חלל מגורים מרווח עם נוף", "Spacious living space with a view") },
+    kitchen: { label: L("מטבח", "Kitchen"), short: L("מטבח", "Kitchen"), desc: L("מטבח פתוח עם אי עבודה", "Open kitchen with a work island") },
+    master: { label: L("חדר הורים", "Primary bedroom"), short: L("חדר הורים", "Bedroom"), desc: L("חדר שינה שקט עם חדר רחצה צמוד", "Quiet bedroom with its own bathroom") },
+    kids: { label: L("חדר ילדים", "Kids' room"), short: L("חדר ילדים", "Kids"), desc: L("חדר מואר לילדים או לעבודה", "Bright room for children or a study") },
+    bath: { label: L("חדר רחצה", "Primary bathroom"), short: L("חדר רחצה", "Bath"), desc: L("אמבטיה עומדת עם נוף", "Freestanding tub with a view") },
+    balcony: { label: L("מרפסת", "Sea-view balcony"), short: L("מרפסת", "Balcony"), desc: L("נוף פנורמי אל הדקלים", "Panoramic view over the palms") },
+    terrace: { label: L("מרפסת גג", "Roof terrace"), short: L("מרפסת גג", "Roof terrace"), desc: L("גג פתוח עם בריכה", "Open roof terrace with a pool") },
+  }
   const rooms: Room[] = [
-    { key: "living", label: "סלון", src: `/rooms/${kind}`, hotspots: living[kind], },
+    { key: "living", ...text.living, src: `/rooms/${kind}`, hotspots: living[kind], },
     {
       key: "kitchen",
-      label: "מטבח",
+      ...text.kitchen,
       src: "/rooms/kitchen",
       hotspots: [{ to: "living", x: 0.2, y: 0.55 }, { to: "balcony", x: 0.88, y: 0.42 }],
     },
     {
       key: "master",
-      label: "חדר הורים",
+      ...text.master,
       src: "/rooms/bed",
       hotspots: [{ to: "bath", x: 0.12, y: 0.36 }, { to: "living", x: 0.12, y: 0.54 }, { to: "kids", x: 0.12, y: 0.7 }],
     },
   ]
-  if (kind !== "3") rooms.push({ key: "kids", label: "חדר ילדים", src: "/rooms/kids", hotspots: [{ to: "living", x: 0.11, y: 0.4 }, { to: "master", x: 0.11, y: 0.58 }] })
-  rooms.push({ key: "bath", label: "חדר רחצה", src: "/rooms/bath", hotspots: [{ to: "master", x: 0.18, y: 0.42 }, { to: "living", x: 0.18, y: 0.6 }] })
-  rooms.push({ key: "balcony", label: "מרפסת", src: view.src, hotspots: [{ to: "living", x: 0.1, y: 0.4 }, { to: "kitchen", x: 0.1, y: 0.58 }] })
-  if (ph) rooms.push({ key: "terrace", label: "מרפסת גג", src: "/rooms/terrace", hotspots: [{ to: "living", x: 0.1, y: 0.42 }, { to: "master", x: 0.1, y: 0.6 }] })
+  if (kind !== "3") rooms.push({ key: "kids", ...text.kids, src: "/rooms/kids", hotspots: [{ to: "living", x: 0.11, y: 0.4 }, { to: "master", x: 0.11, y: 0.58 }] })
+  rooms.push({ key: "bath", ...text.bath, src: "/rooms/bath", hotspots: [{ to: "master", x: 0.18, y: 0.42 }, { to: "living", x: 0.18, y: 0.6 }] })
+  rooms.push({ key: "balcony", ...text.balcony, src: view.src, hotspots: [{ to: "living", x: 0.1, y: 0.4 }, { to: "kitchen", x: 0.1, y: 0.58 }] })
+  if (ph) rooms.push({ key: "terrace", ...text.terrace, src: "/rooms/terrace", hotspots: [{ to: "living", x: 0.1, y: 0.42 }, { to: "master", x: 0.1, y: 0.6 }] })
   // a doorway only leads somewhere this apartment has
   const keys = new Set(rooms.map((x) => x.key))
   for (const room of rooms) {
     room.hotspots = room.hotspots.filter((h) => keys.has(h.to))
     room.pano = (ph && phPanos[room.key]) || panos[room.key]
   }
-  const title = ph ? "פנטהאוז" : `דירת ${r} חדרים`
+  const title = ph ? L("פנטהאוז", "Penthouse") : L(`דירת ${r} חדרים`, `${r}-room apartment`)
   return { kind, title, view: view.label, rooms }
 }
 

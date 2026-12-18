@@ -5,6 +5,7 @@ import { FloorPanel } from "@/components/FloorPanel"
 import { UnitsSection, type RoomKey } from "@/components/UnitsSection"
 import { ContactSection } from "@/components/ContactSection"
 import { ApartmentsSection, Footer, ImageBand, IntroSection, LifestyleSection, ProgressSection, SpecSection } from "@/components/Sections"
+import { L } from "@/lib/i18n"
 import { floorAvailability, floorForKind, sideUnit, tourFor, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
 
 const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) => ({ default: m.ApartmentTour })))
@@ -89,7 +90,7 @@ export function App() {
     <div>
       <Header hidden={inside} />
       <main>
-        <section ref={heroRef} id="top" className="on-dark relative h-[100svh] min-h-[620px] overflow-hidden bg-[#8fb3cf]" aria-label="בחירת קומה">
+        <section ref={heroRef} id="top" className="on-dark relative h-[100svh] min-h-[620px] overflow-hidden bg-[#8fb3cf]" aria-label={L("בחירת קומה", "Choose a floor")}>
           <TowerVideo
               ref={tower}
               availability={availability}
@@ -109,6 +110,13 @@ export function App() {
 
           {/* it fades while the picture grows over it; popping away showed the bare strip under the building on a phone */}
           <div className={`transition-opacity duration-700 ${inside ? "pointer-events-none opacity-0" : ""}`} inert={inside}>
+            {/* the line that says what this screen is for, on the side the panel leaves free */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-linear-to-b from-black/50 to-transparent px-5 pt-[92px] pb-14 text-start text-white sm:right-auto sm:text-left sm:w-[560px] sm:bg-radial-[at_0%_38%] sm:from-black/55 sm:to-transparent sm:to-70% sm:pt-[132px] sm:pb-28 sm:pl-[4.5vw]">
+              <h2 className="text-[30px] leading-[1.1] font-medium! tracking-[-0.01em] sm:mr-auto sm:max-w-[250px] sm:text-[40px]">{L("בחרו קומה", "Choose your floor")}</h2>
+              <p className="mt-2 text-[16px] leading-[1.45] font-normal text-white/90 sm:mr-auto sm:max-w-[250px] sm:text-[17px]">
+                {L("בחרו קומה וטוסו אל תוך הדירה.", "Pick a floor and fly inside the apartment.")}
+              </p>
+            </div>
             <FloorPanel
               units={units}
               loading={loading}
@@ -146,8 +154,8 @@ export function App() {
               className="pointer-events-none fixed z-30 -translate-x-1/2 -translate-y-[150%] bg-ink px-3 py-1.5 text-[13px] whitespace-nowrap text-night shadow-lg"
               style={{ left: tip.x, top: tip.y }}
             >
-              {`קומה ${tip.floor}`}
-              {tipUnits.length > 0 && ` · ${tipFree ? `${tipFree} פנויות` : "אין דירות פנויות"}`}
+              {L(`קומה ${tip.floor}`, `Level ${tip.floor}`)}
+              {tipUnits.length > 0 && ` · ${tipFree ? L(`${tipFree} פנויות`, `${tipFree} available`) : L("אין דירות פנויות", "none available")}`}
             </div>
           )}
         </section>

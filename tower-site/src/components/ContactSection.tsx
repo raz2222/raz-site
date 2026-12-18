@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react"
 import { getSupabase } from "@/lib/supabase"
 import { Reveal } from "@/components/Reveal"
 import { unitName, type Unit } from "@/lib/units"
+import { L } from "@/lib/i18n"
 
 type Props = { units: Unit[]; interest: string; onInterest: (id: string) => void }
 type Status = "idle" | "sending" | "sent" | "error"
@@ -27,9 +28,9 @@ export function ContactSection({ units, interest, onInterest }: Props) {
     e.preventDefault()
     setProblem("")
     const cleanPhone = phone.replace(/[^\d+]/g, "")
-    if (name.trim().length < 2) return setProblem("נשמח לדעת איך לפנות אליכם.")
-    if (cleanPhone.replace(/\D/g, "").length < 9) return setProblem("נראה שחסרות ספרות במספר הטלפון.")
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setProblem("כתובת המייל לא נראית תקינה.")
+    if (name.trim().length < 2) return setProblem(L("נשמח לדעת איך לפנות אליכם.", "We would like to know how to address you."))
+    if (cleanPhone.replace(/\D/g, "").length < 9) return setProblem(L("נראה שחסרות ספרות במספר הטלפון.", "The phone number seems to be missing digits."))
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setProblem(L("כתובת המייל לא נראית תקינה.", "The email address does not look valid."))
     // A caught bot gets the same success a person does: an error is a hint.
     if (website) return setStatus("sent")
 
@@ -56,33 +57,36 @@ export function ContactSection({ units, interest, onInterest }: Props) {
       <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-24">
         <Reveal>
           <p className="kicker">
-            צור קשר
+            {L("צור קשר", "Contact")}
           </p>
-          <h2 className="headline h2 mt-4">בואו לראות את הים <b>מהקומה שלכם.</b></h2>
+          <h2 className="headline h2 mt-4">{L("בואו לראות את הים", "Come see the sea")} <b>{L("מהקומה שלכם.", "from your floor.")}</b></h2>
           <p className="mt-6 max-w-[44ch] text-mute">
-            השאירו פרטים ונחזור אליכם עד סוף יום העסקים הבא, עם תוכניות הדירה, מחיר עדכני ומועד לסיור בדירה לדוגמה.
+            {L(
+              "השאירו פרטים ונחזור אליכם עד סוף יום העסקים הבא, עם תוכניות הדירה, מחיר עדכני ומועד לסיור בדירה לדוגמה.",
+              "Leave your details and we will get back to you by the end of the next business day, with the apartment plans, a current price and a time to visit the show apartment."
+            )}
           </p>
           <dl className="mt-12 grid gap-8 border-t border-line/15 pt-8 sm:grid-cols-2">
             <div>
-              <dt className="eyebrow text-mute">משרד המכירות</dt>
-              <dd className="mt-1">שדרות הים 12, עיר לדוגמה</dd>
+              <dt className="eyebrow text-mute">{L("משרד המכירות", "Sales office")}</dt>
+              <dd className="mt-1">{L("שדרות הים 12, עיר לדוגמה", "12 HaYam Boulevard, Sample City")}</dd>
             </div>
             <div>
-              <dt className="eyebrow text-mute">שעות פתיחה</dt>
+              <dt className="eyebrow text-mute">{L("שעות פתיחה", "Opening hours")}</dt>
               <dd className="mt-1">
-                א׳ עד ה׳ <span className="num">10:00 עד 19:00</span>
+                {L("א׳ עד ה׳", "Sun to Thu")} <span className="num">{L("10:00 עד 19:00", "10:00 to 19:00")}</span>
                 <br />
-                ו׳ <span className="num">9:00 עד 13:00</span>
+                {L("ו׳", "Fri")} <span className="num">{L("9:00 עד 13:00", "9:00 to 13:00")}</span>
               </dd>
             </div>
             <div>
-              <dt className="eyebrow text-mute">טלפון</dt>
+              <dt className="eyebrow text-mute">{L("טלפון", "Phone")}</dt>
               <dd className="num mt-1" dir="ltr">
                 03-555-0142
               </dd>
             </div>
             <div>
-              <dt className="eyebrow text-mute">מייל</dt>
+              <dt className="eyebrow text-mute">{L("מייל", "Email")}</dt>
               <dd className="mt-1 text-[15px] whitespace-nowrap" dir="ltr">
                 sales@nof-tower.example
               </dd>
@@ -92,20 +96,20 @@ export function ContactSection({ units, interest, onInterest }: Props) {
 
         {status === "sent" ? (
           <div className="grid content-center border border-line/15 p-8 text-center md:p-12" role="status">
-            <h3 className="text-[36px] font-medium">קיבלנו, תודה {name.trim().split(" ")[0]}</h3>
+            <h3 className="text-[36px] font-medium">{L("קיבלנו, תודה", "Got it, thank you")} {name.trim().split(" ")[0]}</h3>
             <p className="mx-auto mt-3 max-w-[40ch] text-mute">
-              נציג ממשרד המכירות יתקשר עד סוף יום העסקים הבא
-              {interest ? ` עם הפרטים על ${unitName(units.find((u) => u.id === interest) ?? ({ id: interest, unit_code: "", floor: 0 } as Unit))}` : ""}.
+              {L("נציג ממשרד המכירות יתקשר עד סוף יום העסקים הבא", "A sales office representative will call by the end of the next business day")}
+              {interest ? ` ${L("עם הפרטים על", "with the details on")} ${unitName(units.find((u) => u.id === interest) ?? ({ id: interest, unit_code: "", floor: 0 } as Unit))}` : ""}.
             </p>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-7 self-start sm:grid-cols-2">
             <label className="eyebrow grid gap-1 text-mute">
-              שם מלא
+              {L("שם מלא", "Full name")}
               <input id="lead-name" className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required maxLength={80} />
             </label>
             <label className="eyebrow grid gap-1 text-mute">
-              טלפון
+              {L("טלפון", "Phone")}
               <input
                 id="lead-phone"
                 className={field}
@@ -120,22 +124,22 @@ export function ContactSection({ units, interest, onInterest }: Props) {
               />
             </label>
             <label className="eyebrow grid gap-1 text-mute sm:col-span-2">
-              מייל (לא חובה)
+              {L("מייל (לא חובה)", "Email (optional)")}
               <input id="lead-email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" dir="ltr" maxLength={120} />
             </label>
             <label className="eyebrow grid gap-1 text-mute sm:col-span-2">
-              דירה שמעניינת אתכם
+              {L("דירה שמעניינת אתכם", "Apartment you are interested in")}
               <select id="lead-unit" className={field} value={interest} onChange={(e) => onInterest(e.target.value)}>
-                <option value="">עוד לא החלטנו</option>
+                <option value="">{L("עוד לא החלטנו", "Not decided yet")}</option>
                 {open.map((u) => (
                   <option key={u.id} value={u.id}>
-                    {unitName(u)} · {u.rooms} חדרים · {u.area_sqm} מ״ר
+                    {unitName(u)} · {u.rooms} {L("חדרים", "rooms")} · {u.area_sqm} {L("מ״ר", "m²")}
                   </option>
                 ))}
               </select>
             </label>
             <label className="eyebrow grid gap-1 text-mute sm:col-span-2">
-              משהו שחשוב לנו לדעת (לא חובה)
+              {L("משהו שחשוב לנו לדעת (לא חובה)", "Anything we should know (optional)")}
               <textarea
                 id="lead-message"
                 className={`${field} min-h-28 py-3`}
@@ -151,14 +155,14 @@ export function ContactSection({ units, interest, onInterest }: Props) {
 
             {(problem || status === "error") && (
               <p className="text-sm text-coral sm:col-span-2" role="alert">
-                {problem || "משהו לא עבר. נסו שוב, או התקשרו אלינו ישירות."}
+                {problem || L("משהו לא עבר. נסו שוב, או התקשרו אלינו ישירות.", "Something did not go through. Try again, or call us directly.")}
               </p>
             )}
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
               <button type="submit" disabled={status === "sending"} className="btn-brass">
-                {status === "sending" ? "שולח…" : "שלחו ונחזור אליכם"}
+                {status === "sending" ? L("שולח…", "Sending…") : L("שלחו ונחזור אליכם", "Send and we will get back to you")}
               </button>
-              <span className="text-xs text-mute">הפרטים משמשים רק לחזרה אליכם.</span>
+              <span className="text-xs text-mute">{L("הפרטים משמשים רק לחזרה אליכם.", "Your details are used only to get back to you.")}</span>
             </div>
           </form>
         )}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import { Reveal } from "@/components/Reveal"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
+import { L } from "@/lib/i18n"
 
 /** Carasso's headline: a light run, then the words that matter in semibold.
  * The title is written "light part|bold part". */
@@ -28,13 +29,13 @@ export function Lead({ eyebrow, title, sub, center = false }: { eyebrow: string;
   )
 }
 
-const FACTS = [
-  { n: "7", l: "קומות מגורים" },
-  { n: "25", l: "דירות ופנטהאוז" },
-  { n: "3 עד 6", l: "חדרים" },
-  { n: "2028", l: "מסירה מתוכננת" },
+const facts = () => [
+  { n: "7", l: L("קומות מגורים", "Residential floors") },
+  { n: "25", l: L("דירות ופנטהאוז", "Apartments and a penthouse") },
+  { n: L("3 עד 6", "3 to 6"), l: L("חדרים", "Rooms") },
+  { n: "2028", l: L("מסירה מתוכננת", "Planned handover") },
 ]
-const TAGS = ["קו ראשון לים", "מגדל מגורים", "למשפחות", "בית חכם", "בנייה ירוקה"]
+const tags = () => [L("קו ראשון לים", "Seafront"), L("מגדל מגורים", "Residential tower"), L("למשפחות", "For families"), L("בית חכם", "Smart home"), L("בנייה ירוקה", "Green building")]
 
 export function IntroSection() {
   return (
@@ -42,12 +43,15 @@ export function IntroSection() {
       <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-24">
         <div>
           <Lead
-            eyebrow="הפרויקט"
-            title="מגדל אחד.|שורה ראשונה לים."
-            sub="מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן שני פנטהאוזים."
+            eyebrow={L("הפרויקט", "The project")}
+            title={L("מגדל אחד.|שורה ראשונה לים.", "One tower.|First row to the sea.")}
+            sub={L(
+              "מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן שני פנטהאוזים.",
+              "Nof Tower stands on the last open plot on the seafront. Four apartments per floor, so every apartment has two exposures, with two penthouses above them."
+            )}
           />
           <Reveal delay={150} className="mt-10 flex flex-wrap gap-2">
-            {TAGS.map((t) => (
+            {tags().map((t) => (
               <span key={t} className="rounded-[4px] border border-line/20 px-3.5 py-1.5 text-[13px] text-ink/80">
                 {t}
               </span>
@@ -55,8 +59,8 @@ export function IntroSection() {
           </Reveal>
         </div>
         <dl className="grid grid-cols-2 self-end border-t border-line/15">
-          {FACTS.map((f, i) => (
-            <Reveal key={f.l} delay={i * 120} className={`flex flex-col-reverse border-b border-line/15 py-8 ${i % 2 ? "pr-8" : "pl-8 border-l"}`}>
+          {facts().map((f, i) => (
+            <Reveal key={f.l} delay={i * 120} className={`flex flex-col-reverse border-b border-line/15 py-8 ${i % 2 ? "ps-8" : "pe-8 border-e"}`}>
               <dt className="eyebrow mt-3 text-mute">{f.l}</dt>
               <dd className="num big-num text-ink">{f.n}</dd>
             </Reveal>
@@ -70,7 +74,7 @@ export function IntroSection() {
 /** A full-bleed frame between chapters: the sea side of the render, slowly drifting. */
 export function ImageBand() {
   return (
-    <section aria-label="המגדל מול הים" className="sec-x">
+    <section aria-label={L("המגדל מול הים", "The tower facing the sea")} className="sec-x">
       <div className="on-dark card relative mx-auto h-[72svh] max-h-[760px] min-h-[420px] max-w-[1260px]">
         <Reveal clip className="absolute inset-0">
           <img src="/band-sea.webp" alt="" loading="lazy" className="kenburns absolute inset-0 h-full w-full object-cover object-[30%_50%]" />
@@ -78,7 +82,7 @@ export function ImageBand() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(14,13,11,.85),rgba(14,13,11,.1)_60%)]" />
         <Reveal className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-14 md:pb-14">
           <p className="headline max-w-[18ch] text-[clamp(34px,5vw,64px)]">
-            כל בוקר מתחיל בים, <b>מהקומה שבחרתם.</b>
+            {L("כל בוקר מתחיל בים,", "Every morning starts with the sea,")} <b>{L("מהקומה שבחרתם.", "from the floor you chose.")}</b>
           </p>
         </Reveal>
       </div>
@@ -86,21 +90,22 @@ export function ImageBand() {
   )
 }
 
-const PLACES = [
-  { n: "חוף הים", m: 2, x: 120, y: 170 },
-  { n: "הטיילת", m: 1, x: 205, y: 245 },
-  { n: "תחנת רכבת קלה", m: 6, x: 470, y: 150 },
-  { n: "בית ספר יסודי", m: 7, x: 520, y: 300 },
-  { n: "מרכז מסחרי", m: 9, x: 430, y: 380 },
-  { n: "פארק העיר", m: 12, x: 610, y: 95 },
+const places = () => [
+  { n: L("חוף הים", "Beach"), m: 2, x: 120, y: 170 },
+  { n: L("הטיילת", "Promenade"), m: 1, x: 205, y: 245 },
+  { n: L("תחנת רכבת קלה", "Light rail station"), m: 6, x: 470, y: 150 },
+  { n: L("בית ספר יסודי", "Primary school"), m: 7, x: 520, y: 300 },
+  { n: L("מרכז מסחרי", "Shopping center"), m: 9, x: 430, y: 380 },
+  { n: L("פארק העיר", "City park"), m: 12, x: 610, y: 95 },
 ]
 
 function NeighbourhoodMap() {
+  const PLACES = places()
   const tx = 300
   const ty = 230
   const label = { paintOrder: "stroke" as const, stroke: "#f7f3ea", strokeWidth: 5 }
   return (
-    <svg viewBox="0 0 720 460" className="block h-full w-full" role="img" aria-label="מפת הסביבה של מגדל נוף">
+    <svg viewBox="0 0 720 460" className="block h-full w-full" role="img" aria-label={L("מפת הסביבה של מגדל נוף", "Map of the area around Nof Tower")}>
       <defs>
         <pattern id="blocks" width="38" height="38" patternUnits="userSpaceOnUse">
           <rect x="4" y="4" width="30" height="30" fill="#e4dcca" />
@@ -128,50 +133,60 @@ function NeighbourhoodMap() {
       <circle cx={tx} cy={ty} r="26" fill="#18203a" fillOpacity=".12" />
       <circle cx={tx} cy={ty} r="9" fill="#18203a" />
       <text x={tx} y={ty + 38} textAnchor="middle" fill="#18203a" fontSize="17" fontWeight="500" fontFamily="Noto Sans Hebrew Variable, sans-serif" style={label}>
-        מגדל נוף
+        {L("מגדל נוף", "Nof Tower")}
       </text>
     </svg>
   )
 }
 
-const LIFE = [
+const life = () => [
   {
     key: "complex",
-    label: "המתחם",
-    title: "לובי בגובה כפול, בריכה מקורה וגינה שנפתחת לטיילת.",
-    body: "שטחים משותפים שמרגישים כמו מלון, והם שלכם כל יום: קונסיירז׳ בלובי, חדר כושר וחדר דיירים, ושלוש מעליות.",
-    list: ["לובי בגובה כפול עם עמדת קונסיירז׳", "בריכה מקורה וחדר כושר", "חדר דיירים וגינה פרטית לטיילת", "שלוש מעליות, אחת מהן מעלית שבת"],
+    label: L("המתחם", "Complex"),
+    title: L("לובי בגובה כפול, בריכה מקורה וגינה שנפתחת לטיילת.", "A double-height lobby, an indoor pool and a garden that opens onto the promenade."),
+    body: L(
+      "שטחים משותפים שמרגישים כמו מלון, והם שלכם כל יום: קונסיירז׳ בלובי, חדר כושר וחדר דיירים, ושלוש מעליות.",
+      "Shared spaces that feel like a hotel, and they are yours every day: a concierge in the lobby, a gym and a residents' lounge, and three elevators."
+    ),
+    list: [L("לובי בגובה כפול עם עמדת קונסיירז׳", "Double-height lobby with a concierge desk"), L("בריכה מקורה וחדר כושר", "Indoor pool and gym"), L("חדר דיירים וגינה פרטית לטיילת", "Residents' lounge and a private garden onto the promenade"), L("שלוש מעליות, אחת מהן מעלית שבת", "Three elevators, one of them a Shabbat elevator")],
     img: "/life-terrace.webp",
   },
   {
     key: "area",
-    label: "השכונה",
-    title: "הכול במרחק הליכה.",
-    body: "שדרות הים 12, בין הטיילת למרכז העיר. החוף, בית הספר והמרכז המסחרי בהליכה קצרה.",
-    list: PLACES.slice()
+    label: L("השכונה", "Area"),
+    title: L("הכול במרחק הליכה.", "Everything within walking distance."),
+    body: L(
+      "שדרות הים 12, בין הטיילת למרכז העיר. החוף, בית הספר והמרכז המסחרי בהליכה קצרה.",
+      "12 HaYam Boulevard, between the promenade and the city center. The beach, the school and the shopping center are a short walk away."
+    ),
+    list: places()
       .sort((a, b) => a.m - b.m)
-      .map((p) => `${p.n} · ${p.m} דק׳ הליכה`),
+      .map((p) => L(`${p.n} · ${p.m} דק׳ הליכה`, `${p.n} · ${p.m} min walk`)),
     img: null,
   },
   {
     key: "transit",
-    label: "תחבורה",
-    title: "קרוב לכל מקום, בלי לוותר על השקט.",
-    body: "הרכבת הקלה במרחק הליכה, ובחניון התת־קרקעי שתי חניות לכל דירה, עם עמדת טעינה לרכב חשמלי בכל חניה.",
-    list: ["תחנת רכבת קלה · 6 דק׳ הליכה", "שתי חניות לדירה, שלוש לפנטהאוז", "עמדת טעינה לרכב חשמלי בכל חניה", "בקרת כניסה לחניון בזיהוי לוחית"],
+    label: L("תחבורה", "Transport"),
+    title: L("קרוב לכל מקום, בלי לוותר על השקט.", "Close to everything, without giving up the quiet."),
+    body: L(
+      "הרכבת הקלה במרחק הליכה, ובחניון התת־קרקעי שתי חניות לכל דירה, עם עמדת טעינה לרכב חשמלי בכל חניה.",
+      "The light rail is within walking distance, and the underground car park has two parking spaces for every apartment, each with an electric vehicle charging point."
+    ),
+    list: [L("תחנת רכבת קלה · 6 דק׳ הליכה", "Light rail station · 6 min walk"), L("שתי חניות לדירה, שלוש לפנטהאוז", "Two parking spaces per apartment, three for the penthouse"), L("עמדת טעינה לרכב חשמלי בכל חניה", "Electric vehicle charging point at every parking space"), L("בקרת כניסה לחניון בזיהוי לוחית", "License plate recognition at the car park entrance")],
     img: "/life-view-mid.webp",
   },
 ]
 
 export function LifestyleSection() {
   const [tab, setTab] = useState(0)
+  const LIFE = life()
   const t = LIFE[tab]
   return (
     <section id="lifestyle" className="paper sec">
       <div className="mx-auto max-w-[1260px]">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <Lead eyebrow="איכות חיים" title="החיים|סביב המגדל." />
-          <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label="איכות חיים">
+          <Lead eyebrow={L("איכות חיים", "Lifestyle")} title={L("החיים|סביב המגדל.", "Life|around the tower.")} />
+          <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label={L("איכות חיים", "Lifestyle")}>
             {LIFE.map((l, i) => (
               <button
                 key={l.key}
@@ -188,7 +203,7 @@ export function LifestyleSection() {
         <div key={t.key} className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
           <Reveal clip className="card relative aspect-[16/10] bg-night-3">
             {t.img ? <img src={t.img} alt="" loading="lazy" className="kenburns h-full w-full object-cover" /> : <NeighbourhoodMap />}
-            {!t.img && <span className="absolute bottom-3 left-4 text-xs text-mute">מפה להמחשה בלבד</span>}
+            {!t.img && <span className="absolute bottom-3 left-4 text-xs text-mute">{L("מפה להמחשה בלבד", "Map for illustration only")}</span>}
           </Reveal>
           <Reveal delay={150} className="self-center">
             <h3 className="text-[clamp(24px,2.4vw,32px)] leading-[1.15] font-medium">{t.title}</h3>
@@ -211,12 +226,13 @@ export function LifestyleSection() {
 /* ---------- apartments ---------- */
 
 type Kind = Tour["kind"]
-const KINDS: { kind: Kind; label: string }[] = [
-  { kind: "3", label: "3 חדרים" },
-  { kind: "4", label: "4 חדרים" },
-  { kind: "5", label: "5 חדרים" },
-  { kind: "ph", label: "פנטהאוז" },
+const kinds = (): { kind: Kind; label: string }[] => [
+  { kind: "3", label: L("3 חדרים", "3 rooms") },
+  { kind: "4", label: L("4 חדרים", "4 rooms") },
+  { kind: "5", label: L("5 חדרים", "5 rooms") },
+  { kind: "ph", label: L("פנטהאוז", "Penthouse") },
 ]
+const kindLabel = (kind: Kind) => kinds().find((k) => k.kind === kind)?.label
 const kindOf = (u: Unit): Kind => (u.unit_code === "PH" ? "ph" : (String(Math.round(u.rooms)) as Kind))
 
 /** A plan drawn in lines: walls, doors as gaps, the balcony dashed along the
@@ -234,26 +250,26 @@ function Plan({ kind }: { kind: Kind }) {
   const beds = kind === "3" ? 2 : kind === "4" ? 3 : 4
   const bw = 150 / (beds - 1 || 1)
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full text-ink" role="img" aria-label={`תוכנית סכמטית · ${KINDS.find((k) => k.kind === kind)?.label}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full text-ink" role="img" aria-label={`${L("תוכנית סכמטית", "Schematic plan")} · ${kindLabel(kind)}`}>
       <rect x="10" y="10" width="300" height="150" {...wall} />
       {/* living and kitchen on the sea side, bedrooms behind */}
       <path d="M160 10 V160" {...thin} />
       <path d="M160 70 H310" {...thin} />
       <path d="M10 110 H70 M95 110 H160" {...thin} />
-      {txt(85, 60, "סלון ופינת אוכל")}
-      {txt(85, 140, "מטבח")}
+      {txt(85, 60, L("סלון ופינת אוכל", "Living and dining"))}
+      {txt(85, 140, L("מטבח", "Kitchen"))}
       {Array.from({ length: beds - 1 }, (_, i) => (
         <path key={i} d={`M${160 + bw * (i + 1)} 70 V160`} {...thin} />
       ))}
-      {txt(235, 44, "חדר הורים")}
-      {Array.from({ length: beds - 1 }, (_, i) => txt(160 + bw * i + bw / 2, 120, i === 0 && beds > 2 ? "ממ״ד" : "חדר"))}
+      {txt(235, 44, L("חדר הורים", "Primary bedroom"))}
+      {Array.from({ length: beds - 1 }, (_, i) => txt(160 + bw * i + bw / 2, 120, i === 0 && beds > 2 ? L("ממ״ד", "Safe room") : L("חדר", "Room")))}
       {/* the balcony */}
       <rect x="10" y="168" width="300" height="26" strokeDasharray="5 4" {...thin} />
-      {txt(160, 185, "מרפסת לים")}
+      {txt(160, 185, L("מרפסת לים", "Sea-facing balcony"))}
       {kind === "ph" && (
         <>
           <rect x="10" y="202" width="300" height="40" strokeDasharray="5 4" {...thin} />
-          {txt(160, 226, "מרפסת גג עם בריכה")}
+          {txt(160, 226, L("מרפסת גג עם בריכה", "Roof terrace with a pool"))}
         </>
       )}
     </svg>
@@ -263,23 +279,23 @@ function Plan({ kind }: { kind: Kind }) {
 /** The flat seen from above, cut open: a rendered still with a point on each
  * room that gives its name, what it is and its size. Only the types that have
  * a still are here; the rest keep the line plan. */
-const CUTS: Partial<Record<Kind, { src: string; rooms: { x: number; y: number; name: string; size: string; note: string }[] }>> = {
+const cuts = (): Partial<Record<Kind, { src: string; rooms: { x: number; y: number; name: string; size: string; note: string }[] }>> => ({
   "3": {
     src: "/cut/3",
     rooms: [
-      { x: 36, y: 52, name: "סלון", size: "5.2 × 4.6 מ׳", note: "פתוח למטבח ולמרפסת, חלון זכוכית לכל הרוחב" },
-      { x: 39, y: 69, name: "פינת אוכל", size: "3.4 × 2.8 מ׳", note: "שולחן לשישה, צמוד ליציאה למרפסת" },
-      { x: 40, y: 33, name: "מטבח", size: "4.6 × 2.4 מ׳", note: "קיר ארונות מלא ואי עבודה עם כיריים" },
-      { x: 55.5, y: 26, name: "חדר", size: "3.0 × 3.2 מ׳", note: "חדר ילדים או חדר עבודה" },
-      { x: 61.5, y: 35, name: "חדר הורים", size: "3.8 × 4.2 מ׳", note: "מיטה זוגית וכניסה ישירה לחדר הרחצה" },
-      { x: 74, y: 41, name: "חדר רחצה", size: "2.2 × 2.6 מ׳", note: "אמבטיה עומדת ומקלחון זכוכית" },
-      { x: 61, y: 76, name: "מרפסת", size: "9.5 × 2.2 מ׳", note: "מעקה זכוכית מעוגל, שולחן לשישה" },
+      { x: 36, y: 52, name: L("סלון", "Living room"), size: L("5.2 × 4.6 מ׳", "5.2 × 4.6 m"), note: L("פתוח למטבח ולמרפסת, חלון זכוכית לכל הרוחב", "Open to the kitchen and the balcony, glass across the full width") },
+      { x: 39, y: 69, name: L("פינת אוכל", "Dining area"), size: L("3.4 × 2.8 מ׳", "3.4 × 2.8 m"), note: L("שולחן לשישה, צמוד ליציאה למרפסת", "Table for six, next to the balcony door") },
+      { x: 40, y: 33, name: L("מטבח", "Kitchen"), size: L("4.6 × 2.4 מ׳", "4.6 × 2.4 m"), note: L("קיר ארונות מלא ואי עבודה עם כיריים", "Full wall of cabinets and a work island with a cooktop") },
+      { x: 55.5, y: 26, name: L("חדר", "Room"), size: L("3.0 × 3.2 מ׳", "3.0 × 3.2 m"), note: L("חדר ילדים או חדר עבודה", "Kids' room or study") },
+      { x: 61.5, y: 35, name: L("חדר הורים", "Primary bedroom"), size: L("3.8 × 4.2 מ׳", "3.8 × 4.2 m"), note: L("מיטה זוגית וכניסה ישירה לחדר הרחצה", "Double bed and direct access to the bathroom") },
+      { x: 74, y: 41, name: L("חדר רחצה", "Bathroom"), size: L("2.2 × 2.6 מ׳", "2.2 × 2.6 m"), note: L("אמבטיה עומדת ומקלחון זכוכית", "Freestanding tub and a glass shower") },
+      { x: 61, y: 76, name: L("מרפסת", "Balcony"), size: L("9.5 × 2.2 מ׳", "9.5 × 2.2 m"), note: L("מעקה זכוכית מעוגל, שולחן לשישה", "Curved glass railing, table for six") },
     ],
   },
-}
+})
 
 function Cutaway({ kind }: { kind: Kind }) {
-  const cut = CUTS[kind]!
+  const cut = cuts()[kind]!
   const [on, setOn] = useState(0)
   const room = cut.rooms[on]
   return (
@@ -287,7 +303,7 @@ function Cutaway({ kind }: { kind: Kind }) {
       <div className="relative">
         <picture>
           <source media="(max-width: 640px)" srcSet={`${cut.src}-sm.webp`} />
-          <img src={`${cut.src}.webp`} alt={`הדירה במבט מלמעלה · ${KINDS.find((k) => k.kind === kind)?.label}`} width={2400} height={1355} loading="lazy" className="block h-auto w-full" />
+          <img src={`${cut.src}.webp`} alt={`${L("הדירה במבט מלמעלה", "The apartment from above")} · ${kindLabel(kind)}`} width={2400} height={1355} loading="lazy" className="block h-auto w-full" />
         </picture>
         {cut.rooms.map((r, i) => (
           <button
@@ -311,7 +327,7 @@ function Cutaway({ kind }: { kind: Kind }) {
   )
 }
 
-const range = (a: number, b: number) => (a === b ? `${a}` : `${a} עד ${b}`)
+const range = (a: number, b: number) => (a === b ? `${a}` : L(`${a} עד ${b}`, `${a} to ${b}`))
 
 export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; onTour: (kind: Kind) => void; onFilter: (kind: Kind) => void }) {
   const [kind, setKind] = useState<Kind>("3")
@@ -329,13 +345,15 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
       floors: range(Math.min(...on.map((u) => u.floor)), Math.max(...on.map((u) => u.floor))),
     }
   }, [units, kind])
+  const KINDS = kinds()
+  const hasCut = !!cuts()[kind]
 
   return (
     <section id="apartments" className="sec">
       <div className="mx-auto max-w-[1260px]">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <Lead eyebrow="הדירות" title="ארבעה טיפוסים,|כולם מול הים." />
-          <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label="טיפוסי דירות">
+          <Lead eyebrow={L("הדירות", "The apartments")} title={L("ארבעה טיפוסים,|כולם מול הים.", "Four types,|all facing the sea.")} />
+          <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label={L("טיפוסי דירות", "Apartment types")}>
             {KINDS.map((k) => (
               <button
                 key={k.kind}
@@ -351,18 +369,18 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
         </div>
 
         <div key={kind} className="mt-14 grid gap-10 rounded-[6px] border border-line/12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
-          <Reveal className={`grid place-items-center bg-night-2 ${CUTS[kind] ? "" : "p-6 sm:p-10"}`}>
-            {CUTS[kind] ? <Cutaway kind={kind} /> : <Plan kind={kind} />}
+          <Reveal className={`grid place-items-center bg-night-2 ${hasCut ? "" : "p-6 sm:p-10"}`}>
+            {hasCut ? <Cutaway kind={kind} /> : <Plan kind={kind} />}
           </Reveal>
           <Reveal delay={120} className="flex flex-col">
-            <h3 className="text-[clamp(30px,3.2vw,44px)] leading-none font-medium">{KINDS.find((k) => k.kind === kind)?.label}</h3>
+            <h3 className="text-[clamp(30px,3.2vw,44px)] leading-none font-medium">{kindLabel(kind)}</h3>
             {stats ? (
               <dl className="mt-8 grid grid-cols-2 border-t border-line/15 text-[15px]">
                 {[
-                  ["שטח דירה", `${stats.area} מ״ר`],
-                  ["מרפסת", `${stats.balcony} מ״ר`],
-                  ["קומות", stats.floors],
-                  ["פנויות", `${stats.free} מתוך ${stats.total}`],
+                  [L("שטח דירה", "Apartment area"), `${stats.area} ${L("מ״ר", "m²")}`],
+                  [L("מרפסת", "Balcony"), `${stats.balcony} ${L("מ״ר", "m²")}`],
+                  [L("קומות", "Levels"), stats.floors],
+                  [L("פנויות", "Available"), L(`${stats.free} מתוך ${stats.total}`, `${stats.free} of ${stats.total}`)],
                 ].map(([a, b]) => (
                   <div key={a} className="border-b border-line/15 py-4">
                     <dt className="eyebrow text-mute">{a}</dt>
@@ -371,19 +389,19 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
                 ))}
               </dl>
             ) : (
-              <p className="mt-8 text-mute">טוען…</p>
+              <p className="mt-8 text-mute">{L("טוען…", "Loading…")}</p>
             )}
             {stats && stats.from > 0 && (
               <p className="mt-6 text-mute">
-                החל מ־<span className="num font-display text-[22px] text-ink">{formatPrice(stats.from)}</span>
+                {L("החל מ־", "From ")}<span className="num font-display text-[22px] text-ink">{formatPrice(stats.from)}</span>
               </p>
             )}
             <div className="mt-auto flex flex-wrap gap-3 pt-10">
               <button onClick={() => onTour(kind)} className="btn-brass">
-                סיור בדירה
+                {L("סיור בדירה", "Tour the apartment")}
               </button>
               <button onClick={() => onFilter(kind)} className="btn-ghost">
-                הדירות הפנויות מהסוג
+                {L("הדירות הפנויות מהסוג", "Available apartments of this type")}
               </button>
             </div>
           </Reveal>
@@ -395,20 +413,39 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
 
 /* ---------- spec, progress, footer ---------- */
 
-const SPEC = [
-  { t: "מבנה וחזית", items: ["שלד בטון בשיטה רטובה", "חזית זכוכית כפולה עם בידוד תרמי", "גובה תקרה 2.85 מ׳ בדירות, 3.20 מ׳ בפנטהאוזים", "ממ״ד בכל דירה"] },
-  { t: "מטבח", items: ["ארונות בעיצוב אישי, משטח קוורץ", "כיור אינטגרלי וברז נשלף", "הכנה למדיח, מקרר דו־דלתי ותנור בנוי", "אי מטבח בדירות 5 חדרים ומעלה"] },
-  { t: "חדרי רחצה", items: ["ריצוף וחיפוי עד התקרה, 60×120", "אסלות תלויות ומקלחון זכוכית", "ארון אמבטיה מרחף עם מגירות", "חדר רחצה שני בכל דירה מ־4 חדרים"] },
-  { t: "ריצוף", items: ["פורצלן 100×100 בכל הדירה", "ריצוף דמוי עץ במרפסות", "שלוש אפשרויות גוון לבחירה ללא תוספת"] },
-  { t: "מיזוג וחימום", items: ["מיני מרכזי VRF בכל דירה", "תרמוסטט נפרד לכל חדר", "חימום מים במשאבת חום", "הכנה לחימום תת־רצפתי"] },
+/* text that follows the language lives in functions: module scope runs once */
+const spec = () => [
   {
-    t: "חשמל ותקשורת",
-    items: ["תשתית סיבים אופטיים לכל חדר", "בית חכם: תאורה, תריסים ומיזוג מהטלפון", "עמדת טעינה לרכב חשמלי בכל חניה", "גיבוי גנרטור לשטחים המשותפים"],
+    t: L("מבנה וחזית", "Structure and facade"),
+    items: [L("שלד בטון בשיטה רטובה", "Cast-in-place concrete frame"), L("חזית זכוכית כפולה עם בידוד תרמי", "Double-glazed facade with thermal insulation"), L("גובה תקרה 2.85 מ׳ בדירות, 3.20 מ׳ בפנטהאוזים", "Ceiling height 2.85 m in apartments, 3.20 m in penthouses"), L("ממ״ד בכל דירה", "Safe room (mamad) in every apartment")],
   },
-  { t: "ביטחון", items: ["דלת כניסה רב־בריח עם מנעול חכם", "אינטרקום וידאו ומצלמות בלובי", "תריסים חשמליים בכל החלונות", "בקרת כניסה לחניון בזיהוי לוחית"] },
   {
-    t: "לובי ושטחים משותפים",
-    items: ["לובי בגובה כפול עם עמדת קונסיירז׳", "בריכה מקורה, חדר כושר וחדר דיירים", "שלוש מעליות, אחת מהן מעלית שבת", "שתי חניות לכל דירה ושלוש לפנטהאוז"],
+    t: L("מטבח", "Kitchen"),
+    items: [L("ארונות בעיצוב אישי, משטח קוורץ", "Custom-designed cabinets, quartz worktop"), L("כיור אינטגרלי וברז נשלף", "Integrated sink and pull-out faucet"), L("הכנה למדיח, מקרר דו־דלתי ותנור בנוי", "Prepared for a dishwasher, a double-door refrigerator and a built-in oven"), L("אי מטבח בדירות 5 חדרים ומעלה", "Kitchen island in apartments with 5 rooms or more")],
+  },
+  {
+    t: L("חדרי רחצה", "Bathrooms"),
+    items: [L("ריצוף וחיפוי עד התקרה, 60×120", "Floor and wall tiles up to the ceiling, 60×120"), L("אסלות תלויות ומקלחון זכוכית", "Wall-hung toilets and a glass shower"), L("ארון אמבטיה מרחף עם מגירות", "Floating vanity unit with drawers"), L("חדר רחצה שני בכל דירה מ־4 חדרים", "Second bathroom in every apartment from 4 rooms")],
+  },
+  {
+    t: L("ריצוף", "Flooring"),
+    items: [L("פורצלן 100×100 בכל הדירה", "100×100 porcelain throughout the apartment"), L("ריצוף דמוי עץ במרפסות", "Wood-look tiles on the balconies"), L("שלוש אפשרויות גוון לבחירה ללא תוספת", "Three shades to choose from at no extra cost")],
+  },
+  {
+    t: L("מיזוג וחימום", "Air conditioning and heating"),
+    items: [L("מיני מרכזי VRF בכל דירה", "VRF mini-central system in every apartment"), L("תרמוסטט נפרד לכל חדר", "Separate thermostat for each room"), L("חימום מים במשאבת חום", "Heat pump water heating"), L("הכנה לחימום תת־רצפתי", "Prepared for underfloor heating")],
+  },
+  {
+    t: L("חשמל ותקשורת", "Electricity and communications"),
+    items: [L("תשתית סיבים אופטיים לכל חדר", "Fiber optic infrastructure to every room"), L("בית חכם: תאורה, תריסים ומיזוג מהטלפון", "Smart home: lighting, shutters and air conditioning from your phone"), L("עמדת טעינה לרכב חשמלי בכל חניה", "Electric vehicle charging point at every parking space"), L("גיבוי גנרטור לשטחים המשותפים", "Generator backup for the shared areas")],
+  },
+  {
+    t: L("ביטחון", "Security"),
+    items: [L("דלת כניסה רב־בריח עם מנעול חכם", "Multi-lock entrance door with a smart lock"), L("אינטרקום וידאו ומצלמות בלובי", "Video intercom and cameras in the lobby"), L("תריסים חשמליים בכל החלונות", "Electric shutters on all windows"), L("בקרת כניסה לחניון בזיהוי לוחית", "License plate recognition at the car park entrance")],
+  },
+  {
+    t: L("לובי ושטחים משותפים", "Lobby and shared areas"),
+    items: [L("לובי בגובה כפול עם עמדת קונסיירז׳", "Double-height lobby with a concierge desk"), L("בריכה מקורה, חדר כושר וחדר דיירים", "Indoor pool, gym and residents' lounge"), L("שלוש מעליות, אחת מהן מעלית שבת", "Three elevators, one of them a Shabbat elevator"), L("שתי חניות לכל דירה ושלוש לפנטהאוז", "Two parking spaces per apartment and three for the penthouse")],
   },
 ]
 
@@ -417,12 +454,15 @@ export function SpecSection() {
     <section id="spec" className="paper sec">
       <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-24">
         <Lead
-          eyebrow="מפרט טכני"
-          title="כל פרט|נבחר מראש."
-          sub="המפרט המלא, כולל רשימת היצרנים, נמסר בפגישה במשרד המכירות. החברה רשאית להחליף מוצר במוצר שווה ערך."
+          eyebrow={L("מפרט טכני", "Technical specification")}
+          title={L("כל פרט|נבחר מראש.", "Every detail|chosen in advance.")}
+          sub={L(
+            "המפרט המלא, כולל רשימת היצרנים, נמסר בפגישה במשרד המכירות. החברה רשאית להחליף מוצר במוצר שווה ערך.",
+            "The full specification, including the list of manufacturers, is handed over at a meeting in the sales office. The company may replace a product with an equivalent one."
+          )}
         />
         <Reveal delay={120} className="border-t border-line/20">
-          {SPEC.map((s, i) => (
+          {spec().map((s, i) => (
             <details key={s.t} className="group border-b border-line/20" open={i === 0}>
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
                 <span className="flex items-baseline gap-5">
@@ -446,24 +486,26 @@ export function SpecSection() {
   )
 }
 
-const STAGES = [
-  { t: "היתר בנייה", d: "התקבל", state: "done" },
-  { t: "חפירה ודיפון", d: "הושלמו", state: "done" },
-  { t: "שלד", d: "בביצוע · קומה 11", state: "now" },
-  { t: "גמרים ומערכות", d: "2027", state: "next" },
-  { t: "טופס 4", d: "2028", state: "next" },
-  { t: "מסירת מפתחות", d: "2028", state: "next" },
-] as const
+const stages = () =>
+  [
+    { t: L("היתר בנייה", "Building permit"), d: L("התקבל", "Received"), state: "done" },
+    { t: L("חפירה ודיפון", "Excavation and shoring"), d: L("הושלמו", "Completed"), state: "done" },
+    { t: L("שלד", "Structure"), d: L("בביצוע · קומה 11", "In progress · Level 11"), state: "now" },
+    { t: L("גמרים ומערכות", "Finishes and systems"), d: "2027", state: "next" },
+    { t: L("טופס 4", "Occupancy permit (Form 4)"), d: "2028", state: "next" },
+    { t: L("מסירת מפתחות", "Key handover"), d: "2028", state: "next" },
+  ] as const
 
 export function ProgressSection() {
+  const STAGES = stages()
   const nowAt = STAGES.findIndex((s) => s.state === "now")
   return (
     <section id="progress" className="sec">
       <div className="mx-auto max-w-[1260px]">
-        <Lead eyebrow="התקדמות הבנייה" title="איפה המגדל|עומד היום." />
+        <Lead eyebrow={L("התקדמות הבנייה", "Construction progress")} title={L("איפה המגדל|עומד היום.", "Where the tower|stands today.")} />
         <Reveal delay={120} className="relative mt-16">
           <div className="absolute top-[11px] right-0 left-0 hidden h-px bg-line/15 md:block" />
-          <div className="absolute top-[11px] right-0 hidden h-px bg-brass md:block" style={{ width: `${((nowAt + 0.5) / STAGES.length) * 100}%` }} />
+          <div className="absolute top-[11px] start-0 hidden h-px bg-brass md:block" style={{ width: `${((nowAt + 0.5) / STAGES.length) * 100}%` }} />
           <ol className="grid gap-8 md:grid-cols-6 md:gap-4">
             {STAGES.map((s) => (
               <li key={s.t} className="relative flex gap-4 md:block">
@@ -497,29 +539,29 @@ export function Footer() {
     <footer className="on-dark dusk sec-x border-t border-line/10 pt-20 pb-10 text-[14px]">
       <div className="mx-auto grid max-w-[1260px] gap-12 md:grid-cols-3">
         <div>
-          <p className="text-[32px] leading-none font-medium">מגדל נוף</p>
-          <p className="mt-4 text-mute">שדרות הים 12, עיר לדוגמה</p>
-          <p className="text-mute">נוף יזמות ובנייה</p>
+          <p className="text-[32px] leading-none font-medium">{L("מגדל נוף", "Nof Tower")}</p>
+          <p className="mt-4 text-mute">{L("שדרות הים 12, עיר לדוגמה", "12 HaYam Boulevard, Sample City")}</p>
+          <p className="text-mute">{L("נוף יזמות ובנייה", "Nof Development and Construction")}</p>
         </div>
         <div>
-          <p className="eyebrow text-accent">משרד המכירות</p>
+          <p className="eyebrow text-accent">{L("משרד המכירות", "Sales office")}</p>
           <p className="num mt-4" dir="ltr">
             03-555-0142
           </p>
           <p className="mt-1 text-mute">
-            א׳ עד ה׳ <span className="num">10:00 עד 19:00</span> · ו׳ <span className="num">9:00 עד 13:00</span>
+            {L("א׳ עד ה׳", "Sun to Thu")} <span className="num">{L("10:00 עד 19:00", "10:00 to 19:00")}</span> · {L("ו׳", "Fri")} <span className="num">{L("9:00 עד 13:00", "9:00 to 13:00")}</span>
           </p>
         </div>
         <div>
-          <p className="eyebrow text-accent">ניווט</p>
+          <p className="eyebrow text-accent">{L("ניווט", "Navigation")}</p>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-mute">
             {[
-              ["#project", "הפרויקט"],
-              ["#apartments", "הדירות"],
-              ["#units", "מה פנוי"],
-              ["#spec", "מפרט"],
-              ["#progress", "התקדמות"],
-              ["#contact", "צור קשר"],
+              ["#project", L("הפרויקט", "Project")],
+              ["#apartments", L("הדירות", "Apartments")],
+              ["#units", L("מה פנוי", "Availability")],
+              ["#spec", L("מפרט", "Specs")],
+              ["#progress", L("התקדמות", "Progress")],
+              ["#contact", L("צור קשר", "Contact")],
             ].map(([h, l]) => (
               <li key={h}>
                 <a href={h} className="hover:text-ink">
@@ -531,9 +573,9 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-16 flex max-w-[1260px] flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-6 text-[12px] text-mute">
-        <p>פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.</p>
+        <p>{L("פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.", "Sample project: the tower, the apartments, the prices and the details on this page are fictional. Renderings are for illustration only.")}</p>
         <p>
-          עיצוב ופיתוח:{" "}
+          {L("עיצוב ופיתוח:", "Design and development:")}{" "}
           <a href="https://madebyraz.co.il" className="text-ink hover:text-brass">
             Made by RAZ
           </a>

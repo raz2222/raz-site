@@ -1,3 +1,4 @@
+import { L } from "@/lib/i18n"
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
 
@@ -310,7 +311,7 @@ export function PanoTour({
           }}
           className="hotspot absolute top-0 left-0"
           style={{ visibility: "hidden" }}
-          aria-label={`מעבר ל${s.label}`}
+          aria-label={L(`מעבר ל${s.label}`, `Go to ${s.label}`)}
         >
           <span className="hotspot-dot" aria-hidden />
           <span className="hotspot-label">{s.label}</span>

@@ -1,3 +1,4 @@
+import { L } from "@/lib/i18n"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
 
@@ -245,7 +246,7 @@ export function PhotoTour({
                   }}
                   className="hotspot absolute"
                   style={{ left: `${s.x * 100}%`, top: `${s.y * 100}%`, transform: "translate(-50%, -22px)" }}
-                  aria-label={`מעבר ל${s.label}`}
+                  aria-label={L(`מעבר ל${s.label}`, `Go to ${s.label}`)}
                 >
                   <span className="hotspot-dot" aria-hidden />
                   <span className="hotspot-label">{s.label}</span>

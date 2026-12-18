@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import { Reveal } from "@/components/Reveal"
-import { STATUS_LABEL, formatPrice, roomsLabel, type Unit } from "@/lib/units"
+import { directionLabel, formatPrice, roomsLabel, statusLabel, type Unit } from "@/lib/units"
+import { L } from "@/lib/i18n"
 
 type Props = {
   rooms: RoomKey
@@ -12,14 +13,15 @@ type Props = {
   onAsk: (unitId: string) => void
 }
 
-const ROOM_FILTERS = [
-  { key: "all", label: "הכול" },
-  { key: "3", label: "3 חדרים" },
-  { key: "4", label: "4 חדרים" },
-  { key: "5", label: "5 חדרים" },
-  { key: "ph", label: "פנטהאוז" },
-] as const
-export type RoomKey = (typeof ROOM_FILTERS)[number]["key"]
+export type RoomKey = "all" | "3" | "4" | "5" | "ph"
+/* a function, not a constant: the labels follow the language */
+const roomFilters = (): { key: RoomKey; label: string }[] => [
+  { key: "all", label: L("הכול", "All") },
+  { key: "3", label: L("3 חדרים", "3 rooms") },
+  { key: "4", label: L("4 חדרים", "4 rooms") },
+  { key: "5", label: L("5 חדרים", "5 rooms") },
+  { key: "ph", label: L("פנטהאוז", "Penthouse") },
+]
 
 const dot: Record<Unit["status"], string> = {
   available: "bg-free",
@@ -50,25 +52,25 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
       <div className="mx-auto max-w-[1260px]">
         <Reveal>
           <p className="kicker">
-            מה פנוי
+            {L("מה פנוי", "Availability")}
           </p>
           <h2 className="headline h2 mt-4">
-            {loading || error ? "הדירות במגדל." : <><b className="num">{free.length}</b> דירות <b>עדיין פנויות.</b></>}
+            {loading || error ? L("הדירות במגדל.", "Apartments in the tower.") : <><b className="num">{free.length}</b> {L("דירות", "apartments")} <b>{L("עדיין פנויות.", "still available.")}</b></>}
           </h2>
           <p className="mt-6 max-w-[52ch] text-mute">
-            המצב מתעדכן ממשרד המכירות. דירה שמורה ממתינה לחתימה, וייתכן שתתפנה.
+            {L("המצב מתעדכן ממשרד המכירות. דירה שמורה ממתינה לחתימה, וייתכן שתתפנה.", "The status is updated from the sales office. A reserved apartment is awaiting signature and may become available.")}
             {minPrice > 0 && (
               <>
                 {" "}
-                החל מ־<span className="num text-ink">{formatPrice(minPrice)}</span>.
+                {L("החל מ־", "From ")}<span className="num text-ink">{formatPrice(minPrice)}</span>.
               </>
             )}
           </p>
         </Reveal>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-b border-line/15">
-          <div className="flex max-w-full overflow-x-auto" role="group" aria-label="סינון לפי חדרים">
-            {ROOM_FILTERS.map((f) => (
+          <div className="flex max-w-full overflow-x-auto" role="group" aria-label={L("סינון לפי חדרים", "Filter by rooms")}>
+            {roomFilters().map((f) => (
               <button
                 key={f.key}
                 onClick={() => {
@@ -90,56 +92,56 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
               aria-hidden
               className="relative h-6 w-11 flex-none rounded-full border border-line/30 transition-colors peer-checked:border-brass peer-checked:bg-brass/25 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brass after:absolute after:top-[3px] after:right-[3px] after:h-4 after:w-4 after:rounded-full after:bg-ink after:transition-transform after:content-[''] peer-checked:after:-translate-x-5 peer-checked:after:bg-brass"
             />
-            רק דירות פנויות
+            {L("רק דירות פנויות", "Available only")}
           </label>
         </div>
 
         {error ? (
-          <p className="mt-10 text-coral">לא הצלחנו לטעון את רשימת הדירות. רעננו את העמוד בעוד רגע.</p>
+          <p className="mt-10 text-coral">{L("לא הצלחנו לטעון את רשימת הדירות. רעננו את העמוד בעוד רגע.", "We could not load the list of apartments. Refresh the page in a moment.")}</p>
         ) : (
           <div>
             <div className={`eyebrow hidden gap-4 border-b border-line/15 py-4 text-mute lg:grid ${COLS}`}>
-              <span>דירה</span>
-              <span>קומה</span>
-              <span>חדרים</span>
-              <span>שטח</span>
-              <span>מרפסת</span>
-              <span>כיוון</span>
-              <span className="text-left">מחיר</span>
-              <span>סטטוס</span>
+              <span>{L("דירה", "Apartment")}</span>
+              <span>{L("קומה", "Level")}</span>
+              <span>{L("חדרים", "Rooms")}</span>
+              <span>{L("שטח", "Area")}</span>
+              <span>{L("מרפסת", "Balcony")}</span>
+              <span>{L("כיוון", "Direction")}</span>
+              <span className="text-end">{L("מחיר", "Price")}</span>
+              <span>{L("סטטוס", "Status")}</span>
               <span className="w-[150px]" />
             </div>
             <ul>
               {loading && Array.from({ length: 6 }, (_, i) => <li key={i} className="my-3 h-12 animate-pulse bg-night-2" />)}
-              {!loading && shown.length === 0 && <li className="py-12 text-mute">אין דירות שמתאימות לסינון הזה. נסו לכבות את "רק דירות פנויות".</li>}
+              {!loading && shown.length === 0 && <li className="py-12 text-mute">{L('אין דירות שמתאימות לסינון הזה. נסו לכבות את "רק דירות פנויות".', 'No apartments match this filter. Try turning off "Available only".')}</li>}
               {shown.slice(0, limit).map((u) => (
                 <li key={u.id} className={`grid grid-cols-2 items-center gap-x-4 gap-y-1 border-b border-line/10 py-5 transition-colors hover:bg-night-2 lg:py-4 ${COLS}`}>
-                  <span className="font-display text-[21px]">{u.unit_code === "PH" ? `פנטהאוז ${u.floor}` : u.id}</span>
-                  <span className="num text-left lg:hidden">{u.status === "sold" ? "" : formatPrice(u.price)}</span>
+                  <span className="font-display text-[21px]">{u.unit_code === "PH" ? L(`פנטהאוז ${u.floor}`, `Penthouse ${u.floor}`) : u.id}</span>
+                  <span className="num text-end lg:hidden">{u.status === "sold" ? "" : formatPrice(u.price)}</span>
                   <span className="num text-mute lg:text-ink">
-                    <span className="lg:hidden">קומה </span>
+                    <span className="lg:hidden">{L("קומה ", "Level ")}</span>
                     {u.floor}
                   </span>
                   <span className="num">{roomsLabel(u.rooms)}</span>
-                  <span className="num text-mute lg:text-ink">{u.area_sqm} מ״ר</span>
+                  <span className="num text-mute lg:text-ink">{u.area_sqm} {L("מ״ר", "m²")}</span>
                   <span className="num text-mute lg:text-ink">
-                    <span className="lg:hidden">מרפסת </span>
-                    {u.balcony_sqm} מ״ר
+                    <span className="lg:hidden">{L("מרפסת ", "Balcony ")}</span>
+                    {u.balcony_sqm} {L("מ״ר", "m²")}
                   </span>
-                  <span className="col-span-2 text-[14px] text-mute lg:col-span-1">{u.direction}</span>
-                  <span className="num hidden text-left lg:block">{u.status === "sold" ? "·" : formatPrice(u.price)}</span>
+                  <span className="col-span-2 text-[14px] text-mute lg:col-span-1">{directionLabel(u.direction)}</span>
+                  <span className="num hidden text-end lg:block">{u.status === "sold" ? "·" : formatPrice(u.price)}</span>
                   <span className="flex items-center gap-2 text-[14px]">
                     <i className={`h-1.5 w-1.5 rounded-full ${dot[u.status]}`} aria-hidden />
-                    {STATUS_LABEL[u.status]}
+                    {statusLabel(u.status)}
                   </span>
                   <span className="col-span-2 mt-2 flex items-center gap-5 lg:col-span-1 lg:mt-0 lg:w-[150px]">
                     {u.status !== "sold" && (
                       <button onClick={() => onAsk(u.id)} className="btn-ghost btn-sm">
-                        לפרטים
+                        {L("לפרטים", "Details")}
                       </button>
                     )}
                     <button onClick={() => onShowFloor(u.floor)} className="min-h-9 text-[14px] text-mute hover:text-ink">
-                      במגדל ›
+                      {L("במגדל ›", "On the building ›")}
                     </button>
                   </span>
                 </li>
@@ -150,7 +152,7 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
         {shown.length > limit && (
           <div className="mt-10 text-center">
             <button onClick={() => setLimit((l) => l + 24)} className="btn-ghost">
-              עוד {Math.min(24, shown.length - limit)} דירות
+              {L(`עוד ${Math.min(24, shown.length - limit)} דירות`, `${Math.min(24, shown.length - limit)} more apartments`)}
             </button>
           </div>
         )}

@@ -1,3 +1,4 @@
+import { L } from "@/lib/i18n"
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { CENTRE, FLOOR_COUNT, TOWER_HI, floorCentre, floorPath, floorTag, glassPath, wings, type Side } from "@/lib/tower"
@@ -400,7 +401,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         <div ref={breathe} className="absolute inset-0 will-change-transform">
           <img
             src="/tower/still.webp"
-            alt="מגדל נוף, בניין מגורים בן שבע קומות עם מרפסות מעוגלות מוארות ודקלים, בשעת דמדומים"
+            alt={L("מגדל נוף, בניין מגורים בן שבע קומות עם מרפסות מעוגלות מוארות ודקלים, בשעת דמדומים", "Nof Tower, a seven-floor residential building with lit curved balconies and palm trees, at dusk")}
             draggable={false}
             className="absolute inset-0 h-full w-full"
           />
