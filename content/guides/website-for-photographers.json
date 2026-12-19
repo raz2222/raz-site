@@ -1,0 +1,191 @@
+{
+  "slug": "website-for-photographers",
+  "format": "informative",
+  "title": "אתר לצלמים: פורטפוליו שמביא הזמנות ולא רק מחמאות",
+  "excerpt": "איך בונים אתר לצלם שמביא הזמנות: לבחור התמחות, גלריות שמספרות סיפור, מחירים וזמינות, מהירות, עמוד אודות ועבודה משותפת עם אינסטגרם.",
+  "meta_description": "אתר לצלמים: איך בונים פורטפוליו שמביא הזמנות ולא רק מחמאות, עם גלריות שמספרות סיפור, מחירים וזמינות, מהירות טעינה ועמוד אודות שמוכר.",
+  "category": "אתרים ופיתוח",
+  "related_service_slug": "web-design",
+  "read_time": "4 דקות קריאה",
+  "date_published": "2027-01-02",
+  "sections": [
+    {
+      "heading": "למה פורטפוליו יפה לא מספיק",
+      "paragraphs": [
+        "לרוב הצלמים יש תמונות מצוינות, ולכן הם מניחים שאתר שמציג אותן יעשה את העבודה. בפועל, הרבה אתרי צלמים מקבלים מחמאות ולא הזמנות. מבקר נכנס, מתרשם, ויוצא בלי לדעת אם הצלם פנוי בתאריך שלו, כמה זה עולה ואיך מזמינים. התמונות שכנעו אותו שהצלם טוב, אבל שום דבר בעמוד לא הוביל אותו לצעד הבא.",
+        "ההבדל בין אתר שמקבל מחמאות לאתר שמביא עבודה הוא לא איכות הצילום. הוא המבנה: מה רואים קודם, מה מספרים ליד התמונות, ואיך הופכים התלהבות לפנייה. במדריך הזה אפרט איך בונים אתר לצלם שעושה את הצעד הזה.",
+        "העיקרון שמנחה את כל השאר פשוט: האתר צריך לענות על השאלות שהלקוח היה שואל בטלפון, לפני שהוא צריך להרים אותו."
+      ]
+    },
+    {
+      "heading": "להחליט מה אתם מצלמים",
+      "paragraphs": [
+        "צלם שמציג חתונות, ברים מצווה, צילומי מוצר, תדמית ונוף באותו עמוד נראה כמו מי שלוקח כל עבודה. לקוח שמחפש צלם לחתונה רוצה לראות צלם חתונות. ההתמחות הזו, גם אם בפועל אתם עושים יותר, היא מה שגורם ללקוח להרגיש שהגיע למקום הנכון.",
+        "אם אתם באמת עובדים בכמה תחומים, כדאי לתת לכל אחד עמוד נפרד עם הפורטפוליו שלו, ולהציג בעמוד הבית את התחום שהכי חשוב לכם להגדיל. כך גם גוגל מבין על מה כל עמוד, וגם הלקוח לא צריך לסנן.",
+        "ובתוך כל תחום, פחות זה יותר. עשרים התמונות הכי טובות עדיפות על מאתיים. כל תמונה בינונית מורידה מהרושם של התמונות החזקות שלידה."
+      ]
+    },
+    {
+      "heading": "להראות סיפור, לא רק תמונות בודדות",
+      "paragraphs": [
+        "לקוח שמזמין צלם לאירוע לא קונה תמונה אחת יפה. הוא קונה את כל היום, מההכנות ועד סוף הערב. לכן גלריה שמציגה אירוע שלם, מתחילתו ועד סופו, משכנעת יותר מאוסף של התמונות הכי טובות מעשרה אירועים שונים.",
+        "אותו עיקרון עובד גם בצילומי מוצר או תדמית. סדרה שמראה מותג אחד, עם תמונות שנראות כמו משפחה, מראה ללקוח שאתם יודעים לבנות שפה ויזואלית ולא רק לצלם פריים יפה. על עיקרון דומה, שבו הפרויקט הוא סיפור, כתבתי במדריך [אתר לאדריכלים ומעצבי פנים](/guides/website-for-architects-and-interior-designers).",
+        "כמה מילים ליד כל גלריה עוזרות מאוד: איפה זה היה, מה הלקוח רצה, ומה היה מיוחד בעבודה. לא צריך מאמר, מספיקים שניים או שלושה משפטים."
+      ]
+    },
+    {
+      "heading": "מחירים ותאריכים",
+      "paragraphs": [
+        "השאלה הראשונה של כמעט כל לקוח היא כמה זה עולה, והשנייה היא אם אתם פנויים. צלם שמסתיר את שתי התשובות מקבל הרבה פניות של אנשים שהתקציב שלהם לא מתאים, ומבזבז זמן על שיחות שלא מובילות לשום מקום.",
+        "לא חייבים לפרסם מחירון מלא, אבל \"חבילות החל מ\" או טווח מחירים לכל סוג צילום מסננים את מי שלא מתאים ומקרבים את מי שכן. אם יש חבילות קבועות, כדאי להציג מה כל אחת כוללת: כמה שעות, כמה תמונות ערוכות ותוך כמה זמן הן מגיעות.",
+        "לגבי תאריכים, אפילו משפט פשוט כמו \"עונת החתונות מתמלאת מהר, כדאי לבדוק זמינות מוקדם\" יחד עם כפתור לבדיקת תאריך הופך את השאלה לפעולה."
+      ]
+    },
+    {
+      "heading": "מהירות היא חלק מהפורטפוליו",
+      "paragraphs": [
+        "אתר צלם מלא בתמונות גדולות, וזה בדיוק מה שהופך אותו לאיטי. לקוח שמחכה שלוש שניות שהגלריה תיטען בטלפון לא יחכה עוד שלוש. הפתרון הוא לא תמונות קטנות יותר, אלא תמונות מוכנות נכון: פורמטים מודרניים כמו WebP, גדלים שונים לטלפון ולמחשב, וטעינה של כל תמונה רק כשמגיעים אליה.",
+        "יש גם צד שני: צלמים רבים חוששים שתמונות דחוסות ייראו פחות טוב. דחיסה נכונה כמעט לא מורגשת בעין, ואתר מהיר נראה מקצועי יותר מאתר שנטען לאט עם תמונות מושלמות. על הסיבות הנפוצות לאתר איטי כתבתי במדריך [למה האתר שלי איטי](/guides/why-is-my-website-slow).",
+        "ועוד שיקול אחד: כדאי להוסיף לתמונות תיאור קצר בטקסט החלופי. זה עוזר לגוגל להבין מה רואים בהן, ולפעמים מביא מבקרים גם מחיפוש התמונות."
+      ]
+    },
+    {
+      "heading": "עמוד אודות שמוכר אתכם",
+      "paragraphs": [
+        "צילום הוא שירות אישי מאוד. בחתונה, בצילומי משפחה או אפילו בצילומי תדמית, הלקוח יבלה איתכם שעות, ולפעמים ברגעים רגישים. הוא רוצה לדעת מי אתם, לא רק מה אתם יודעים לעשות.",
+        "עמוד אודות טוב לצלם כולל תמונה שלכם, כמה משפטים על הסגנון ועל הדרך שבה אתם עובדים עם אנשים, וכמה המלצות אמיתיות של לקוחות. המלצה שמתארת איך הרגישו ביום עצמו שווה יותר ממאה מילים על הציוד.",
+        "אם אתם עובדים בצוות, עם עוזר צילום או צלם וידאו, כדאי להציג גם אותם. לקוח שמכיר מראש את כל מי שיגיע ביום עצמו מרגיש בטוח יותר להזמין."
+      ]
+    },
+    {
+      "heading": "אינסטגרם והאתר עובדים יחד",
+      "paragraphs": [
+        "רוב הצלמים מקבלים חשיפה באינסטגרם, ושם באמת רואים את העבודה. אבל באינסטגרם קשה לראות אירוע שלם, אין מחירים ואין דרך מסודרת להזמין. האתר הוא המקום שבו מי שהתלהב מפוסט הופך ללקוח.",
+        "כדאי שהקישור בביו יוביל ישר לעמוד הרלוונטי, ולא רק לעמוד הבית. מי שראה פוסט של חתונה צריך להגיע לפורטפוליו החתונות ולכפתור לבדיקת תאריך, לא לחפש אותם בעצמו.",
+        "ועוד יתרון: אתר מופיע בגוגל. זוג שמחפש צלם חתונות באזור שלו לא תמיד יגיע דרך אינסטגרם, ואתר עם עמודים מסודרים לפי תחום ואזור יכול להיות הדרך שבה הוא ימצא אתכם."
+      ]
+    },
+    {
+      "heading": "לסיכום",
+      "paragraphs": [
+        "אתר לצלם צריך לעשות יותר מלהציג תמונות יפות. הוא צריך להראות במה אתם מתמחים, לספר סיפור שלם בכל גלריה, לענות על שאלות המחיר והזמינות, להיטען מהר ולהציג את האדם שמאחורי המצלמה. כשכל אלה במקום, המחמאות הופכות להזמנות.",
+        "על העלויות של אתר כזה כתבתי במדריך [כמה עולה לבנות אתר לעסק קטן](/guides/website-cost-guide-2026). ואם הגיע הזמן לבנות או לחדש את האתר שלכם, אפשר לקרוא עוד על [בניית אתרים](/services/web-design) או לשלוח הודעה עם קישור לעבודות שלכם."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "כמה תמונות כדאי להציג בפורטפוליו?",
+      "a": "פחות ממה שנדמה. עשרים תמונות חזקות בכל תחום עדיפות על מאתיים, כי כל תמונה בינונית מורידה מהרושם של החזקות."
+    },
+    {
+      "q": "כדאי לפרסם מחירים באתר צלם?",
+      "a": "לא חייבים מחירון מלא, אבל טווח מחירים או חבילות החל מסכום מסוים מסננים פניות שלא מתאימות וחוסכים שיחות מיותרות."
+    },
+    {
+      "q": "איך מונעים מהאתר להיות איטי עם כל התמונות?",
+      "a": "משתמשים בפורמטים מודרניים כמו WebP, בגדלים שונים לטלפון ולמחשב, ובטעינה של כל תמונה רק כשמגיעים אליה."
+    },
+    {
+      "q": "צריך אתר אם יש לי אינסטגרם פעיל?",
+      "a": "כן. אינסטגרם מביא חשיפה, אבל האתר מציג אירוע שלם, עונה על שאלות מחיר וזמינות, ומופיע בגוגל למי שמחפש צלם באזור שלו."
+    },
+    {
+      "q": "כדאי להציג כמה תחומי צילום באותו אתר?",
+      "a": "אפשר, אבל כל תחום צריך עמוד נפרד עם הפורטפוליו שלו. בעמוד הבית עדיף להציג את התחום שהכי חשוב לכם להגדיל."
+    }
+  ],
+  "en": {
+    "title": "A website for photographers: a portfolio that brings bookings, not just compliments",
+    "excerpt": "How to build a photographer's website that brings bookings: choosing a focus, galleries that tell a story, prices and availability, speed, an about page and working with Instagram.",
+    "category": "Websites & Development",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "Why a beautiful portfolio is not enough",
+        "paragraphs": [
+          "Most photographers have excellent pictures, so they assume a site that shows them will do the job. In practice, many photographers' sites get compliments rather than bookings. A visitor comes in, is impressed, and leaves without knowing whether the photographer is free on their date, what it costs or how to book. The pictures convinced them the photographer is good, but nothing on the page led them to the next step.",
+          "The difference between a site that gets compliments and one that brings work is not the quality of the photography. It is the structure: what you see first, what is said beside the pictures, and how enthusiasm turns into an enquiry. In this guide I set out how to build a photographer's site that takes that step.",
+          "The principle behind everything else is simple: the site should answer the questions the client would ask on the phone, before they need to pick it up."
+        ]
+      },
+      {
+        "heading": "Decide what you photograph",
+        "paragraphs": [
+          "A photographer who shows weddings, bar mitzvahs, product shots, portraits and landscapes on the same page looks like someone who takes any job. A client looking for a wedding photographer wants to see a wedding photographer. That focus, even if you actually do more, is what makes the client feel they have come to the right place.",
+          "If you really work in several fields, give each its own page with its own portfolio, and show on the home page the field you most want to grow. That way Google understands what each page is about, and the client does not have to filter.",
+          "And within each field, less is more. Your twenty best pictures beat two hundred. Every mediocre picture lowers the impression of the strong ones beside it."
+        ]
+      },
+      {
+        "heading": "Show a story, not just single pictures",
+        "paragraphs": [
+          "A client booking a photographer for an event is not buying one beautiful picture. They are buying the whole day, from the preparations to the end of the evening. So a gallery that shows a whole event from start to finish is more convincing than a collection of the best pictures from ten different events.",
+          "The same principle works for product or brand photography. A series showing one brand, with pictures that look like a family, shows the client you can build a visual language and not just take a nice frame. I wrote about a similar principle, where the project is a story, in [a website for architects and interior designers](/en/guides/website-for-architects-and-interior-designers).",
+          "A few words beside each gallery help a lot: where it was, what the client wanted and what was special about the job. No article is needed, two or three sentences are enough."
+        ]
+      },
+      {
+        "heading": "Prices and dates",
+        "paragraphs": [
+          "Almost every client's first question is what it costs, and the second is whether you are free. A photographer who hides both answers gets many enquiries from people whose budget does not fit, and wastes time on calls that lead nowhere.",
+          "You do not have to publish a full price list, but \"packages from\" or a price range for each kind of shoot filters out those who do not fit and draws in those who do. If you have fixed packages, show what each includes: how many hours, how many edited pictures and how soon they arrive.",
+          "As for dates, even a simple sentence like \"wedding season fills up fast, check availability early\" together with a button to check a date turns the question into an action."
+        ]
+      },
+      {
+        "heading": "Speed is part of the portfolio",
+        "paragraphs": [
+          "A photographer's site is full of large images, and that is exactly what makes it slow. A client who waits three seconds for the gallery to load on a phone will not wait another three. The fix is not smaller pictures but properly prepared ones: modern formats like WebP, different sizes for phone and desktop, and loading each picture only when the visitor reaches it.",
+          "There is another side: many photographers fear compressed pictures will look worse. Proper compression is hardly visible to the eye, and a fast site looks more professional than a slow one with perfect pictures. I wrote about the common reasons for a slow site in [why is my website slow](/en/guides/why-is-my-website-slow).",
+          "And one more consideration: it is worth adding a short description to each picture in its alt text. It helps Google understand what they show, and sometimes brings visitors from image search too."
+        ]
+      },
+      {
+        "heading": "An about page that sells you",
+        "paragraphs": [
+          "Photography is a very personal service. At a wedding, a family shoot or even a portrait session, the client will spend hours with you, sometimes in sensitive moments. They want to know who you are, not only what you can do.",
+          "A good about page for a photographer includes a picture of you, a few sentences about your style and how you work with people, and a few real client recommendations. A recommendation describing how they felt on the day is worth more than a hundred words about the equipment.",
+          "If you work as a team, with a photography assistant or a videographer, it is worth showing them too. A client who knows in advance everyone who will come on the day feels safer booking."
+        ]
+      },
+      {
+        "heading": "Instagram and the site work together",
+        "paragraphs": [
+          "Most photographers get their exposure on Instagram, and that is where the work is really seen. But on Instagram it is hard to see a whole event, there are no prices and there is no orderly way to book. The site is where someone excited by a post becomes a client.",
+          "It is worth making the link in the bio lead straight to the relevant page, not just the home page. Someone who saw a wedding post should land on the wedding portfolio and the date check button, not have to look for them.",
+          "And one more advantage: a site appears in Google. A couple searching for a wedding photographer in their area will not always arrive through Instagram, and a site with pages ordered by field and area can be how they find you."
+        ]
+      },
+      {
+        "heading": "In summary",
+        "paragraphs": [
+          "A photographer's website needs to do more than show beautiful pictures. It needs to show what you specialise in, tell a whole story in each gallery, answer the questions of price and availability, load fast and present the person behind the camera. When all of these are in place, compliments turn into bookings.",
+          "I wrote about the cost of such a site in [how much a small business website costs](/en/guides/website-cost-guide-2026). And if it is time to build or renew your site, you can read more about [website design](/en/services/web-design) or send a message with a link to your work."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many pictures should the portfolio show?",
+        "a": "Fewer than it seems. Twenty strong pictures in each field beat two hundred, because every mediocre picture lowers the impression of the strong ones."
+      },
+      {
+        "q": "Should a photographer publish prices on the site?",
+        "a": "A full price list is not required, but a price range or packages from a set amount filter out unsuitable enquiries and save needless calls."
+      },
+      {
+        "q": "How do I keep the site from being slow with all the pictures?",
+        "a": "Use modern formats like WebP, different sizes for phone and desktop, and load each picture only when the visitor reaches it."
+      },
+      {
+        "q": "Do I need a site if I have an active Instagram?",
+        "a": "Yes. Instagram brings exposure, but the site shows a whole event, answers price and availability questions, and appears in Google for someone looking for a photographer in their area."
+      },
+      {
+        "q": "Should several fields of photography share one site?",
+        "a": "They can, but each field needs its own page with its own portfolio. On the home page it is better to show the field you most want to grow."
+      }
+    ]
+  }
+}
