@@ -1040,6 +1040,15 @@ a seven-floor building with curved balconies and wanted that building.
   of the right wing (floors 1 to 4 are missing, 90 credits each, 360), no
   zoom and fade; that waits on credits (20.8 left).
 
+**2026-12-19: seams, entry, lobby, consent.**
+- Panorama joins are repaired by masking, not by asking: cut a portrait view across the wrap join, paint its middle 41% to 59% solid magenta, have Kling `image_to_image` (4k, 9:16) "remove the magenta band and fill it, keep everything outside exactly", paste back. If it returns another room, describe the real content in the prompt. Done for living 4, bath, balcony, kids.
+- Penthouse has its own kids' room (`/pano/phkids`); the low-floor one made no sense there.
+- **Tail rule:** the tour opens framed as the clip's last frame, 72° *tall*. A tail image cut with a horizontal-fov tool must be cut at hfov 104.5 at 16:9, never 72. The old lobby clip broke this.
+- **Stop before entering:** Kling clips start from rest (about a third of cruise speed for the first second). `TowerVideo` plays the clip at `playbackRate` 2.2 easing to 1 over 1.6 s, the push tween runs while the clip loads, and `holdHeavyWork`/`allowHeavyWork` in `PanoTour.tsx` keep the 8K `texImage2D` (synchronous, it froze the push) until 0.4 s into the clip.
+- Lobby rebuilt (Raz: small and messy): symmetrical, three brass lifts at yaw 0, olive trees, `rest` fov 88. New `enter0.mp4` (90 credits). Not double height.
+- `Assist.tsx`: accessibility button at the left edge (text size, contrast, underlined links, no motion; `nof-a11y` in localStorage) and a notice that there are no tracking cookies (`nof-notice`). Footer aligned to the start, links underlined in gold. Kling credits after this: about 690.
+- Still owed: drone clips between rooms (90 each), cutaway stills for 4, 5, ph.
+
 **360° rooms, on trial behind `?360` (2026-12-14).** Raz wants one unbroken
 drone shot: outside, in through the glass, through the rooms, with a full turn
 in each room, and the inside matching the outside (same hour, same view).
