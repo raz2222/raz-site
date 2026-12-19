@@ -51,7 +51,7 @@ export function A11yMenu() {
   ]
 
   return (
-    <div className="a11y-ui fixed top-1/2 left-3 z-[70] flex -translate-y-1/2 flex-row-reverse items-center gap-3 text-[14px]" dir="ltr">
+    <div className="a11y-ui fixed bottom-3 left-3 z-[70] flex flex-row-reverse items-end gap-3 sm:bottom-4 text-[14px]" dir="ltr">
       {open && (
         <div id="a11y-panel" dir={L("rtl", "ltr")} role="group" aria-label={L("התאמות נגישות", "Accessibility options")} className="w-60 rounded-[14px] bg-[#18203a] p-3 text-[#f4ecd2] shadow-xl">
           <p className="px-2 pb-2 font-medium">{L("נגישות", "Accessibility")}</p>
@@ -113,7 +113,7 @@ export function StorageNotice() {
     setShow(false)
   }
   return (
-    <div role="region" aria-label={L("הודעת עוגיות", "Cookie notice")} className="a11y-ui fixed inset-x-3 top-20 z-[65] mx-auto flex max-w-[560px] flex-wrap items-center gap-x-4 gap-y-2 rounded-[16px] bg-[#18203a] py-3 ps-5 pe-3 text-[14px] text-[#f4ecd2] shadow-xl ring-1 ring-white/15 sm:top-auto sm:right-auto sm:bottom-20 sm:left-4 sm:mx-0">
+    <div role="region" aria-label={L("הודעת עוגיות", "Cookie notice")} className="a11y-ui fixed right-3 bottom-3 left-[68px] z-[65] flex max-w-[560px] flex-wrap items-center gap-x-4 gap-y-2 rounded-[16px] bg-[#18203a] py-3 ps-5 pe-3 text-[14px] text-[#f4ecd2] shadow-xl ring-1 ring-white/15 sm:right-auto sm:bottom-4 sm:left-20">
       <p className="min-w-0 flex-1 basis-64 text-start">
         {L("האתר לא משתמש בעוגיות מעקב. בדפדפן נשמרות רק בחירת השפה והעדפות הנגישות שלכם.", "This site uses no tracking cookies. Your browser keeps only your language choice and accessibility preferences.")}{" "}
         <a href="#privacy" className="underline underline-offset-4">
