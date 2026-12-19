@@ -103,7 +103,19 @@ export function StorageNotice() {
       return false
     }
   })
-  if (!show) return null
+  /* it waits until the visitor has scrolled past the opening shot, so the hero is never covered */
+  const [past, setPast] = useState(false)
+  useEffect(() => {
+    if (!show || past) return
+    const hero = document.getElementById("top")
+    if (!hero) return setPast(true)
+    const io = new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio < 0.25) setPast(true)
+    }, { threshold: [0, 0.25] })
+    io.observe(hero)
+    return () => io.disconnect()
+  }, [show, past])
+  if (!show || !past) return null
   const ok = () => {
     try {
       localStorage.setItem(NOTICE, "1")
