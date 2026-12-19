@@ -255,6 +255,15 @@ export function floorForKind(units: Unit[], kind: Tour["kind"]): number {
   return match[0]?.floor ?? 5
 }
 
+/** Drone clips between rooms of the regular flats, keyed `${panorama}>${room}`:
+ * each starts on the panorama cut at that door and ends on the next room's opening view. */
+export const MOVES: Record<string, string> = {
+  "/pano/4>master": "/tower/mv/living-master",
+  "/pano/4>kids": "/tower/mv/living-kids",
+  "/pano/4>balcony": "/tower/mv/living-balcony",
+  "/pano/bed>bath": "/tower/mv/master-bath",
+}
+
 /** The ground-floor lobby: one room, its own panorama, entered on its own drone clip. */
 export function lobbyTour(): Tour {
   return {

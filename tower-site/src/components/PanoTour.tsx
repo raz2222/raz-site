@@ -74,7 +74,13 @@ export function PanoTour({
   onSpot,
   onLoad,
   rest = 72,
+  moves,
 }: {
+  /** doorways that are walked as a drone clip, keyed `${src}>${spot id}`, to the clip path (no extension).
+   * All of a flat's clips stay mounted, so the one playing survives the room changing under it.
+   * Its first frame is this room cut at the door, 72° tall; its last is the next
+   * room cut at its opening angle, so both hand-offs are invisible. */
+  moves?: Record<string, string>
   /** the field of view the room settles on; a big hall opens wider */
   rest?: number
   /** the visitor arrives on the flight clip: open framed exactly as its last
@@ -105,6 +111,11 @@ export function PanoTour({
   loaded.current = onLoad
   const dragged = useRef(false)
   const api = useRef<{ show: (img: HTMLImageElement, first: boolean) => void } | null>(null)
+  /* where the clip sits across a portrait screen: the flight in is framed at 40%, a room move centred */
+  const clipX = useRef(CLIP_X)
+  const vids = useRef(new Map<string, HTMLVideoElement>())
+  /* a move under way: the next room waits under the clip until it ends */
+  const arrive = useRef<{ ended: Promise<void>; video: HTMLVideoElement } | null>(null)
 
   useEffect(() => {
     const el = host.current
@@ -158,6 +169,24 @@ export function PanoTour({
     const old = { yaw: v.yaw, pitch: 0, fov: 72 } // the camera of the room being left
     api.current = {
       show(img, first) {
+        const move = arrive.current
+        if (move && !first) {
+          // under the clip: load the next room now, swap to it the moment the clip ends on its first view
+          const back = 1 - front
+          put(back, img)
+          void move.ended.then(() => {
+            if (arrive.current !== move) return
+            arrive.current = null
+            gsap.killTweensOf(v)
+            gsap.killTweensOf(old)
+            front = back
+            v.mix = back
+            v.lead = 1
+            move.video.style.opacity = "0"
+            gsap.to(v, { lead: 0, duration: reduce ? 0 : 1.8, delay: 0.2, ease: "power2.inOut" })
+          })
+          return
+        }
         if (first) {
           put(0, img)
           put(1, img)
@@ -241,7 +270,7 @@ export function PanoTour({
         const wide = aspect >= CLIP
         const from = wide ? (CLIP_TAN * CLIP) / aspect : CLIP_TAN
         const vw = H * CLIP
-        const cx = wide ? 0.5 : (CLIP_X * (vw - W) + W / 2) / vw
+        const cx = wide ? 0.5 : (clipX.current * (vw - W) + W / 2) / vw
         tanf = from + (tanf - from) * (1 - v.lead)
         shift = (2 * cx - 1) * CLIP_TAN * CLIP * v.lead
       }
@@ -317,6 +346,48 @@ export function PanoTour({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, yaw])
 
+  /* through a door on a drone clip: square up to the door exactly as the clip's
+   * first frame, run the clip over the room, and let the next room load under it */
+  const fly = (s: PanoSpot, video: HTMLVideoElement) => {
+    const v = view.current
+    gsap.killTweensOf(v)
+    clipX.current = 0.5
+    video.currentTime = 0
+    let started = false
+    // started inside the tap, so a phone that refuses autoplay still lets it run; held until the turn is done
+    const go = video.play().then(
+      () => {
+        if (!started) video.pause()
+        return true
+      },
+      () => false
+    )
+    gsap.to(v, { yaw: near(v.yaw, rad(s.yaw)), pitch: 0, fov: rest, lead: 1, duration: 0.6, ease: "power2.inOut" })
+    window.setTimeout(async () => {
+      if (!(await go)) {
+        clipX.current = CLIP_X
+        return walk(s)
+      }
+      started = true
+      video.currentTime = 0
+      video.style.opacity = "1"
+      // a Kling clip starts from rest; run its first second fast so the move never seems to stop
+      video.playbackRate = 2
+      gsap.to(video, { playbackRate: 1, duration: 1.4, ease: "power1.out" })
+      const ended = new Promise<void>((done) => {
+        const end = () => {
+          video.removeEventListener("ended", end)
+          done()
+        }
+        video.addEventListener("ended", end)
+        window.setTimeout(end, 9000)
+      })
+      arrive.current = { ended, video }
+      void video.play().catch(() => undefined)
+      onSpot(s.id)
+    }, 620)
+  }
+
   /* walking to a door: turn to it and lean in, while the next room loads */
   const walk = (s: PanoSpot) => {
     const v = view.current
@@ -338,7 +409,10 @@ export function PanoTour({
             else spotEls.current.delete(s.id)
           }}
           onClick={() => {
-            if (!dragged.current) walk(s)
+            if (dragged.current || arrive.current) return
+            const clip = vids.current.get(`${src}>${s.id}`)
+            if (clip && clip.readyState >= 3) fly(s, clip)
+            else walk(s)
           }}
           className="hotspot absolute top-0 left-0"
           style={{ visibility: "hidden" }}
@@ -347,6 +421,23 @@ export function PanoTour({
           <span className="hotspot-dot" aria-hidden />
           <span className="hotspot-label">{s.label}</span>
         </button>
+      ))}
+      {/* this room's drone clips, loaded ahead and kept invisible until one runs */}
+      {Object.entries(moves ?? {}).map(([id, clip]) => (
+        <video
+          key={id}
+          ref={(el) => {
+            if (el) vids.current.set(id, el)
+            else vids.current.delete(id)
+          }}
+          src={`${clip}${window.innerWidth * Math.min(devicePixelRatio, 2) < 1600 ? "-sm" : ""}.mp4`}
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-200"
+          style={{ opacity: 0 }}
+        />
       ))}
     </div>
   )
