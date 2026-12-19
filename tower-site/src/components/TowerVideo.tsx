@@ -338,7 +338,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         layout()
         frozen.current = true
         setFlying(true)
-        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out" })
+        await tween(b, { scale: 1, x: 0, y: 0, duration: 0.15, ease: "none" })
         const box = layout()
         if (!box) return
         // the real flight: a clip that starts on this still and ends in the living room
@@ -356,12 +356,13 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         gsap.set(b, { transformOrigin: "0 0" })
         const fr = frameOf(want)
         const k = vw / (box.sw * fr.w)
-        const grow = !v ? Promise.resolve() : tween(b, { scale: k, x: (box.W - vw) * fr.at - box.left - fr.x * box.sw * k, y: (box.H - vh) / 2 - box.top - fr.y * box.sh * k, duration: fr.w < 1 ? 1.2 : 0.8, ease: "power2.inOut" })
+        const grow = !v ? Promise.resolve() : tween(b, { scale: k, x: (box.W - vw) * fr.at - box.left - fr.x * box.sw * k, y: (box.H - vh) / 2 - box.top - fr.y * box.sh * k, duration: fr.w < 1 ? 1.1 : 0.7, ease: "power2.in" })
         let played = false
         if (v) {
-          await grow
+          // rewound while the still is still moving, so the clip starts the instant it arrives
           v.pause()
           v.currentTime = 0
+          await grow
           inFlight.current = true
           played = await v.play().then(() => true, () => false)
           if (!played) {
@@ -558,7 +559,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           preload="auto"
           aria-hidden
           style={{ objectPosition: `${frameOf(lastSrc.current).at * 100}% 50%` }}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight === "fly" ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${flight === "fly" ? "opacity-100" : "opacity-0"}`}
         />
       )}
       {got[LOBBY_CLIP] && !reduce.current && !intro && (
@@ -571,7 +572,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           preload="auto"
           aria-hidden
           style={{ objectPosition: `${frameOf(LOBBY_CLIP).at * 100}% 50%` }}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${flight === "lobby" ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${flight === "lobby" ? "opacity-100" : "opacity-0"}`}
         />
       )}
       {/* the panel's side darkens a little so its type stays readable */}
