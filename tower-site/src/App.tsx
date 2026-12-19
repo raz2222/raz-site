@@ -5,7 +5,8 @@ import { FloorPanel } from "@/components/FloorPanel"
 import { UnitsSection, type RoomKey } from "@/components/UnitsSection"
 import { ContactSection } from "@/components/ContactSection"
 import { ApartmentsSection, Footer, ImageBand, IntroSection, LifestyleSection, ProgressSection, SpecSection } from "@/components/Sections"
-import { Legal, LegalBar } from "@/components/Legal"
+import { Legal } from "@/components/Legal"
+import { A11yMenu, StorageNotice } from "@/components/Assist"
 import { L } from "@/lib/i18n"
 import { useReveal } from "@/lib/reveal"
 import { floorAvailability, floorForKind, lobbyTour, sideUnit, tourFor, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
@@ -187,8 +188,9 @@ export function App() {
         <ContactSection units={units} interest={interest} onInterest={setInterest} />
       </main>
       <Footer />
-      <LegalBar />
       <Legal />
+      <StorageNotice />
+      <A11yMenu />
     </div>
   )
 }

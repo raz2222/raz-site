@@ -107,12 +107,12 @@ function privacy(): Doc {
         h: L("עוגיות, אנליטיקס ואחסון בדפדפן", "Cookies, analytics and browser storage"),
         p: [
           L(
-            "האתר לא שומר עוגיות, ואין בו כלי אנליטיקס, פיקסלים של פרסום או מעקב מכל סוג. לכן גם אין בו חלון הסכמה לעוגיות.",
-            "The site sets no cookies, and it has no analytics tools, advertising pixels or tracking of any kind. That is also why it has no cookie consent window."
+            "האתר לא שומר עוגיות, ואין בו כלי אנליטיקס, פיקסלים של פרסום או מעקב מכל סוג. ההודעה שמופיעה בכניסה הראשונה רק מספרת את זה, ואין בה מה לאשר או לסרב לו.",
+            "The site sets no cookies, and it has no analytics tools, advertising pixels or tracking of any kind. The notice shown on a first visit only says so; there is nothing in it to accept or refuse."
           ),
           L(
-            "הדבר היחיד שנשמר בדפדפן שלכם הוא בחירת השפה (עברית או אנגלית), באחסון המקומי של הדפדפן, כדי שהאתר ייפתח באותה שפה בביקור הבא. המידע הזה לא נשלח לשום מקום, ואפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן.",
-            "The only thing kept in your browser is your language choice (Hebrew or English), in the browser's local storage, so that the site opens in the same language on your next visit. It is not sent anywhere, and you can delete it at any time in your browser settings."
+            "בדפדפן שלכם נשמרים שלושה דברים בלבד, באחסון המקומי: בחירת השפה (עברית או אנגלית), העדפות הנגישות שבחרתם בתפריט הנגישות, והעובדה שסגרתם את ההודעה. המידע הזה לא נשלח לשום מקום, ואפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן.",
+            "Your browser keeps three things only, in its local storage: your language choice (Hebrew or English), the accessibility preferences you pick in the accessibility menu, and the fact that you closed the notice. None of it is sent anywhere, and you can delete it at any time in your browser settings."
           ),
           L(
             "הגופנים, התמונות והסרטונים מוגשים מהאתר עצמו. הדפדפן שלכם לא פונה לשירותים חיצוניים, מלבד מסד הנתונים שממנו נטענת רשימת הדירות ואליו נשלח הטופס.",
@@ -325,25 +325,16 @@ export function LegalLinks({ className = "" }: { className?: string }) {
   const t = titles()
   return (
     <nav aria-label={L("מסמכים משפטיים", "Legal documents")} className={className}>
-      <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+      <ul className="flex flex-wrap items-center justify-start gap-x-6 gap-y-1">
         {KEYS.map((k) => (
           <li key={k}>
-            <a href={`#${k}`} className="inline-flex min-h-11 items-center text-mute underline-offset-4 hover:text-ink hover:underline">
+            <a href={`#${k}`} className="inline-flex min-h-11 items-center text-ink underline decoration-accent underline-offset-4 hover:text-accent">
               {t[k]}
             </a>
           </li>
         ))}
       </ul>
     </nav>
-  )
-}
-
-/** The strip under the footer that carries the three links, in the footer's own navy. */
-export function LegalBar() {
-  return (
-    <div className="on-dark dusk sec-x pb-24 text-[13px] sm:pb-8">
-      <LegalLinks className="mx-auto max-w-[1260px] border-t border-line/10 pt-4" />
-    </div>
   )
 }
 

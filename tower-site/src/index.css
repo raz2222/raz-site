@@ -604,3 +604,31 @@ video::-webkit-media-controls {
   border-color: var(--color-coral);
 }
 /* ── end accessibility block ── */
+
+/* ---- accessibility menu (Assist.tsx): classes on <html> ---- */
+html.a11y-big {
+  zoom: 1.15;
+}
+html.a11y-contrast {
+  --color-mute: var(--color-ink);
+}
+html.a11y-contrast .on-dark {
+  --color-mute: #fff;
+  --color-ink: #fff;
+}
+html.a11y-contrast main,
+html.a11y-contrast footer {
+  filter: contrast(1.15);
+}
+html.a11y-links a:not(.a11y-ui a) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+html.a11y-still *,
+html.a11y-still *::before,
+html.a11y-still *::after {
+  animation-duration: 0.001s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001s !important;
+  scroll-behavior: auto !important;
+}

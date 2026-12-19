@@ -3,6 +3,7 @@ import { Reveal } from "@/components/Reveal"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
 import { Logo } from "@/components/Logo"
+import { LegalLinks } from "@/components/Legal"
 
 /** Carasso's headline: a light run, then the words that matter in semibold.
  * The title is written "light part|bold part". */
@@ -537,7 +538,7 @@ export function ProgressSection() {
 
 export function Footer() {
   return (
-    <footer className="on-dark dusk sec-x border-t border-line/10 pt-20 pb-10 text-[14px]">
+    <footer className="on-dark dusk sec-x border-t border-line/10 pt-20 pb-24 text-start text-[14px]">
       <div className="mx-auto grid max-w-[1260px] gap-12 md:grid-cols-3">
         <div>
           <Logo size={36} />
@@ -565,7 +566,7 @@ export function Footer() {
               ["#contact", L("צור קשר", "Contact")],
             ].map(([h, l]) => (
               <li key={h}>
-                <a href={h} className="hover:text-ink">
+                <a href={h} className="text-ink underline decoration-accent/70 underline-offset-4 hover:text-accent">
                   {l}
                 </a>
               </li>
@@ -573,11 +574,12 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-16 flex max-w-[1260px] flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-6 text-[12px] text-mute">
-        <p>{L("פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.", "Sample project: the tower, the apartments, the prices and the details on this page are fictional. Renderings are for illustration only.")}</p>
-        <p>
+      <div className="mx-auto mt-16 max-w-[1260px] border-t border-line/10 pt-4 text-start text-[13px] text-mute">
+        <LegalLinks />
+        <p className="mt-3">{L("פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.", "Sample project: the tower, the apartments, the prices and the details on this page are fictional. Renderings are for illustration only.")}</p>
+        <p className="mt-2">
           {L("עיצוב ופיתוח:", "Design and development:")}{" "}
-          <a href="https://madebyraz.co.il" className="text-ink hover:text-brass">
+          <a href="https://madebyraz.co.il" className="text-ink underline decoration-accent underline-offset-4 hover:text-accent">
             Made by RAZ
           </a>
         </p>
