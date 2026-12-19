@@ -2,6 +2,7 @@ import { L } from "@/lib/i18n"
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { CENTRE, FLOOR_COUNT, TOWER_HI, floorCentre, floorPath, floorTag, glassPath, wings, type Side } from "@/lib/tower"
+import { allowHeavyWork, holdHeavyWork } from "@/components/PanoTour"
 
 export type TowerHandle = {
   /** Kept for the callers that move the band from elsewhere on the page. */
@@ -335,36 +336,53 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
           void held.play().then(() => !inFlight.current && held.pause(), () => undefined)
         }
         breath.current?.kill()
+        holdHeavyWork()
         layout()
         frozen.current = true
         setFlying(true)
         await tween(b, { scale: 1, x: 0, y: 0, duration: 0.15, ease: "none" })
         const box = layout()
-        if (!box) return
+        if (!box) return allowHeavyWork()
         // the real flight: a clip that starts on this still and ends in the living room
         // the flight clip is one real shot into one flat; it plays only for that flat,
         // and only if it is already loaded, so nothing waits on the network mid-move
         const clip = f === LOBBY ? lobbyFly.current : fly.current
         const want = clipFor(f, s)
-        // a clip still on its way gets a moment: the still is growing toward its first frame meanwhile
-        const ok = () => !!(clip && want && clip.dataset.clip === want && clip.readyState >= 3)
-        for (let i = 0; want && !ok() && i < 30; i++) await wait(100)
-        const v = ok() ? clip : null
-        // meanwhile the still grows to where the clip's first frame will sit
+        const ready = () => !!(clip && want && clip.dataset.clip === want && clip.readyState >= 1)
+        // the still starts growing toward the clip's first frame at once; the clip is
+        // checked while it moves, so nothing stands still waiting for it
         const vw = Math.max(box.W, box.H * RATIO)
         const vh = vw / RATIO
-        gsap.set(b, { transformOrigin: "0 0" })
         const fr = frameOf(want)
         const k = vw / (box.sw * fr.w)
-        const grow = !v ? Promise.resolve() : tween(b, { scale: k, x: (box.W - vw) * fr.at - box.left - fr.x * box.sw * k, y: (box.H - vh) / 2 - box.top - fr.y * box.sh * k, duration: fr.w < 1 ? 1.1 : 0.7, ease: "power2.in" })
+        const going = want && clip && clip.dataset.clip === want
+        if (going) gsap.set(b, { transformOrigin: "0 0" })
+        const grow = !going ? Promise.resolve() : tween(b, { scale: k, x: (box.W - vw) * fr.at - box.left - fr.x * box.sw * k, y: (box.H - vh) / 2 - box.top - fr.y * box.sh * k, duration: fr.w < 1 ? 1.1 : 0.7, ease: "power1.in" })
+        if (going) {
+          clip.pause()
+          clip.currentTime = 0
+        }
+        for (let i = 0; going && !(ready() && clip.readyState >= 3) && i < 30; i++) await wait(100)
+        const v = going && clip.readyState >= 3 ? clip : null
+        if (going && !v) {
+          // the clip never came: back to the whole still, then the push and dive
+          await grow
+          await tween(b, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" })
+        }
         let played = false
         if (v) {
-          // rewound while the still is still moving, so the clip starts the instant it arrives
-          v.pause()
-          v.currentTime = 0
           await grow
           inFlight.current = true
+          // Kling's clips set off from rest; started fast and eased to normal speed,
+          // the push on the still carries straight on into the flight with no stop
+          v.playbackRate = 2.2
           played = await v.play().then(() => true, () => false)
+          if (played) {
+            gsap.to(v, { playbackRate: 1, duration: 1.6, ease: "power1.out" })
+            // the clip now plays by itself; the room behind it may load
+            setTimeout(allowHeavyWork, 400)
+          }
+          else v.playbackRate = 1
           if (!played) {
             // refused after all: no frozen frame with a play button, the still takes over
             inFlight.current = false
@@ -399,6 +417,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         tl.to(b, { x: cx, y: cy, scale: PUSH, duration: 2.1, ease: "power2.inOut" })
         tl.to(b, { scale: DIVE, duration: 1.3, ease: "power2.in" }, "-=0.15")
         await wait(2100 + 450)
+        allowHeavyWork()
       },
       async exit() {
         const b = breathe.current

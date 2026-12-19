@@ -23,6 +23,25 @@ void main(){
 }`
 
 /** the picture a screen this size gets: phones the lighter one */
+/* Uploading an 8K panorama to the GPU blocks the page for a moment. On the way
+ * in that would freeze the push on the still, so TowerVideo closes this gate
+ * while the still moves and opens it once the drone clip plays by itself. */
+type Gate = { open: boolean; wake: (() => void)[] }
+const gate = (): Gate => ((window as unknown as { __nofGate?: Gate }).__nofGate ??= { open: true, wake: [] })
+export const holdHeavyWork = () => void (gate().open = false)
+export const allowHeavyWork = () => {
+  const g = gate()
+  g.open = true
+  g.wake.splice(0).forEach((f) => f())
+}
+const heavyWorkAllowed = () =>
+  new Promise<void>((resolve) => {
+    const g = gate()
+    if (g.open) return resolve()
+    g.wake.push(resolve)
+    setTimeout(resolve, 7000)
+  })
+
 export const panoUrl = (src: string) => `${src}${window.innerWidth * Math.min(devicePixelRatio, 2) < 1600 ? "-sm" : ""}.webp`
 
 const rad = (d: number) => (d * Math.PI) / 180
@@ -54,7 +73,10 @@ export function PanoTour({
   flown,
   onSpot,
   onLoad,
+  rest = 72,
 }: {
+  /** the field of view the room settles on; a big hall opens wider */
+  rest?: number
   /** the visitor arrives on the flight clip: open framed exactly as its last
    * frame sits on this screen, then ease out to the room's own view */
   flown?: boolean
@@ -68,7 +90,7 @@ export function PanoTour({
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const spotEls = useRef(new Map<string, HTMLButtonElement>())
-  const view = useRef({ yaw: rad(yaw), pitch: 0, fov: 72, mix: 0, lead: flown ? 1 : 0 })
+  const view = useRef({ yaw: rad(yaw), pitch: 0, fov: rest, mix: 0, lead: flown ? 1 : 0 })
   // the marking tool (?review) reads where the camera looks
   useEffect(() => {
     const w = window as unknown as { __pano?: unknown }
@@ -154,7 +176,7 @@ export function PanoTour({
         gsap.to(old, { fov: Math.max(14, v.fov * 0.5), duration: reduce ? 0 : 0.9, ease: "power1.out" })
         // ...and the next one arrives still moving forward, from wide to its own view: one walk, not a dissolve
         gsap.fromTo(v, { mix: front === 0 ? 0 : 1 }, { mix: back, duration: reduce ? 0.15 : 0.5, ease: "power1.inOut" })
-        gsap.fromTo(v, { fov: 112 }, { fov: 72, duration: reduce ? 0 : 1.5, ease: "power3.out" })
+        gsap.fromTo(v, { fov: 112 }, { fov: rest, duration: reduce ? 0 : 1.5, ease: "power3.out" })
         front = back
       },
     }
@@ -270,7 +292,7 @@ export function PanoTour({
     if (shownSrc.current === src) {
       gsap.killTweensOf(v)
       v.lead = 0
-      gsap.to(v, { yaw: near(v.yaw, rad(yaw)), pitch: 0, fov: 72, duration: 1.4, ease: "power2.inOut" })
+      gsap.to(v, { yaw: near(v.yaw, rad(yaw)), pitch: 0, fov: rest, duration: 1.4, ease: "power2.inOut" })
       return
     }
     let live = true
@@ -279,6 +301,7 @@ export function PanoTour({
     void img
       .decode()
       .catch(() => undefined)
+      .then(() => (first.current ? heavyWorkAllowed() : undefined))
       .then(() => {
         if (!live || !img.naturalWidth) return
         shownSrc.current = src
