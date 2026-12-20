@@ -9,7 +9,7 @@ import { Legal } from "@/components/Legal"
 import { A11yMenu, StorageNotice } from "@/components/Assist"
 import { L } from "@/lib/i18n"
 import { useReveal } from "@/lib/reveal"
-import { floorAvailability, floorForKind, lobbyTour, sideUnit, tourFor, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
+import { floorAvailability, floorForKind, lobbyTour, sideOf, sideUnit, tourFor, useUnits, type Side, type Tour, type Unit } from "@/lib/units"
 
 const ApartmentTour = lazy(() => import("@/components/ApartmentTour").then((m) => ({ default: m.ApartmentTour })))
 
@@ -33,10 +33,14 @@ export function App() {
   const side = entrySide(floor)
 
   const enter = useCallback(
-    async (f: number) => {
+    async (f: number, kind?: Tour["kind"]) => {
       if (busy) return
       const side = entrySide(f)
-      const unit = sideUnit(units, f, side)
+      // "סיור בדירה" under a flat type opens that type. From the building it is the 4-room
+      // flat: every drone flight lands on its living room (Raz, 12-20: "it's a different room")
+      const want = kind ?? "4"
+      const ofKind = want !== "ph" ? units.filter((u) => u.floor === f && Math.round(u.rooms) === Number(want)) : []
+      const unit = ofKind.find((u) => sideOf(units, u) === side && u.status === "available") ?? ofKind.find((u) => u.status === "available") ?? ofKind[0] ?? sideUnit(units, f, side)
       setFloor(f)
       setTip(null)
       setBusy(true)
@@ -85,7 +89,7 @@ export function App() {
       // choose the floor first, so its drone clip loads; flying in before it has would be the zoom
       setFloor(f)
       heroRef.current?.scrollIntoView()
-      void new Promise((r) => setTimeout(r, 650)).then(() => enter(f))
+      void new Promise((r) => setTimeout(r, 650)).then(() => enter(f, kind))
     },
     [units, enter]
   )
