@@ -1,0 +1,191 @@
+{
+  "slug": "does-a-business-website-need-ssl",
+  "format": "query",
+  "title": "האם צריך תעודת SSL לאתר עסקי ומה קורה בלעדיה",
+  "excerpt": "האם צריך תעודת SSL לאתר עסקי: מה זו תעודת SSL, מה קורה לאתר בלעדיה, כמה היא עולה באמת, איך בודקים שהאתר מוגדר נכון ומה עושים אם היא חסרה.",
+  "meta_description": "האם צריך תעודת SSL לאתר עסקי? מה קורה לאתר בלי https, כמה עולה תעודה ולמה ברוב המקרים היא חינמית, ואיך בודקים בדקה שהאתר מוגדר נכון.",
+  "category": "אתרים ופיתוח",
+  "related_service_slug": "web-design",
+  "read_time": "4 דקות קריאה",
+  "date_published": "2027-01-03",
+  "sections": [
+    {
+      "heading": "התשובה הקצרה",
+      "paragraphs": [
+        "כן. כל אתר עסקי צריך תעודת SSL, גם אתר תדמית קטן בלי חנות ובלי תשלומים. בלעדיה הדפדפן מסמן את האתר כ\"לא מאובטח\", חלק מהמבקרים עוזבים עוד לפני שקראו מילה, וטפסי יצירת הקשר שולחים את הפרטים של הלקוחות בלי הצפנה. החדשות הטובות הן שברוב המקרים התעודה הזו חינמית ומגיעה עם האחסון.",
+        "במדריך הזה אפרט מה זו תעודת SSL במילים פשוטות, מה קורה לאתר בלעדיה, כמה היא עולה באמת, ואיך בודקים שהאתר שלכם מוגדר נכון.",
+        "אם אין לכם כוח לפרטים, הבדיקה המהירה היא זו: פתחו את האתר בדפדפן והסתכלו על שורת הכתובת. אם הכתובת מתחילה ב-https ואין שום אזהרה לידה, אתם כנראה בסדר."
+      ]
+    },
+    {
+      "heading": "מה זו תעודת SSL",
+      "paragraphs": [
+        "תעודת SSL היא מה שמאפשר לאתר לעבוד בכתובת שמתחילה ב-https ולא ב-http. היא מצפינה את המידע שעובר בין הדפדפן של המבקר לשרת של האתר, כך שמי שנמצא באמצע, למשל ברשת Wi-Fi ציבורית, לא יכול לקרוא אותו או לשנות אותו.",
+        "היא גם מאשרת שהאתר שהמבקר רואה הוא באמת האתר של הדומיין שהוא הקליד, ולא העתק שמישהו הציב בדרך. זה חשוב במיוחד היום, כשהרבה אנשים גולשים מהטלפון ברשתות ציבוריות בלי לחשוב פעמיים. לכן הדפדפנים מתייחסים אליה כמינימום, ולא כתוספת.",
+        "השם המדויק היום הוא TLS, אבל כמעט כולם עדיין אומרים SSL, ומדובר באותו דבר."
+      ]
+    },
+    {
+      "heading": "מה קורה לאתר בלי SSL",
+      "paragraphs": [
+        "הדבר הראשון שקורה הוא אזהרה. דפדפנים כמו כרום וספארי מציגים \"לא מאובטח\" ליד הכתובת של אתר בלי https, ובחלק מהמקרים, בעיקר כשיש בעמוד טופס, מציגים אזהרה בולטת עוד יותר. מבקר שרואה את זה מתחיל לחשוד, ובצדק.",
+        "הדבר השני הוא טפסים. כל פרט שלקוח מקליד בטופס, שם, טלפון או אימייל, נשלח בלי הצפנה. גם אם אתם לא מוכרים כלום באתר, אתם עדיין אחראים לפרטים האלה. לקוח שמשאיר את מספר הטלפון שלו מצפה שהוא יגיע רק אליכם, ולא למי שיושב באותו בית קפה ומאזין לרשת.",
+        "והדבר השלישי הוא גוגל. גוגל אמרה במפורש ש-https הוא אחד הסימנים שהיא שוקלת בדירוג, גם אם המשקל שלו קטן יחסית. מעבר לזה, אתר שמבקרים עוזבים אותו מהר בגלל אזהרה לא ייהנה מהתנועה שהוא היה יכול לקבל."
+      ]
+    },
+    {
+      "heading": "כמה עולה תעודת SSL",
+      "paragraphs": [
+        "ברוב המקרים, כלום. רוב חברות האחסון המודרניות, ופלטפורמות כמו Vercel, Netlify, Wix ו-Shopify, מתקינות תעודה חינמית באופן אוטומטי ומחדשות אותה לבד. התעודות החינמיות האלה מצפינות בדיוק כמו התעודות בתשלום, והדפדפנים מתייחסים אליהן באותה צורה.",
+        "יש גם תעודות בתשלום, שעולות מכמה עשרות ועד מאות שקלים בשנה ויותר. הן כוללות בעיקר בדיקה מעמיקה יותר של זהות החברה, וברוב העסקים הקטנים אין בהן צורך. אתר תדמית, דף נחיתה או אפילו חנות קטנה שמשתמשת בסליקה חיצונית יעבדו מצוין עם תעודה חינמית. אם ספק האחסון מנסה למכור לכם תעודה כחובה, כדאי לשאול למה התעודה החינמית לא מספיקה.",
+        "על מה עוד משפיע על עלות האחסון ומה ההבדל בין ספקים ישראליים לזרים כתבתי במדריך [אחסון ישראלי מול אחסון בחו\"ל](/guides/israeli-vs-foreign-hosting)."
+      ]
+    },
+    {
+      "heading": "איך בודקים שהאתר מוגדר נכון",
+      "paragraphs": [
+        "התחילו מהבדיקה הפשוטה: הקלידו את הכתובת עם http בהתחלה, בלי ה-s. אם האתר מעביר אתכם אוטומטית לגרסת ה-https, זה סימן טוב. אם הוא נשאר על http, יש בעיה בהגדרה גם אם התעודה קיימת.",
+        "בדקו גם את הגרסה עם www ובלי www. שתיהן צריכות להגיע לאותה כתובת מאובטחת. אתר שעובד רק באחת מהן מאבד מבקרים וגם מבלבל את גוגל.",
+        "ולבסוף, היזהרו מתוכן מעורב: עמוד מאובטח שטוען תמונה או סקריפט מכתובת http. במקרה כזה הדפדפן עלול להציג אזהרה גם על אתר עם תעודה תקינה. זה קורה בעיקר באתרים ישנים שהועברו ל-https בלי לעדכן את כל הקישורים הפנימיים."
+      ]
+    },
+    {
+      "heading": "מה עושים אם אין תעודה",
+      "paragraphs": [
+        "אם האתר שלכם עדיין על http, הדבר הראשון הוא לבדוק בממשק האחסון אם יש אפשרות להפעיל SSL חינמי. ברוב המקרים זה כפתור אחד. אחרי ההפעלה צריך לוודא שכל הכתובות מפנות ל-https, ושהקישורים הפנימיים באתר עודכנו.",
+        "אם ספק האחסון לא מציע תעודה חינמית בכלל, זה סימן שכדאי לשקול ספק אחר. מעבר שרת לא חייב לפגוע בגוגל, אבל כדאי לעשות אותו מסודר. צריך להעביר את התעודה, את ההפניות ואת הגדרות הדומיין יחד, ולבדוק אחרי המעבר שכל העמודים נטענים בכתובת המאובטחת.",
+        "ואם אתם לא בטוחים מה נעשה באתר שלכם, מי שבנה אותו או מי שמתחזק אותו צריך לדעת לענות על זה בדקה."
+      ]
+    },
+    {
+      "heading": "SSL הוא רק ההתחלה",
+      "paragraphs": [
+        "תעודה תקינה היא מינימום, לא סוף הסיפור. אתר מאובטח צריך גם עדכונים שוטפים, גיבויים, וסיסמאות חזקות לממשק הניהול. תעודת SSL מגינה על המידע בדרך, אבל לא על אתר שהמערכת שלו לא עודכנה שנים.",
+        "כדאי גם לזכור שהכתובת עצמה, הדומיין, היא חלק מהאמון. על הבחירה בין co.il ל-com ומה כל אחד עולה כתבתי במדריך [כמה עולה דומיין לעסק](/guides/business-domain-cost-co-il-vs-com).",
+        "וגם מהירות קשורה לזה. אתר מאובטח שנטען לאט מאבד מבקרים בדיוק כמו אתר שמציג אזהרה. החדשות הטובות הן ש-https מודרני לא מאט את האתר, ולפעמים אפילו מאיץ אותו. על הסיבות האמיתיות לאתר איטי כתבתי במדריך [למה האתר שלי איטי](/guides/why-is-my-website-slow)."
+      ]
+    },
+    {
+      "heading": "לסיכום",
+      "paragraphs": [
+        "כל אתר עסקי צריך SSL, והיום אין לזה כמעט עלות. בלעדיו הדפדפן מזהיר את המבקרים, הטפסים לא מוצפנים, וגם גוגל מתייחס לאתר פחות טוב. הבדיקה לוקחת דקה, והתיקון ברוב המקרים לוקח עוד כמה דקות.",
+        "באתרים שאני בונה התעודה, ההפניות והבדיקות האלה מוגדרות מהיום הראשון. אם תרצו שאבדוק את האתר שלכם או שנבנה אתר חדש, אפשר לקרוא עוד על [בניית אתרים](/services/web-design) או לשלוח הודעה."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "אתר תדמית בלי תשלומים צריך SSL?",
+      "a": "כן. גם בלי תשלומים יש באתר טופס יצירת קשר, והדפדפן מסמן כל אתר בלי https כלא מאובטח, מה שמרחיק מבקרים."
+    },
+    {
+      "q": "כמה עולה תעודת SSL?",
+      "a": "ברוב המקרים היא חינמית ומגיעה עם האחסון או הפלטפורמה. תעודות בתשלום קיימות, אבל רוב העסקים הקטנים לא צריכים אותן."
+    },
+    {
+      "q": "תעודה חינמית פחות בטוחה מתעודה בתשלום?",
+      "a": "לא. ההצפנה זהה והדפדפנים מתייחסים אליהן באותה צורה. תעודה בתשלום מוסיפה בעיקר בדיקה מעמיקה יותר של זהות החברה."
+    },
+    {
+      "q": "SSL משפיע על הדירוג בגוגל?",
+      "a": "גוגל אמרה ש-https הוא אחד הסימנים שהיא שוקלת. המשקל שלו קטן יחסית, אבל אתר שמציג אזהרה מאבד מבקרים, וזה כבר משפיע."
+    },
+    {
+      "q": "איך יודעים אם לאתר שלי יש SSL?",
+      "a": "פותחים את האתר ובודקים שהכתובת מתחילה ב-https ושאין לידה אזהרה. כדאי גם לנסות את הכתובת עם http ולוודא שהיא מעבירה אוטומטית לגרסה המאובטחת."
+    }
+  ],
+  "en": {
+    "title": "Does a business website need an SSL certificate, and what happens without one",
+    "excerpt": "Does a business website need SSL? What an SSL certificate is, what happens to a site without one, what it really costs, how to check your setup and what to do if it is missing.",
+    "category": "Websites & Development",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "The short answer",
+        "paragraphs": [
+          "Yes. Every business website needs an SSL certificate, even a small brochure site with no shop and no payments. Without one the browser marks the site \"not secure\", some visitors leave before reading a word, and contact forms send customers' details unencrypted. The good news is that in most cases the certificate is free and comes with the hosting.",
+          "In this guide I set out what an SSL certificate is in plain words, what happens to a site without one, what it really costs, and how to check that your site is set up correctly.",
+          "If you have no patience for details, the quick check is this: open the site in a browser and look at the address bar. If the address starts with https and there is no warning beside it, you are probably fine."
+        ]
+      },
+      {
+        "heading": "What an SSL certificate is",
+        "paragraphs": [
+          "An SSL certificate is what lets a site work at an address starting with https rather than http. It encrypts the information passing between the visitor's browser and the site's server, so someone in the middle, for example on a public Wi-Fi network, cannot read or change it.",
+          "It also confirms that the site the visitor sees really is the site of the domain they typed, and not a copy someone placed along the way. That matters especially today, when many people browse from their phone on public networks without a second thought. That is why browsers treat it as a minimum, not an extra.",
+          "The precise name today is TLS, but almost everyone still says SSL, and it is the same thing."
+        ]
+      },
+      {
+        "heading": "What happens to a site without SSL",
+        "paragraphs": [
+          "The first thing that happens is a warning. Browsers like Chrome and Safari show \"not secure\" beside the address of a site without https, and in some cases, especially when the page has a form, show an even more prominent warning. A visitor who sees this starts to be suspicious, and rightly so.",
+          "The second thing is forms. Every detail a customer types into a form, name, phone or email, is sent unencrypted. Even if you sell nothing on the site, you are still responsible for those details. A customer who leaves their phone number expects it to reach only you, not whoever is sitting in the same café listening to the network.",
+          "And the third thing is Google. Google has said explicitly that https is one of the signals it weighs in ranking, even if its weight is relatively small. Beyond that, a site visitors leave quickly because of a warning will not enjoy the traffic it could have had."
+        ]
+      },
+      {
+        "heading": "How much an SSL certificate costs",
+        "paragraphs": [
+          "In most cases, nothing. Most modern hosting companies, and platforms such as Vercel, Netlify, Wix and Shopify, install a free certificate automatically and renew it themselves. These free certificates encrypt exactly as paid ones do, and browsers treat them the same way.",
+          "There are also paid certificates, costing from a few tens to hundreds of shekels a year and more. They mainly include a deeper check of the company's identity, and most small businesses do not need them. A brochure site, a landing page or even a small shop that uses an external payment provider will work perfectly well with a free certificate. If your hosting provider tries to sell you a certificate as a must, it is worth asking why the free one is not enough.",
+          "I wrote about what else affects hosting costs and the difference between Israeli and foreign providers in [Israeli vs foreign hosting](/en/guides/israeli-vs-foreign-hosting)."
+        ]
+      },
+      {
+        "heading": "How to check the site is set up correctly",
+        "paragraphs": [
+          "Start with the simple check: type the address with http at the start, without the s. If the site moves you automatically to the https version, that is a good sign. If it stays on http, the setup has a problem even if the certificate exists.",
+          "Also check the version with www and without www. Both should reach the same secure address. A site that works on only one of them loses visitors and also confuses Google.",
+          "Finally, watch for mixed content: a secure page that loads an image or a script from an http address. In that case the browser may show a warning even on a site with a valid certificate. It happens mainly on older sites moved to https without updating all the internal links."
+        ]
+      },
+      {
+        "heading": "What to do if there is no certificate",
+        "paragraphs": [
+          "If your site is still on http, the first thing is to check the hosting panel for an option to turn on free SSL. In most cases it is one button. After turning it on, make sure every address redirects to https and that the internal links on the site have been updated.",
+          "If your hosting provider offers no free certificate at all, that is a sign to consider another provider. Moving server does not have to hurt you in Google, but it is worth doing carefully. The certificate, the redirects and the domain settings need to move together, and after the move it is worth checking that every page loads at the secure address.",
+          "And if you are not sure what has been done on your site, whoever built it or maintains it should be able to answer within a minute."
+        ]
+      },
+      {
+        "heading": "SSL is only the start",
+        "paragraphs": [
+          "A valid certificate is a minimum, not the end of the story. A secure site also needs regular updates, backups, and strong passwords for the admin panel. An SSL certificate protects information on its way, but not a site whose system has not been updated for years.",
+          "It is also worth remembering that the address itself, the domain, is part of trust. I wrote about choosing between co.il and com and what each costs in [how much a business domain costs](/en/guides/business-domain-cost-co-il-vs-com).",
+          "Speed is related too. A secure site that loads slowly loses visitors just as a site showing a warning does. The good news is that modern https does not slow a site down, and sometimes even speeds it up. I wrote about the real reasons for a slow site in [why is my website slow](/en/guides/why-is-my-website-slow)."
+        ]
+      },
+      {
+        "heading": "In summary",
+        "paragraphs": [
+          "Every business website needs SSL, and today it costs almost nothing. Without it the browser warns visitors, forms are not encrypted, and Google treats the site less well too. The check takes a minute, and in most cases the fix takes a few more.",
+          "On the sites I build, the certificate, redirects and these checks are set up from day one. If you want me to check your site or build a new one, you can read more about [website design](/en/services/web-design) or send a message."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does a brochure site with no payments need SSL?",
+        "a": "Yes. Even without payments the site has a contact form, and the browser marks every site without https as not secure, which drives visitors away."
+      },
+      {
+        "q": "How much does an SSL certificate cost?",
+        "a": "In most cases it is free and comes with the hosting or platform. Paid certificates exist, but most small businesses do not need them."
+      },
+      {
+        "q": "Is a free certificate less secure than a paid one?",
+        "a": "No. The encryption is the same and browsers treat them alike. A paid certificate mainly adds a deeper check of the company's identity."
+      },
+      {
+        "q": "Does SSL affect Google ranking?",
+        "a": "Google has said https is one of the signals it weighs. Its weight is relatively small, but a site showing a warning loses visitors, and that does matter."
+      },
+      {
+        "q": "How do I know if my site has SSL?",
+        "a": "Open the site and check that the address starts with https and there is no warning beside it. It is also worth trying the address with http and making sure it redirects to the secure version automatically."
+      }
+    ]
+  }
+}
