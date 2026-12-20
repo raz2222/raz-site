@@ -130,9 +130,9 @@ export function App() {
           {/* it fades while the picture grows over it; popping away showed the bare strip under the building on a phone */}
           <div className={`transition-opacity duration-700 ${inside ? "pointer-events-none opacity-0" : ""}`} inert={inside}>
             {/* the line that says what this screen is for, on the side the panel leaves free */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-linear-to-b from-black/50 to-transparent px-5 pt-[92px] pb-14 text-start text-white sm:right-auto sm:text-left sm:w-[560px] sm:bg-radial-[at_0%_38%] sm:from-black/55 sm:to-transparent sm:to-70% sm:pt-[132px] sm:pb-28 sm:pl-[4.5vw]">
-              <h1 className="h1 sm:mr-auto sm:max-w-[250px]">{L("בחרו קומה", "Choose your floor")}</h1>
-              <p className="mt-2 text-[16px] leading-[1.45] font-normal text-white/90 sm:mr-auto sm:max-w-[250px] sm:text-[17px]">
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-linear-to-b from-black/50 to-transparent px-5 pt-[92px] pb-14 text-start text-white wide:right-auto wide:text-left wide:w-[560px] wide:bg-radial-[at_0%_38%] wide:from-black/55 wide:to-transparent wide:to-70% wide:pt-[132px] wide:pb-28 wide:pl-[4.5vw]">
+              <h1 className="h1 wide:mr-auto wide:max-w-[250px]">{L("בחרו קומה", "Choose your floor")}</h1>
+              <p className="mt-2 text-[16px] leading-[1.45] font-normal text-white/90 wide:mr-auto wide:max-w-[250px] wide:text-[17px]">
                 {L("בחרו קומה וטוסו אל תוך הדירה.", "Pick a floor and fly inside the apartment.")}
               </p>
             </div>

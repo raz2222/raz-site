@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/noto-sans-hebrew/wght.css";
+@custom-variant wide (@media (min-width: 640px) and (orientation: landscape));
 
 /* The design language · "דמדומים" (dusk), set 2026-12-15 when Raz said the
    site had no real one. It is taken from the hero he approved, the building at
@@ -422,8 +423,8 @@
 /* the floating "יצירת קשר" in the corner, as on every Carasso page */
 .float-contact {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
+  bottom: 14px;
+  left: 72px; /* beside the accessibility button, never on it */
   z-index: 35;
   box-shadow: 0 10px 30px rgba(19, 26, 48, 0.25);
 }
@@ -632,3 +633,13 @@ html.a11y-still *::after {
   transition-duration: 0.001s !important;
   scroll-behavior: auto !important;
 }
+
+/* the flat from above grows into place as it scrolls up the screen */
+@media (prefers-reduced-motion: no-preference) {
+  .cut-grow { animation: cut-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @supports (animation-timeline: view()) {
+    .cut-grow { animation: cut-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  }
+}
+@keyframes cut-grow { from { transform: scale(0.7) translateY(6%); opacity: 0.35; } to { transform: none; opacity: 1; } }
+@keyframes cut-in { from { transform: scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -294,6 +294,47 @@ const cuts = (): Partial<Record<Kind, { src: string; rooms: { x: number; y: numb
       { x: 61, y: 76, name: L("מרפסת", "Balcony"), size: L("9.5 × 2.2 מ׳", "9.5 × 2.2 m"), note: L("מעקה זכוכית מעוגל, שולחן לשישה", "Curved glass railing, table for six") },
     ],
   },
+  "4": {
+    src: "/cut/4",
+    rooms: [
+      { x: 39, y: 47, name: L("סלון", "Living room"), size: L("5.6 × 4.8 מ׳", "5.6 × 4.8 m"), note: L("פתוח למטבח ולמרפסת", "Open to the kitchen and the balcony") },
+      { x: 39, y: 69, name: L("פינת אוכל", "Dining area"), size: L("3.6 × 3.0 מ׳", "3.6 × 3.0 m"), note: L("שולחן לשמונה מול חלון הזכוכית", "Table for eight by the glass") },
+      { x: 42.5, y: 26, name: L("מטבח", "Kitchen"), size: L("4.8 × 2.4 מ׳", "4.8 × 2.4 m"), note: L("קיר ארונות ואי עם כיריים", "Wall of cabinets and an island with a cooktop") },
+      { x: 27.5, y: 47, name: L("חדר הורים", "Primary bedroom"), size: L("4.0 × 4.2 מ׳", "4.0 × 4.2 m"), note: L("קיר עץ מאחורי המיטה ואמבטיה עומדת בחדר", "Timber wall behind the bed and a freestanding tub in the room") },
+      { x: 58.5, y: 30, name: L("חדר", "Room"), size: L("3.0 × 3.2 מ׳", "3.0 × 3.2 m"), note: L("מיטה ושולחן עבודה", "Bed and a desk") },
+      { x: 65.5, y: 43, name: L("חדר ילדים", "Kids' room"), size: L("3.0 × 3.0 מ׳", "3.0 × 3.0 m"), note: L("ספרייה ופינת עבודה", "Bookcase and a study corner") },
+      { x: 73.5, y: 40, name: L("חדר רחצה", "Bathroom"), size: L("2.4 × 2.6 מ׳", "2.4 × 2.6 m"), note: L("אמבטיה עומדת ומקלחון זכוכית", "Freestanding tub and a glass shower") },
+      { x: 63, y: 77, name: L("מרפסת", "Balcony"), size: L("9.5 × 2.4 מ׳", "9.5 × 2.4 m"), note: L("מעקה זכוכית מעוגל, שולחן לשישה", "Curved glass railing, table for six") },
+    ],
+  },
+  "5": {
+    src: "/cut/5",
+    rooms: [
+      { x: 36, y: 55, name: L("סלון", "Living room"), size: L("6.0 × 5.0 מ׳", "6.0 × 5.0 m"), note: L("ספה פינתית ושטיח עגול, פתוח למרפסת", "Corner sofa and a round rug, open to the balcony") },
+      { x: 39, y: 70, name: L("פינת אוכל", "Dining area"), size: L("3.6 × 3.0 מ׳", "3.6 × 3.0 m"), note: L("שולחן לשמונה", "Table for eight") },
+      { x: 48, y: 45, name: L("מטבח", "Kitchen"), size: L("4.2 × 2.6 מ׳", "4.2 × 2.6 m"), note: L("אי שיש עם כיריים ופינת עבודה", "Stone island with a cooktop and a work nook") },
+      { x: 34, y: 36, name: L("חדר ילדים", "Kids' room"), size: L("4.2 × 3.4 מ׳", "4.2 × 3.4 m"), note: L("שתי מיטות ושולחן כתיבה", "Two beds and a desk") },
+      { x: 24.5, y: 46, name: L("חדר רחצה", "Bathroom"), size: L("2.2 × 2.4 מ׳", "2.2 × 2.4 m"), note: L("אמבטיה, לצד חדרי הילדים", "Tub, next to the children's rooms") },
+      { x: 60, y: 33, name: L("חדר הורים", "Primary bedroom"), size: L("4.2 × 4.4 מ׳", "4.2 × 4.4 m"), note: L("חדר ארונות פתוח וקיר עץ", "Open walk-in wardrobe and a timber wall") },
+      { x: 66, y: 47, name: L("חדר", "Room"), size: L("3.0 × 3.0 מ׳", "3.0 × 3.0 m"), note: L("חדר אורחים או חדר עבודה", "Guest room or study") },
+      { x: 74, y: 42, name: L("חדר רחצה הורים", "Primary bathroom"), size: L("2.4 × 2.8 מ׳", "2.4 × 2.8 m"), note: L("אמבטיה עומדת ומקלחון זכוכית", "Freestanding tub and a glass shower") },
+      { x: 62.5, y: 77, name: L("מרפסת", "Balcony"), size: L("9.5 × 2.4 מ׳", "9.5 × 2.4 m"), note: L("מעקה זכוכית מעוגל, שולחן לשישה", "Curved glass railing, table for six") },
+    ],
+  },
+  ph: {
+    src: "/cut/ph",
+    rooms: [
+      { x: 36, y: 56, name: L("סלון", "Living room"), size: L("7.0 × 5.6 מ׳", "7.0 × 5.6 m"), note: L("ספה מעוגלת ופתיחה מלאה לטרסה", "Curved sofa, opening fully onto the terrace") },
+      { x: 38, y: 69, name: L("פינת אוכל", "Dining area"), size: L("4.0 × 3.0 מ׳", "4.0 × 3.0 m"), note: L("שולחן לעשרה", "Table for ten") },
+      { x: 39, y: 32, name: L("מטבח", "Kitchen"), size: L("5.4 × 2.6 מ׳", "5.4 × 2.6 m"), note: L("קיר ארונות ואי שיש", "Wall of cabinets and a marble island") },
+      { x: 26, y: 44, name: L("פינת ישיבה", "Breakfast corner"), size: L("3.0 × 3.0 מ׳", "3.0 × 3.0 m"), note: L("שולחן עגול ליד המטבח", "Round table by the kitchen") },
+      { x: 53, y: 24, name: L("חדר עבודה", "Study"), size: L("2.8 × 2.4 מ׳", "2.8 × 2.4 m"), note: L("שולחן וספרייה", "Desk and a bookcase") },
+      { x: 62, y: 33, name: L("חדר הורים", "Primary bedroom"), size: L("4.6 × 4.4 מ׳", "4.6 × 4.4 m"), note: L("קיר עץ ומנורות קיר", "Timber wall and wall lights") },
+      { x: 68, y: 47, name: L("חדר ילדים", "Kids' room"), size: L("3.2 × 3.0 מ׳", "3.2 × 3.0 m"), note: L("מיטה ושולחן", "Bed and a desk") },
+      { x: 73, y: 40, name: L("חדר רחצה", "Bathroom"), size: L("2.6 × 3.0 מ׳", "2.6 × 3.0 m"), note: L("אמבטיה עומדת ומקלחון זכוכית", "Freestanding tub and a glass shower") },
+      { x: 59, y: 74, name: L("טרסה ובריכה", "Terrace and pool"), size: L("14 × 4.0 מ׳", "14 × 4.0 m"), note: L("בריכת טבילה מוארת, דק עץ ומיטות שיזוף", "Lit plunge pool, timber deck and loungers") },
+    ],
+  },
 })
 
 function Cutaway({ kind }: { kind: Kind }) {
@@ -302,7 +343,7 @@ function Cutaway({ kind }: { kind: Kind }) {
   const room = cut.rooms[on]
   return (
     <div className="w-full">
-      <div className="relative">
+      <div className="cut-grow relative">
         <picture>
           <source media="(max-width: 640px)" srcSet={`${cut.src}-sm.webp`} />
           <img src={`${cut.src}.webp`} alt={`${L("הדירה במבט מלמעלה", "The apartment from above")} · ${kindLabel(kind)}`} width={2400} height={1355} loading="lazy" className="block h-auto w-full" />
@@ -372,7 +413,7 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
 
         <div key={kind} className="mt-14 grid gap-10 rounded-[6px] border border-line/12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
           <Reveal className={`grid place-items-center bg-night-2 ${hasCut ? "" : "p-6 sm:p-10"}`}>
-            {hasCut ? <Cutaway kind={kind} /> : <Plan kind={kind} />}
+            {hasCut ? <Cutaway key={kind} kind={kind} /> : <Plan kind={kind} />}
           </Reveal>
           <Reveal delay={120} className="flex flex-col">
             <h3 className="h3">{kindLabel(kind)}</h3>

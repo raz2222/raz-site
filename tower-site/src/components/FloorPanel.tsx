@@ -59,25 +59,25 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
 
   return (
     <aside
-      className="glass-pane absolute inset-x-3 bottom-3 z-20 flex flex-col rounded-[10px] px-5 pt-4 pb-4 text-[#f4ecd2] sm:inset-x-auto sm:top-24 sm:right-[4.5vw] sm:bottom-10 sm:w-[372px] sm:px-8 sm:pt-9 sm:pb-8"
+      className="glass-pane absolute inset-x-3 bottom-3 mx-auto max-w-[560px] wide:max-w-none z-20 flex flex-col rounded-[10px] px-5 pt-4 pb-4 text-[#f4ecd2] wide:inset-x-auto wide:top-24 wide:right-[4.5vw] wide:bottom-10 wide:w-[372px] wide:px-8 wide:pt-9 wide:pb-8"
       aria-label={L("בחירת קומה", "Floor picker")}
     >
-      <h2 className="headline h3 sm:h2">
+      <h2 className="headline h3 wide:h2">
         {L("בחרו את ", "Select ")}
-        <br className="hidden sm:block" />
+        <br className="hidden wide:block" />
         {L("הקומה שלכם", "a floor")}
       </h2>
-      <p className="mt-4 hidden max-w-[34ch] text-[15px] text-balance leading-[1.55] font-light text-[#f4ecd2]/80 sm:block">
+      <p className="mt-4 hidden max-w-[34ch] text-[15px] text-balance leading-[1.55] font-light text-[#f4ecd2]/80 wide:block">
         {L("סמנו קומה על המגדל או גררו את הסליידר. המצלמה תטוס אל הקומה ותיכנס דרך הזכוכית.", "Tap a floor on the building or drag the slider. The camera flies to the floor and goes in through the glass.")}
       </p>
 
-      <div className="mt-2 flex items-end justify-between gap-4 sm:mt-auto sm:block" aria-live="polite">
+      <div className="mt-2 flex items-end justify-between gap-4 wide:mt-auto wide:block" aria-live="polite">
         <div className="flex items-baseline gap-3.5">
-          <span className="text-[15px] font-light text-[#f4ecd2]/85 sm:text-[17px]">{L(isPenthouseFloor(floor) ? "פנטהאוז" : "קומה", "Level")}</span>
-          <span className="num text-[56px] leading-[0.86] font-[100] tracking-[-0.04em] text-[#f2c14e] sm:text-[120px]">{floor}</span>
+          <span className="text-[15px] font-light text-[#f4ecd2]/85 wide:text-[17px]">{L(isPenthouseFloor(floor) ? "פנטהאוז" : "קומה", "Level")}</span>
+          <span className="num text-[56px] leading-[0.86] font-[100] tracking-[-0.04em] text-[#f2c14e] wide:text-[120px]">{floor}</span>
         </div>
-        <p className="text-[17px] font-normal sm:mt-5 sm:text-[22px]">{floorKind(floor, on)}</p>
-        <p className="mt-1.5 hidden min-h-[3em] text-[14px] leading-[1.55] font-light text-[#f4ecd2]/75 sm:block">
+        <p className="text-[17px] font-normal wide:mt-5 wide:text-[22px]">{floorKind(floor, on)}</p>
+        <p className="mt-1.5 hidden min-h-[3em] text-[14px] leading-[1.55] font-light text-[#f4ecd2]/75 wide:block">
           {loading
             ? L("טוען את מצב הדירות…", "Loading availability…")
             : error
@@ -86,7 +86,7 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
         </p>
       </div>
 
-      <div className="mt-3 sm:mt-7" dir="ltr">
+      <div className="mt-3 wide:mt-7" dir="ltr">
         <input
           type="range"
           min={1}
@@ -105,11 +105,11 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
         </div>
       </div>
 
-      <div className="mt-3 flex items-center gap-5 sm:mt-auto sm:pt-8">
+      <div className="mt-3 me-9 flex items-center gap-5 wide:mt-auto wide:me-0 wide:pt-8">
         <button
           onClick={onEnter}
           disabled={busy}
-          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#f1e6bf] px-5 text-[15px] font-medium text-[#2b2a24] shadow-[0_6px_20px_rgba(10,20,35,.18)] transition hover:bg-[#f7eed0] active:scale-[0.98] disabled:opacity-60 sm:flex-none"
+          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#f1e6bf] px-5 text-[15px] font-medium text-[#2b2a24] shadow-[0_6px_20px_rgba(10,20,35,.18)] transition hover:bg-[#f7eed0] active:scale-[0.98] disabled:opacity-60 wide:flex-none"
         >
           {L(`כניסה לקומה ${floor}`, "Enter apartment")}
         </button>
@@ -122,7 +122,7 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
             {L("הלובי", "Lobby")}
           </button>
         )}
-        <a href="#units" className="hidden min-h-11 items-center text-[14px] font-light text-[#f4ecd2]/85 hover:text-[#f4ecd2] sm:inline-flex">
+        <a href="#units" className="hidden min-h-11 items-center whitespace-nowrap text-[14px] font-light text-[#f4ecd2]/85 hover:text-[#f4ecd2] wide:inline-flex">
           {L("כל הדירות ←", "All apartments →")}
         </a>
       </div>

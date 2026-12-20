@@ -29,6 +29,7 @@ const dot: Record<Unit["status"], string> = {
   sold: "bg-line/30",
 }
 
+const name = (u: Unit) => (u.unit_code === "PH" ? L(`פנטהאוז ${u.floor}`, `Penthouse ${u.floor}`) : u.id)
 const COLS = "lg:grid-cols-[1.1fr_0.5fr_0.7fr_0.8fr_0.7fr_1.2fr_1.3fr_0.7fr_auto]"
 
 export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, onShowFloor, onAsk }: Props) {
@@ -115,35 +116,58 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
               {loading && Array.from({ length: 6 }, (_, i) => <li key={i} className="my-3 h-12 animate-pulse bg-night-2" />)}
               {!loading && shown.length === 0 && <li className="py-12 text-mute">{L('אין דירות שמתאימות לסינון הזה. נסו לכבות את "רק דירות פנויות".', 'No apartments match this filter. Try turning off "Available only".')}</li>}
               {shown.slice(0, limit).map((u) => (
-                <li key={u.id} className={`grid grid-cols-2 items-center gap-x-4 gap-y-1 border-b border-line/10 py-5 transition-colors hover:bg-night-2 lg:py-4 ${COLS}`}>
-                  <span className="font-display text-[21px]">{u.unit_code === "PH" ? L(`פנטהאוז ${u.floor}`, `Penthouse ${u.floor}`) : u.id}</span>
-                  <span className="num text-end lg:hidden">{u.status === "sold" ? "" : formatPrice(u.price)}</span>
-                  <span className="num text-mute lg:text-ink">
-                    <span className="lg:hidden">{L("קומה ", "Level ")}</span>
-                    {u.floor}
-                  </span>
-                  <span className="num">{roomsLabel(u.rooms)}</span>
-                  <span className="num text-mute lg:text-ink">{u.area_sqm} {L("מ״ר", "m²")}</span>
-                  <span className="num text-mute lg:text-ink">
-                    <span className="lg:hidden">{L("מרפסת ", "Balcony ")}</span>
-                    {u.balcony_sqm} {L("מ״ר", "m²")}
-                  </span>
-                  <span className="col-span-2 text-[14px] text-mute lg:col-span-1">{directionLabel(u.direction)}</span>
-                  <span className="num hidden text-end lg:block">{u.status === "sold" ? "·" : formatPrice(u.price)}</span>
-                  <span className="flex items-center gap-2 text-[14px]">
-                    <i className={`h-1.5 w-1.5 rounded-full ${dot[u.status]}`} aria-hidden />
-                    {statusLabel(u.status)}
-                  </span>
-                  <span className="col-span-2 mt-2 flex items-center gap-5 lg:col-span-1 lg:mt-0 lg:w-[150px]">
-                    {u.status !== "sold" && (
-                      <button onClick={() => onAsk(u.id)} className="btn-ghost btn-sm">
-                        {L("לפרטים", "Details")}
+                <li key={u.id} className={`border-b border-line/10 py-4 transition-colors hover:bg-night-2 lg:grid lg:items-center lg:gap-x-4 ${COLS}`}>
+                  {/* phone and tablet: one compact row per flat */}
+                  <div className="lg:hidden">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="font-display text-[19px]">{name(u)}</span>
+                      <span className="num text-[17px]">{u.status === "sold" ? "" : formatPrice(u.price)}</span>
+                    </div>
+                    <p className="num mt-1 text-[14px] text-mute">
+                      {L(`קומה ${u.floor}`, `Level ${u.floor}`)} · {roomsLabel(u.rooms)} · {u.area_sqm} {L("מ״ר", "m²")} · {L("מרפסת", "Balcony")} {u.balcony_sqm} {L("מ״ר", "m²")}
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-between gap-3">
+                      <span className="flex min-w-0 items-center gap-2 text-[13px] text-mute">
+                        <i className={`h-1.5 w-1.5 shrink-0 rounded-full ${dot[u.status]}`} aria-hidden />
+                        <span className="text-ink">{statusLabel(u.status)}</span>
+                        <span className="truncate">· {directionLabel(u.direction)}</span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-3">
+                        <button onClick={() => onShowFloor(u.floor)} className="min-h-9 text-[13px] whitespace-nowrap text-mute hover:text-ink">
+                          {L("במגדל ›", "On the building ›")}
+                        </button>
+                        {u.status !== "sold" && (
+                          <button onClick={() => onAsk(u.id)} className="btn-ghost btn-sm">
+                            {L("לפרטים", "Details")}
+                          </button>
+                        )}
+                      </span>
+                    </div>
+                  </div>
+                  {/* desktop: the table row */}
+                  <div className="hidden lg:contents">
+                    <span className="font-display text-[21px]">{name(u)}</span>
+                    <span className="num">{u.floor}</span>
+                    <span className="num">{roomsLabel(u.rooms)}</span>
+                    <span className="num">{u.area_sqm} {L("מ״ר", "m²")}</span>
+                    <span className="num">{u.balcony_sqm} {L("מ״ר", "m²")}</span>
+                    <span className="text-[14px] text-mute">{directionLabel(u.direction)}</span>
+                    <span className="num text-end">{u.status === "sold" ? "·" : formatPrice(u.price)}</span>
+                    <span className="flex items-center gap-2 text-[14px]">
+                      <i className={`h-1.5 w-1.5 rounded-full ${dot[u.status]}`} aria-hidden />
+                      {statusLabel(u.status)}
+                    </span>
+                    <span className="flex w-[150px] items-center gap-5">
+                      {u.status !== "sold" && (
+                        <button onClick={() => onAsk(u.id)} className="btn-ghost btn-sm">
+                          {L("לפרטים", "Details")}
+                        </button>
+                      )}
+                      <button onClick={() => onShowFloor(u.floor)} className="min-h-9 text-[14px] text-mute hover:text-ink">
+                        {L("במגדל ›", "On the building ›")}
                       </button>
-                    )}
-                    <button onClick={() => onShowFloor(u.floor)} className="min-h-9 text-[14px] text-mute hover:text-ink">
-                      {L("במגדל ›", "On the building ›")}
-                    </button>
-                  </span>
+                    </span>
+                  </div>
                 </li>
               ))}
             </ul>
