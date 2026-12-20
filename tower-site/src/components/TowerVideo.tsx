@@ -148,6 +148,14 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
       if (!c || !USE_360) continue
       whole(c).then((u) => live && setGot((g) => (g[c] ? g : { ...g, [c]: u })), () => undefined)
     }
+    // then every other floor's clip, one after another, so whichever floor is
+    // picked next its flight is usually already here
+    void (async () => {
+      for (const c of Object.values(CLIPS)) {
+        if (!live) return
+        await whole(c).catch(() => undefined)
+      }
+    })()
     return () => {
       live = false
     }

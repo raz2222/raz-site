@@ -40,6 +40,9 @@ export function App() {
       setFloor(f)
       setTip(null)
       setBusy(true)
+      // the drone clip for this floor must be in hand first, or the way in falls back
+      // to a zoom on the still (Raz, 12-20: "every flat zooms instead of the drone")
+      await tower.current?.ready(f, side)
       setInside(true)
       setTour({ floor: f, tour: tourFor(units, f, unit), unit, flown: flownInto(f, side), shown: false })
       await tower.current?.enter(f, side)
@@ -82,7 +85,7 @@ export function App() {
       // choose the floor first, so its drone clip loads; flying in before it has would be the zoom
       setFloor(f)
       heroRef.current?.scrollIntoView()
-      void Promise.all([tower.current?.ready(f, entrySide(f)), new Promise((r) => setTimeout(r, 650))]).then(() => enter(f))
+      void new Promise((r) => setTimeout(r, 650)).then(() => enter(f))
     },
     [units, enter]
   )
