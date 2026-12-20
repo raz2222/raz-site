@@ -337,7 +337,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const want = clipFor(f, s)
         if (!want || reduce.current) return
         const el = () => (f === LOBBY ? lobbyFly.current : fly.current)
-        for (let i = 0; i < 80; i++) {
+        for (let i = 0; i < 150; i++) {
           const v = el()
           if (v && v.dataset.clip === want && v.readyState >= 3) return
           await wait(100)
