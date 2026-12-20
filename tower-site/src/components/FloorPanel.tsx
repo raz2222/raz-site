@@ -105,7 +105,7 @@ export function FloorPanel({ units, loading, error, floor, busy, onFloor, onEnte
         </div>
       </div>
 
-      <div className="mt-3 me-9 flex items-center gap-5 wide:mt-auto wide:me-0 wide:pt-8">
+      <div className="mt-3 me-9 flex items-center gap-5 wide:mt-auto wide:me-0 wide:gap-4 wide:pt-8">
         <button
           onClick={onEnter}
           disabled={busy}

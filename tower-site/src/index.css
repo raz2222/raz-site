@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/noto-sans-hebrew/wght.css";
-@custom-variant wide (@media (min-width: 640px) and (orientation: landscape));
+@custom-variant wide (@media (min-width: 640px) and (min-aspect-ratio: 13/10));
 
 /* The design language · "דמדומים" (dusk), set 2026-12-15 when Raz said the
    site had no real one. It is taken from the hero he approved, the building at

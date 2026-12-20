@@ -171,13 +171,14 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     let sh = sw / RATIO
     let left = Math.max(W - sw, Math.min(0, W / 2 - 0.5 * sw))
     let top = Math.max(H - sh, Math.min(0, H * 0.5 - 0.5 * sh))
-    if (W < H) {
-      // an upright phone: the whole building, roof to lobby, between the header and the sheet
+    if (W / H < 1.3) {
+      // an upright phone, or a window near square (matches the `wide` variant in index.css): the whole building, roof to lobby, between the header and the sheet
       const sheet = h.parentElement?.querySelector<HTMLElement>("aside")?.offsetHeight || sheetH.current
       sheetH.current = sheet
       sh = Math.max(360, (H - sheet - 20) / ROOF_TO_GROUND)
-      sw = sh * RATIO
-      left = W / 2 - MIDDLE * sw
+      sw = Math.max(sh * RATIO, W)
+      sh = sw / RATIO
+      left = sw === W ? 0 : W / 2 - MIDDLE * sw
       top = 0
     }
     s.style.width = `${sw}px`
