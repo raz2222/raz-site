@@ -31,6 +31,8 @@ const AboutPage = lazy(() => import("@/pages/About").then((m) => ({ default: m.A
 const Contact = lazy(() => import("@/pages/Contact").then((m) => ({ default: m.Contact })))
 const Privacy = lazy(() => import("@/pages/Privacy").then((m) => ({ default: m.Privacy })))
 const Terms = lazy(() => import("@/pages/Terms").then((m) => ({ default: m.Terms })))
+const Cookies = lazy(() => import("@/pages/Cookies").then((m) => ({ default: m.Cookies })))
+const Accessibility = lazy(() => import("@/pages/Accessibility").then((m) => ({ default: m.Accessibility })))
 const ThankYou = lazy(() => import("@/pages/ThankYou").then((m) => ({ default: m.ThankYou })))
 const EnglishThankYou = lazy(() => import("@/pages/EnglishThankYou").then((m) => ({ default: m.EnglishThankYou })))
 const Tools = lazy(() => import("@/pages/Tools").then((m) => ({ default: m.Tools })))
@@ -192,6 +194,8 @@ function App() {
       <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
       <Route path="/privacy" element={<PublicLayout><Privacy /></PublicLayout>} />
       <Route path="/terms" element={<PublicLayout><Terms /></PublicLayout>} />
+      <Route path="/cookies" element={<PublicLayout><Cookies /></PublicLayout>} />
+      <Route path="/accessibility" element={<PublicLayout><Accessibility /></PublicLayout>} />
       <Route path="/thank-you" element={<PublicLayout><ThankYou /></PublicLayout>} />
       <Route path="/en/thank-you" element={<PublicLayout><EnglishThankYou /></PublicLayout>} />
       <Route path="/tools" element={<PublicLayout><Tools /></PublicLayout>} />

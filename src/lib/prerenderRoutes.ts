@@ -20,6 +20,8 @@ const STATIC_CONTENT_ROUTES = [
   "/contact",
   "/privacy",
   "/terms",
+  "/cookies",
+  "/accessibility",
   "/tools",
   "/experiments",
   // Its own page rather than a `projects` row, so it is not covered by the

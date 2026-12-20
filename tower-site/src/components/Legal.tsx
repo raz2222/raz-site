@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { getLang, L, setLang } from "@/lib/i18n"
 
-/** The three legal documents of the site: privacy, terms, accessibility.
+/** The four legal documents of the site: privacy, terms, cookies, accessibility.
  * There is no router here, so they open as one full-screen dialog driven by
- * the address: `#privacy`, `#terms`, `#accessibility`. A footer link is a plain
+ * the address: `#privacy`, `#terms`, `#cookies`, `#accessibility`. A footer link is a plain
  * anchor, the back button closes it, and a link to a document can be shared.
  * Every sentence describes this site as it really is: a sample project with no
  * developer, apartments or prices behind it, whose form writes to a database
  * held by Raz. If the site starts collecting anything else (analytics, a
  * cookie, a new field), the privacy text changes in the same commit. */
 
-const KEYS = ["privacy", "terms", "accessibility"] as const
+const KEYS = ["privacy", "terms", "cookies", "accessibility"] as const
 export type LegalKey = (typeof KEYS)[number]
 
 const EMAIL = "hello@madebyraz.co.il"
@@ -27,7 +27,7 @@ const Mail = () => (
   </a>
 )
 const OwnerSite = () => (
-  <a href={OWNER_SITE} dir="ltr" className={linkCls}>
+  <a href={OWNER_SITE} target="_blank" rel="noopener" dir="ltr" className={linkCls}>
     madebyraz.co.il
   </a>
 )
@@ -41,6 +41,7 @@ const DocLink = ({ to, children }: { to: LegalKey; children: ReactNode }) => (
 const titles = (): Record<LegalKey, string> => ({
   privacy: L("מדיניות פרטיות", "Privacy policy"),
   terms: L("תנאי שימוש", "Terms of use"),
+  cookies: L("מדיניות עוגיות", "Cookie policy"),
   accessibility: L("הצהרת נגישות", "Accessibility statement"),
 })
 
@@ -312,7 +313,63 @@ function accessibility(): Doc {
   }
 }
 
-const docFor = (k: LegalKey): Doc => (k === "privacy" ? privacy() : k === "terms" ? terms() : accessibility())
+/* Every entry is a key the code really writes (i18n.ts, Assist.tsx, ReviewLayer.tsx). */
+function cookies(): Doc {
+  const item = (key: string, text: string) => (
+    <>
+      <span dir="ltr" className="font-mono text-[15px]">
+        {key}
+      </span>
+      {": "}
+      {text}
+    </>
+  )
+  return {
+    title: titles().cookies,
+    updated: L("עדכון אחרון: 20 בדצמבר 2026", "Last updated: 20 December 2026"),
+    intro: L(
+      "המסמך מפרט כל מה שהאתר שומר בדפדפן שלכם. הוא משלים את מדיניות הפרטיות ולא נבדק על ידי עורך דין.",
+      "This document lists everything the site keeps in your browser. It complements the privacy policy and has not been reviewed by a lawyer."
+    ),
+    blocks: [
+      {
+        h: L("עוגיות", "Cookies"),
+        p: [
+          L(
+            "האתר לא שומר עוגיות בכלל: לא עוגיות משלו ולא של צד שלישי. אין בו אנליטיקס, פיקסלים של פרסום, צ׳אט חיצוני או הקלטת מסך, ולכן גם אין מה לאשר.",
+            "The site sets no cookies at all, neither its own nor any third party's. It has no analytics, advertising pixels, outside chat or session recording, so there is nothing to consent to."
+          ),
+        ],
+      },
+      {
+        h: L("מה כן נשמר בדפדפן", "What is kept in your browser"),
+        ul: [
+          item("tower-lang", L("השפה שבחרתם, עברית או אנגלית. נשאר עד שתמחקו אותו.", "the language you chose, Hebrew or English. Kept until you delete it.")),
+          item("nof-a11y", L("העדפות הנגישות שבחרתם בתפריט הנגישות. נמחק כשמבטלים את כולן.", "the accessibility preferences you picked in the accessibility menu. Removed when you turn them all off.")),
+          item("nof-notice", L("שסגרתם את ההודעה, כדי לא להציג אותה שוב.", "that you closed the notice, so it is not shown again.")),
+          item("review", L("רק בכלי ההערות הפנימי של רז, כשהכתובת כוללת ?review. נמחק כשסוגרים את הטאב.", "only in Raz's internal notes tool, when the address includes ?review. Removed when the tab is closed.")),
+        ],
+      },
+      {
+        h: L("איך מוחקים", "How to delete it"),
+        p: [
+          <>
+            {L(
+              "אפשר למחוק את כל מה שהאתר שמר דרך הגדרות הדפדפן, בניקוי נתוני האתר. שום דבר מזה לא נשלח לשרת. מה שנשלח כשממלאים את הטופס מתואר ב",
+              "You can delete everything the site stored from your browser settings, by clearing this site's data. None of it is sent to a server. What the form sends is described in the "
+            )}
+            <DocLink to="privacy">{L("מדיניות הפרטיות", "privacy policy")}</DocLink>
+            {L(". שאלות: ", ". Questions: ")}
+            <Mail />.
+          </>,
+        ],
+      },
+    ],
+  }
+}
+
+const docFor = (k: LegalKey): Doc =>
+  k === "privacy" ? privacy() : k === "terms" ? terms() : k === "cookies" ? cookies() : accessibility()
 
 const fromHash = (): LegalKey | null => {
   if (typeof location === "undefined") return null

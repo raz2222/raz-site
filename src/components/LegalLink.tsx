@@ -17,7 +17,7 @@ export function LegalLink({
   className,
   children,
 }: {
-  to: "/privacy" | "/terms"
+  to: "/privacy" | "/terms" | "/cookies" | "/accessibility"
   className?: string
   children: ReactNode
 }) {

@@ -115,6 +115,8 @@ export function Footer({
             <a href={`mailto:${contact.email}`} className="hover:opacity-60 transition-opacity">{contact.email}</a>
             <LegalLink to="/privacy" className="hover:opacity-60 transition-opacity">Privacy Policy</LegalLink>
             <LegalLink to="/terms" className="hover:opacity-60 transition-opacity">Terms of Service</LegalLink>
+            <LegalLink to="/cookies" className="hover:opacity-60 transition-opacity">Cookie Policy</LegalLink>
+            <LegalLink to="/accessibility" className="hover:opacity-60 transition-opacity">Accessibility</LegalLink>
             <button onClick={clearConsent} className="text-left hover:opacity-60 transition-opacity">Cookie Settings</button>
           </div>
 
@@ -205,6 +207,8 @@ export function Footer({
           <a href={`mailto:${contact.email}`} className="hover:opacity-60 transition-opacity">{contact.email}</a>
           <LegalLink to="/privacy" className="hover:opacity-60 transition-opacity">מדיניות פרטיות</LegalLink>
           <LegalLink to="/terms" className="hover:opacity-60 transition-opacity">תנאי שימוש</LegalLink>
+          <LegalLink to="/cookies" className="hover:opacity-60 transition-opacity">מדיניות עוגיות</LegalLink>
+          <LegalLink to="/accessibility" className="hover:opacity-60 transition-opacity">הצהרת נגישות</LegalLink>
           <button onClick={clearConsent} className="hover:opacity-60 transition-opacity">הגדרות עוגיות</button>
         </div>
 

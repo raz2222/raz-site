@@ -36,6 +36,8 @@ export const STATIC_URLS = [
   { loc: `${BASE}/guides`, changefreq: "weekly", priority: 0.8 },
   { loc: `${BASE}/privacy`, changefreq: "yearly", priority: 0.3 },
   { loc: `${BASE}/terms`, changefreq: "yearly", priority: 0.3 },
+  { loc: `${BASE}/cookies`, changefreq: "yearly", priority: 0.3 },
+  { loc: `${BASE}/accessibility`, changefreq: "yearly", priority: 0.3 },
   { loc: `${BASE}/tools`, changefreq: "monthly", priority: 0.3 },
   { loc: `${BASE}/experiments`, changefreq: "monthly", priority: 0.4 },
   { loc: `${BASE}/en`, changefreq: "monthly", priority: 0.5 },

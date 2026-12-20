@@ -35,6 +35,8 @@ export const KNOWN_ROUTE_PATTERNS = [
   "/contact",
   "/privacy",
   "/terms",
+  "/cookies",
+  "/accessibility",
   "/thank-you",
   "/en/thank-you",
   "/tools",

@@ -620,7 +620,14 @@ export function Footer() {
         <p className="mt-3">{L("פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.", "Sample project: the tower, the apartments, the prices and the details on this page are fictional. Renderings are for illustration only.")}</p>
         <p className="mt-2">
           {L("עיצוב ופיתוח:", "Design and development:")}{" "}
-          <a href="https://madebyraz.co.il" className="text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+          <a
+            href="https://madebyraz.co.il"
+            target="_blank"
+            rel="noopener"
+            aria-label={L("Made by RAZ, נפתח בטאב חדש", "Made by RAZ, opens in a new tab")}
+            className="inline-flex items-center gap-2 align-middle text-ink underline decoration-accent underline-offset-4 hover:text-accent"
+          >
+            <img src="/madebyraz.svg" alt="" width={18} height={18} className="h-[18px] w-[18px]" />
             Made by RAZ
           </a>
         </p>

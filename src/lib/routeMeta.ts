@@ -148,6 +148,14 @@ const HE_STATIC: Record<string, StaticEntry> = {
     title: "מדיניות פרטיות · RAZ",
     description: "אילו פרטים נאספים באתר, איך הם נשמרים ומי רואה אותם.",
   },
+  "/cookies": {
+    title: "מדיניות עוגיות · RAZ",
+    description: "אילו עוגיות ונתונים נשמרים בדפדפן באתר madebyraz.co.il, למה, ואיך משנים את הבחירה.",
+  },
+  "/accessibility": {
+    title: "הצהרת נגישות · RAZ",
+    description: "מה נעשה כדי שאתר madebyraz.co.il יהיה נגיש, מה עדיין לא, ואיך לפנות אם משהו לא עובד לכם.",
+  },
   "/terms": {
     title: "תנאי שימוש · RAZ",
     description: "תנאי השימוש באתר ותנאי ההתקשרות לפרויקטים מול רז אברמוב.",
