@@ -56,8 +56,8 @@ export const LOBBY = 0
 const LOBBY_CLIP = "/tower/enter0.mp4"
 const LOBBY_AT = { x: 0.414, y: 0.83 }
 /* A clip is fetched whole before it may play, so it can never stall half way in
- * (Raz, 2026-12-18: "the videos get stuck"); phones get a 1280-wide file. */
-const SMALL = typeof window !== "undefined" && window.innerWidth < 800
+ * (Raz, 2026-12-18: "the videos get stuck"). Phones get the full 1920 file: an upright
+ * phone shows a narrow strip of the frame, and the 1280 one looked soft (12-20). */
 const blobs = new Map<string, Promise<string>>()
 /** background fetches, dropped the moment a clip is actually needed so it gets the whole line */
 const background = new Map<string, AbortController>()
@@ -67,7 +67,7 @@ const whole = (clip: string, high = false) => {
   if (!p) {
     const ac = new AbortController()
     if (!high) background.set(clip, ac)
-    p = fetch(SMALL ? clip.replace(".mp4", "-sm.mp4") : clip, { priority: high ? "high" : "low", signal: ac.signal } as RequestInit)
+    p = fetch(clip, { priority: high ? "high" : "low", signal: ac.signal } as RequestInit)
       .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("clip"))))
       .then((b) => URL.createObjectURL(b))
     p.catch(() => blobs.delete(clip)).finally(() => background.delete(clip))
@@ -393,9 +393,19 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const going = want && clip && clip.dataset.clip === want
         if (going) gsap.set(b, { transformOrigin: "0 0" })
         const grow = !going ? Promise.resolve() : tween(b, { scale: k, x: (box.W - vw) * fr.at - box.left - fr.x * box.sw * k, y: (box.H - vh) / 2 - box.top - fr.y * box.sh * k, duration: fr.w < 1 ? 1.1 : 0.7, ease: "power1.in" })
+        // the priming play may have moved the clip on; it goes back to its first frame and
+        // is not shown until that frame is really decoded, or iOS shows the old frame and
+        // then jumps back to the start (Raz, 12-20: "jumps twice")
+        let rewound: Promise<void> = Promise.resolve()
         if (going) {
           clip.pause()
-          clip.currentTime = 0
+          if (clip.currentTime > 0) {
+            rewound = new Promise<void>((r) => {
+              clip.addEventListener("seeked", () => r(), { once: true })
+              setTimeout(r, 1500)
+            })
+            clip.currentTime = 0
+          }
         }
         for (let i = 0; going && !(ready() && clip.readyState >= 2) && i < 15; i++) await wait(100)
         const v = going && clip.readyState >= 1 ? clip : null
@@ -406,7 +416,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         }
         let played = false
         if (v) {
-          await grow
+          await Promise.all([grow, rewound])
           inFlight.current = true
           // Kling's clips set off from rest; started fast and eased to normal speed,
           // the push on the still carries straight on into the flight with no stop
