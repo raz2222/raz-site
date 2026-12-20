@@ -2,7 +2,8 @@ import { L } from "@/lib/i18n"
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
 
-export type PanoSpot = { id: string; yaw: number; pitch: number; label: string }
+/** `turn`: the room is in this same picture (the penthouse kitchen), so the camera just turns to it */
+export type PanoSpot = { id: string; yaw: number; pitch: number; label: string; turn?: boolean }
 
 const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p; gl_Position = vec4(p, 0., 1.); }`
 /* one screen-filling quad; every pixel is a ray into the sphere */
@@ -449,6 +450,7 @@ export function PanoTour({
           }}
           onClick={() => {
             if (dragged.current || arrive.current) return
+            if (s.turn) return onSpot(s.id)
             const clip = vids.current.get(`${src}>${s.id}`)
             if (clip && clip.readyState >= 3) fly(s, clip)
             else walk(s)

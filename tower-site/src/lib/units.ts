@@ -206,7 +206,7 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
     living: { src: "/pano/ph", yaw: -40, spots: [{ to: "terrace", ...P.terrace }, { to: "kitchen", yaw: 97, pitch: -5 }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
     kitchen: { src: "/pano/ph", yaw: 97, spots: [{ to: "living", yaw: -10, pitch: -14 }, { to: "terrace", ...P.terrace }, { to: "master", ...P.master }, { to: "kids", ...P.kids }] },
     kids: { src: "/pano/phkids", yaw: 5, spots: [{ to: "living", yaw: 120, pitch: -2 }, { to: "master", yaw: 120, pitch: -13 }] },
-    terrace: { src: "/pano/terrace", yaw: -150, spots: [{ to: "living", yaw: -14, pitch: -5 }, { to: "master", yaw: -14, pitch: -16 }] },
+    terrace: { src: "/pano/terrace", yaw: -112, spots: [{ to: "living", yaw: -14, pitch: -5 }, { to: "master", yaw: -14, pitch: -16 }] },
   }
   const text: Record<RoomKey, { label: string; short: string; desc: string }> = {
     living: { label: L("סלון", "Living room"), short: L("סלון", "Living"), desc: L("חלל מגורים מרווח עם נוף", "Spacious living space with a view") },
@@ -262,7 +262,11 @@ export function floorForKind(units: Unit[], kind: Tour["kind"]): number {
  * walls and doors as the 4's, so they keep its doorways; the clips back into the
  * living room end on the 4's furniture, so those flats leave them out. */
 export const movesFor = (kind: string): Record<string, string> =>
-  kind === "4" ? MOVES : Object.fromEntries(Object.entries(MOVES).filter(([, clip]) => !clip.endsWith("-living")))
+  kind === "ph" ? PH_MOVES : kind === "4" ? MOVES : Object.fromEntries(Object.entries(MOVES).filter(([, clip]) => !clip.endsWith("-living")))
+/** The penthouse's own: up from the living room onto the roof terrace (its tail is the terrace at yaw -112, clear of the panorama's join). */
+export const PH_MOVES: Record<string, string> = {
+  "/pano/ph>terrace": "/tower/mv/ph-terrace",
+}
 export const MOVES: Record<string, string> = {
   "/pano/4>master": "/tower/mv/living-master",
   "/pano/4>kids": "/tower/mv/living-kids",

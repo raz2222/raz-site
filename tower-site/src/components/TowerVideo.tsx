@@ -33,6 +33,8 @@ const MIDDLE = TOWER_HI.left + TOWER_HI.width / 2
 const ROOF_TO_GROUND = 0.84
 /** The flight clip covers the screen, held a little left of centre where the building is. */
 const FLY_X = 0.4
+/** where a flight clip starts: past the first, nearly still third of a second, which barely moves off the still */
+const CLIP_START = 0.35
 /* the 360° rooms and the flight that ends on their first view; ?classic brings the old stills back */
 const USE_360 = typeof location === "undefined" || !new URLSearchParams(location.search).has("classic")
 /** The flats a flight clip really enters, each with its own shot. Given the
@@ -401,12 +403,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         let rewound: Promise<void> = Promise.resolve()
         if (going) {
           clip.pause()
-          if (clip.currentTime > 0) {
+          if (Math.abs(clip.currentTime - CLIP_START) > 0.02) {
             rewound = new Promise<void>((r) => {
               clip.addEventListener("seeked", () => r(), { once: true })
               setTimeout(r, 1500)
             })
-            clip.currentTime = 0
+            clip.currentTime = CLIP_START
           }
         }
         for (let i = 0; going && !(ready() && clip.readyState >= 2) && i < 15; i++) await wait(100)
@@ -420,12 +422,12 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         if (v) {
           await Promise.all([grow, rewound])
           inFlight.current = true
-          // Kling's clips set off from rest; started fast and eased to normal speed,
-          // the push on the still carries straight on into the flight with no stop
-          v.playbackRate = 2.2
+          // Kling's clips set off from rest; the clip starts past that, at its own speed.
+          // It used to start at 2.2x easing to 1, and iPhone stuttered on the changing rate
+          // (Raz, 12-20: "a jump before the drone clip")
+          v.playbackRate = 1
           played = await v.play().then(() => true, () => false)
           if (played) {
-            gsap.to(v, { playbackRate: 1, duration: 1.6, ease: "power1.out" })
             // the clip now plays by itself; the room behind it may load
             setTimeout(allowHeavyWork, 400)
           }

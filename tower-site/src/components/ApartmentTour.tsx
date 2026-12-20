@@ -171,10 +171,10 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
           flown={at === 0 && flown}
           live={visible}
           rest={lobby ? 88 : 72}
-          moves={warm && tour.kind !== "ph" && !lobby ? movesFor(tour.kind) : undefined}
+          moves={warm && !lobby ? movesFor(tour.kind) : undefined}
           spots={room.pano.spots
             .filter((s) => tour.rooms.some((r) => r.key === s.to))
-            .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "" }))}
+            .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "", turn: tour.rooms.find((r) => r.key === s.to)?.pano?.src === room.pano!.src }))}
           alt={`${tour.title} · ${room.label} · ${render}`}
           onSpot={onSpot}
           onLoad={() => {
