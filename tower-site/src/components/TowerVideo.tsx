@@ -9,6 +9,8 @@ export type TowerHandle = {
   focus: (floor: number) => void
   /** Flies in on the chosen floor and through its glass; resolves as the room should start to show. */
   enter: (floor: number, side?: Side) => Promise<void>
+  /** waits (up to a cap) until the flight clip for that floor is loaded, after the floor was chosen */
+  ready: (floor: number, side: Side) => Promise<void>
   /** Pulls back out of the glass to the street. */
   exit: () => Promise<void>
 }
@@ -321,6 +323,16 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     () => ({
       focus() {
         setHover(null)
+      },
+      async ready(f, s) {
+        const want = clipFor(f, s)
+        if (!want || reduce.current) return
+        const el = () => (f === LOBBY ? lobbyFly.current : fly.current)
+        for (let i = 0; i < 80; i++) {
+          const v = el()
+          if (v && v.dataset.clip === want && v.readyState >= 3) return
+          await wait(100)
+        }
       },
       async enter(f, s = "l") {
         const b = breathe.current

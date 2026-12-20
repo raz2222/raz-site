@@ -79,8 +79,10 @@ export function App() {
   const tourKind = useCallback(
     (kind: Tour["kind"]) => {
       const f = floorForKind(units, kind)
+      // choose the floor first, so its drone clip loads; flying in before it has would be the zoom
+      setFloor(f)
       heroRef.current?.scrollIntoView()
-      setTimeout(() => enter(f), 650)
+      void Promise.all([tower.current?.ready(f, entrySide(f)), new Promise((r) => setTimeout(r, 650))]).then(() => enter(f))
     },
     [units, enter]
   )
