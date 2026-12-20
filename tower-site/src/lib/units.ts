@@ -262,6 +262,10 @@ export const MOVES: Record<string, string> = {
   "/pano/4>kids": "/tower/mv/living-kids",
   "/pano/4>balcony": "/tower/mv/living-balcony",
   "/pano/bed>bath": "/tower/mv/master-bath",
+  "/pano/bed>living": "/tower/mv/master-living",
+  "/pano/kids>living": "/tower/mv/kids-living",
+  "/pano/balcony>living": "/tower/mv/balcony-living",
+  "/pano/bath>master": "/tower/mv/bath-master",
 }
 
 /** The ground-floor lobby: one room, its own panorama, entered on its own drone clip. */
