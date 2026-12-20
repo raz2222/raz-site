@@ -42,7 +42,7 @@ export function Header({ hidden }: { hidden: boolean }) {
           hidden ? "pointer-events-none -translate-y-[140%] opacity-0" : ""
         }`}
       >
-        <div className="flex h-[56px] items-center justify-between gap-3 ps-5 pe-1.5 md:h-[68px] md:gap-6 md:ps-7 md:pe-3">
+        <div className="flex h-[56px] items-center justify-between gap-3 ps-6 pe-2 md:h-[68px] md:gap-8 md:ps-10 md:pe-4">
           <a href="#top" className="flex items-center transition-opacity hover:opacity-70" aria-label={L("מגדל נוף, לראש העמוד", "Nof Tower, back to top")}>
             <Logo size={28} />
           </a>

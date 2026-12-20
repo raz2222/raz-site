@@ -10,6 +10,7 @@ const FRAG = `precision highp float;
 varying vec2 v;
 uniform sampler2D a; uniform sampler2D b; uniform float mixv;
 uniform vec3 va; uniform vec3 vb; uniform float aspect; uniform float shift;
+uniform float time; uniform float swa; uniform float swb;
 const float PI = 3.141592653589793;
 vec2 look(vec3 c){
   vec3 d = normalize(vec3(v.x * c.z * aspect + shift, v.y * c.z, 1.));
@@ -18,8 +19,16 @@ vec2 look(vec3 c){
   vec3 w = vec3(e.x * cy + e.z * sy, e.y, -e.x * sy + e.z * cy);
   return vec2(atan(w.x, w.z) / (2. * PI) + .5, .5 - asin(clamp(w.y, -1., 1.)) / PI);
 }
+/* leaves outside the glass stir a little: only green, leafy pixels move, a few texels at most */
+vec4 leaf(sampler2D t, vec2 uv, float on){
+  vec4 c = texture2D(t, uv);
+  if (on < .5) return c;
+  float g = smoothstep(.005, .05, c.g - max(c.r, c.b) * .92);
+  vec2 w = vec2(sin(time * 1.3 + uv.y * 90. + uv.x * 40.), cos(time * 1.1 + uv.x * 70.)) * vec2(.00045, .0004) * g;
+  return mix(c, texture2D(t, uv + w), g);
+}
 void main(){
-  gl_FragColor = mix(texture2D(a, look(va)), texture2D(b, look(vb)), mixv);
+  gl_FragColor = mix(leaf(a, look(va), swa), leaf(b, look(vb), swb), mixv);
 }`
 
 /** the picture a screen this size gets: phones the lighter one */
@@ -44,6 +53,8 @@ const heavyWorkAllowed = () =>
 
 export const panoUrl = (src: string) => `${src}${window.innerWidth * Math.min(devicePixelRatio, 2) < 1600 ? "-sm" : ""}.webp`
 
+/* pictures with plants outside the glass that stir while you look round (off under reduced motion) */
+const SWAY = ["/pano/balcony"]
 const rad = (d: number) => (d * Math.PI) / 180
 /** the same angle as `to`, written as the nearest one to `from` */
 const near = (from: number, to: number) => from + (((to - from + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI
@@ -173,7 +184,9 @@ export function PanoTour({
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source)
+      sway[slot] = SWAY.some((k) => img.src.includes(k)) ? 1 : 0
     }
+    const sway = [0, 0]
     gl.uniform1i(u("a"), 0)
     gl.uniform1i(u("b"), 1)
 
@@ -295,6 +308,9 @@ export function PanoTour({
       gl.uniform3f(u(front === 0 ? "vb" : "va"), old.yaw, old.pitch, oldTan)
       gl.uniform1f(u("aspect"), aspect)
       gl.uniform1f(u("mixv"), v.mix)
+      gl.uniform1f(u("time"), performance.now() / 1000)
+      gl.uniform1f(u("swa"), reduce ? 0 : sway[0])
+      gl.uniform1f(u("swb"), reduce ? 0 : sway[1])
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch)
       for (const s of spotsRef.current) {
