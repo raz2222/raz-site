@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import gsap from "gsap"
 import { Reveal } from "@/components/Reveal"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
@@ -337,18 +338,98 @@ const cuts = (): Partial<Record<Kind, { src: string; rooms: { x: number; y: numb
   },
 })
 
+/** a sideways drag across the whole width is one full turn of the model */
+const TURN_DRAG = 1.1
+
 function Cutaway({ kind }: { kind: Kind }) {
   const cut = cuts()[kind]!
   const [on, setOn] = useState(0)
+  const [turning, setTurning] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const vid = useRef<HTMLVideoElement>(null)
   const room = cut.rooms[on]
+
+  // the turn clip starts and ends on the still, so a drag scrubs it round and a release
+  // eases on to whichever end is nearer, where the still and its points take over again
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const st = { p: 0 }
+    let down: { x: number; y: number; p: number } | null = null
+    let live = false
+    const seek = () => {
+      const v = vid.current
+      if (!v || !v.duration) return
+      const t = Math.min(v.duration - 0.05, Math.max(0, st.p * (v.duration - 0.05)))
+      if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t
+    }
+    const start = (e: PointerEvent) => {
+      if ((e.target as HTMLElement).closest("button")) return
+      down = { x: e.clientX, y: e.clientY, p: st.p }
+    }
+    const drag = (e: PointerEvent) => {
+      if (!down) return
+      const dx = e.clientX - down.x
+      if (!live) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - down.y) * 1.2) return
+        live = true
+        gsap.killTweensOf(st)
+        down.p = st.p
+        setTurning(true)
+      }
+      // dragging right turns the model to the left, as if pushing it round
+      const p = down.p - dx / (el.clientWidth * TURN_DRAG)
+      st.p = ((p % 1) + 1) % 1
+      seek()
+    }
+    const end = () => {
+      down = null
+      if (!live) return
+      live = false
+      const to = st.p < 0.5 ? 0 : 1
+      const quick = matchMedia("(prefers-reduced-motion: reduce)").matches
+      gsap.to(st, {
+        p: to,
+        duration: quick ? 0 : 0.5 + Math.min(st.p, 1 - st.p) * 2,
+        ease: "power2.inOut",
+        onUpdate: seek,
+        onComplete: () => {
+          st.p = 0
+          setTurning(false)
+        },
+      })
+    }
+    el.addEventListener("pointerdown", start)
+    addEventListener("pointermove", drag)
+    addEventListener("pointerup", end)
+    addEventListener("pointercancel", end)
+    return () => {
+      gsap.killTweensOf(st)
+      el.removeEventListener("pointerdown", start)
+      removeEventListener("pointermove", drag)
+      removeEventListener("pointerup", end)
+      removeEventListener("pointercancel", end)
+    }
+  }, [])
+
+  const turnSrc = `/cut/turn${kind}${typeof window !== "undefined" && window.innerWidth < 800 ? "-sm" : ""}.mp4`
   return (
     <div className="w-full">
-      <div className="cut-grow relative">
-        <picture>
+      <div ref={box} className="cut-grow relative touch-pan-y select-none" style={{ cursor: turning ? "grabbing" : "grab" }}>
+        <video
+          ref={vid}
+          src={turnSrc}
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${turning ? "opacity-100" : "opacity-0"}`}
+        />
+        <picture className={`block transition-opacity duration-200 ${turning ? "opacity-0" : "opacity-100"}`}>
           <source media="(max-width: 640px)" srcSet={`${cut.src}-sm.webp`} />
-          <img src={`${cut.src}.webp`} alt={`${L("הדירה במבט מלמעלה", "The apartment from above")} · ${kindLabel(kind)}`} width={2400} height={1355} loading="lazy" className="block h-auto w-full" />
+          <img src={`${cut.src}.webp`} alt={`${L("הדירה במבט מלמעלה", "The apartment from above")} · ${kindLabel(kind)}`} width={2400} height={1355} loading="lazy" draggable={false} className="block h-auto w-full" />
         </picture>
-        {cut.rooms.map((r, i) => (
+        {!turning && cut.rooms.map((r, i) => (
           <button
             key={r.name}
             onClick={() => setOn(i)}
@@ -360,6 +441,9 @@ function Cutaway({ kind }: { kind: Kind }) {
             <span className={`num grid place-items-center rounded-full border text-[12px] transition-all duration-300 ${i === on ? "h-8 w-8 border-accent bg-accent text-[#131a30]" : "h-6 w-6 border-white/70 bg-[#131a30]/70 text-white hover:scale-110"}`}>{i + 1}</span>
           </button>
         ))}
+        <p className={`pointer-events-none absolute bottom-3 start-4 text-[13px] text-white/70 transition-opacity duration-300 ${turning ? "opacity-0" : "opacity-100"}`}>
+          {L("גררו הצידה כדי לסובב", "Drag sideways to turn")}
+        </p>
       </div>
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-line/15 px-5 py-4" aria-live="polite">
         <p className="font-display text-[20px]">{room.name}</p>
