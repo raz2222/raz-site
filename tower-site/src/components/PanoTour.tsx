@@ -71,6 +71,7 @@ export function PanoTour({
   spots,
   alt,
   flown,
+  live = true,
   onSpot,
   onLoad,
   rest = 72,
@@ -86,6 +87,9 @@ export function PanoTour({
   /** the visitor arrives on the flight clip: open framed exactly as its last
    * frame sits on this screen, then ease out to the room's own view */
   flown?: boolean
+  /** the room is on screen. A flown-in room loads under the clip and must hold the
+   * clip's framing until it is shown, or it has already moved when it fades up */
+  live?: boolean
   src: string
   yaw: number
   spots: PanoSpot[]
@@ -97,6 +101,16 @@ export function PanoTour({
   const canvas = useRef<HTMLCanvasElement>(null)
   const spotEls = useRef(new Map<string, HTMLButtonElement>())
   const view = useRef({ yaw: rad(yaw), pitch: 0, fov: rest, mix: 0, lead: flown ? 1 : 0 })
+  // the ease from the clip's framing to the room's own, started only once the room shows
+  const settle = useRef<(() => void) | null>(null)
+  const liveRef = useRef(live)
+  useEffect(() => {
+    liveRef.current = live
+    if (live && settle.current) {
+      settle.current()
+      settle.current = null
+    }
+  }, [live])
   // the marking tool (?review) reads where the camera looks
   useEffect(() => {
     const w = window as unknown as { __pano?: unknown }
@@ -190,7 +204,8 @@ export function PanoTour({
         if (first) {
           put(0, img)
           put(1, img)
-          if (v.lead) gsap.to(v, { lead: 0, duration: reduce ? 0 : 2.4, delay: 1.3, ease: "power2.inOut" })
+          if (v.lead) settle.current = () => gsap.to(v, { lead: 0, duration: reduce ? 0 : 2.4, delay: 1.3, ease: "power2.inOut" })
+          if (liveRef.current && settle.current) { settle.current(); settle.current = null }
           return
         }
         const back = 1 - front
@@ -369,7 +384,15 @@ export function PanoTour({
         return walk(s)
       }
       started = true
-      video.currentTime = 0
+      // the priming play moved the clip on: back to its first frame, and shown only once
+      // that frame is decoded, or iOS shows the old frame and jumps back (Raz, 12-20)
+      if (video.currentTime > 0) {
+        await new Promise<void>((r) => {
+          video.addEventListener("seeked", () => r(), { once: true })
+          window.setTimeout(r, 1200)
+          video.currentTime = 0
+        })
+      }
       video.style.opacity = "1"
       // a Kling clip starts from rest; run its first second fast so the move never seems to stop
       video.playbackRate = 2

@@ -169,6 +169,7 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
           src={room.pano.src}
           yaw={room.pano.yaw}
           flown={at === 0 && flown}
+          live={visible}
           rest={lobby ? 88 : 72}
           moves={warm && tour.kind !== "ph" && !lobby ? MOVES : undefined}
           spots={room.pano.spots
