@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { useProjects } from "@/hooks/useProjects"
-import { PROJECT_CATEGORIES } from "@/lib/supabase"
+import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
 import { useDocumentMeta } from "@/hooks/useDocumentMeta"
 import { useHreflang } from "@/hooks/useHreflang"
 import { AutoVideo } from "@/components/AutoVideo"
@@ -27,13 +27,9 @@ export function EnglishWorkIndex() {
     }
   }, [])
 
-  const activeCategories = useMemo(() => {
-    const used = new Set<string>()
-    projects.forEach((p) => p.categories?.forEach((c) => used.add(c)))
-    return PROJECT_CATEGORIES.filter((c) => used.has(c))
-  }, [projects])
+  const activeCategories = useMemo(() => activeProjectCategories(projects), [projects])
 
-  const filtered = filter === "הכל" ? projects : projects.filter((p) => p.categories?.includes(filter))
+  const filtered = projects.filter((p) => projectMatchesFilter(p, filter))
 
   return (
     <>
