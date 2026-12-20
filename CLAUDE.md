@@ -1245,6 +1245,16 @@ browser that nothing needs it. No CORP header: the main site may hotlink the
 tower's pictures. Bundle holds only the publishable key; `npm audit --omit=dev`
 is at zero. The policies and triggers themselves were not re-read that day.
 
+## The buyrobots schema shares this database
+
+buy-robots (raz2222/buy-robot) keeps its data in its own schema, `buyrobots`,
+inside this Supabase project (task 005, 2026-12-20). It is exposed to the API
+by a database setting, not the dashboard field: `alter role authenticator set
+pgrst.db_schemas = 'public, graphql_public, buyrobots'` (Raz approved writing
+it directly, 2026-12-20, after the dashboard save did not take). The dashboard's
+Exposed schemas list may not show it; that is expected. Never drop `public` or
+`graphql_public` from that value: the whole of madebyraz reads `public`.
+
 ## The one thing that needs a deploy
 
 Prerendered HTML and `dist/sitemap.xml` are both produced at build time. A guide
