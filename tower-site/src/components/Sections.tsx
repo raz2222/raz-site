@@ -37,7 +37,7 @@ const facts = () => [
   { n: L("3 עד 6", "3 to 6"), l: L("חדרים", "Rooms") },
   { n: "2028", l: L("מסירה מתוכננת", "Planned handover") },
 ]
-const tags = () => [L("קו ראשון לים", "Seafront"), L("מגדל מגורים", "Residential tower"), L("למשפחות", "For families"), L("בית חכם", "Smart home"), L("בנייה ירוקה", "Green building")]
+const tags = () => [L("בלב גינת דקלים", "In a palm garden"), L("מגדל מגורים", "Residential tower"), L("למשפחות", "For families"), L("בית חכם", "Smart home"), L("בנייה ירוקה", "Green building")]
 
 export function IntroSection() {
   return (
@@ -46,10 +46,10 @@ export function IntroSection() {
         <div>
           <Lead
             eyebrow={L("הפרויקט", "The project")}
-            title={L("מגדל אחד.|שורה ראשונה לים.", "One tower.|First row to the sea.")}
+            title={L("מגדל אחד.|בלב גינת דקלים.", "One tower.|In a garden of palms.")}
             sub={L(
-              "מגדל נוף עומד על המגרש האחרון שנשאר פנוי בקו הראשון. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן פנטהאוז אחד.",
-              "Nof Tower stands on the last open plot on the seafront. Four apartments per floor, so every apartment has two exposures, with one penthouse above them."
+              "מגדל נוף עומד במרכז גינה של דקלים, עם שביל מואר עד דלת הלובי. ארבע דירות בקומה, כך שלכל דירה שני כיווני אוויר, ומעליהן פנטהאוז אחד.",
+              "Nof Tower stands in the middle of a palm garden, with a lit path up to the lobby door. Four apartments per floor, so every apartment has two exposures, with one penthouse above them."
             )}
           />
           <Reveal delay={150} className="mt-10 flex flex-wrap gap-2">
@@ -73,10 +73,10 @@ export function IntroSection() {
   )
 }
 
-/** A full-bleed frame between chapters: the sea side of the render, slowly drifting. */
+/** A full-bleed frame between chapters: the tower in its garden, slowly drifting. */
 export function ImageBand() {
   return (
-    <section aria-label={L("המגדל מול הים", "The tower facing the sea")} className="sec-x">
+    <section aria-label={L("המגדל בגינה", "The tower in its garden")} className="sec-x">
       <div className="on-dark card relative mx-auto h-[72svh] max-h-[760px] min-h-[420px] max-w-[1260px]">
         <Reveal clip className="absolute inset-0">
           <img src="/band-sea.webp" alt="" loading="lazy" className="kenburns absolute inset-0 h-full w-full object-cover object-[30%_50%]" />
@@ -84,7 +84,7 @@ export function ImageBand() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(14,13,11,.85),rgba(14,13,11,.1)_60%)]" />
         <Reveal className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-14 md:pb-14">
           <p className="headline h1 max-w-[18ch]">
-            {L("כל בוקר מתחיל בים,", "Every morning starts with the sea,")} <b>{L("מהקומה שבחרתם.", "from the floor you chose.")}</b>
+            {L("כל ערב נגמר בין הדקלים,", "Every evening ends among the palms,")} <b>{L("מהקומה שבחרתם.", "from the floor you chose.")}</b>
           </p>
         </Reveal>
       </div>
@@ -93,8 +93,8 @@ export function ImageBand() {
 }
 
 const places = () => [
-  { n: L("חוף הים", "Beach"), m: 2, x: 120, y: 170 },
-  { n: L("הטיילת", "Promenade"), m: 1, x: 205, y: 245 },
+  { n: L("הפארק העירוני", "City park"), m: 2, x: 120, y: 170 },
+  { n: L("שדרת הדקלים", "Palm avenue"), m: 1, x: 205, y: 245 },
   { n: L("תחנת רכבת קלה", "Light rail station"), m: 6, x: 470, y: 150 },
   { n: L("בית ספר יסודי", "Primary school"), m: 7, x: 520, y: 300 },
   { n: L("מרכז מסחרי", "Shopping center"), m: 9, x: 430, y: 380 },
@@ -145,12 +145,12 @@ const life = () => [
   {
     key: "complex",
     label: L("המתחם", "Complex"),
-    title: L("לובי בגובה כפול, בריכה מקורה וגינה שנפתחת לטיילת.", "A double-height lobby, an indoor pool and a garden that opens onto the promenade."),
+    title: L("לובי אבן עם שלוש מעליות, בריכה מקורה וגינת דקלים סביב הבניין.", "A stone lobby with three elevators, an indoor pool and a palm garden all around."),
     body: L(
       "שטחים משותפים שמרגישים כמו מלון, והם שלכם כל יום: קונסיירז׳ בלובי, חדר כושר וחדר דיירים, ושלוש מעליות.",
       "Shared spaces that feel like a hotel, and they are yours every day: a concierge in the lobby, a gym and a residents' lounge, and three elevators."
     ),
-    list: [L("לובי בגובה כפול עם עמדת קונסיירז׳", "Double-height lobby with a concierge desk"), L("בריכה מקורה וחדר כושר", "Indoor pool and gym"), L("חדר דיירים וגינה פרטית לטיילת", "Residents' lounge and a private garden onto the promenade"), L("שלוש מעליות, אחת מהן מעלית שבת", "Three elevators, one of them a Shabbat elevator")],
+    list: [L("לובי בטרוורטין עם עמדת קונסיירז׳", "Travertine lobby with a concierge desk"), L("בריכה מקורה וחדר כושר", "Indoor pool and gym"), L("חדר דיירים וגינת דקלים פרטית", "Residents' lounge and a private palm garden"), L("שלוש מעליות, אחת מהן מעלית שבת", "Three elevators, one of them a Shabbat elevator")],
     img: "/life-terrace.webp",
   },
   {
@@ -158,8 +158,8 @@ const life = () => [
     label: L("השכונה", "Area"),
     title: L("הכול במרחק הליכה.", "Everything within walking distance."),
     body: L(
-      "שדרות הים 12, בין הטיילת למרכז העיר. החוף, בית הספר והמרכז המסחרי בהליכה קצרה.",
-      "12 HaYam Boulevard, between the promenade and the city center. The beach, the school and the shopping center are a short walk away."
+      "שדרות הדקלים 12, בין הפארק העירוני למרכז העיר. הפארק, בית הספר והמרכז המסחרי בהליכה קצרה.",
+      "12 HaDekalim Boulevard, between the city park and the city center. The park, the school and the shopping center are a short walk away."
     ),
     list: places()
       .sort((a, b) => a.m - b.m)
@@ -238,7 +238,7 @@ const kindLabel = (kind: Kind) => kinds().find((k) => k.kind === kind)?.label
 const kindOf = (u: Unit): Kind => (u.unit_code === "PH" ? "ph" : (String(Math.round(u.rooms)) as Kind))
 
 /** A plan drawn in lines: walls, doors as gaps, the balcony dashed along the
- * sea side. Schematic, sized by room count, not the architect's drawing. */
+ * garden side. Schematic, sized by room count, not the architect's drawing. */
 function Plan({ kind }: { kind: Kind }) {
   const W = 320
   const H = kind === "ph" ? 250 : 210
@@ -254,7 +254,7 @@ function Plan({ kind }: { kind: Kind }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full text-ink" role="img" aria-label={`${L("תוכנית סכמטית", "Schematic plan")} · ${kindLabel(kind)}`}>
       <rect x="10" y="10" width="300" height="150" {...wall} />
-      {/* living and kitchen on the sea side, bedrooms behind */}
+      {/* living and kitchen on the garden side, bedrooms behind */}
       <path d="M160 10 V160" {...thin} />
       <path d="M160 70 H310" {...thin} />
       <path d="M10 110 H70 M95 110 H160" {...thin} />
@@ -267,7 +267,7 @@ function Plan({ kind }: { kind: Kind }) {
       {Array.from({ length: beds - 1 }, (_, i) => txt(160 + bw * i + bw / 2, 120, i === 0 && beds > 2 ? L("ממ״ד", "Safe room") : L("חדר", "Room")))}
       {/* the balcony */}
       <rect x="10" y="168" width="300" height="26" strokeDasharray="5 4" {...thin} />
-      {txt(160, 185, L("מרפסת לים", "Sea-facing balcony"))}
+      {txt(160, 185, L("מרפסת לגינה", "Garden-facing balcony"))}
       {kind === "ph" && (
         <>
           <rect x="10" y="202" width="300" height="40" strokeDasharray="5 4" {...thin} />
@@ -395,7 +395,7 @@ export function ApartmentsSection({ units, onTour, onFilter }: { units: Unit[]; 
     <section id="apartments" className="sec">
       <div className="mx-auto max-w-[1260px]">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <Lead eyebrow={L("הדירות", "The apartments")} title={L("ארבעה טיפוסים,|כולם מול הים.", "Four types,|all facing the sea.")} />
+          <Lead eyebrow={L("הדירות", "The apartments")} title={L("ארבעה טיפוסים,|כולם אל הגינה.", "Four types,|all facing the garden.")} />
           <div className="flex gap-1 border-b border-line/15" role="tablist" aria-label={L("טיפוסי דירות", "Apartment types")}>
             {KINDS.map((k) => (
               <button
@@ -488,7 +488,7 @@ const spec = () => [
   },
   {
     t: L("לובי ושטחים משותפים", "Lobby and shared areas"),
-    items: [L("לובי בגובה כפול עם עמדת קונסיירז׳", "Double-height lobby with a concierge desk"), L("בריכה מקורה, חדר כושר וחדר דיירים", "Indoor pool, gym and residents' lounge"), L("שלוש מעליות, אחת מהן מעלית שבת", "Three elevators, one of them a Shabbat elevator"), L("שתי חניות לכל דירה ושלוש לפנטהאוז", "Two parking spaces per apartment and three for the penthouse")],
+    items: [L("לובי בטרוורטין עם עמדת קונסיירז׳", "Travertine lobby with a concierge desk"), L("בריכה מקורה, חדר כושר וחדר דיירים", "Indoor pool, gym and residents' lounge"), L("שלוש מעליות, אחת מהן מעלית שבת", "Three elevators, one of them a Shabbat elevator"), L("שתי חניות לכל דירה ושלוש לפנטהאוז", "Two parking spaces per apartment and three for the penthouse")],
   },
 ]
 
@@ -583,7 +583,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1260px] gap-12 md:grid-cols-3">
         <div>
           <Logo size={36} />
-          <p className="mt-4 text-mute">{L("שדרות הים 12, עיר לדוגמה", "12 HaYam Boulevard, Sample City")}</p>
+          <p className="mt-4 text-mute">{L("שדרות הדקלים 12, עיר לדוגמה", "12 HaDekalim Boulevard, Sample City")}</p>
           <p className="text-mute">{L("נוף יזמות ובנייה", "Nof Development and Construction")}</p>
         </div>
         <div>

@@ -12,12 +12,12 @@ const isLang = (x: unknown): x is Lang => x === "he" || x === "en"
 
 const META: Record<Lang, { title: string; description: string }> = {
   he: {
-    title: "מגדל נוף · דירות 3 עד 6 חדרים מול הים",
-    description: "מגדל נוף · 7 קומות, 24 דירות ופנטהאוז מול הים. בחרו קומה בהדמיה, ראו מה פנוי וקבעו פגישה. פרויקט לדוגמה של Made by RAZ.",
+    title: "מגדל נוף · דירות 3 עד 6 חדרים בגינת דקלים",
+    description: "מגדל נוף · 7 קומות, 24 דירות ופנטהאוז בגינת דקלים. בחרו קומה בהדמיה, ראו מה פנוי וקבעו פגישה. פרויקט לדוגמה של Made by RAZ.",
   },
   en: {
-    title: "Nof Tower · 3 to 6 room apartments facing the sea",
-    description: "Nof Tower · 7 floors, 24 apartments and a penthouse facing the sea. Choose a floor on the rendering, see what is available and book a visit. A sample project by Made by RAZ.",
+    title: "Nof Tower · 3 to 6 room apartments in a palm garden",
+    description: "Nof Tower · 7 floors, 24 apartments and a penthouse in a palm garden. Choose a floor on the rendering, see what is available and book a visit. A sample project by Made by RAZ.",
   },
 }
 

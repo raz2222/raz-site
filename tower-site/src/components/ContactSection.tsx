@@ -67,7 +67,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
           <p className="kicker">
             {L("צור קשר", "Contact")}
           </p>
-          <h2 className="headline h2 mt-4">{L("בואו לראות את הים", "Come see the sea")} <b>{L("מהקומה שלכם.", "from your floor.")}</b></h2>
+          <h2 className="headline h2 mt-4">{L("בואו לראות את הנוף", "Come see the view")} <b>{L("מהקומה שלכם.", "from your floor.")}</b></h2>
           <p className="mt-6 max-w-[44ch] text-mute">
             {L(
               "השאירו פרטים ונחזור אליכם עד סוף יום העסקים הבא, עם תוכניות הדירה, מחיר עדכני ומועד לסיור בדירה לדוגמה.",
@@ -77,7 +77,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
           <dl className="mt-12 grid gap-8 border-t border-line/15 pt-8 sm:grid-cols-2">
             <div>
               <dt className="eyebrow text-mute">{L("משרד המכירות", "Sales office")}</dt>
-              <dd className="mt-1">{L("שדרות הים 12, עיר לדוגמה", "12 HaYam Boulevard, Sample City")}</dd>
+              <dd className="mt-1">{L("שדרות הדקלים 12, עיר לדוגמה", "12 HaDekalim Boulevard, Sample City")}</dd>
             </div>
             <div>
               <dt className="eyebrow text-mute">{L("שעות פתיחה", "Opening hours")}</dt>

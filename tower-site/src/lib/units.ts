@@ -41,6 +41,7 @@ const DIRECTION_EN: Record<string, string> = {
   "דרום־מערב": "South-west",
   "דרום־מזרח": "South-east",
   ים: "sea",
+  גינה: "garden",
   עיר: "city",
   פארק: "park",
   "ארבעה כיווני אוויר": "Four exposures",
@@ -133,11 +134,11 @@ export type Room = { key: RoomKey; label: string; short: string; desc: string; s
 export type FlatKind = "3" | "4" | "5" | "ph"
 export type Tour = { kind: FlatKind | "lobby"; title: string; view: string; rooms: Room[] }
 
-/** The balcony faces the sea, and what it sees depends on the height. */
+/** The balcony faces the garden, and what it sees depends on the height. */
 export function viewForFloor(floor: number): { src: string; label: string } {
-  if (floor <= 2) return { src: "/rooms/view-low", label: L("נוף לטיילת ולדקלים", "View of the promenade and the palms") }
-  if (floor <= 5) return { src: "/rooms/view-mid", label: L("נוף לים ולחוף", "View of the sea and the beach") }
-  return { src: "/rooms/view-high", label: L("נוף ים פתוח", "Open sea view") }
+  if (floor <= 2) return { src: "/rooms/view-low", label: L("נוף לגינה ולדקלים", "View of the garden and the palms") }
+  if (floor <= 5) return { src: "/rooms/view-mid", label: L("נוף מעל צמרות הדקלים", "View over the palm tops") }
+  return { src: "/rooms/view-high", label: L("נוף פתוח מעל העיר", "Open view over the city") }
 }
 
 /** Which rooms a visitor can stand in, by apartment type and floor. Each room
@@ -213,7 +214,7 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
     master: { label: L("חדר הורים", "Primary bedroom"), short: L("חדר הורים", "Bedroom"), desc: L("חדר שינה שקט עם חדר רחצה צמוד", "Quiet bedroom with its own bathroom") },
     kids: { label: L("חדר ילדים", "Kids' room"), short: L("חדר ילדים", "Kids"), desc: L("חדר מואר לילדים או לעבודה", "Bright room for children or a study") },
     bath: { label: L("חדר רחצה", "Primary bathroom"), short: L("חדר רחצה", "Bath"), desc: L("אמבטיה עומדת עם נוף", "Freestanding tub with a view") },
-    balcony: { label: L("מרפסת", "Sea-view balcony"), short: L("מרפסת", "Balcony"), desc: L("נוף פנורמי אל הדקלים", "Panoramic view over the palms") },
+    balcony: { label: L("מרפסת", "Balcony"), short: L("מרפסת", "Balcony"), desc: L("נוף פנורמי אל הדקלים", "Panoramic view over the palms") },
     terrace: { label: L("מרפסת גג", "Roof terrace"), short: L("מרפסת גג", "Roof terrace"), desc: L("גג פתוח עם בריכה", "Open roof terrace with a pool") },
   }
   const rooms: Room[] = [
