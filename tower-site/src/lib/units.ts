@@ -169,12 +169,12 @@ export function tourFor(units: Unit[], floor: number, pick?: Unit): Tour {
   const D = { master: { yaw: 119, pitch: 0 }, kids: { yaw: 119, pitch: -11 } }
   const panos: Partial<Record<RoomKey, Pano>> = {
     living: {
-      src: "/pano/4",
+      src: `/pano/${kind}`,
       yaw: 95,
       spots: [{ to: "balcony", yaw: -75, pitch: -6 }, { to: "master", ...D.master }, { to: "kids", ...D.kids }, { to: "kitchen", yaw: 158, pitch: -6 }],
     },
     kitchen: {
-      src: "/pano/4",
+      src: `/pano/${kind}`,
       yaw: 160,
       spots: [{ to: "living", yaw: 40, pitch: -10 }, { to: "balcony", yaw: -75, pitch: -6 }, { to: "master", ...D.master }, { to: "kids", ...D.kids }],
     },
@@ -258,6 +258,11 @@ export function floorForKind(units: Unit[], kind: Tour["kind"]): number {
 
 /** Drone clips between rooms of the regular flats, keyed `${panorama}>${room}`:
  * each starts on the panorama cut at that door and ends on the next room's opening view. */
+/* The 3 and 5 room flats have their own living rooms (/pano/3, /pano/5) on the same
+ * walls and doors as the 4's, so they keep its doorways; the clips back into the
+ * living room end on the 4's furniture, so those flats leave them out. */
+export const movesFor = (kind: string): Record<string, string> =>
+  kind === "4" ? MOVES : Object.fromEntries(Object.entries(MOVES).filter(([, clip]) => !clip.endsWith("-living")))
 export const MOVES: Record<string, string> = {
   "/pano/4>master": "/tower/mv/living-master",
   "/pano/4>kids": "/tower/mv/living-kids",

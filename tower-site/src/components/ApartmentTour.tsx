@@ -5,7 +5,7 @@ import { PanoTour, panoUrl } from "@/components/PanoTour"
 /* The 360° rooms are on trial: only with ?360 in the address, until a whole
  * flat has them and the flight in ends on the room's first view. */
 const USE_360 = typeof location === "undefined" || !new URLSearchParams(location.search).has("classic")
-import { formatPrice, MOVES, type RoomKey, type Tour, type Unit } from "@/lib/units"
+import { formatPrice, movesFor, type RoomKey, type Tour, type Unit } from "@/lib/units"
 import { getLang, L } from "@/lib/i18n"
 
 type Props = {
@@ -171,7 +171,7 @@ export function ApartmentTour({ shown, tour, floor, unit, flown, onExit, onAsk }
           flown={at === 0 && flown}
           live={visible}
           rest={lobby ? 88 : 72}
-          moves={warm && tour.kind !== "ph" && !lobby ? MOVES : undefined}
+          moves={warm && tour.kind !== "ph" && !lobby ? movesFor(tour.kind) : undefined}
           spots={room.pano.spots
             .filter((s) => tour.rooms.some((r) => r.key === s.to))
             .map((s) => ({ id: s.to, yaw: s.yaw, pitch: s.pitch, label: tour.rooms.find((r) => r.key === s.to)?.label ?? "" }))}
