@@ -1361,6 +1361,12 @@ with its landing page (`roni-stick`) and the site (`heyroni-app-website`). The
 app's images are his own Instagram designs; its video is a slideshow of them
 until he sends a real demo.
 
+**Which projects count as sites** is `src/lib/projectCategories.ts`, from the
+categories alone (Raz, 2026-12-20: apps and ads were showing under אתרים).
+`project_type` only picks the case study template, and the iPhone app and a UGC
+ad both ride on the website template; an `אפליקציות` project is never a site.
+Every project needs at least one category or it appears under no filter.
+
 A project's `thumb_image`, when set, is its cover: the website template's hero,
 the cards and the next-project backdrop show it (`ProjectCover`), and `video`
 then plays as a demo under the overview. Empty, the video is the cover, as

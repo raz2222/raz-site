@@ -9,8 +9,12 @@ describe("project category filter", () => {
     expect(projectMatchesFilter({ categories: ["דפי נחיתה"] }, "אתרים")).toBe(true)
     expect(projectMatchesFilter({ categories: ["אתרי WordPress"] }, "אתרים")).toBe(true)
   })
-  it("shows any website-template project under אתרים", () => {
-    expect(projectMatchesFilter({ categories: [], project_type: "website" }, "אתרים")).toBe(true)
+  it("does not put a website-template project under אתרים by its template alone", () => {
+    expect(projectMatchesFilter({ categories: ["פרסומות AI"], project_type: "website" }, "אתרים")).toBe(false)
+    expect(projectMatchesFilter({ categories: [], project_type: "website" }, "אתרים")).toBe(false)
+  })
+  it("never puts an app under אתרים", () => {
+    expect(projectMatchesFilter({ categories: ["אפליקציות", "אתרי AI"], project_type: "website" }, "אתרים")).toBe(false)
   })
   it("keeps an AI film out of אתרים", () => {
     expect(projectMatchesFilter({ categories: ["סרטוני AI"], project_type: "ai" }, "אתרים")).toBe(false)
