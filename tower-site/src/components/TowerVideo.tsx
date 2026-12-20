@@ -56,16 +56,21 @@ export const LOBBY = 0
 const LOBBY_CLIP = "/tower/enter0.mp4"
 const LOBBY_AT = { x: 0.414, y: 0.83 }
 /* A clip is fetched whole before it may play, so it can never stall half way in
- * (Raz, 2026-12-18: "the videos get stuck"); phones get a 1280-wide file. */
-const SMALL = typeof window !== "undefined" && window.innerWidth < 800
+ * (Raz, 2026-12-18: "the videos get stuck"). Phones get the full 1920 file: an upright
+ * phone shows a narrow strip of the frame, and the 1280 one looked soft (12-20). */
 const blobs = new Map<string, Promise<string>>()
-const whole = (clip: string) => {
+/** background fetches, dropped the moment a clip is actually needed so it gets the whole line */
+const background = new Map<string, AbortController>()
+const whole = (clip: string, high = false) => {
+  if (high) for (const [c, ac] of background) if (c !== clip) ac.abort()
   let p = blobs.get(clip)
   if (!p) {
-    p = fetch(SMALL ? clip.replace(".mp4", "-sm.mp4") : clip)
+    const ac = new AbortController()
+    if (!high) background.set(clip, ac)
+    p = fetch(clip, { priority: high ? "high" : "low", signal: ac.signal } as RequestInit)
       .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("clip"))))
       .then((b) => URL.createObjectURL(b))
-    p.catch(() => blobs.delete(clip))
+    p.catch(() => blobs.delete(clip)).finally(() => background.delete(clip))
     blobs.set(clip, p)
   }
   return p
@@ -141,16 +146,19 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
   const src = clipFor(selected, side)
   const lastSrc = useRef(src)
   if (src) lastSrc.current = src
+  // the chosen floor's clip comes first, even while the opening shot plays, so a tap
+  // never waits behind the lobby or the other floors (Raz, 12-20: thirty seconds)
+  const introDone = !intro
   useEffect(() => {
-    if (intro || reduce.current) return
+    if (reduce.current || !USE_360) return
     let live = true
-    for (const c of [src, LOBBY_CLIP]) {
-      if (!c || !USE_360) continue
-      whole(c).then((u) => live && setGot((g) => (g[c] ? g : { ...g, [c]: u })), () => undefined)
-    }
-    // then every other floor's clip, one after another, so whichever floor is
-    // picked next its flight is usually already here
+    const keep = (c: string) => (u: string) => live && setGot((g) => (g[c] ? g : { ...g, [c]: u }))
     void (async () => {
+      if (!introDone) await wait(2500)
+      if (!live) return
+      if (src) await whole(src, true).then(keep(src), () => undefined)
+      if (!live) return
+      await whole(LOBBY_CLIP).then(keep(LOBBY_CLIP), () => undefined)
       for (const c of Object.values(CLIPS)) {
         if (!live) return
         await whole(c).catch(() => undefined)
@@ -159,7 +167,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
     return () => {
       live = false
     }
-  }, [src, intro])
+  }, [src, introDone])
 
   useLayoutEffect(() => {
     reduce.current = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -337,9 +345,15 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const want = clipFor(f, s)
         if (!want || reduce.current) return
         const el = () => (f === LOBBY ? lobbyFly.current : fly.current)
-        for (let i = 0; i < 150; i++) {
+        // still inside the tap: start the clip muted and stop it at once. iOS buffers
+        // nothing before a play, so without this its readyState never moves
+        const now = el()
+        if (now && now.dataset.clip === want) void now.play().then(() => !inFlight.current && now.pause(), () => undefined)
+        // the clip is a blob already in memory once fetched, so "loaded" is enough;
+        // waiting on readyState 3 was what held an iPhone for the whole timeout
+        for (let i = 0; i < 100; i++) {
           const v = el()
-          if (v && v.dataset.clip === want && v.readyState >= 3) return
+          if (v && v.dataset.clip === want && v.readyState >= 1) return
           await wait(100)
         }
       },
@@ -352,7 +366,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         // a phone saving battery only lets a video play from inside the tap itself, so the
         // clip is started here, hidden, and held; the real start below is then allowed
         const held = f === LOBBY ? lobbyFly.current : fly.current
-        if (held && clipFor(f, s) === held.dataset.clip && held.readyState >= 3) {
+        if (held && clipFor(f, s) === held.dataset.clip && held.readyState >= 1) {
           held.muted = true
           void held.play().then(() => !inFlight.current && held.pause(), () => undefined)
         }
@@ -379,12 +393,22 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         const going = want && clip && clip.dataset.clip === want
         if (going) gsap.set(b, { transformOrigin: "0 0" })
         const grow = !going ? Promise.resolve() : tween(b, { scale: k, x: (box.W - vw) * fr.at - box.left - fr.x * box.sw * k, y: (box.H - vh) / 2 - box.top - fr.y * box.sh * k, duration: fr.w < 1 ? 1.1 : 0.7, ease: "power1.in" })
+        // the priming play may have moved the clip on; it goes back to its first frame and
+        // is not shown until that frame is really decoded, or iOS shows the old frame and
+        // then jumps back to the start (Raz, 12-20: "jumps twice")
+        let rewound: Promise<void> = Promise.resolve()
         if (going) {
           clip.pause()
-          clip.currentTime = 0
+          if (clip.currentTime > 0) {
+            rewound = new Promise<void>((r) => {
+              clip.addEventListener("seeked", () => r(), { once: true })
+              setTimeout(r, 1500)
+            })
+            clip.currentTime = 0
+          }
         }
-        for (let i = 0; going && !(ready() && clip.readyState >= 3) && i < 30; i++) await wait(100)
-        const v = going && clip.readyState >= 3 ? clip : null
+        for (let i = 0; going && !(ready() && clip.readyState >= 2) && i < 15; i++) await wait(100)
+        const v = going && clip.readyState >= 1 ? clip : null
         if (going && !v) {
           // the clip never came: back to the whole still, then the push and dive
           await grow
@@ -392,7 +416,7 @@ export const TowerVideo = forwardRef<TowerHandle, Props>(function TowerVideo({ a
         }
         let played = false
         if (v) {
-          await grow
+          await Promise.all([grow, rewound])
           inFlight.current = true
           // Kling's clips set off from rest; started fast and eased to normal speed,
           // the push on the still carries straight on into the flight with no stop

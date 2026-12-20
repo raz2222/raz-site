@@ -430,7 +430,7 @@ export function PanoTour({
             if (el) vids.current.set(id, el)
             else vids.current.delete(id)
           }}
-          src={`${clip}${window.innerWidth * Math.min(devicePixelRatio, 2) < 1600 ? "-sm" : ""}.mp4`}
+          src={`${clip}.mp4`}
           muted
           playsInline
           preload="auto"
