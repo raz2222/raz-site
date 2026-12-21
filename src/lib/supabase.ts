@@ -607,18 +607,9 @@ export type SiteContentRow = {
   updated_at: string
 }
 
-export const PROJECT_CATEGORIES = [
-  "אתרים",
-  "דפי נחיתה",
-  "אתרי WordPress",
-  "אתרי AI",
-  "אפליקציות",
-  "פרסומות AI",
-  "סרטוני AI",
-  "תמונות מוצר",
-  "ימי צילום AI",
-  "UGC",
-] as const
+// Lives in projectCategories.ts so the homepage can filter without pulling
+// supabase-js onto the first paint; re-exported here for existing imports.
+export { PROJECT_CATEGORIES } from "./projectCategories"
 
 export type AITalentRow = {
   id: string

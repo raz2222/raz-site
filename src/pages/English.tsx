@@ -14,6 +14,7 @@ import { PhoneVideoFrame } from "@/components/ai-experience/PhoneVideoFrame"
 import { trackEvent } from "@/lib/analytics"
 import { useCarouselProgress, CarouselProgressBar } from "@/components/CarouselProgress"
 import { translateCategory, translateLabels, getProjectTranslation } from "@/lib/projectTranslations"
+import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
 import { cn } from "@/lib/utils"
 
 const CLIPS = [
@@ -584,16 +585,12 @@ function EnglishTrustProof() {
 export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePath?: string } = {}) {
   const { ref: carouselRef, thumb } = useCarouselProgress<HTMLDivElement>()
   const { projects, loading } = useProjects()
-  const [filter, setFilter] = useState<"הכל" | "website" | "ai">("הכל")
+  const [filter, setFilter] = useState<string>("הכל")
 
-  const tabs = useMemo(() => {
-    const list: { value: "הכל" | "website" | "ai"; label: string }[] = [{ value: "הכל", label: "All" }]
-    if (projects.some((p) => p.project_type === "website")) list.push({ value: "website", label: "Websites" })
-    if (projects.some((p) => p.project_type === "ai")) list.push({ value: "ai", label: "AI Content" })
-    return list
-  }, [projects])
+  // The same filters as /work, from the categories (see SelectedWork).
+  const tabs = useMemo(() => ["הכל", ...activeProjectCategories(projects)], [projects])
 
-  const filtered = filter === "הכל" ? projects : projects.filter((p) => p.project_type === filter)
+  const filtered = projects.filter((p) => projectMatchesFilter(p, filter))
 
   return (
     <section id="work" className="py-28 md:py-40 section-divider">
@@ -616,14 +613,16 @@ export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePat
           <Reveal delay={80} className="flex flex-wrap gap-2 mt-8">
             {tabs.map((t) => (
               <button
-                key={t.value}
-                onClick={() => setFilter(t.value)}
+                key={t}
+                type="button"
+                aria-pressed={filter === t}
+                onClick={() => setFilter(t)}
                 className={cn(
                   "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                  filter === t.value ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
+                  filter === t ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
                 )}
               >
-                {t.label}
+                {translateCategory(t)}
               </button>
             ))}
           </Reveal>

@@ -29,9 +29,12 @@ function initial(): Lang {
     const saved = localStorage.getItem(KEY)
     if (isLang(saved)) return saved
   } catch {
-    /* storage can be blocked; fall through to the browser's language */
+    /* storage can be blocked; fall through to Hebrew */
   }
-  return (navigator.language || "").toLowerCase().startsWith("he") ? "he" : "en"
+  // Hebrew first, whatever the browser's language (Raz, 2026-12-21: the
+  // audience is Israeli, and many Israeli phones run in English). English
+  // only by ?lang=en or by the visitor's own switch.
+  return "he"
 }
 
 let current: Lang = initial()

@@ -7,22 +7,19 @@ import { BrowserProjectCard } from "./BrowserProjectCard"
 import { ProjectCover } from "./ProjectCover"
 import { useCarouselProgress, CarouselProgressBar } from "./CarouselProgress"
 import { cn } from "@/lib/utils"
-
-type TypeFilter = "הכל" | "website" | "ai"
+import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
 
 export function SelectedWork() {
   const { projects, loading } = useProjects()
-  const [filter, setFilter] = useState<TypeFilter>("הכל")
+  const [filter, setFilter] = useState<string>("הכל")
   const { ref: carouselRef, thumb } = useCarouselProgress<HTMLDivElement>()
 
-  const tabs = useMemo(() => {
-    const list: { value: TypeFilter; label: string }[] = [{ value: "הכל", label: "הכל" }]
-    if (projects.some((p) => p.project_type === "website")) list.push({ value: "website", label: "אתרים" })
-    if (projects.some((p) => p.project_type === "ai")) list.push({ value: "ai", label: "תוכן AI" })
-    return list
-  }, [projects])
+  // The same filters /work shows, from the projects' categories, never from
+  // project_type: that only picks the case study template, and video projects
+  // ride on the website one (Raz, 2026-12-21: video work was under אתרים here).
+  const tabs = useMemo(() => ["הכל", ...activeProjectCategories(projects)], [projects])
 
-  const filtered = filter === "הכל" ? projects : projects.filter((p) => p.project_type === filter)
+  const filtered = projects.filter((p) => projectMatchesFilter(p, filter))
 
   return (
     <section id="work" className="py-28 md:py-40 section-divider">
@@ -45,14 +42,16 @@ export function SelectedWork() {
           <Reveal delay={80} className="flex flex-wrap gap-2 mt-8">
             {tabs.map((t) => (
               <button
-                key={t.value}
-                onClick={() => setFilter(t.value)}
+                key={t}
+                type="button"
+                aria-pressed={filter === t}
+                onClick={() => setFilter(t)}
                 className={cn(
                   "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                  filter === t.value ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
+                  filter === t ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
                 )}
               >
-                {t.label}
+                {t}
               </button>
             ))}
           </Reveal>

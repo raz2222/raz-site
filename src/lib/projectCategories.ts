@@ -1,4 +1,16 @@
-import { PROJECT_CATEGORIES } from "./supabase"
+export const PROJECT_CATEGORIES = [
+  "אתרים",
+  "דפי נחיתה",
+  "אתרי WordPress",
+  "אתרי AI",
+  "אפליקציות",
+  "פרסומות AI",
+  "סרטוני AI",
+  "תמונות מוצר",
+  "ימי צילום AI",
+  "UGC",
+] as const
+
 
 /**
  * "אתרים" is the parent of every kind of site. Raz, 2026-12-20: whatever

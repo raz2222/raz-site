@@ -30,11 +30,11 @@ export function Home() {
       <Hero />
       <Experiments />
       <AIVideoOffer />
+      <SelectedWork />
       <WhatIDo />
       <AIExperienceTeaser />
       <Positioning />
       <TrustProof />
-      <SelectedWork />
       <FeaturedCaseStudy />
       <Process />
       <About />
