@@ -1,0 +1,191 @@
+{
+  "slug": "ai-ads-for-facebook-and-instagram-israel",
+  "format": "informative",
+  "title": "פרסומות AI לפייסבוק ואינסטגרם: מה עובד בפיד הישראלי",
+  "excerpt": "מה עובד בפרסומות AI לפייסבוק ואינסטגרם בישראל: שפה ישירה, עברית נכונה על המסך, אנשים וסביבות מוכרים, פורמט אנכי, מעבר בבדיקה של מטא ובדיקת גרסאות.",
+  "meta_description": "פרסומות AI לפייסבוק ואינסטגרם: מה עובד בפיד הישראלי, איך כותבים עברית נכונה על המסך, למה שפה ישירה מנצחת סלוגן ואיך בודקים כמה גרסאות.",
+  "category": "ויז'ואל ותוכן AI",
+  "related_service_slug": "ai-content",
+  "read_time": "4 דקות קריאה",
+  "date_published": "2027-01-04",
+  "sections": [
+    {
+      "heading": "למה הפיד הישראלי שונה",
+      "paragraphs": [
+        "רוב המדריכים על פרסומות בפייסבוק ובאינסטגרם נכתבים לקהל אמריקאי, ורוב הדוגמאות שרואים ברשת הן של מותגים גלובליים. הקהל הישראלי שונה בכמה דברים שמשפיעים ישירות על מה שעובד: הוא חשדן יותר כלפי פרסום מלוטש מדי, הוא מגיב לשפה ישירה ולא לסלוגנים, והוא מזהה מהר מאוד תוכן שתורגם מאנגלית.",
+        "פרסומת AI שנבנתה לקהל הזה צריכה להיראות ולהישמע ישראלית, גם כשהיא נוצרה כולה במחשב. במדריך הזה אפרט מה עובד בפיד הישראלי, מה כדאי להימנע ממנו, ואיך משתמשים ב-AI כדי לייצר מספיק גרסאות כדי לגלות מה מתאים דווקא לקהל שלכם.",
+        "כדאי לזכור שאין נוסחה אחת. מה שעובד למסעדה בתל אביב לא בהכרח יעבוד לקבלן בבאר שבע, ולכן הבדיקה של כמה גרסאות היא חלק מהעבודה ולא תוספת."
+      ]
+    },
+    {
+      "heading": "שפה ישירה מנצחת סלוגן",
+      "paragraphs": [
+        "הקהל הישראלי לא אוהב שמוכרים לו. משפט פתיחה כמו \"חוויה שתשנה לכם את החיים\" נגלל הלאה. משפט כמו \"פיצה טרייה תוך 30 דקות, או שהיא עלינו\" נעצר. ההבדל הוא שהשני אומר משהו קונקרטי, בשפה שאנשים מדברים בה.",
+        "זה נכון גם לטקסט על המסך וגם לקריינות, אם יש. כדאי לכתוב כמו שמדברים עם לקוח בטלפון: משפטים קצרים, מילים יומיומיות, ובלי מילים גבוהות שנשמעות כמו תרגום. אם משפט נשמע מוזר כשאומרים אותו בקול, הוא כנראה יישמע מוזר גם בפרסומת.",
+        "ויש עוד יתרון: טקסט ישיר וקצר עובד טוב יותר גם במובייל, שם רוב הצפייה קורית, ושם יש מקום לכמה מילים בלבד על המסך."
+      ]
+    },
+    {
+      "heading": "עברית על המסך, ונכונה",
+      "paragraphs": [
+        "רוב האנשים צופים בפרסומות בלי סאונד, ולכן הטקסט על המסך נושא חלק גדול מהמסר. עברית על המסך דורשת תשומת לב: כיוון נכון מימין לשמאל, פונט שקריא בגודל קטן, וניקוד או סימני פיסוק שלא מתפזרים.",
+        "כלי AI רבים עדיין מתקשים לייצר טקסט עברי בתוך התמונה עצמה. האותיות יוצאות הפוכות, חסרות או מעוותות. לכן את הטקסט העברי עדיף תמיד להוסיף בעריכה, אחרי שהסרטון נוצר, ולא לבקש מהמודל לכתוב אותו.",
+        "שגיאה בעברית על המסך היא אחד הדברים שהכי מהר מורידים את האמון בפרסומת. צופה ישראלי מזהה אותה מיד, ולפעמים גם מגיב עליה בתגובות. ותגובה כזו נשארת מתחת למודעה ונראית לכל מי שמגיע אחריו."
+      ]
+    },
+    {
+      "heading": "אנשים שנראים כמו כאן",
+      "paragraphs": [
+        "פרסומת AI שבה כל הדמויות נראות כמו מקטלוג אמריקאי מרגישה זרה. הקהל הישראלי מגיב טוב יותר לפנים, לבגדים ולסביבות שנראים מוכרים: רחוב ישראלי, מטבח שנראה כמו מטבח בדירה כאן, אור של ים תיכון.",
+        "עם AI אפשר לכוון את זה מראש. בבריף לסרטון כדאי לכתוב במפורש איפה הסצנה מתרחשת ואיך האנשים נראים, ולא להשאיר את זה לברירת המחדל של המודל, שבדרך כלל נוטה לסגנון אמריקאי.",
+        "חשוב רק לא להגזים בקלישאות. פרסומת שמנסה להיות ישראלית מדי, עם כל הסמלים בבת אחת, מרגישה מלאכותית לא פחות מפרסומת זרה. המטרה היא שהצופה ירגיש שהסרטון צולם ליד הבית שלו, לא שמישהו מנסה לשכנע אותו שהוא ישראלי."
+      ]
+    },
+    {
+      "heading": "פורמט אנכי ופתיחה חזקה",
+      "paragraphs": [
+        "רוב הצפייה בפייסבוק ובאינסטגרם קורית היום ברילס ובסטוריז, במסך אנכי. פרסומת שנבנתה לרוחב וחותכים אותה לאנכי מאבדת חלקים חשובים מהפריים. עדיף לתכנן אותה אנכית מההתחלה. על ההבדל הזה כתבתי במדריך [פרסומת AI לרילס ולמה פורמט אנכי מצריך קונספט אחר](/guides/ai-ad-for-reels-vertical-concept).",
+        "השנייה הראשונה היא הכי חשובה. בפיד הישראלי, כמו בכל מקום, אנשים מחליטים מהר אם לעצור. פתיחה עם שאלה ישירה, מוצר בתנועה או משהו לא צפוי עוצרת יותר מלוגו או משפט כללי.",
+        "גם הסוף חשוב. בפרסומת קצרה, הצעד הבא צריך להיות ברור ופשוט: להשאיר פרטים, לשלוח הודעה בוואטסאפ או להיכנס לאתר. קהל ישראלי מעדיף בדרך כלל וואטסאפ על פני טופס ארוך, וכדאי שהפרסומת תציע את זה כשזה מתאים לעסק."
+      ]
+    },
+    {
+      "heading": "לעבור את הבדיקה של מטא",
+      "paragraphs": [
+        "מטא בודקת כל מודעה לפני שהיא עולה, ופרסומות AI נפסלות לפעמים מסיבות שאפשר היה למנוע: הבטחות מוגזמות, תמונות של לפני ואחרי, או טקסט שנראה כמו טענה רפואית. בעברית, מילים מסוימות עלולות להיתפס כהבטחה גם אם לא התכוונתם לכך.",
+        "על מה נפסל ולמה, ואיך כותבים מודעה שעוברת, כתבתי בהרחבה במדריך [מודעות וידאו AI שעוברות את הבדיקה של מטא](/guides/ai-video-ads-meta-review).",
+        "כלל אצבע פשוט: אם משפט במודעה נשמע כמו הבטחה שאי אפשר לעמוד בה, או כמו פנייה ישירה לחולשה אישית של הצופה, כדאי לנסח אותו מחדש לפני ההעלאה. זה חוסך פסילה וגם בונה אמון."
+      ]
+    },
+    {
+      "heading": "כמה גרסאות ואיך בודקים",
+      "paragraphs": [
+        "היתרון הגדול של AI בפרסום הוא הכמות. במקום סרטון אחד שמהמרים עליו, אפשר לייצר כמה גרסאות עם פתיחות שונות, מסרים שונים או דמויות שונות, ולתת לנתונים להחליט. בפיד הישראלי זה חשוב במיוחד, כי קשה לנחש מראש מה יעבוד לקהל מסוים.",
+        "החבילה החודשית שלי היא 6,000 ש\"ח לחמישה סרטוני פרסומת קצרים, ופיילוט של סרטון אחד עולה 1,800 ש\"ח ומזוכה במלואו במעבר לחבילה תוך שבעה ימים מהמסירה. כל זכויות השימוש עוברות אליכם, כולל קמפיינים ממומנים, בלי תוספת.",
+        "על המספרים שכדאי לבדוק כדי לדעת איזו גרסה עובדת כתבתי במדריך [איך יודעים אם פרסומת AI עובדת](/guides/how-to-know-if-an-ai-ad-works)."
+      ]
+    },
+    {
+      "heading": "לסיכום",
+      "paragraphs": [
+        "מה שעובד בפיד הישראלי הוא שפה ישירה, עברית נכונה על המסך, אנשים וסביבות שנראים מוכרים, פורמט אנכי עם פתיחה חזקה, ומספיק גרסאות כדי לבדוק. AI מאפשר את כל אלה בלי יום צילום, כל עוד מכוונים אותו לקהל הישראלי ולא משאירים אותו על ברירת המחדל.",
+        "אם תרצו לבדוק איך זה ייראה לעסק שלכם, אפשר לקרוא עוד על [סרטוני AI ופרסומות לעסקים](/services/ai-content) או לשלוח הודעה ולספר מה אתם מוכרים ולמי."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "מה הכי חשוב בפרסומת לקהל ישראלי?",
+      "a": "שפה ישירה וקונקרטית. הקהל הישראלי מגיב פחות לסלוגנים ויותר למשפט שאומר בדיוק מה מקבלים ולמה זה שווה."
+    },
+    {
+      "q": "אפשר לבקש מה-AI לכתוב עברית בתוך הסרטון?",
+      "a": "עדיף שלא. כלים רבים עדיין מעוותים אותיות עבריות, ולכן את הטקסט מוסיפים בעריכה אחרי שהסרטון נוצר."
+    },
+    {
+      "q": "צריך סאונד בפרסומת לפייסבוק ואינסטגרם?",
+      "a": "רוב הצפייה קורית בלי סאונד, ולכן הפרסומת צריכה לעבוד גם בלעדיו. קריינות יכולה להוסיף, אבל הטקסט על המסך הוא שנושא את המסר."
+    },
+    {
+      "q": "כמה גרסאות כדאי להעלות?",
+      "a": "כמה גרסאות עם הבדל אחד ברור ביניהן, למשל פתיחה שונה, עדיפות על גרסה אחת. כך הנתונים מראים מה עובד לקהל שלכם."
+    },
+    {
+      "q": "פרסומת AI עלולה להיפסל במטא?",
+      "a": "כן, בעיקר בגלל הבטחות מוגזמות, תמונות לפני ואחרי או טענות רפואיות. מודעה שכתובה בזהירות עוברת בדרך כלל בלי בעיה."
+    }
+  ],
+  "en": {
+    "title": "AI ads for Facebook and Instagram: what works in the Israeli feed",
+    "excerpt": "What works for AI ads on Facebook and Instagram in Israel: direct language, correct Hebrew on screen, familiar people and places, a vertical format, passing Meta's review and testing versions.",
+    "category": "AI Visuals & Content",
+    "readTime": "6 min read",
+    "sections": [
+      {
+        "heading": "Why the Israeli feed is different",
+        "paragraphs": [
+          "Most guides on Facebook and Instagram ads are written for an American audience, and most examples online come from global brands. The Israeli audience differs in a few ways that directly affect what works: it is more suspicious of over-polished advertising, it responds to direct language rather than slogans, and it spots content translated from English very quickly.",
+          "An AI ad built for this audience needs to look and sound Israeli, even when it was made entirely on a computer. In this guide I set out what works in the Israeli feed, what to avoid, and how to use AI to make enough versions to find out what suits your particular audience.",
+          "It is worth remembering there is no single formula. What works for a restaurant in Tel Aviv will not necessarily work for a contractor in Beersheba, so testing several versions is part of the job, not an extra."
+        ]
+      },
+      {
+        "heading": "Direct language beats a slogan",
+        "paragraphs": [
+          "The Israeli audience does not like being sold to. An opening line like \"an experience that will change your life\" gets scrolled past. A line like \"fresh pizza in 30 minutes, or it's on us\" gets stopped at. The difference is that the second says something concrete, in the language people actually speak.",
+          "That is true both of the text on screen and of a voiceover, if there is one. It is worth writing the way you talk to a customer on the phone: short sentences, everyday words, and no lofty words that sound like a translation. If a sentence sounds odd said out loud, it will probably sound odd in the ad too.",
+          "And there is another advantage: short, direct text also works better on mobile, where most viewing happens and where there is room for only a few words on screen."
+        ]
+      },
+      {
+        "heading": "Hebrew on screen, and correct",
+        "paragraphs": [
+          "Most people watch ads without sound, so the text on screen carries much of the message. Hebrew on screen needs care: the right direction from right to left, a font that is readable at a small size, and punctuation that does not scatter.",
+          "Many AI tools still struggle to produce Hebrew text inside the image itself. Letters come out reversed, missing or distorted. So it is always better to add the Hebrew text in editing, after the video has been made, rather than asking the model to write it.",
+          "A Hebrew error on screen is one of the fastest ways to lose trust in an ad. An Israeli viewer spots it immediately, and sometimes comments on it too. And a comment like that stays under the ad, visible to everyone who comes after."
+        ]
+      },
+      {
+        "heading": "People who look like here",
+        "paragraphs": [
+          "An AI ad in which every character looks as if from an American catalogue feels foreign. The Israeli audience responds better to faces, clothes and settings that look familiar: an Israeli street, a kitchen that looks like a kitchen in a flat here, Mediterranean light.",
+          "With AI this can be directed up front. In the video brief it is worth writing explicitly where the scene takes place and what the people look like, rather than leaving it to the model's default, which usually leans American.",
+          "The only thing is not to overdo the clichés. An ad that tries too hard to be Israeli, with every symbol at once, feels as artificial as a foreign one. The aim is for the viewer to feel the video was shot near their home, not that someone is trying to convince them it is Israeli."
+        ]
+      },
+      {
+        "heading": "Vertical format and a strong opening",
+        "paragraphs": [
+          "Most viewing on Facebook and Instagram now happens in Reels and Stories, on a vertical screen. An ad built for landscape and cropped to vertical loses important parts of the frame. It is better to plan it vertically from the start. I wrote about that difference in [AI ads for reels and why vertical needs a different concept](/en/guides/ai-ad-for-reels-vertical-concept).",
+          "The first second matters most. In the Israeli feed, as everywhere, people decide quickly whether to stop. An opening with a direct question, a product in motion or something unexpected stops more people than a logo or a general sentence.",
+          "The ending matters too. In a short ad the next step needs to be clear and simple: leave details, send a WhatsApp message or visit the site. An Israeli audience usually prefers WhatsApp to a long form, and the ad should offer it when it suits the business."
+        ]
+      },
+      {
+        "heading": "Passing Meta's review",
+        "paragraphs": [
+          "Meta checks every ad before it goes live, and AI ads are sometimes rejected for reasons that could have been avoided: exaggerated promises, before and after images, or text that reads like a medical claim. In Hebrew, certain words may be taken as a promise even if you did not mean one.",
+          "I wrote at length about what gets rejected and why, and how to write an ad that passes, in [AI video ads that pass Meta's review](/en/guides/ai-video-ads-meta-review).",
+          "A simple rule of thumb: if a sentence in the ad sounds like a promise that cannot be kept, or like a direct appeal to a viewer's personal weakness, rephrase it before uploading. It saves a rejection and builds trust too."
+        ]
+      },
+      {
+        "heading": "How many versions and how to test",
+        "paragraphs": [
+          "The big advantage of AI in advertising is volume. Instead of one video you bet on, you can make several versions with different openings, messages or characters, and let the data decide. In the Israeli feed this matters especially, because it is hard to guess in advance what will work for a given audience.",
+          "My monthly package is 6,000 NIS for five short ad videos, and a one video pilot costs 1,800 NIS and is credited in full when moving to the package within seven days of delivery. All usage rights pass to you, paid campaigns included, at no extra cost.",
+          "I wrote about the numbers worth checking to know which version works in [how to know if an AI ad is working](/en/guides/how-to-know-if-an-ai-ad-works)."
+        ]
+      },
+      {
+        "heading": "In summary",
+        "paragraphs": [
+          "What works in the Israeli feed is direct language, correct Hebrew on screen, people and settings that look familiar, a vertical format with a strong opening, and enough versions to test. AI makes all of this possible without a shoot day, as long as you direct it at the Israeli audience rather than leaving it on its defaults.",
+          "If you want to see how it would look for your business, you can read more about [AI videos and ads for business](/en/services/ai-content) or send a message telling me what you sell and to whom."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What matters most in an ad for an Israeli audience?",
+        "a": "Direct, concrete language. The Israeli audience responds less to slogans and more to a sentence that says exactly what you get and why it is worth it."
+      },
+      {
+        "q": "Can I ask the AI to write Hebrew inside the video?",
+        "a": "Better not. Many tools still distort Hebrew letters, so the text is added in editing after the video has been made."
+      },
+      {
+        "q": "Does a Facebook and Instagram ad need sound?",
+        "a": "Most viewing happens without sound, so the ad has to work without it. A voiceover can add something, but the text on screen carries the message."
+      },
+      {
+        "q": "How many versions should I upload?",
+        "a": "Several versions with one clear difference between them, such as a different opening, are better than one. That way the data shows what works for your audience."
+      },
+      {
+        "q": "Can an AI ad be rejected by Meta?",
+        "a": "Yes, mainly because of exaggerated promises, before and after images or medical claims. A carefully written ad usually passes without a problem."
+      }
+    ]
+  }
+}

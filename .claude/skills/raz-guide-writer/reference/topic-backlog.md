@@ -260,8 +260,8 @@ is never written as a product of its own.
 
 ## AI content queries
 
-- [ ] תמונות מוצר לעסק ב-AI: מה אפשר לייצר ומה עדיין צריך צילום אמיתי
-- [ ] פרסומות AI לפייסבוק ואינסטגרם: מה עובד בפיד הישראלי
+- [x] תמונות מוצר לעסק ב-AI: מה אפשר לייצר ומה עדיין צריך צילום אמיתי · covered by ai-product-photos-without-a-studio
+- [x] פרסומות AI לפייסבוק ואינסטגרם: מה עובד בפיד הישראלי
 
 ## Pricing, comparison and question queries (added 2026-11-16)
 
