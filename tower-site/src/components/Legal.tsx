@@ -74,33 +74,17 @@ function privacy(): Doc {
         h: L("מה נאסף ולמה", "What is collected and why"),
         p: [
           L(
-            "המידע היחיד שנאסף עליכם הוא מה שאתם מקלידים בעצמכם בטופס יצירת הקשר: שם, טלפון, כתובת מייל (לא חובה), הדירה שסימנתם שמעניינת אתכם והודעה חופשית (לא חובה).",
-            "The only information collected about you is what you type yourself into the contact form: name, phone, email address (optional), the apartment you marked as interesting and a free message (optional)."
-          ),
-          L(
-            "אין חובה חוקית למסור את הפרטים, והמסירה תלויה ברצונכם ובהסכמתכם. מכיוון שהפרויקט בדיוני, אף נציג מכירות לא יתקשר ושום דירה לא תישמר עבורכם. הפרטים מגיעים אל רז בלבד, והוא משתמש בהם רק כדי לקרוא את הפנייה ולחזור אליכם אם ביקשתם. אם אינכם רוצים שהפרטים יישמרו, אל תשלחו את הטופס.",
-            "You have no legal duty to provide these details; doing so is your choice and depends on your consent. Because the project is fictional, no sales representative will call and no apartment will be held for you. The details reach Raz only, and he uses them only to read your enquiry and to reply if you asked for a reply. If you do not want the details kept, do not send the form."
-          ),
-          L(
-            "המידע לא משמש לדיוור שיווקי, לא נמכר ולא מועבר לגורם אחר למטרות שיווק.",
-            "The information is not used for marketing mail, is not sold and is not passed to anyone else for marketing."
+            "שום מידע אישי לא נאסף באתר. טופס יצירת הקשר בודק את מה שהוקלד בדפדפן בלבד, ולא שולח ולא שומר אותו בשום מקום: אין מסד נתונים, אין מייל ואין צד שלישי שמקבל את הפרטים.",
+            "No personal information is collected on this site. The contact form checks what was typed in your browser only, and neither sends nor stores it anywhere: no database, no email and no third party receives your details."
           ),
         ],
       },
       {
-        h: L("איפה המידע נשמר ומי רואה אותו", "Where the information is kept and who sees it"),
+        h: L("אירוח", "Hosting"),
         p: [
           L(
-            "הפרטים נשמרים במסד נתונים אצל Supabase, והאתר עצמו מתארח אצל Vercel. שני אלה ספקי תשתית שמעבדים את המידע עבור בעל האתר בלבד, והשרתים שלהם עשויים להימצא מחוץ לישראל. כמו בכל אתר, השרתים האלה רואים פרטים טכניים של הבקשה, למשל כתובת IP וסוג הדפדפן, לצורך תפעול ואבטחה.",
-            "The details are kept in a database at Supabase, and the site itself is hosted by Vercel. Both are infrastructure providers that process the information for the site owner only, and their servers may be located outside Israel. As with any website, these servers see technical details of each request, such as the IP address and browser type, for operation and security."
-          ),
-          L(
-            "הגישה מוגבלת: מהדפדפן אפשר רק להוסיף פנייה חדשה, ואי אפשר לקרוא, לשנות או למחוק פניות. רק בעל האתר, אחרי התחברות, יכול לקרוא אותן. כל התעבורה מוצפנת (HTTPS), ומספר הפניות שאפשר לשלוח מוגבל כדי למנוע הצפה.",
-            "Access is limited: from the browser it is only possible to add a new enquiry, never to read, change or delete enquiries. Only the site owner, after signing in, can read them. All traffic is encrypted (HTTPS), and the number of enquiries that can be sent is capped to prevent flooding."
-          ),
-          L(
-            "הפרטים נשמרים עד שתבקשו למחוק אותם, או עד שבעל האתר ינקה את המאגר.",
-            "The details are kept until you ask for them to be deleted, or until the site owner clears the database."
+            "האתר מתארח אצל Vercel, ששרתיו עשויים להימצא מחוץ לישראל. כמו בכל אתר, השרתים רואים פרטים טכניים של כל בקשה, למשל כתובת IP וסוג הדפדפן, לצורך תפעול ואבטחה. כל התעבורה מוצפנת (HTTPS).",
+            "The site is hosted by Vercel, whose servers may be located outside Israel. As with any website, the servers see technical details of each request, such as the IP address and browser type, for operation and security. All traffic is encrypted (HTTPS)."
           ),
         ],
       },
@@ -199,8 +183,8 @@ function terms(): Doc {
         h: L("טופס יצירת הקשר", "The contact form"),
         p: [
           L(
-            "הטופס פועל ושומר את מה ששלחתם אצל בעל האתר, אבל שליחתו אינה יוצרת עסקה, הזמנה, שריון של דירה או התחייבות כלשהי, מצדכם או מצד בעל האתר. הודעת האישור שמופיעה אחרי השליחה היא חלק מההדגמה.",
-            "The form works and stores what you sent with the site owner, but sending it creates no transaction, order, apartment reservation or commitment of any kind, on your side or the site owner's. The confirmation shown after sending is part of the demonstration."
+            "הטופס הוא חלק מההדגמה: הוא לא שולח ולא שומר דבר, ושליחתו אינה יוצרת עסקה, הזמנה, שריון של דירה או התחייבות כלשהי, מצדכם או מצד בעל האתר.",
+            "The form is part of the demonstration: it sends and stores nothing, and sending it creates no transaction, order, apartment reservation or commitment of any kind, on your side or the site owner's."
           ),
         ],
       },
@@ -208,8 +192,8 @@ function terms(): Doc {
         h: L("שימוש הוגן באתר", "Fair use of the site"),
         p: [
           L(
-            "אפשר לגלוש באתר ולשתף קישורים אליו בחופשיות. אסור לשלוח דרכו מידע כוזב או פוגעני, להציף את הטופס בפניות אוטומטיות, לנסות לגשת למידע שאינו גלוי לציבור או לשבש את פעולת האתר.",
-            "You are free to browse the site and share links to it. You may not use it to send false or abusive information, flood the form with automated submissions, try to reach information that is not public, or disrupt the site's operation."
+            "אפשר לגלוש באתר ולשתף קישורים אליו בחופשיות. אסור לשלוח דרכו מידע כוזב או פוגעני, לנסות לגשת למידע שאינו גלוי לציבור או לשבש את פעולת האתר.",
+            "You are free to browse the site and share links to it. You may not use it to send false or abusive information, try to reach information that is not public, or disrupt the site's operation."
           ),
         ],
       },
@@ -355,8 +339,8 @@ function cookies(): Doc {
         p: [
           <>
             {L(
-              "אפשר למחוק את כל מה שהאתר שמר דרך הגדרות הדפדפן, בניקוי נתוני האתר. שום דבר מזה לא נשלח לשרת. מה שנשלח כשממלאים את הטופס מתואר ב",
-              "You can delete everything the site stored from your browser settings, by clearing this site's data. None of it is sent to a server. What the form sends is described in the "
+              "אפשר למחוק את כל מה שהאתר שמר דרך הגדרות הדפדפן, בניקוי נתוני האתר. שום דבר מזה לא נשלח לשרת, וגם הטופס לא שולח דבר. פרטים ב",
+              "You can delete everything the site stored from your browser settings, by clearing this site's data. None of it is sent to a server, and the form sends nothing either. Details in the "
             )}
             <DocLink to="privacy">{L("מדיניות הפרטיות", "privacy policy")}</DocLink>
             {L(". שאלות: ", ". Questions: ")}

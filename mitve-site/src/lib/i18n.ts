@@ -53,6 +53,8 @@ function apply(lang: Lang) {
   root.dir = lang === "he" ? "rtl" : "ltr"
   document.title = pageTitle ? `${pageTitle} · ${META[lang].title}` : META[lang].title
   document.querySelector('meta[name="description"]')?.setAttribute("content", META[lang].description)
+  // every route is its own page to a crawler: the canonical follows the path, never "/" for all
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://mitve-site.vercel.app" + location.pathname)
 }
 apply(current)
 

@@ -701,7 +701,7 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-16 max-w-[1260px] border-t border-line/10 pt-4 text-start text-[13px] text-mute">
         <LegalLinks />
-        <p className="mt-3">{L("פרויקט לדוגמה: המגדל, הדירות, המחירים והפרטים בעמוד הזה בדיוניים. ההדמיות להמחשה בלבד.", "Sample project: the tower, the apartments, the prices and the details on this page are fictional. Renderings are for illustration only.")}</p>
+        <p className="mt-3">{L("ההדמיות להמחשה בלבד. תנאי השימוש חלים על כל המידע באתר.", "Renderings are for illustration only. The terms of use apply to everything on this site.")}</p>
         <p className="mt-2">
           {L("עיצוב ופיתוח:", "Design and development:")}{" "}
           <a

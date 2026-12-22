@@ -1,13 +1,14 @@
 import { useState, type FormEvent } from "react"
 import { PROJECTS, t } from "@/lib/data"
 import { L } from "@/lib/i18n"
-import { getSupabase } from "@/lib/supabase"
 
-/** The one public write. It goes straight into `mitve_leads` with the publishable
- * key: insert only, a trigger caps it per address and in total, and a refused
- * row is answered with the same thank-you, as is a filled honeypot. */
-export function LeadForm({ project, type, dark = false }: { project?: string; type?: string; dark?: boolean }) {
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
+/** The form checks what was typed and keeps nothing (Raz, 12-22: the forms on
+ * the showcase sites are switched off). Nothing is sent or stored anywhere, so
+ * there is no public write path; a valid send says plainly that this is a
+ * Made by RAZ showcase and points at his site, which is also the one place on
+ * the site that says so, as he asked. */
+export function LeadForm({ project, dark = false }: { project?: string; type?: string; dark?: boolean }) {
+  const [state, setState] = useState<"idle" | "done">("idle")
   const [err, setErr] = useState("")
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -20,28 +21,14 @@ export function LeadForm({ project, type, dark = false }: { project?: string; ty
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setErr(L("כתובת המייל לא נראית תקינה", "That email address does not look right"))
     setErr("")
     if (f.get("website")) return setState("done")
-    setState("sending")
-    try {
-      const sb = await getSupabase()
-      const { error } = await sb.from("mitve_leads").insert({
-        name: name.slice(0, 120),
-        phone: phone.slice(0, 40),
-        email: email.slice(0, 200) || null,
-        project: String(f.get("project") ?? "") || null,
-        apt_type: type ?? null,
-        message: String(f.get("message") ?? "").slice(0, 1000) || null,
-      })
-      if (error && !/lead_rate_limited/.test(error.message)) throw error
-      setState("done")
-    } catch {
-      setState("error")
-    }
+    setState("done")
   }
   if (state === "done")
     return (
       <div className="py-10" role="status">
-        <p className="display h3">{L("תודה, קיבלנו.", "Thank you, it is with us.")}</p>
-        <p className={`mt-4 ${dark ? "text-paper/70" : "text-ink-2"}`}>{L("נציג המכירות יחזור אליכם עד סוף יום העסקים הבא.", "Someone from the sales office will call you by the end of the next working day.")}</p>
+        <p className="display h3">{L("תודה שהשארתם פרטים.", "Thank you for leaving your details.")}</p>
+        <p className={`mt-4 max-w-[52ch] ${dark ? "text-paper/70" : "text-ink-2"}`}>{L("האתר הזה הוא אתר תצוגה שבנה Made by RAZ, ולכן הפרטים לא נשמרו ולא נשלחו לאף אחד. רוצים אתר כזה לפרויקט שלכם?", "This is a showcase site built by Made by RAZ, so your details were not stored or sent to anyone. Want a site like this for your own project?")}</p>
+        <a href="https://madebyraz.co.il/contact" target="_blank" rel="noopener" className="arrow-link mt-6 inline-flex">{L("לשיחה עם Made by RAZ", "Talk to Made by RAZ")}</a>
       </div>
     )
   return (
@@ -67,20 +54,19 @@ export function LeadForm({ project, type, dark = false }: { project?: string; ty
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="mt-8 flex flex-wrap items-center gap-6 sm:col-span-2">
-        <button type="submit" disabled={state === "sending"} className="btn btn-gold disabled:opacity-60">
-          <span>{state === "sending" ? L("שולחים…", "Sending…") : L("תיאום פגישה", "Book a visit")}</span>
+        <button type="submit" className="btn btn-gold">
+          <span>{L("תיאום פגישה", "Book a visit")}</span>
           <span className="dot">
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden className="rtl:-scale-x-100">
               <path d="M4 10h12m-5-5 5 5-5 5" />
             </svg>
           </span>
         </button>
-        {(err || state === "error") && (
+        {err && (
           <p className="text-[15px] text-[#b2513a]" role="alert">
-            {err || L("השליחה לא הצליחה. נסו שוב, או כתבו לנו במייל.", "That did not send. Try again, or email us.")}
+            {err}
           </p>
         )}
-        <p className={`text-[13px] ${dark ? "text-paper/50" : "text-ink-3"}`}>{L("הפרטים משמשים רק לחזרה אליכם.", "Your details are used only to get back to you.")}</p>
       </div>
     </form>
   )

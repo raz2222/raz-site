@@ -13,14 +13,16 @@ const DOCS = (): Record<string, Doc> => ({
     title: L("מדיניות פרטיות", "Privacy policy"),
     body: [
       [L("מי אנחנו", "Who we are"), L(`האתר של מתווה נבנה ומופעל על ידי Made by RAZ. פניות בנושא פרטיות מגיעות אל ${COMPANY.email}.`, `Mitve's site is built and run by Made by RAZ. Privacy questions go to ${COMPANY.email}.`)],
-      [L("מה נשמר", "What we keep"), L("כשממלאים את טופס תיאום הפגישה נשמרים השם, הטלפון, המייל אם נמסר, הפרויקט וההודעה. הם נשמרים במסד נתונים של Supabase ומשמשים רק כדי לחזור אליכם.", "When you fill in the visit form we keep your name, phone, email if given, the project and your message. They are kept in a Supabase database and used only to get back to you.")],
+      [L("מה נשמר", "What we keep"), L("שום דבר. הטופס באתר בודק את מה שהוקלד ולא שולח ולא שומר אותו בשום מקום: אין מסד נתונים, אין מייל ואין צד שלישי שמקבל את הפרטים.", "Nothing. The form checks what was typed and neither sends nor stores it: no database, no email and no third party receives your details.")],
       [L("עוגיות ומעקב", "Cookies and tracking"), L("באתר אין עוגיות, אין כלי ניתוח ואין פיקסלים של פרסום. הדפדפן זוכר רק את השפה שבחרתם, את העדפות הנגישות ואת סגירת הודעת העוגיות.", "The site sets no cookies and runs no analytics or advertising pixels. Your browser remembers only your language, your accessibility choices and that you closed the cookie notice.")],
-      [L("מחיקה", "Deletion"), L(`אפשר לבקש לראות או למחוק את הפרטים שמסרתם בכתיבה אל ${COMPANY.email}.`, `You can ask to see or delete what you sent by writing to ${COMPANY.email}.`)],
     ],
   },
   terms: {
     title: L("תנאי שימוש", "Terms of use"),
     body: [
+      [L("על האתר", "About this site"), L("אתר זה הוא אתר תצוגה שנבנה על ידי Made by RAZ (רז אברמוב) כעבודה בתיק העבודות שלו. מתווה, הפרויקטים, הדירות, המחירים, הכתובות, עדכוני הבנייה וכל פרט אחר באתר הם בדיוניים ונועדו להדגמה בלבד. האתר אינו מציע נכס, אינו פרסום של חברה קיימת ואינו הצעה לכל עסקה, ואין להסתמך על דבר מהכתוב בו.", "This is a showcase site built by Made by RAZ (Raz Avramov) as a piece in his portfolio. Mitve, its projects, homes, prices, addresses, site updates and every other detail here are fictional and shown for demonstration only. The site offers no property, is not the advertising of any existing company and is not an offer of any transaction, and nothing in it should be relied on.")],
+      [L("דמיון", "Resemblance"), L("כל דמיון לחברה, לפרויקט או לכתובת קיימים מקרי.", "Any resemblance to an existing company, project or address is coincidental.")],
+      [L("אחריות", "Liability"), L("האתר מוצג כמות שהוא. Made by RAZ אינו אחראי לכל נזק או הוצאה שנגרמו מהסתמכות על התוכן באתר.", "The site is provided as is. Made by RAZ is not liable for any loss or cost arising from reliance on its content.")],
       [L("הדמיות ומחירים", "Renders and prices"), L("ההדמיות, התוכניות והשטחים באתר להמחשה בלבד. המחירים עשויים להשתנות, והמידע באתר אינו הצעה מחייבת. התנאים המחייבים הם אלה שבחוזה.", "Renders, plans and areas on this site are illustrative. Prices may change, and nothing here is a binding offer. The binding terms are those in the contract.")],
       [L("הדמיות", "Renders"), L("כל התמונות הן הדמיות ממוחשבות להמחשה בלבד.", "Every picture is a computer rendering, for illustration only.")],
       [L("זכויות", "Rights"), L("העיצוב, הטקסטים וההדמיות שייכים ל־Made by RAZ.", "The design, copy and renders belong to Made by RAZ.")],

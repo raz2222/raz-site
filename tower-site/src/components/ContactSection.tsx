@@ -1,18 +1,16 @@
 import { useState, type FormEvent } from "react"
-import { getSupabase } from "@/lib/supabase"
 import { Reveal } from "@/components/Reveal"
 import { unitName, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
 
 type Props = { units: Unit[]; interest: string; onInterest: (id: string) => void }
-type Status = "idle" | "sending" | "sent" | "error"
+type Status = "idle" | "sent"
 
 const field =
   "w-full min-h-[52px] border-0 border-b border-line/30 bg-transparent px-0 text-[17px] font-normal tracking-normal normal-case text-ink transition focus:border-accent focus-visible:outline-offset-4"
 
-/** Writes straight into tower_leads with the publishable key. What holds is in
- * the database: RLS lets the public insert and nothing else, field checks, and
- * throttle_tower_lead_insert (two a day per phone or email, twenty an hour). */
+/** Checks what was typed and keeps nothing (Raz, 12-22: the showcase forms are
+ * off). A valid send says this is a Made by RAZ showcase and links to his site. */
 export function ContactSection({ units, interest, onInterest }: Props) {
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
@@ -42,22 +40,8 @@ export function ContactSection({ units, interest, onInterest }: Props) {
     // A caught bot gets the same success a person does: an error is a hint.
     if (website) return setStatus("sent")
 
-    setStatus("sending")
-    try {
-      const sb = await getSupabase()
-      const { error } = await sb.from("tower_leads").insert({
-        name: name.trim(),
-        phone: cleanPhone,
-        email: email.trim() || null,
-        unit_id: interest || null,
-        message: message.trim() || null,
-      })
-      if (error && !/lead_rate_limited/.test(error.message)) throw error
-      // Over the limit means we already have them: say so as a success.
-      setStatus("sent")
-    } catch {
-      setStatus("error")
-    }
+    // Nothing is sent or stored (Raz, 12-22: the showcase forms are off).
+    setStatus("sent")
   }
 
   return (
@@ -103,12 +87,12 @@ export function ContactSection({ units, interest, onInterest }: Props) {
         </Reveal>
 
         {status === "sent" ? (
-          <div className="grid content-center border border-line/15 p-8 text-center md:p-12" role="status">
-            <h3 className="h3">{L("קיבלנו, תודה", "Got it, thank you")} {name.trim().split(" ")[0]}</h3>
-            <p className="mx-auto mt-3 max-w-[40ch] text-mute">
-              {L("נציג ממשרד המכירות יתקשר עד סוף יום העסקים הבא", "A sales office representative will call by the end of the next business day")}
-              {interest ? ` ${L("עם הפרטים על", "with the details on")} ${unitName(units.find((u) => u.id === interest) ?? ({ id: interest, unit_code: "", floor: 0 } as Unit))}` : ""}.
+          <div className="grid content-center border border-line/15 p-8 md:p-12" role="status">
+            <h3 className="h3">{L("תודה", "Thank you")} {name.trim().split(" ")[0]}</h3>
+            <p className="mt-3 max-w-[46ch] text-mute">
+              {L("האתר הזה הוא אתר תצוגה שבנה Made by RAZ, ולכן הפרטים לא נשמרו ולא נשלחו לאף אחד. רוצים אתר כזה לפרויקט שלכם?", "This is a showcase site built by Made by RAZ, so your details were not stored or sent to anyone. Want a site like this for your own project?")}
             </p>
+            <a href="https://madebyraz.co.il/contact" target="_blank" rel="noopener" className="arrow-link mt-6 justify-self-start">{L("לשיחה עם Made by RAZ", "Talk to Made by RAZ")}</a>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-7 self-start sm:grid-cols-2">
@@ -163,17 +147,17 @@ export function ContactSection({ units, interest, onInterest }: Props) {
               <input id="lead-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
             </div>
 
-            {(problem || status === "error") && (
+            {problem && (
               <p id="lead-problem" className="text-sm text-coral sm:col-span-2" role="alert">
-                {problem || L("משהו לא עבר. נסו שוב, או התקשרו אלינו ישירות.", "Something did not go through. Try again, or call us directly.")}
+                {problem}
               </p>
             )}
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-              <button type="submit" disabled={status === "sending"} className="btn-brass">
-                {status === "sending" ? L("שולח…", "Sending…") : L("שלחו ונחזור אליכם", "Send and we will get back to you")}
+              <button type="submit" className="btn-brass">
+                {L("שלחו ונחזור אליכם", "Send and we will get back to you")}
               </button>
               <p className="max-w-[46ch] text-xs text-mute">
-                {L("זהו פרויקט לדוגמה. הפרטים נשמרים אצל בעל האתר ומשמשים רק לחזרה אליכם. בשליחה אתם מאשרים את ", "This is a sample project. Your details are kept by the site owner and used only to get back to you. By sending you accept the ")}
+                {L("הפרטים לא נשמרים ולא נשלחים לשום מקום. ראו את ", "Your details are not stored or sent anywhere. See the ")}
                 <a href="#privacy" className="text-ink underline underline-offset-4 hover:opacity-70">
                   {L("מדיניות הפרטיות", "privacy policy")}
                 </a>
