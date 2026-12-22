@@ -1,6 +1,6 @@
 import { CtaBand } from "@/components/Bands"
 import { PageHead } from "@/components/PageHead"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Pic, Reveal } from "@/components/ui"
 import { PROJECTS, STATUS, t, type Project, type Status } from "@/lib/data"
 import { L, setPageTitle } from "@/lib/i18n"
@@ -26,6 +26,19 @@ export function Projects() {
   useEffect(() => setPageTitle(L("פרויקטים", "Projects")), [])
   const [f, setF] = useState<Status | "all">("all")
   const list = PROJECTS.filter((p) => f === "all" || p.status === f)
+  const track = useRef<HTMLDivElement>(null)
+  const [at, setAt] = useState(0)
+  /* which card is in front: the nearest to the start edge (works the same in RTL, where scrollLeft runs negative) */
+  const onScroll = () => {
+    const el = track.current
+    const first = el?.firstElementChild as HTMLElement | null
+    if (!el || !first) return
+    setAt(Math.min(list.length - 1, Math.round(Math.abs(el.scrollLeft) / (first.offsetWidth + 16))))
+  }
+  useEffect(() => {
+    setAt(0)
+    track.current?.scrollTo({ left: 0 })
+  }, [f])
   const tabs: [Status | "all", string][] = [["all", L("הכל", "All")], ...(Object.keys(STATUS) as Status[]).map((s) => [s, t(STATUS[s])] as [Status, string])]
   return (
     <>
@@ -39,13 +52,22 @@ export function Projects() {
           </button>
         ))}
       </div>
-      <div className="mt-16 grid gap-x-12 gap-y-24 md:grid-cols-2">
+      {/* on a phone the projects are a slider: one card and the edge of the next, swiped sideways (Raz, 12-22) */}
+      <div ref={track} onScroll={onScroll} className="mt-16 grid gap-x-12 gap-y-24 md:grid-cols-2 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:scroll-px-5 max-md:px-5 max-md:pb-2 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden">
         {list.map((p, i) => (
-          <Reveal key={p.slug} className={i % 2 ? "md:mt-40" : ""}>
+          <Reveal key={p.slug} className={`max-md:w-[84%] max-md:shrink-0 max-md:snap-start ${i % 2 ? "md:mt-40" : ""}`}>
             <ProjectCard p={p} />
           </Reveal>
         ))}
       </div>
+      {list.length > 1 && (
+        <div className="mt-8 flex items-center gap-2 md:hidden" aria-hidden>
+          {list.map((p, i) => (
+            <span key={p.slug} className={`h-[3px] rounded-full transition-all duration-500 ${i === at ? "w-8 bg-gold" : "w-3 bg-line"}`} />
+          ))}
+          <span dir="ltr" className="num ms-auto text-[13px] text-ink-3">{at + 1} / {list.length}</span>
+        </div>
+      )}
     </div>
     <CtaBand img="oren-kitchen" />
     </>
