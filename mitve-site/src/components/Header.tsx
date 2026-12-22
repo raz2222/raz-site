@@ -11,17 +11,13 @@ const nav = () => [
   { to: "/contact", label: L("צור קשר", "Contact") },
 ]
 
-/** The mark is the company's name drawn: one line that rises into a tower with
- * the rounded crown of the flagship, two fins down its face, and a gold ground
- * line it stands on. The wordmark sits beside it with the trade under it. */
+/** Raz's own mark (2026-12-22, he holds the rights): a roof drawn in three gold
+ * bands, traced to vector from the file he sent. The wordmark sits beside it. */
 export function Logo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
   return (
     <span className={`flex items-center gap-3 ${light ? "text-paper" : "text-ink"}`}>
-      <svg viewBox="0 0 32 36" width={small ? 26 : 30} height={small ? 29 : 34} fill="none" aria-hidden>
-        <path d="M9 32V12.5C9 7.8 12.3 4.5 17 4.5h1.5C21 4.5 23 6.5 23 9v23" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="M14.3 9v23M17.7 9v23" stroke="currentColor" strokeWidth="0.9" />
-        <path d="M9 14.5h14M9 20.5h14M9 26.5h14" stroke="currentColor" strokeWidth="0.6" opacity=".55" />
-        <path d="M3 32.2h26" stroke="#a98653" strokeWidth="1.6" strokeLinecap="round" />
+      <svg viewBox="0 0 97 90" width={small ? 30 : 36} height={small ? 28 : 33} aria-hidden className={light ? "text-[#d6c994]" : "text-gold"}>
+        <path fill="currentColor" d="M36 57.2 24.4 49.6 1 65v24h15.7V70.5ZM1 33.5V49l24-15 55 36.4V89h16V65.2L25.2 18ZM37 9.4l59 39.5V34.1L48.8 2Z" />
       </svg>
       <span className="flex flex-col leading-none">
         <span className="display text-[25px] leading-none tracking-[0.01em]">{L("מתווה", "MITVE")}</span>
