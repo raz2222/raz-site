@@ -1,0 +1,53 @@
+import { COMPANY, PROJECTS, t } from "@/lib/data"
+import { L } from "@/lib/i18n"
+import { Link } from "@/lib/router"
+import { Logo } from "./Header"
+
+export function Footer() {
+  return (
+    <footer className="on-dark bg-night text-paper">
+      <div className="wrap pb-10 pt-24">
+        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Logo light />
+            <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-paper/60">{L("ייזום ובנייה של בתים למגורים, מהקו הראשון על הנייר ועד המפתח.", "Residential development and construction, from the first line on paper to the key.")}</p>
+          </div>
+          <div>
+            <h2 className="label !text-paper/50">{L("פרויקטים", "Projects")}</h2>
+            <ul className="mt-5 space-y-3 text-[15px]">
+              {PROJECTS.map((p) => (
+                <li key={p.slug}>
+                  <Link to={`/projects/${p.slug}`} className="hover:text-gold">
+                    {t(p.name)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="label !text-paper/50">{L("החברה", "Company")}</h2>
+            <ul className="mt-5 space-y-3 text-[15px]">
+              <li><Link to="/about" className="hover:text-gold">{L("אודות", "About")}</Link></li>
+              <li><Link to="/contact" className="hover:text-gold">{L("צור קשר", "Contact")}</Link></li>
+              <li><Link to="/privacy" className="hover:text-gold">{L("פרטיות", "Privacy")}</Link></li>
+              <li><Link to="/terms" className="hover:text-gold">{L("תנאי שימוש", "Terms")}</Link></li>
+              <li><Link to="/accessibility" className="hover:text-gold">{L("הצהרת נגישות", "Accessibility")}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="label !text-paper/50">{L("משרד המכירות", "Sales office")}</h2>
+            <ul className="mt-5 space-y-3 text-[15px] text-paper/80">
+              <li>{t(COMPANY.office)}</li>
+              <li>{t(COMPANY.hours)}</li>
+              <li><a href={`mailto:${COMPANY.email}`} className="hover:text-gold">{COMPANY.email}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-20 flex flex-col gap-3 border-t border-paper/15 pt-8 text-[13px] text-paper/50 md:flex-row md:justify-between">
+          <p>{L("מתווה היא חברה לדוגמה שנבנתה על ידי Made by RAZ. הפרויקטים, המחירים והכתובות אינם אמיתיים.", "Mitve is a sample company built by Made by RAZ. Its projects, prices and addresses are not real.")}</p>
+          <p>{L("ההדמיות להמחשה בלבד", "Renders are illustrative")}</p>
+        </div>
+      </div>
+    </footer>
+  )
+}

@@ -1633,3 +1633,14 @@ npm run lint      # oxlint
 keeps `public/sitemap.xml` as shipped rather than emitting an empty one. In this
 container Supabase egress is blocked, so a local build always takes that path —
 that is expected and not a failure.
+
+## מתווה · the sample real-estate company (mitve-site/)
+
+A fictional development company, built 2026-12-22 after Raz sent aria-residence.lovable.app as the style: not a one-pager but a full company site. Its own folder, `package.json` and Vercel project (`mitve-site`, root directory `mitve-site`), like `tower-site`. The footer says it is a sample company by Made by RAZ.
+- **Pages:** home, `/projects` (filter by stage), `/projects/:slug` (gallery, home types, spec, neighbourhood, lead form), `/projects/:slug/:type` (floor plan, areas, price), `/about`, `/contact`, `/privacy`, `/terms`, `/accessibility`, a 404. A thirty-line router in `src/lib/router.tsx`; `vercel.json` rewrites every path to `index.html`. All content is in `src/lib/data.ts` as `[he, en]` pairs read through `t()`.
+- **Four projects:** אורן (flagship tower), מגדל נוף (the tower site's own pictures, linking to its tour), אלון, תמר. Prices, areas and addresses are invented.
+- **The opening:** the building starts as an outline drawing and the render fills in from the ground up on scroll, the headline fading behind it (`Hero.tsx`, `--p` from scroll, a masked gradient). Our own building, not the reference's. The drawing is a Higgsfield edit of the render asking for hairline outlines only (Raz: "she took only the outlines"); two local OpenCV edge sketches were rejected as cluttered. It was registered to the render with OpenCV ECC so nothing moves at the change, turned into ink on transparency, and the render's background was cut to alpha (`oren-hero.webp`) so no rectangle shows over the page. Any new hero pair needs both steps again.
+- **Floor plans are drawn in code** (`Plan.tsx` from `PLANS` in data): walls, door swings, glazing, hatched outdoor space, names, m², sizes, overall dimensions in cm, with a hover-linked room list.
+- **Design:** paper `#F2EEEB` (the render's own background), ink `#1E1D1B`, one accent gold `#A98653`, a night footer. Frank Ruhl Libre 400 for display, Noto Sans Hebrew for body, both local via fontsource. Pills for actions.
+- **Images:** Higgsfield `gpt_image_2_6`, 14 images, about 22 credits, approved by Raz. Nothing from a real developer.
+- **ship-safe, 2026-12-22:** one public write path, the form into `mitve_leads`: anon may insert only the six form columns (no read, update or delete), `throttle_mitve_lead_insert` allows two a day per phone or email and twenty an hour in all, a refused lead is shown success, honeypot in the form, no push and no `admin_notifications` row. The trigger function is revoked from `public, anon, authenticated` and `has_function_privilege` returns false. No serverless functions; CSP and headers copied from `tower-site`. Only the publishable key in the bundle.
