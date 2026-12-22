@@ -5,7 +5,10 @@ import ScrollReveal from "@/components/bits/ScrollReveal"
 import { Deck, useDeck } from "@/lib/deck"
 import { Hero } from "@/components/Hero"
 import { Btn, Pic, Reveal } from "@/components/ui"
-import { PROJECTS, STATUS, t } from "@/lib/data"
+import { PLANS, PROJECTS, STATUS, netArea, t } from "@/lib/data"
+import { LeadForm } from "@/components/LeadForm"
+import { POSTS } from "./Updates"
+import { navigate } from "@/lib/router"
 import { L, setPageTitle } from "@/lib/i18n"
 import { Link } from "@/lib/router"
 
@@ -23,6 +26,7 @@ export function Home() {
   return (
     <>
       <Hero />
+      <Finder />
 
       <section className="sec wrap grid items-center gap-14 md:grid-cols-2 md:gap-24">
         <Reveal className="relative aspect-[4/5] overflow-hidden">
@@ -61,6 +65,7 @@ export function Home() {
         </dl>
       </section>
 
+      <Cards />
       <Showcase />
       <Film />
 
@@ -82,15 +87,23 @@ export function Home() {
         </div>
       </section>
 
-      <section className="sec wrap border-t border-line">
-        <Reveal>
-          <p className="label">{L("בשיווק עכשיו", "Selling now")}</p>
-          <h2 className="display h1 mt-6 max-w-[14ch]">{L(`ארבעה פרויקטים. ${free} בתים פנויים.`, `Four projects. ${free} homes left.`)}</h2>
-          <div className="mt-12 flex flex-wrap gap-4">
-            <Btn to="/contact">{L("תיאום פגישה", "Book a visit")}</Btn>
-            <Btn to="/projects" kind="ink">{L("כל הפרויקטים", "All projects")}</Btn>
-          </div>
-        </Reveal>
+      <Renewal />
+      <News />
+
+      <section className="on-dark bg-night text-paper">
+        <div className="sec wrap grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
+          <Reveal>
+            <p className="label text-gold">{L("בשיווק עכשיו", "Selling now")}</p>
+            <h2 className="display h2 mt-6 max-w-[16ch]">{L(`ארבעה פרויקטים. ${free} בתים פנויים.`, `Four projects. ${free} homes left.`)}</h2>
+            <p className="lead mt-8 max-w-[40ch] text-paper/70">{L("השאירו טלפון ונחזור אליכם עם תוכניות, מחירים ומועד לביקור במשרד המכירות.", "Leave a number and we will call back with plans, prices and a time to visit the sales office.")}</p>
+            <div className="mt-10">
+              <Link to="/projects" className="arrow-link">{L("כל הפרויקטים", "All projects")}</Link>
+            </div>
+          </Reveal>
+          <Reveal delay={120}>
+            <LeadForm dark />
+          </Reveal>
+        </div>
       </section>
     </>
   )
@@ -140,6 +153,176 @@ function Showcase() {
           <Deck count={PROJECTS.length} index={i} track={track} render={(k) => <Pic name={PROJECTS[k].cover} alt={t(PROJECTS[k].images[0].caption)} sizes="(max-width: 1024px) 100vw, 55vw" />} />
         </div>
       </div>
+    </section>
+  )
+}
+
+type Rooms = "all" | "3" | "4" | "5" | "ph"
+const roomsOf = (plan: string) => (plan === "ph" ? "ph" : plan === "garden" ? "5" : plan)
+
+/** What every Israeli developer's home page opens with under the hero (12-22):
+ * find a home by place and size, and see the count before you go */
+function Finder() {
+  const [where, setWhere] = useState("all")
+  const [rooms, setRooms] = useState<Rooms>("all")
+  const n = PROJECTS.filter((p) => where === "all" || p.slug === where)
+    .flatMap((p) => p.types)
+    .filter((a) => (rooms === "all" || roomsOf(a.plan) === rooms) && (a.left ?? 0) > 0).length
+  const go = () => {
+    const q = new URLSearchParams()
+    if (rooms !== "all") q.set("rooms", rooms)
+    if (where !== "all") q.set("project", where)
+    navigate(`/apartments${q.size ? `?${q}` : ""}`)
+  }
+  const chip = (on: boolean) => `h-11 rounded-full px-5 text-[14px] transition-colors ${on ? "bg-ink text-paper" : "text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink"}`
+  return (
+    <section className="wrap relative z-10 -mt-px border-b border-line py-10" aria-label={L("חיפוש דירה", "Find a home")}>
+      <div className="grid gap-8 lg:grid-cols-[auto_1fr_1fr_auto] lg:items-end lg:gap-12">
+        <h2 className="display text-[clamp(28px,3vw,40px)] leading-none">{L("מצאו דירה", "Find a home")}</h2>
+        <div>
+          <p className="label mb-3">{L("איפה", "Where")}</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={L("איפה", "Where")}>
+            <button aria-pressed={where === "all"} onClick={() => setWhere("all")} className={chip(where === "all")}>{L("בכל מקום", "Anywhere")}</button>
+            {PROJECTS.filter((p) => p.status !== "delivered").map((p) => (
+              <button key={p.slug} aria-pressed={where === p.slug} onClick={() => setWhere(p.slug)} className={chip(where === p.slug)}>{t(p.city)}</button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p className="label mb-3">{L("חדרים", "Rooms")}</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={L("חדרים", "Rooms")}>
+            {([["all", L("הכל", "All")], ["3", "3"], ["4", "4"], ["5", "5"], ["ph", L("פנטהאוז", "Penthouse")]] as [Rooms, string][]).map(([k, v]) => (
+              <button key={k} aria-pressed={rooms === k} onClick={() => setRooms(k)} className={`${chip(rooms === k)} min-w-11`}>{v}</button>
+            ))}
+          </div>
+        </div>
+        <button onClick={go} className="btn btn-gold whitespace-nowrap pe-[26px]" aria-live="polite">
+          {n === 0 ? L("אין כרגע, לכל הדירות", "None now, see all") : L(`${n} סוגי דירות פנויים`, `${n} home types available`)}
+        </button>
+      </div>
+    </section>
+  )
+}
+
+/** The projects as cards, the way every developer's site lists them: status,
+ * place, sizes, the starting price and how many are left (12-22) */
+function Cards() {
+  return (
+    <section className="sec wrap border-t border-line">
+      <Reveal className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="label">{L("הפרויקטים", "Projects")}</p>
+          <h2 className="display h2 mt-6">{L("איפה אנחנו בונים", "Where we are building")}</h2>
+        </div>
+        <Link to="/projects" className="arrow-link">{L("כל הפרויקטים", "All projects")}</Link>
+      </Reveal>
+      <ul className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2">
+        {PROJECTS.map((p, i) => {
+          const sizes = p.types.map((a) => netArea(PLANS[a.plan]))
+          const prices = p.types.map((a) => a.price).filter(Boolean) as string[]
+          const left = p.types.reduce((s, a) => s + (a.left ?? 0), 0)
+          const nums = p.types.map((a) => +a.plan).filter((n) => n > 0)
+          const extra = [...new Set(p.types.filter((a) => !(+a.plan > 0)).map((a) => (a.plan === "ph" ? L("פנטהאוז", "penthouse") : L("גן", "garden"))))]
+          const rooms = [nums.length ? (Math.min(...nums) === Math.max(...nums) ? `${nums[0]}` : `${Math.min(...nums)}–${Math.max(...nums)}`) : "", ...extra].filter(Boolean)
+          return (
+            <Reveal as="li" key={p.slug} delay={(i % 2) * 100}>
+              <Link to={`/projects/${p.slug}`} className="group block">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Pic name={p.cover} alt={t(p.name)} sizes="(max-width: 640px) 100vw, 50vw" className="transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+                  <span className="pill absolute top-5 start-5">{t(STATUS[p.status])}</span>
+                </div>
+                <div className="mt-6 flex items-baseline justify-between gap-4">
+                  <h3 className="display text-[clamp(28px,2.6vw,38px)] leading-none">{t(p.name)}</h3>
+                  <span className="text-[14px] text-ink-3">{t(p.city)}</span>
+                </div>
+                <p className="mt-3 max-w-[48ch] text-ink-2">{t(p.line)}</p>
+                <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5 text-[14px]">
+                  <div>
+                    <dt className="text-ink-3">{L("דירות", "Homes")}</dt>
+                    <dd className="mt-1">{nums.length > 0 && <><span dir="ltr" className="num">{rooms[0]}</span> {L("חדרים", "rooms")}</>}{rooms.length > (nums.length ? 1 : 0) && <span className="block text-ink-2">{(nums.length ? rooms.slice(1) : rooms).join(", ")}</span>}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-3">{L("שטח", "Area")}</dt>
+                    <dd className="num mt-1"><span dir="ltr">{Math.min(...sizes)}–{Math.max(...sizes)}</span> {L("מ״ר", "m²")}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-3">{left ? L("החל מ", "From") : L("מצב", "Status")}</dt>
+                    <dd className="num mt-1">{left && prices.length ? `₪${prices.sort((a, b) => +a.replace(/,/g, "") - +b.replace(/,/g, ""))[0]}` : L("נמכר במלואו", "Sold out")}</dd>
+                  </div>
+                </dl>
+                {left > 0 && <p className="mt-4 text-[14px] text-gold">{L(`${left} דירות פנויות`, `${left} homes available`)}</p>}
+              </Link>
+            </Reveal>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+/** Urban renewal: every Israeli developer's home page has it (12-22).
+ * Sample copy, true to a fictional company: no figures, no named sites */
+function Renewal() {
+  const points = [
+    [L("תמ״א 38 ופינוי בינוי", "TAMA 38 and clear and rebuild"), L("בודקים את הבניין והחלקה ואומרים בכנות מה אפשר לבנות שם, לפני שמבקשים חתימה.", "We study the building and the plot and say honestly what can be built there, before anyone is asked to sign.")],
+    [L("עורך דין ושמאי לדיירים", "A lawyer and an appraiser for the residents"), L("הדיירים בוחרים עורך דין ושמאי משלהם, ואנחנו משלמים עליהם.", "The residents choose their own lawyer and appraiser, and we pay for them.")],
+    [L("דירה חלופית וליווי", "Rent and a contact person"), L("שכר דירה לכל תקופת הבנייה ואיש קשר אחד שעונה לטלפון.", "Rent for the whole build, and one contact person who answers the phone.")],
+  ]
+  return (
+    <section className="sec wrap grid items-center gap-14 border-t border-line md:grid-cols-2 md:gap-24">
+      <Reveal>
+        <p className="label">{L("התחדשות עירונית", "Urban renewal")}</p>
+        <h2 className="display h2 mt-6">{L("הבניין הישן שלכם, בית חדש באותו רחוב", "Your old building, a new home on the same street")}</h2>
+        <ol className="mt-10 border-t border-line">
+          {points.map(([k, v], i) => (
+            <li key={k} className="grid grid-cols-[40px_1fr] gap-x-4 border-b border-line py-6">
+              <span className="num text-[15px] text-gold">0{i + 1}</span>
+              <div>
+                <h3 className="text-[19px] font-medium">{k}</h3>
+                <p className="mt-2 text-ink-2">{v}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10">
+          <Link to="/contact" className="arrow-link">{L("בדיקת בניין ללא עלות", "A free look at your building")}</Link>
+        </div>
+      </Reveal>
+      <Reveal className="relative aspect-[4/5] overflow-hidden" delay={120}>
+        <Pic name="tamar-ext" alt={L("בניין מגורים שהושלם, תמר", "A completed building, Tamar")} sizes="(max-width: 768px) 100vw, 50vw" zoom />
+      </Reveal>
+    </section>
+  )
+}
+
+/** The latest three posts from the building sites (12-22) */
+function News() {
+  const fmt = (d: string) => new Date(d).toLocaleDateString(L("he-IL", "en-GB"), { day: "numeric", month: "long", year: "numeric" })
+  return (
+    <section className="sec wrap border-t border-line">
+      <Reveal className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="label">{L("מהשטח", "From the sites")}</p>
+          <h2 className="display h2 mt-6">{L("עדכוני בנייה", "Building updates")}</h2>
+        </div>
+        <Link to="/updates" className="arrow-link">{L("כל העדכונים", "All updates")}</Link>
+      </Reveal>
+      <ul className="mt-14 grid gap-10 md:grid-cols-3">
+        {POSTS.slice(0, 3).map((u, i) => {
+          const p = PROJECTS.find((x) => x.slug === u.slug)!
+          return (
+            <Reveal as="li" key={u.date} delay={i * 90}>
+              <Link to="/updates" className="group block">
+                <div className="aspect-[3/2] overflow-hidden">
+                  <Pic name={u.img} alt={t(p.name)} sizes="(max-width: 768px) 100vw, 33vw" className="transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+                </div>
+                <p className="mt-5 text-[14px] text-ink-3"><time dateTime={u.date}>{fmt(u.date)}</time> · {t(p.name)}</p>
+                <p className="mt-2 text-[17px]">{t(u.text)}</p>
+              </Link>
+            </Reveal>
+          )
+        })}
+      </ul>
     </section>
   )
 }

@@ -8,7 +8,7 @@ import { Link } from "@/lib/router"
 const STAGES: T[] = [["היתר", "Permit"], ["חפירה ויסודות", "Foundations"], ["שלד", "Frame"], ["מעטפת", "Envelope"], ["גמר", "Finishing"], ["מסירה", "Handover"]]
 /** how far along each project is, by stage index (sample data) */
 const AT: Record<string, number> = { oren: 1, nof: 2, alon: 3, tamar: 5 }
-const POSTS: { slug: string; date: string; img: string; text: T }[] = [
+export const POSTS: { slug: string; date: string; img: string; text: T }[] = [
   { slug: "alon", date: "2026-12-10", img: "alon-ext", text: ["השלד הושלם, ועבודות המעטפת והחלונות התחילו בקומות 1 עד 3.", "The frame is complete; the envelope and windows have started on levels 1 to 3."] },
   { slug: "nof", date: "2026-11-28", img: "nof-ext", text: ["יציקת תקרת קומה 4. הדקלים בגינה נשתלו ומשקים אותם פעמיים בשבוע.", "The level 4 slab is poured. The garden's palms are planted and watered twice a week."] },
   { slug: "oren", date: "2026-11-15", img: "oren-ext", text: ["התחילה חפירת המרתפים. היתר הבנייה המלא התקבל באוקטובר.", "Basement excavation has begun. The full building permit came through in October."] },

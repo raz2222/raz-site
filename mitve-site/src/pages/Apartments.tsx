@@ -14,8 +14,10 @@ const sizeOf = (plan: string): Size => (plan === "ph" ? "ph" : plan === "garden"
  * the place to compare plans side by side before choosing a project */
 export function Apartments() {
   useEffect(() => setPageTitle(L("דירות ותוכניות", "Homes and plans")), [])
-  const [size, setSize] = useState<Size>("all")
-  const [proj, setProj] = useState("all")
+  /* the home page's finder arrives with ?rooms= and ?project= */
+  const q = new URLSearchParams(location.search)
+  const [size, setSize] = useState<Size>(() => (["3", "4", "5", "ph"].includes(q.get("rooms") ?? "") ? (q.get("rooms") as Size) : "all"))
+  const [proj, setProj] = useState(() => PROJECTS.find((p) => p.slug === q.get("project"))?.slug ?? "all")
   const [onlyFree, setOnlyFree] = useState(false)
   const all = useMemo(() => PROJECTS.flatMap((p) => p.types.map((a) => ({ p, a }))), [])
   const list = all.filter(({ p, a }) => (size === "all" || sizeOf(a.plan) === size) && (proj === "all" || p.slug === proj) && (!onlyFree || (a.left ?? 0) > 0))
