@@ -116,3 +116,8 @@ html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animati
 html.a11y-still .reveal { opacity: 1; transform: none; }
 
 @keyframes headzoom { from { transform: scale(1.06); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* No orphans (Raz, 12-22): a paragraph never ends on one word alone, and a
+   headline's lines come out even. Browsers without text-wrap simply ignore it. */
+p, li, dd, dt, figcaption, blockquote, summary, label, td { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }

@@ -53,7 +53,7 @@ export function Header({ hidden }: { hidden: boolean }) {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-0.5 md:gap-2">
+          <div className="flex items-center gap-2.5 md:gap-3">
             <button
               onClick={() => setLang(en ? "he" : "en")}
               className="grid min-h-11 min-w-11 place-items-center text-[14px] font-normal tracking-[0.04em] text-ink transition-opacity hover:opacity-60"

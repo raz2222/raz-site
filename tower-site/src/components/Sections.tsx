@@ -604,7 +604,7 @@ const spec = () => [
 export function SpecSection() {
   return (
     <section id="spec" className="paper sec">
-      <div className="mx-auto grid max-w-[1260px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-24">
+      <div className="mx-auto grid max-w-[1260px] gap-14">
         <Lead
           eyebrow={L("מפרט טכני", "Technical specification")}
           title={L("כל פרט|נבחר מראש.", "Every detail|chosen in advance.")}
@@ -625,7 +625,7 @@ export function SpecSection() {
                   +
                 </span>
               </summary>
-              <ul className="grid gap-2 pb-6 ps-11 text-[15px] text-mute sm:grid-cols-2">
+              <ul className="grid gap-2 pb-6 ps-11 text-[15px] text-mute sm:grid-cols-2 lg:grid-cols-3">
                 {s.items.map((it) => (
                   <li key={it}>{it}</li>
                 ))}
@@ -689,7 +689,7 @@ export function ProgressSection() {
 export function Footer() {
   return (
     <footer className="on-dark dusk sec-x border-t border-line/10 pt-20 pb-24 text-start text-[14px]">
-      <div className="mx-auto grid max-w-[1260px] gap-12 md:grid-cols-3">
+      <div className="mx-auto flex max-w-[1260px] flex-wrap gap-x-24 gap-y-12">
         <div>
           <Logo size={36} />
           <p className="mt-4 text-mute">{L("שדרות הדקלים 12, עיר לדוגמה", "12 HaDekalim Boulevard, Sample City")}</p>
@@ -706,7 +706,7 @@ export function Footer() {
         </div>
         <div>
           <p className="eyebrow text-accent">{L("ניווט", "Navigation")}</p>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-mute">
+          <ul className="mt-4 grid grid-cols-[auto_auto] justify-start gap-x-12 gap-y-2 text-mute">
             {[
               ["#project", L("הפרויקט", "Project")],
               ["#apartments", L("הדירות", "Apartments")],

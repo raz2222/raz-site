@@ -374,3 +374,8 @@
 @media (prefers-reduced-motion: reduce) {
   .admin-badge-ring::after { animation: none; }
 }
+
+/* No orphans (Raz, 12-22): a paragraph never ends on one word alone, and a
+   headline's lines come out even. Browsers without text-wrap simply ignore it. */
+p, li, dd, dt, figcaption, blockquote, summary, label, td { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }

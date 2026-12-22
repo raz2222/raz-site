@@ -74,14 +74,14 @@ export function ContactSection({ units, interest, onInterest }: Props) {
             </div>
             <div>
               <dt className="eyebrow text-mute">{L("טלפון", "Phone")}</dt>
-              <dd className="num mt-1" dir="ltr">
-                03-555-0142
+              <dd className="num mt-1">
+                <span dir="ltr">03-555-0142</span>
               </dd>
             </div>
             <div>
               <dt className="eyebrow text-mute">{L("מייל", "Email")}</dt>
-              <dd className="mt-1 text-[15px] whitespace-nowrap" dir="ltr">
-                sales@nof-tower.example
+              <dd className="mt-1 text-[15px] whitespace-nowrap">
+                <span dir="ltr">sales@nof-tower.example</span>
               </dd>
             </div>
           </dl>
@@ -159,7 +159,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
               </button>
               <p className="max-w-[46ch] text-xs text-mute">
                 {L("הפרטים לא נשמרים ולא נשלחים לשום מקום. ראו את ", "Your details are not stored or sent anywhere. See the ")}
-                <a href="#privacy" className="text-ink underline underline-offset-4 hover:opacity-70">
+                <a href="#privacy" className="whitespace-nowrap text-ink underline underline-offset-4 hover:opacity-70">
                   {L("מדיניות הפרטיות", "privacy policy")}
                 </a>
                 .

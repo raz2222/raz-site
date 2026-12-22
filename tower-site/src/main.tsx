@@ -1,5 +1,6 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
+import { noOrphans } from "@/lib/noOrphans"
 import "./index.css"
 import { App } from "./App"
 import { useLang } from "./lib/i18n"
@@ -21,3 +22,4 @@ createRoot(document.getElementById("root")!).render(
     <Root />
   </StrictMode>
 )
+noOrphans()
