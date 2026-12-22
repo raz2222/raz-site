@@ -7,7 +7,7 @@ import { Pic, Reveal, Spec } from "@/components/ui"
 import { PLANS, netArea, outArea, t, type AptType, type Project } from "@/lib/data"
 import { L, setPageTitle } from "@/lib/i18n"
 import { Link } from "@/lib/router"
-import { leftOf, price } from "./Project"
+import { LeftBadge, price } from "./Project"
 
 export function Apartment({ p, a }: { p: Project; a: AptType }) {
   useEffect(() => setPageTitle(`${t(a.name)} · ${t(p.name)}`), [p, a])
@@ -21,7 +21,7 @@ export function Apartment({ p, a }: { p: Project; a: AptType }) {
           <h1 className="display h1">{t(a.name)}</h1>
           <div className="lg:pb-4">
             <p className="text-[22px]">{price(a.price)}</p>
-            <p className="mt-1 text-gold">{leftOf(a.left)}</p>
+            <LeftBadge n={a.left} className="mt-3" />
           </div>
         </div>
         <div className="mt-14">

@@ -13,6 +13,17 @@ import { ProjectCard } from "./Projects"
 export const price = (v?: string) => (v ? L(`החל מ־${v} ₪`, `From ₪${v}`) : L("אוכלס", "Sold out"))
 export const leftOf = (n?: number) => (n === undefined ? "" : n === 0 ? L("נמכרו כולן", "All sold") : n === 1 ? L("נותרה אחת", "One left") : L(`נותרו ${n}`, `${n} left`))
 
+/** How many are left, as a badge: three or fewer are dark with a breathing dot, none is quiet */
+export function LeftBadge({ n, className = "" }: { n?: number; className?: string }) {
+  if (n === undefined) return null
+  return (
+    <span className={`left-badge ${n === 0 ? "gone" : n <= 3 ? "few" : ""} ${className}`}>
+      <i aria-hidden />
+      {leftOf(n)}
+    </span>
+  )
+}
+
 /** Pictures in a row that scrolls sideways, with the reference's dashes for where you are */
 function Gallery({ p }: { p: P }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -152,6 +163,7 @@ export function Project({ p }: { p: P }) {
                 </div>
                 <div>
                   <h3 className="display text-[32px] leading-tight">{t(x.name)}</h3>
+                  <LeftBadge n={x.left} className="mt-3 md:hidden" />
                   <p className="mt-1 text-[15px] text-ink-2">{t(x.floors)} · {t(x.aspect)}</p>
                 </div>
                 <p className="num text-[22px] max-md:hidden">
@@ -159,7 +171,7 @@ export function Project({ p }: { p: P }) {
                 </p>
                 <div className="max-md:hidden">
                   <p className="text-[17px]">{price(x.price)}</p>
-                  <p className="text-[14px] text-gold">{leftOf(x.left)}</p>
+                  <LeftBadge n={x.left} className="mt-2" />
                 </div>
                 <span className="arrow-link justify-self-start sm:justify-self-end">{L("תוכנית ומפרט", "Plan and spec")}</span>
               </Link>

@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui"
 import { PLANS, PROJECTS, netArea, outArea, t } from "@/lib/data"
 import { L, setPageTitle } from "@/lib/i18n"
 import { Link } from "@/lib/router"
-import { leftOf, price } from "./Project"
+import { LeftBadge, price } from "./Project"
 
 type Size = "all" | "3" | "4" | "5" | "ph"
 const sizeOf = (plan: string): Size => (plan === "ph" ? "ph" : plan === "garden" ? "5" : (plan as Size))
@@ -65,7 +65,7 @@ export function Apartments() {
                 <Link to={`/projects/${p.slug}/${a.slug}`} className="group flex h-full flex-col bg-white/45 p-6 transition-colors hover:bg-white/80">
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="label">{t(p.name)} · {t(p.city)}</span>
-                    <span className="text-[13px] text-gold">{leftOf(a.left)}</span>
+                    <LeftBadge n={a.left} className="shrink-0" />
                   </div>
                   <PlanThumb plan={plan} className="my-8 h-44 w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                   <h2 className="display text-[30px] leading-tight">{t(a.name)}</h2>
