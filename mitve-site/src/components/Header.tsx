@@ -15,13 +15,20 @@ const nav = () => [
  * bands, traced to vector from the file he sent. The wordmark sits beside it. */
 export function Logo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
   return (
-    <span className={`flex items-center gap-3 ${light ? "text-paper" : "text-ink"}`}>
-      <svg viewBox="0 0 97 90" width={small ? 30 : 36} height={small ? 28 : 33} aria-hidden className={light ? "text-[#d6c994]" : "text-gold"}>
+    <span className={`flex items-center gap-3.5 ${light ? "text-paper" : "text-ink"}`}>
+      <svg viewBox="0 0 97 90" width={small ? 36 : 46} height={small ? 33 : 43} aria-hidden className={light ? "text-[#d6c994]" : "text-gold"}>
         <path fill="currentColor" d="M36 57.2 24.4 49.6 1 65v24h15.7V70.5ZM1 33.5V49l24-15 55 36.4V89h16V65.2L25.2 18ZM37 9.4l59 39.5V34.1L48.8 2Z" />
       </svg>
-      <span className="flex flex-col leading-none">
-        <span className="display text-[25px] leading-none tracking-[0.01em]">{L("מתווה", "MITVE")}</span>
-        {!small && <span className={`mt-1.5 text-[10.5px] font-medium tracking-[0.22em] ${light ? "text-paper/60" : "text-ink-3"}`}>{L("ייזום ובנייה", "DEVELOPMENT")}</span>}
+      {/* the line under the name is spread letter by letter to end exactly where the name ends (Raz, 12-22) */}
+      <span className="inline-grid leading-none">
+        <span className={`display leading-none ${small ? "text-[28px]" : "text-[34px]"}`}>{L("מתווה", "MITVE")}</span>
+        {!small && (
+          <span aria-label={L("ייזום ובנייה", "Development")} className={`mt-1.5 flex w-0 min-w-full justify-between text-[10px] font-medium ${light ? "text-paper/60" : "text-ink-3"}`}>
+            {[...L("ייזום ובנייה", "DEVELOPMENT")].map((c, i) => (
+              <span key={i} aria-hidden>{c === " " ? "\u00a0" : c}</span>
+            ))}
+          </span>
+        )}
       </span>
     </span>
   )
