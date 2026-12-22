@@ -20,9 +20,13 @@ export function Hero() {
     let target = 0
     let cur = -1
     let running = false
+    /* the stage is 100svh, which does not change when iOS Safari's address bar
+       grows or shrinks; innerHeight does, and made the reveal and the building
+       jump mid-scroll on an iPhone (Raz, 12-22 recording) */
+    const stage = el.firstElementChild as HTMLElement
     const read = () => {
       const r = el.getBoundingClientRect()
-      const run = r.height - innerHeight
+      const run = r.height - stage.offsetHeight
       target = Math.min(1, Math.max(0, -r.top / (run || 1)))
     }
     const paint = (p: number) => {
@@ -60,8 +64,8 @@ export function Hero() {
   const both = (n: string) => ({ src: img(n, true), srcSet: `${img(n, true)} 800w, ${img(n)} 1360w`, sizes: "(max-width: 700px) 92vw, 62vh" })
 
   return (
-    <section ref={sec} className="group relative h-[260vh]" aria-label={L("פתיח", "Opening")}>
-      <div className="sticky top-0 h-[100dvh] overflow-hidden">
+    <section ref={sec} className="group relative h-[260svh]" aria-label={L("פתיח", "Opening")}>
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-x-0 bottom-0 top-[76px] flex items-end justify-center">
           <div className="relative aspect-[1360/2048] h-[min(94%,calc(92vw*1.506))]">
             <img {...both("oren-sketch")} alt="" aria-hidden className="absolute inset-0 h-full w-full" fetchPriority="high" />
