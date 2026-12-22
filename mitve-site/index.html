@@ -10,6 +10,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" as="image" href="/img/oren-sketch.webp" />
     <link rel="preload" as="font" type="font/woff" href="/fonts/telaviv-modernist-regular.woff" crossorigin />
+    <style>
+      /* the prerendered page waits for the app; if script never arrives it shows itself */
+      #root[data-pre] { visibility: hidden; animation: pre-show 0s 4s forwards; }
+      @keyframes pre-show { to { visibility: visible; } }
+    </style>
+    <noscript><style>#root[data-pre] { visibility: visible; } #root[data-pre] .reveal { opacity: 1; transform: none; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

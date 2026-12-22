@@ -10,7 +10,7 @@ export type Lang = "he" | "en"
 const KEY = "tower-lang"
 const isLang = (x: unknown): x is Lang => x === "he" || x === "en"
 
-const META: Record<Lang, { title: string; description: string }> = {
+export const META: Record<Lang, { title: string; description: string }> = {
   he: {
     title: "מגדל נוף · דירות 3 עד 6 חדרים בגינת דקלים",
     description: "מגדל נוף · 7 קומות, 24 דירות ופנטהאוז בגינת דקלים. בחרו קומה בהדמיה, ראו מה פנוי וקבעו פגישה. פרויקט לדוגמה של Made by RAZ.",

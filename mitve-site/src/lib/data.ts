@@ -1,4 +1,5 @@
 import { L } from "./i18n"
+import { TOWER } from "./site"
 
 /** Every string here is a [Hebrew, English] pair, read through `t()` at render
  * time: module scope runs once, and a language switch remounts the app. */
@@ -261,7 +262,7 @@ export const PROJECTS: Project[] = [
       [["בית ספר", "School"], "6"],
       [["תחנת רכבת", "Rail station"], "12"],
     ],
-    tour: "https://tower-site-razor3.vercel.app",
+    tour: TOWER,
   },
   {
     slug: "alon",

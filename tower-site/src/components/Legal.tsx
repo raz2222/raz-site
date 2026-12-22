@@ -45,7 +45,7 @@ const titles = (): Record<LegalKey, string> => ({
   accessibility: L("הצהרת נגישות", "Accessibility statement"),
 })
 
-const updated = () => L("עדכון אחרון: 18 בדצמבר 2026", "Last updated: 18 December 2026")
+const updated = () => L("עדכון אחרון: 23 בדצמבר 2026", "Last updated: 23 December 2026")
 
 function privacy(): Doc {
   return {
@@ -100,8 +100,8 @@ function privacy(): Doc {
             "Your browser keeps three things only, in its local storage: your language choice (Hebrew or English), the accessibility preferences you pick in the accessibility menu, and the fact that you closed the notice. None of it is sent anywhere, and you can delete it at any time in your browser settings."
           ),
           L(
-            "הגופנים, התמונות והסרטונים מוגשים מהאתר עצמו. הדפדפן שלכם לא פונה לשירותים חיצוניים, מלבד מסד הנתונים שממנו נטענת רשימת הדירות ואליו נשלח הטופס.",
-            "The fonts, images and videos are served from the site itself. Your browser contacts no outside service, apart from the database that the list of apartments is loaded from and the form is sent to."
+            "הגופנים, התמונות והסרטונים מוגשים מהאתר עצמו. הדפדפן שלכם לא פונה לשירותים חיצוניים, מלבד מסד הנתונים (Supabase) שממנו נטענת רשימת הדירות.",
+            "The fonts, images and videos are served from the site itself. Your browser contacts no outside service, apart from the database (Supabase) that the list of apartments is loaded from."
           ),
         ],
       },

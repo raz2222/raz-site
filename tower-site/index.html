@@ -8,6 +8,12 @@
     <title>מגדל נוף · דירות 3 עד 6 חדרים בגינת דקלים</title>
     <meta name="description" content="מגדל נוף · 7 קומות, 24 דירות ופנטהאוז בגינת דקלים. בחרו קומה בהדמיה, ראו מה פנוי וקבעו פגישה. עיצוב ופיתוח Made by RAZ." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      /* the prerendered page waits for the app; if script never arrives it shows itself */
+      #root[data-pre] { visibility: hidden; animation: pre-show 0s 4s forwards; }
+      @keyframes pre-show { to { visibility: visible; } }
+    </style>
+    <noscript><style>#root[data-pre] { visibility: visible; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

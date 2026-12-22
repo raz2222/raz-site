@@ -1,5 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from "react"
-import { L } from "@/lib/i18n"
+import { getLang, L } from "@/lib/i18n"
 import { img } from "@/lib/data"
 import { Deck, useDeck } from "@/lib/deck"
 
@@ -18,7 +18,7 @@ const useBox = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete
 export function LightboxHost() {
   const s = useBox()
   const close = useRef<HTMLButtonElement>(null)
-  const rtl = document.documentElement.dir === "rtl"
+  const rtl = getLang() === "he"
   const { track, bind, go } = useDeck(s?.list.length ?? 0, s?.i ?? 0, (i) => s && set({ ...s, i }))
 
   useEffect(() => {

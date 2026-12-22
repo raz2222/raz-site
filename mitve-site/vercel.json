@@ -46,10 +46,6 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/((?!img/|assets/|favicon).*)",
-      "destination": "/index.html"
-    }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false
 }

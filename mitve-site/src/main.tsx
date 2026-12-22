@@ -11,7 +11,12 @@ function Root() {
   return <App key={lang} />
 }
 
-createRoot(document.getElementById("root")!).render(
+/* the HTML the build wrote is for crawlers and for a browser without script; the app
+ * draws the page afresh, so its opening motion and a saved English start clean */
+const root = document.getElementById("root")!
+root.textContent = ""
+root.removeAttribute("data-pre")
+createRoot(root).render(
   <StrictMode>
     <Root />
   </StrictMode>

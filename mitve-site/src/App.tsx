@@ -6,6 +6,7 @@ import { Header } from "./components/Header"
 import { Btn } from "./components/ui"
 import { project } from "./lib/data"
 import { L, setPageTitle } from "./lib/i18n"
+import { applyMeta } from "./lib/meta"
 import { usePath } from "./lib/router"
 import { About } from "./pages/About"
 import { Apartment } from "./pages/Apartment"
@@ -58,6 +59,8 @@ function Route({ path }: { path: string }) {
 
 export function App() {
   const path = usePath()
+  // after the page has named itself (a parent's effect runs last)
+  useEffect(() => applyMeta(path), [path])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">

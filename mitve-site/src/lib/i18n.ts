@@ -10,14 +10,12 @@ export type Lang = "he" | "en"
 const KEY = "mitve-lang"
 const isLang = (x: unknown): x is Lang => x === "he" || x === "en"
 
-const META: Record<Lang, { title: string; description: string }> = {
+const META: Record<Lang, { title: string }> = {
   he: {
     title: "מתווה · ייזום ובנייה",
-    description: "מתווה · חברת ייזום ובנייה. פרויקטים למגורים, תוכניות דירות, מפרט ותיאום פגישה.",
   },
   en: {
     title: "Mitve · Development & Construction",
-    description: "Mitve · a residential development company. Projects, apartment plans, specifications and visits.",
   },
 }
 
@@ -52,9 +50,7 @@ function apply(lang: Lang) {
   root.lang = lang
   root.dir = lang === "he" ? "rtl" : "ltr"
   document.title = pageTitle ? `${pageTitle} · ${META[lang].title}` : META[lang].title
-  document.querySelector('meta[name="description"]')?.setAttribute("content", META[lang].description)
-  // every route is its own page to a crawler: the canonical follows the path, never "/" for all
-  document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://mitve-site.vercel.app" + location.pathname)
+  // description and canonical follow the path: lib/meta.ts
 }
 apply(current)
 
