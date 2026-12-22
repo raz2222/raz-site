@@ -112,6 +112,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
                 inputMode="tel"
                 autoComplete="tel"
                 dir="ltr"
+                style={{ textAlign: L("right", "left") as "right" | "left" }}
                 required
                 maxLength={20}
                 aria-invalid={bad === "phone" || undefined}
@@ -120,7 +121,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
             </label>
             <label className="eyebrow grid gap-1 text-mute sm:col-span-2">
               {L("מייל (לא חובה)", "Email (optional)")}
-              <input id="lead-email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" dir="ltr" maxLength={120} aria-invalid={bad === "email" || undefined} aria-describedby={bad === "email" ? "lead-problem" : undefined} />
+              <input id="lead-email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" dir="ltr" style={{ textAlign: L("right", "left") as "right" | "left" }} maxLength={120} aria-invalid={bad === "email" || undefined} aria-describedby={bad === "email" ? "lead-problem" : undefined} />
             </label>
             <label className="eyebrow grid gap-1 text-mute sm:col-span-2">
               {L("דירה שמעניינת אתכם", "Apartment you are interested in")}

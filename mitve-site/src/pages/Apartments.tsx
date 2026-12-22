@@ -31,7 +31,7 @@ export function Apartments() {
   const chip = (on: boolean) => `h-10 rounded-full px-5 text-[14px] transition-colors ${on ? "bg-ink text-paper" : "text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink"}`
   return (
     <>
-    <PageHead trail={[[L("דירות ותוכניות", "Homes and plans")]]} title={L("כל התוכניות במקום אחד", "Every plan in one place")} lead={L("השוו בין סוגי הדירות בכל הפרויקטים לפי גודל, שטח ומחיר, ופתחו כל אחת לתוכנית המלאה.", "Compare every home type across our projects by size, area and price, and open any of them to the full plan.")} />
+    <PageHead trail={[[L("דירות ותוכניות", "Homes and plans")]]} img="oren-living" title={L("כל התוכניות במקום אחד", "Every plan in one place")} lead={L("השוו בין סוגי הדירות בכל הפרויקטים לפי גודל, שטח ומחיר, ופתחו כל אחת לתוכנית המלאה.", "Compare every home type across our projects by size, area and price, and open any of them to the full plan.")} />
     <div className="wrap pb-[clamp(80px,11vw,160px)]">
 
       <div className="mt-14 flex flex-col gap-4 border-b border-line pb-6">

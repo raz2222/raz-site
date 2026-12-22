@@ -43,7 +43,7 @@ export function Legal({ doc }: { doc: "privacy" | "terms" | "accessibility" }) {
   useEffect(() => setPageTitle(d.title), [d.title])
   return (
     <>
-    <PageHead trail={[[d.title]]} title={d.title} />
+    <PageHead trail={[[d.title]]} title={d.title} img="nof-view-low" />
     <div className="wrap pb-[clamp(80px,11vw,160px)]">
       <div className="mt-14 max-w-[920px] border-t border-line">
         {d.body.map(([k, v]) => (

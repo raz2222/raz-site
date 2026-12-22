@@ -28,7 +28,7 @@ export function Projects() {
   const tabs: [Status | "all", string][] = [["all", L("הכל", "All")], ...(Object.keys(STATUS) as Status[]).map((s) => [s, t(STATUS[s])] as [Status, string])]
   return (
     <>
-    <PageHead trail={[[L("פרויקטים", "Projects")]]} title={L("בתים שבנינו ובונים", "Homes built and building")} />
+    <PageHead trail={[[L("פרויקטים", "Projects")]]} img="nof-ext" title={L("בתים שבנינו ובונים", "Homes built and building")} />
     <div className="wrap pb-[clamp(80px,11vw,160px)]">
       <div className="mt-14 flex flex-wrap gap-2 border-b border-line pb-6" role="tablist" aria-label={L("סינון לפי שלב", "Filter by stage")}>
         {tabs.map(([k, v]) => (

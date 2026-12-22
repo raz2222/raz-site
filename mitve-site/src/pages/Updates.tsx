@@ -20,7 +20,7 @@ export function Updates() {
   const date = (d: string) => new Date(d).toLocaleDateString(L("he-IL", "en-GB"), { day: "numeric", month: "long", year: "numeric" })
   return (
     <>
-      <PageHead trail={[[L("עדכוני בנייה", "Site updates")]]} title={L("איפה כל פרויקט עומד", "Where every project stands")} />
+      <PageHead trail={[[L("עדכוני בנייה", "Site updates")]]} img="alon-ext" title={L("איפה כל פרויקט עומד", "Where every project stands")} />
       <section className="sec wrap">
         <ul className="border-t border-line">
           {PROJECTS.map((p) => {

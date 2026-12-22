@@ -47,8 +47,8 @@ export function Header() {
     return () => removeEventListener("scroll", on)
   }, [])
   const other = getLang() === "he" ? "en" : "he"
-  // a project page opens on a full-bleed photograph: light type until it scrolls away
-  const onPhoto = /^\/projects\/[^/]+\/?$/.test(path) && !solid && !open
+  // every inner page and a project page open on a full-bleed photograph: light type until it scrolls away
+  const onPhoto = /^\/(projects(\/[^/]+)?|about|apartments|process|updates|faq|contact|privacy|terms|accessibility)\/?$/.test(path) && !solid && !open
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${solid || open ? "bg-paper/90 backdrop-blur-md" : ""} ${onPhoto ? "text-paper" : "text-ink"}`}>
       <div className={`wrap flex h-[76px] items-center justify-between border-b transition-colors duration-500 ${solid ? "border-line" : "border-transparent"}`}>

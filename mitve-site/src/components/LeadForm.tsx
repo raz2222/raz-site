@@ -36,9 +36,9 @@ export function LeadForm({ project, dark = false }: { project?: string; type?: s
       <label className="sr-only" htmlFor="lf-name">{L("שם מלא", "Full name")}</label>
       <input id="lf-name" name="name" className="field" placeholder={L("שם מלא", "Full name")} autoComplete="name" required />
       <label className="sr-only" htmlFor="lf-phone">{L("טלפון", "Phone")}</label>
-      <input id="lf-phone" name="phone" className="field" placeholder={L("טלפון", "Phone")} autoComplete="tel" inputMode="tel" dir="ltr" required />
+      <input id="lf-phone" name="phone" className={`field ${L("text-right", "")}`} placeholder={L("טלפון", "Phone")} autoComplete="tel" inputMode="tel" dir="ltr" required />
       <label className="sr-only" htmlFor="lf-email">{L("מייל (לא חובה)", "Email (optional)")}</label>
-      <input id="lf-email" name="email" className="field" placeholder={L("מייל (לא חובה)", "Email (optional)")} autoComplete="email" inputMode="email" dir="ltr" />
+      <input id="lf-email" name="email" className={`field ${L("text-right", "")}`} placeholder={L("מייל (לא חובה)", "Email (optional)")} autoComplete="email" inputMode="email" dir="ltr" />
       <label className="sr-only" htmlFor="lf-project">{L("פרויקט", "Project")}</label>
       <select id="lf-project" name="project" defaultValue={project ?? ""} className="field appearance-none">
         <option value="">{L("איזה פרויקט מעניין אתכם?", "Which project?")}</option>

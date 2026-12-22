@@ -15,7 +15,7 @@ export function Faq() {
   ]
   return (
     <>
-    <PageHead trail={[[L("שאלות נפוצות", "Questions")]]} title={L("מה שואלים אותנו", "What people ask")} />
+    <PageHead trail={[[L("שאלות נפוצות", "Questions")]]} img="alon-kitchen" title={L("מה שואלים אותנו", "What people ask")} />
     <div className="wrap pb-[clamp(80px,11vw,160px)]">
       <div className="mt-14 max-w-[1000px] border-t border-line">
         {qs.map(([q, a]) => (

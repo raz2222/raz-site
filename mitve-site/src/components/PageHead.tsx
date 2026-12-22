@@ -30,29 +30,25 @@ export function Crumbs({ trail, light = false }: { trail: Crumb[]; light?: boole
   )
 }
 
-/** Every inner page opens the same way: the trail, the title, a line under it,
- * and, where the page has one, a wide picture. Everything sits at the start (the right). */
-export function PageHead({ trail, title, lead, img, children }: { trail: Crumb[]; title: ReactNode; lead?: ReactNode; img?: string; children?: ReactNode }) {
+/** Every inner page opens the same way: a picture across the whole width with the
+ * trail, the title and a line over it, light on a dark wash (Raz, 12-22: a picture,
+ * not a video, so the page stays light). Everything sits at the start (the right). */
+export function PageHead({ trail, title, lead, img, children }: { trail: Crumb[]; title: ReactNode; lead?: ReactNode; img: string; children?: ReactNode }) {
   return (
-    <header className="pt-[clamp(112px,12vw,160px)]">
-      <div className="wrap">
-        <Crumbs trail={trail} />
+    <header className="on-dark relative isolate flex min-h-[clamp(460px,66svh,760px)] items-end overflow-hidden bg-night text-paper">
+      <Pic name={img} alt="" eager className="absolute inset-0 -z-20 animate-[headzoom_1.6s_var(--ease-out-soft)_both]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(26_26_24/.88),rgb(26_26_24/.42)_55%,rgb(26_26_24/.3))]" />
+      <div className="wrap w-full pb-[clamp(44px,6vw,88px)] pt-[140px]">
+        <Crumbs trail={trail} light />
         {typeof title === "string" ? (
           /* React Bits SplitText: the title rises word by word out of a mask (Raz, 12-22) */
-          <SplitText key={title} text={title} tag="h1" className="display h1 mt-10 max-w-[15ch]" splitType="words" mask textAlign="start" delay={70} duration={1.1} trigger="load" />
+          <SplitText key={title} text={title} tag="h1" className="display h1 mt-8 max-w-[15ch]" splitType="words" mask textAlign="start" delay={70} duration={1.1} trigger="load" />
         ) : (
-          <h1 className="display h1 mt-10 max-w-[15ch]">{title}</h1>
+          <h1 className="display h1 mt-8 max-w-[15ch]">{title}</h1>
         )}
-        {lead && <p className="lead mt-8">{lead}</p>}
+        {lead && <p className="lead mt-6 max-w-[56ch] !text-paper/85">{lead}</p>}
         {children}
       </div>
-      {img && (
-        <div className="wrap mt-[clamp(40px,6vw,72px)]">
-          <div className="relative aspect-[21/8] overflow-hidden max-md:aspect-[4/3]">
-            <Pic name={img} alt="" eager className="absolute inset-0 animate-[headzoom_1.6s_var(--ease-out-soft)_both]" />
-          </div>
-        </div>
-      )}
     </header>
   )
 }
