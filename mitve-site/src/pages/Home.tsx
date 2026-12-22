@@ -8,7 +8,6 @@ import { Btn, Pic, Reveal } from "@/components/ui"
 import { PLANS, PROJECTS, STATUS, netArea, t } from "@/lib/data"
 import { LeadForm } from "@/components/LeadForm"
 import { POSTS } from "./Updates"
-import { navigate } from "@/lib/router"
 import { L, setPageTitle } from "@/lib/i18n"
 import { Link } from "@/lib/router"
 
@@ -26,7 +25,6 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Finder />
 
       <section className="sec wrap grid items-center gap-14 md:grid-cols-2 md:gap-24">
         <Reveal className="relative aspect-[4/5] overflow-hidden">
@@ -152,53 +150,6 @@ function Showcase() {
         <div className="relative aspect-[4/5] cursor-grab overflow-hidden active:cursor-grabbing lg:aspect-[5/6]">
           <Deck count={PROJECTS.length} index={i} track={track} render={(k) => <Pic name={PROJECTS[k].cover} alt={t(PROJECTS[k].images[0].caption)} sizes="(max-width: 1024px) 100vw, 55vw" />} />
         </div>
-      </div>
-    </section>
-  )
-}
-
-type Rooms = "all" | "3" | "4" | "5" | "ph"
-const roomsOf = (plan: string) => (plan === "ph" ? "ph" : plan === "garden" ? "5" : plan)
-
-/** What every Israeli developer's home page opens with under the hero (12-22):
- * find a home by place and size, and see the count before you go */
-function Finder() {
-  const [where, setWhere] = useState("all")
-  const [rooms, setRooms] = useState<Rooms>("all")
-  const n = PROJECTS.filter((p) => where === "all" || p.slug === where)
-    .flatMap((p) => p.types)
-    .filter((a) => (rooms === "all" || roomsOf(a.plan) === rooms) && (a.left ?? 0) > 0).length
-  const go = () => {
-    const q = new URLSearchParams()
-    if (rooms !== "all") q.set("rooms", rooms)
-    if (where !== "all") q.set("project", where)
-    navigate(`/apartments${q.size ? `?${q}` : ""}`)
-  }
-  const chip = (on: boolean) => `h-11 rounded-full px-5 text-[14px] transition-colors ${on ? "bg-ink text-paper" : "text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink"}`
-  return (
-    <section className="wrap relative z-10 -mt-px border-b border-line py-10" aria-label={L("חיפוש דירה", "Find a home")}>
-      <div className="grid gap-8 lg:grid-cols-[auto_1fr_1fr_auto] lg:items-end lg:gap-12">
-        <h2 className="display text-[clamp(28px,3vw,40px)] leading-none">{L("מצאו דירה", "Find a home")}</h2>
-        <div>
-          <p className="label mb-3">{L("איפה", "Where")}</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={L("איפה", "Where")}>
-            <button aria-pressed={where === "all"} onClick={() => setWhere("all")} className={chip(where === "all")}>{L("בכל מקום", "Anywhere")}</button>
-            {PROJECTS.filter((p) => p.status !== "delivered").map((p) => (
-              <button key={p.slug} aria-pressed={where === p.slug} onClick={() => setWhere(p.slug)} className={chip(where === p.slug)}>{t(p.city)}</button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <p className="label mb-3">{L("חדרים", "Rooms")}</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={L("חדרים", "Rooms")}>
-            {([["all", L("הכל", "All")], ["3", "3"], ["4", "4"], ["5", "5"], ["ph", L("פנטהאוז", "Penthouse")]] as [Rooms, string][]).map(([k, v]) => (
-              <button key={k} aria-pressed={rooms === k} onClick={() => setRooms(k)} className={`${chip(rooms === k)} min-w-11`}>{v}</button>
-            ))}
-          </div>
-        </div>
-        <button onClick={go} className="btn btn-gold whitespace-nowrap pe-[26px]" aria-live="polite">
-          {n === 0 ? L("אין כרגע, לכל הדירות", "None now, see all") : L(`${n} סוגי דירות פנויים`, `${n} home types available`)}
-        </button>
       </div>
     </section>
   )
