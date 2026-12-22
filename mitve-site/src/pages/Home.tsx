@@ -1,3 +1,4 @@
+import { Count } from "@/components/Count"
 import { useEffect } from "react"
 import ScrollReveal from "@/components/bits/ScrollReveal"
 import { Hero } from "@/components/Hero"
@@ -53,7 +54,7 @@ export function Home() {
             [String(new Set(PROJECTS.map((p) => p.city[0])).size), L("ערים", "Cities")],
           ].map(([n, k], i) => (
             <Reveal key={k} delay={i * 80} className="border-b border-line py-10 pe-6">
-              <dd className="num text-[clamp(56px,7vw,96px)] leading-none">{n}</dd>
+              <dd className="num text-[clamp(56px,7vw,96px)] leading-none"><Count value={n} /></dd>
               <dt className="label mt-4">{k}</dt>
             </Reveal>
           ))}

@@ -1,3 +1,4 @@
+import { Count } from "@/components/Count"
 import { Film } from "@/components/Film"
 import { openLightbox } from "@/components/Lightbox"
 import { Crumbs } from "@/components/PageHead"
@@ -190,7 +191,7 @@ export function Project({ p }: { p: P }) {
             <Reveal as="li" key={k[0]} className="flex items-baseline justify-between border-b border-line py-6">
               <span className="text-[19px]">{t(k)}</span>
               <span className="num text-[34px] leading-none">
-                {m} <span className="font-sans text-[13px] text-ink-3">{L("דק׳ הליכה", "min walk")}</span>
+                <Count value={m} duration={1.2} /> <span className="font-sans text-[13px] text-ink-3">{L("דק׳ הליכה", "min walk")}</span>
               </span>
             </Reveal>
           ))}

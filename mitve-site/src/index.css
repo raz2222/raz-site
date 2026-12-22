@@ -121,3 +121,13 @@ html.a11y-still .reveal { opacity: 1; transform: none; }
    headline's lines come out even. Browsers without text-wrap simply ignore it. */
 p, li, dd, dt, figcaption, blockquote, summary, label, td { text-wrap: pretty; }
 h1, h2, h3, h4 { text-wrap: balance; }
+
+/* a picture drifting slower than the page as it passes (inner pages' bands) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift { animation: drift linear both; animation-timeline: view(); }
+    @keyframes drift { from { transform: translateY(-6%); } to { transform: translateY(6%); } }
+  }
+}
+.on-dark .btn-ink { color: var(--color-paper); box-shadow: inset 0 0 0 1px rgb(242 238 235 / .7); }
+.on-dark .btn-ink .dot { background: var(--color-paper); color: var(--color-ink); }

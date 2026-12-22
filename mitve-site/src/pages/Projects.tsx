@@ -1,3 +1,4 @@
+import { CtaBand } from "@/components/Bands"
 import { PageHead } from "@/components/PageHead"
 import { useEffect, useState } from "react"
 import { Pic, Reveal } from "@/components/ui"
@@ -46,6 +47,7 @@ export function Projects() {
         ))}
       </div>
     </div>
+    <CtaBand img="oren-kitchen" />
     </>
   )
 }

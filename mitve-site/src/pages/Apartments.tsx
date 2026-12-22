@@ -1,3 +1,4 @@
+import { CtaBand } from "@/components/Bands"
 import { PageHead } from "@/components/PageHead"
 import { useEffect, useMemo, useState } from "react"
 import { PlanThumb } from "@/components/PlanThumb"
@@ -83,6 +84,7 @@ export function Apartments() {
         </ul>
       )}
     </div>
+    <CtaBand img="alon-living" />
     </>
   )
 }

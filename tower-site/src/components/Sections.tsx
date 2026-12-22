@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Deck, useDeck } from "@/lib/deck"
 import gsap from "gsap"
 import { Reveal } from "@/components/Reveal"
+import { Count } from "@/components/Count"
 import { SplitHeading } from "@/components/SplitHeading"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
@@ -67,7 +68,7 @@ export function IntroSection() {
           {facts().map((f, i) => (
             <Reveal key={f.l} delay={i * 120} className={`flex flex-col-reverse border-b border-line/15 py-8 ${i % 2 ? "ps-8" : "pe-8 border-e"}`}>
               <dt className="eyebrow mt-3 text-mute">{f.l}</dt>
-              <dd className="num big-num text-ink">{f.n}</dd>
+              <dd className="num big-num text-ink"><Count value={f.n} /></dd>
             </Reveal>
           ))}
         </dl>

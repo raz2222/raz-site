@@ -1,7 +1,9 @@
+import { Count } from "@/components/Count"
 import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
-import { Btn, Pic, Reveal } from "@/components/ui"
-import { PROJECTS } from "@/lib/data"
+import { Pic, Reveal } from "@/components/ui"
+import { CtaBand, PicBand } from "@/components/Bands"
+import { PROJECTS, t } from "@/lib/data"
 import { L, setPageTitle } from "@/lib/i18n"
 
 export function About() {
@@ -11,6 +13,12 @@ export function About() {
     [L("חומר אמיתי", "Real materials"), L("אבן, עץ ופליז במקומות שנוגעים בהם. חיפוי שנראה כמו אבן אינו אבן.", "Stone, timber and bronze where hands touch. Cladding that looks like stone is not stone.")],
     [L("מחיר אחד", "One price"), L("המחיר במחירון הוא המחיר בחוזה. ההבדל בין הדירות הוא הקומה והכיוון, לא מי שאל.", "The list price is the contract price. Homes differ by floor and aspect, not by who asked.")],
     [L("שנה אחרי", "A year after"), L("צוות האחריות שלנו עונה בתוך יומיים בשנה הראשונה, ובא לבדוק בעצמו.", "In the first year our warranty team answers within two days and comes to look in person.")],
+  ]
+  const nums: [number, string][] = [
+    [PROJECTS.length, L("פרויקטים", "Projects")],
+    [PROJECTS.reduce((n, p) => n + p.homes, 0), L("דירות", "Homes")],
+    [new Set(PROJECTS.map((p) => t(p.city))).size, L("ערים", "Cities")],
+    [Math.max(...PROJECTS.map((p) => p.floors)), L("קומות בגבוה שבהם", "Floors in the tallest")],
   ]
   return (
     <>
@@ -35,6 +43,17 @@ export function About() {
           <span className="pill absolute bottom-5 start-5">{L("אלון · רמת השרון", "Alon · Ramat HaSharon")}</span>
         </Reveal>
       </section>
+      <section className="wrap pb-[clamp(72px,9vw,128px)]">
+        <dl className="grid grid-cols-2 border-t border-line md:grid-cols-4">
+          {nums.map(([n, k], i) => (
+            <Reveal key={k} delay={i * 80} className="border-b border-line py-8 pe-6 md:border-b-0">
+              <dd className="num text-[clamp(52px,6vw,88px)] leading-none"><Count value={n} /></dd>
+              <dt className="label mt-4">{k}</dt>
+            </Reveal>
+          ))}
+        </dl>
+      </section>
+      <PicBand img="oren-living" alt={L("סלון בפרויקט אורן", "A living room at Oren")} />
       <section className="sec bg-paper-2">
         <div className="wrap">
           <h2 className="display h2">{L("מה אנחנו לא מתפשרים עליו", "What we do not trade away")}</h2>
@@ -49,12 +68,7 @@ export function About() {
           </ol>
         </div>
       </section>
-      <section className="sec wrap">
-        <h2 className="display h2 max-w-[16ch]">{L("הדרך הכי טובה להכיר אותנו היא לבקר", "The best way to know us is a visit")}</h2>
-        <div className="mt-10 flex">
-          <Btn to="/contact">{L("תיאום פגישה", "Book a visit")}</Btn>
-        </div>
-      </section>
+      <CtaBand img="tamar-ext" />
     </>
   )
 }

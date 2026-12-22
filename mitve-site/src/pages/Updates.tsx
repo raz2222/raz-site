@@ -1,3 +1,4 @@
+import { CtaBand } from "@/components/Bands"
 import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
 import { Pic, Reveal } from "@/components/ui"
@@ -63,6 +64,7 @@ export function Updates() {
           })}
         </div>
       </section>
+    <CtaBand img="nof-ext" />
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
-import { Btn } from "@/components/ui"
+import { Pic, Reveal } from "@/components/ui"
+import { CtaBand } from "@/components/Bands"
 import { L, setPageTitle } from "@/lib/i18n"
 
 export function Faq() {
@@ -16,23 +17,28 @@ export function Faq() {
   return (
     <>
     <PageHead trail={[[L("שאלות נפוצות", "Questions")]]} img="alon-kitchen" title={L("מה שואלים אותנו", "What people ask")} />
-    <div className="wrap pb-[clamp(80px,11vw,160px)]">
-      <div className="mt-14 max-w-[1000px] border-t border-line">
-        {qs.map(([q, a]) => (
-          <details key={q} className="group border-b border-line">
-            <summary className="flex min-h-[76px] cursor-pointer list-none items-center justify-between gap-6 py-5 text-[20px] [&::-webkit-details-marker]:hidden">
-              {q}
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_1px_var(--color-line)] transition-transform duration-500 group-open:rotate-45" aria-hidden>+</span>
-            </summary>
-            <p className="pb-7 pe-14 text-ink-2">{a}</p>
-          </details>
-        ))}
+    <div className="wrap grid gap-16 py-[clamp(64px,9vw,128px)] lg:grid-cols-[1.4fr_1fr] lg:gap-24">
+      <div>
+        <div className="border-t border-line">
+          {qs.map(([q, a]) => (
+            <details key={q} className="group border-b border-line">
+              <summary className="flex min-h-[76px] cursor-pointer list-none items-center justify-between gap-6 py-5 text-[20px] [&::-webkit-details-marker]:hidden">
+                {q}
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_1px_var(--color-line)] transition-transform duration-500 group-open:rotate-45" aria-hidden>+</span>
+              </summary>
+              <p className="pb-7 pe-14 text-ink-2">{a}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-6 text-[13px] text-ink-3">{L("התשובות כלליות ואינן ייעוץ משפטי.", "These answers are general, not legal advice.")}</p>
       </div>
-      <p className="mt-6 text-[13px] text-ink-3">{L("התשובות כלליות ואינן ייעוץ משפטי.", "These answers are general, not legal advice.")}</p>
-      <div className="mt-14">
-        <Btn to="/contact">{L("שאלה אחרת? דברו איתנו", "Another question? Talk to us")}</Btn>
+      <div className="max-lg:hidden">
+        <Reveal className="sticky top-[110px] aspect-[4/5] overflow-hidden">
+          <Pic name="oren-bed" alt={L("חדר שינה בפרויקט אורן", "A bedroom at Oren")} sizes="35vw" zoom />
+        </Reveal>
       </div>
     </div>
+    <CtaBand img="nof-view-low" title={L("שאלה אחרת? דברו איתנו", "Another question? Talk to us")} />
     </>
   )
 }
