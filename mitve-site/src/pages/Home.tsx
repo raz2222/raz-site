@@ -1,6 +1,7 @@
 import { Film } from "@/components/Film"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
+import ScrollReveal from "@/components/bits/ScrollReveal"
 import { Deck, useDeck } from "@/lib/deck"
 import { Hero } from "@/components/Hero"
 import { Btn, Pic, Reveal } from "@/components/ui"
@@ -31,12 +32,13 @@ export function Home() {
         <Reveal>
           <p className="label">{L("החברה", "The company")}</p>
           <h2 className="display h2 mt-6">{L("בית מתחיל בקו נקי על נייר", "A home starts as a clean line on paper")}</h2>
-          <p className="lead mt-8">
+          {/* React Bits ScrollReveal: the words come up from faint as the paragraph is scrolled through (Raz, 12-22) */}
+          <ScrollReveal containerClassName="mt-8" textClassName="lead" baseOpacity={0.15} enableBlur={false} baseRotation={0} wordAnimationEnd="bottom 55%">
             {L(
               "מתווה מתכננת ובונה בתים למגורים בתל אביב ובשרון. אנחנו מחזיקים את כל הדרך בבית: את הקרקע, את התכנון, את הבנייה ואת השנה הראשונה אחרי המסירה.",
               "Mitve designs and builds homes in Tel Aviv and the Sharon. We keep the whole way in house: the land, the design, the build and the first year after handover."
             )}
-          </p>
+          </ScrollReveal>
           <div className="mt-10">
             <Link to="/about" className="arrow-link">{L("על החברה", "About us")}</Link>
           </div>

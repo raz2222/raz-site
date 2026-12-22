@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import { L } from "@/lib/i18n"
 import { Link } from "@/lib/router"
 import { Pic } from "./ui"
+import SplitText from "./bits/SplitText"
 
 export type Crumb = [label: string, to?: string]
 
@@ -36,7 +37,12 @@ export function PageHead({ trail, title, lead, img, children }: { trail: Crumb[]
     <header className="pt-[clamp(112px,12vw,160px)]">
       <div className="wrap">
         <Crumbs trail={trail} />
-        <h1 className="display h1 mt-10 max-w-[15ch]">{title}</h1>
+        {typeof title === "string" ? (
+          /* React Bits SplitText: the title rises word by word out of a mask (Raz, 12-22) */
+          <SplitText key={title} text={title} tag="h1" className="display h1 mt-10 max-w-[15ch]" splitType="words" mask textAlign="start" delay={70} duration={1.1} trigger="load" />
+        ) : (
+          <h1 className="display h1 mt-10 max-w-[15ch]">{title}</h1>
+        )}
         {lead && <p className="lead mt-8">{lead}</p>}
         {children}
       </div>
