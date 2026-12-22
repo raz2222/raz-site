@@ -13,7 +13,7 @@ const DOCS = (): Record<string, Doc> => ({
     body: [
       [L("מי אנחנו", "Who we are"), L(`מתווה היא חברה לדוגמה. האתר נבנה ומופעל על ידי Made by RAZ, ופניות בנושא פרטיות מגיעות אל ${COMPANY.email}.`, `Mitve is a sample company. The site is built and run by Made by RAZ, and privacy questions go to ${COMPANY.email}.`)],
       [L("מה נשמר", "What we keep"), L("כשממלאים את טופס תיאום הפגישה נשמרים השם, הטלפון, המייל אם נמסר, הפרויקט וההודעה. הם נשמרים במסד נתונים של Supabase ומשמשים רק כדי לחזור אליכם.", "When you fill in the visit form we keep your name, phone, email if given, the project and your message. They are kept in a Supabase database and used only to get back to you.")],
-      [L("עוגיות ומעקב", "Cookies and tracking"), L("באתר אין עוגיות, אין כלי ניתוח ואין פיקסלים של פרסום. הדפדפן זוכר רק את השפה שבחרתם.", "The site sets no cookies and runs no analytics or advertising pixels. Your browser remembers only the language you chose.")],
+      [L("עוגיות ומעקב", "Cookies and tracking"), L("באתר אין עוגיות, אין כלי ניתוח ואין פיקסלים של פרסום. הדפדפן זוכר רק את השפה שבחרתם, את העדפות הנגישות ואת סגירת הודעת העוגיות.", "The site sets no cookies and runs no analytics or advertising pixels. Your browser remembers only your language, your accessibility choices and that you closed the cookie notice.")],
       [L("מחיקה", "Deletion"), L(`אפשר לבקש לראות או למחוק את הפרטים שמסרתם בכתיבה אל ${COMPANY.email}.`, `You can ask to see or delete what you sent by writing to ${COMPANY.email}.`)],
     ],
   },
@@ -28,7 +28,7 @@ const DOCS = (): Record<string, Doc> => ({
   accessibility: {
     title: L("הצהרת נגישות", "Accessibility statement"),
     body: [
-      [L("מה עשינו", "What we did"), L("האתר נבנה לפי הנחיות WCAG 2.1 ברמה AA ככל שידענו: ניווט מלא במקלדת, טקסט חלופי לתמונות, ניגודיות מספקת, כיבוד העדפת הפחתת תנועה ותמיכה בעברית ובאנגלית.", "The site was built to WCAG 2.1 AA as far as we know how: full keyboard navigation, text alternatives for pictures, enough contrast, respect for reduced motion, and Hebrew and English.")],
+      [L("מה עשינו", "What we did"), L("האתר נבנה לפי הנחיות WCAG 2.1 ברמה AA ככל שידענו: תפריט נגישות (הגדלת טקסט, ניגודיות גבוהה, גופן קריא, הדגשת קישורים ועצירת אנימציות), ניווט מלא במקלדת, טקסט חלופי לתמונות, ניגודיות מספקת, כיבוד העדפת הפחתת תנועה ותמיכה בעברית ובאנגלית.", "The site was built to WCAG 2.1 AA as far as we know how: an accessibility menu (larger text, high contrast, a readable font, underlined links, no animation), full keyboard navigation, text alternatives for pictures, enough contrast, respect for reduced motion, and Hebrew and English.")],
       [L("מה עוד לא", "What is not done"), L("האתר לא נבדק על ידי מורשה נגישות. תוכניות הדירות מוצגות כשרטוט, ולצידן רשימת החדרים והשטחים כטקסט.", "No licensed accessibility auditor has checked the site. Floor plans are drawings, with the rooms and areas listed beside them as text.")],
       [L("פנייה", "Contact"), L(`נתקלתם בבעיה? כתבו אל ${COMPANY.email} ונתקן.`, `Found a problem? Write to ${COMPANY.email} and we will fix it.`)],
     ],

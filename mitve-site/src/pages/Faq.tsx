@@ -1,0 +1,36 @@
+import { useEffect } from "react"
+import { Btn } from "@/components/ui"
+import { L, setPageTitle } from "@/lib/i18n"
+
+export function Faq() {
+  useEffect(() => setPageTitle(L("שאלות נפוצות", "Questions")), [])
+  const qs = [
+    [L("האם המחירים כוללים מע״מ?", "Do prices include VAT?"), L("כן. המחיר במחירון כולל מע״מ, חניה ומחסן כפי שמפורט בכל פרויקט.", "Yes. List prices include VAT, parking and a store as each project sets out.")],
+    [L("אפשר לשנות את התוכנית?", "Can I change the plan?"), L("כן, עד שלב הטיח: הזזת קירות פנים, ריצוף, חיפוי ומטבח, עם האדריכלית שלנו. שינויים בקירות חוץ ובממ״ד אינם אפשריים.", "Yes, up to plastering: inner walls, floors, tiles and kitchen, with our architect. Outer walls and the safe room cannot move.")],
+    [L("איך מוגן הכסף שלי?", "How is my money protected?"), L("כל תשלום מגובה בערבות חוק מכר מהבנק המלווה, שנמסרת לכם עם כל תשלום.", "Every payment is backed by a sale law guarantee from the project's bank, handed to you with each payment.")],
+    [L("מתי מקבלים את המפתח?", "When do I get the key?"), L("מועד המסירה הצפוי כתוב בעמוד כל פרויקט ובחוזה, ועדכוני הבנייה מראים איפה הפרויקט עומד.", "The expected handover date is on each project's page and in the contract; site updates show where it stands.")],
+    [L("יש אחריות אחרי המסירה?", "Is there a warranty?"), L("כן, לפי חוק המכר, ובשנה הראשונה צוות האחריות שלנו עונה בתוך יומיים.", "Yes, under the sale law, and in the first year our warranty team answers within two days.")],
+    [L("אפשר לבקר באתר הבנייה?", "Can I visit the site?"), L("כן, בסיורי רוכשים מסודרים בשלבי שלד וגמר. מסיבות בטיחות אין ביקורים עצמאיים.", "Yes, on organised buyers' visits at frame and finishing. For safety there are no visits on your own.")],
+  ]
+  return (
+    <div className="wrap max-w-[1000px] pb-[clamp(80px,11vw,160px)] pt-[clamp(140px,16vw,220px)]">
+      <p className="label">{L("שאלות נפוצות", "Questions")}</p>
+      <h1 className="display h1 mt-6">{L("מה שואלים אותנו", "What people ask")}</h1>
+      <div className="mt-14 border-t border-line">
+        {qs.map(([q, a]) => (
+          <details key={q} className="group border-b border-line">
+            <summary className="flex min-h-[76px] cursor-pointer list-none items-center justify-between gap-6 py-5 text-[20px] [&::-webkit-details-marker]:hidden">
+              {q}
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_1px_var(--color-line)] transition-transform duration-500 group-open:rotate-45" aria-hidden>+</span>
+            </summary>
+            <p className="pb-7 pe-14 text-ink-2">{a}</p>
+          </details>
+        ))}
+      </div>
+      <p className="mt-6 text-[13px] text-ink-3">{L("התשובות בעמוד זה הן דוגמה ואינן ייעוץ משפטי.", "These answers are a sample, not legal advice.")}</p>
+      <div className="mt-14">
+        <Btn to="/contact">{L("שאלה אחרת? דברו איתנו", "Another question? Talk to us")}</Btn>
+      </div>
+    </div>
+  )
+}

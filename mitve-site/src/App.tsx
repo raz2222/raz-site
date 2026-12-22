@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { A11yMenu, FloatingCta, StorageNotice } from "./components/Assist"
 import { Footer } from "./components/Footer"
 import { Header } from "./components/Header"
 import { Btn } from "./components/ui"
@@ -7,6 +8,10 @@ import { L, setPageTitle } from "./lib/i18n"
 import { usePath } from "./lib/router"
 import { About } from "./pages/About"
 import { Apartment } from "./pages/Apartment"
+import { Apartments } from "./pages/Apartments"
+import { Faq } from "./pages/Faq"
+import { Process } from "./pages/Process"
+import { Updates } from "./pages/Updates"
 import { Contact } from "./pages/Contact"
 import { Home } from "./pages/Home"
 import { Legal } from "./pages/Legal"
@@ -40,6 +45,10 @@ function Route({ path }: { path: string }) {
   }
   if (parts.length === 1) {
     if (a === "about") return <About />
+    if (a === "apartments") return <Apartments />
+    if (a === "process") return <Process />
+    if (a === "updates") return <Updates />
+    if (a === "faq") return <Faq />
     if (a === "contact") return <Contact />
     if (a === "privacy" || a === "terms" || a === "accessibility") return <Legal doc={a} />
   }
@@ -58,6 +67,9 @@ export function App() {
         <Route path={path} />
       </main>
       <Footer />
+      <FloatingCta />
+      <StorageNotice />
+      <A11yMenu />
     </>
   )
 }

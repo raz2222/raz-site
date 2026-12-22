@@ -27,6 +27,10 @@ export function Footer() {
           <div>
             <h2 className="label !text-paper/50">{L("החברה", "Company")}</h2>
             <ul className="mt-5 space-y-3 text-[15px]">
+              <li><Link to="/apartments" className="hover:text-gold">{L("דירות ותוכניות", "Homes & plans")}</Link></li>
+              <li><Link to="/process" className="hover:text-gold">{L("תהליך הרכישה", "Buying a home")}</Link></li>
+              <li><Link to="/updates" className="hover:text-gold">{L("עדכוני בנייה", "Site updates")}</Link></li>
+              <li><Link to="/faq" className="hover:text-gold">{L("שאלות נפוצות", "Questions")}</Link></li>
               <li><Link to="/about" className="hover:text-gold">{L("אודות", "About")}</Link></li>
               <li><Link to="/contact" className="hover:text-gold">{L("צור קשר", "Contact")}</Link></li>
               <li><Link to="/privacy" className="hover:text-gold">{L("פרטיות", "Privacy")}</Link></li>

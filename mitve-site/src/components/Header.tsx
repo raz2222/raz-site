@@ -4,17 +4,29 @@ import { Link, usePath } from "@/lib/router"
 
 const nav = () => [
   { to: "/projects", label: L("פרויקטים", "Projects") },
+  { to: "/apartments", label: L("דירות ותוכניות", "Homes & plans") },
+  { to: "/process", label: L("תהליך הרכישה", "Buying") },
+  { to: "/updates", label: L("עדכוני בנייה", "Site updates") },
   { to: "/about", label: L("החברה", "Company") },
   { to: "/contact", label: L("צור קשר", "Contact") },
 ]
 
-export function Logo({ light = false }: { light?: boolean }) {
+/** The mark is the company's name drawn: one line that rises into a tower with
+ * the rounded crown of the flagship, two fins down its face, and a gold ground
+ * line it stands on. The wordmark sits beside it with the trade under it. */
+export function Logo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
   return (
     <span className={`flex items-center gap-3 ${light ? "text-paper" : "text-ink"}`}>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
-        <path d="M3 21V9l6-4v16M9 21V3l6 4v14M15 21V11l6 3v7M1 21h22" />
+      <svg viewBox="0 0 32 36" width={small ? 26 : 30} height={small ? 29 : 34} fill="none" aria-hidden>
+        <path d="M9 32V12.5C9 7.8 12.3 4.5 17 4.5h1.5C21 4.5 23 6.5 23 9v23" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M14.3 9v23M17.7 9v23" stroke="currentColor" strokeWidth="0.9" />
+        <path d="M9 14.5h14M9 20.5h14M9 26.5h14" stroke="currentColor" strokeWidth="0.6" opacity=".55" />
+        <path d="M3 32.2h26" stroke="#a98653" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
-      <span className="display text-[26px] leading-none tracking-tight">{L("מתווה", "Mitve")}</span>
+      <span className="flex flex-col leading-none">
+        <span className="display text-[25px] leading-none tracking-[0.01em]">{L("מתווה", "MITVE")}</span>
+        {!small && <span className={`mt-1.5 text-[10.5px] font-medium tracking-[0.22em] ${light ? "text-paper/60" : "text-ink-3"}`}>{L("ייזום ובנייה", "DEVELOPMENT")}</span>}
+      </span>
     </span>
   )
 }
@@ -39,7 +51,7 @@ export function Header() {
         <Link to="/" aria-label={L("מתווה · דף הבית", "Mitve · home")}>
           <Logo light={onPhoto} />
         </Link>
-        <nav className="hidden items-center gap-10 md:flex" aria-label={L("ניווט ראשי", "Main")}>
+        <nav className="hidden items-center gap-7 xl:gap-9 lg:flex" aria-label={L("ניווט ראשי", "Main")}>
           {nav().map((n) => (
             <Link key={n.to} to={n.to} className={`text-[15px] transition-colors hover:text-gold ${path.startsWith(n.to) ? "text-gold" : ""}`} aria-current={path.startsWith(n.to) ? "page" : undefined}>
               {n.label}
@@ -52,12 +64,12 @@ export function Header() {
             {L("תיאום פגישה", "Book a visit")}
           </Link>
         </nav>
-        <button className="relative h-10 w-10 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={L("תפריט", "Menu")}>
+        <button className="relative h-10 w-10 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={L("תפריט", "Menu")}>
           <span className={`absolute inset-x-2 top-[15px] h-px bg-current transition-transform duration-500 ${open ? "translate-y-[5px] rotate-45" : ""}`} />
           <span className={`absolute inset-x-2 top-[25px] h-px bg-current transition-transform duration-500 ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
         </button>
       </div>
-      <div className={`grid overflow-hidden transition-[grid-template-rows] duration-500 md:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+      <div className={`grid overflow-hidden transition-[grid-template-rows] duration-500 lg:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <nav className="min-h-0 wrap" aria-label={L("ניווט ראשי", "Main")}>
           <ul className="pb-8 pt-4">
             {nav().map((n) => (
