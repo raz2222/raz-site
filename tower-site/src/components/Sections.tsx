@@ -696,8 +696,8 @@ export function Footer() {
         </div>
         <div>
           <p className="eyebrow text-accent">{L("משרד המכירות", "Sales office")}</p>
-          <p className="num mt-4" dir="ltr">
-            03-555-0142
+          <p className="num mt-4">
+            <span dir="ltr">03-555-0142</span>
           </p>
           <p className="mt-1 text-mute">
             {L("א׳ עד ה׳", "Sun to Thu")} <span className="num">{L("10:00 עד 19:00", "10:00 to 19:00")}</span> · {L("ו׳", "Fri")} <span className="num">{L("9:00 עד 13:00", "9:00 to 13:00")}</span>
