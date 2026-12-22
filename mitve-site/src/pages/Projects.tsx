@@ -44,9 +44,9 @@ export function Projects() {
     <>
     <PageHead trail={[[L("פרויקטים", "Projects")]]} img="nof-ext" title={L("בתים שבנינו ובונים", "Homes built and building")} />
     <div className="wrap pb-[clamp(80px,11vw,160px)]">
-      <div className="mt-14 flex flex-wrap gap-2 border-b border-line pb-6" role="tablist" aria-label={L("סינון לפי שלב", "Filter by stage")}>
+      <div className="mt-14 flex flex-wrap gap-2 border-b border-line pb-6 max-md:-mx-5 max-md:flex-nowrap max-md:gap-1.5 max-md:overflow-x-auto max-md:px-5 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden" role="tablist" aria-label={L("סינון לפי שלב", "Filter by stage")}>
         {tabs.map(([k, v]) => (
-          <button key={k} role="tab" aria-selected={f === k} onClick={() => setF(k)} className={`h-10 rounded-full px-5 text-[14px] transition-colors ${f === k ? "bg-ink text-paper" : "text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink"}`}>
+          <button key={k} role="tab" aria-selected={f === k} onClick={() => setF(k)} className={`h-10 shrink-0 whitespace-nowrap rounded-full px-5 text-[14px] transition-colors max-md:h-9 max-md:px-3.5 max-md:text-[13px] ${f === k ? "bg-ink text-paper" : "text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink"}`}>
             {v}
             <span className="ms-2 text-[12px] opacity-60">{k === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.status === k).length}</span>
           </button>
