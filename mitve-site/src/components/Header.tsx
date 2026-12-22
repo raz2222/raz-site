@@ -78,7 +78,7 @@ export function Header() {
           <ul className="pb-8 pt-4">
             {nav().map((n) => (
               <li key={n.to} className="border-b border-line">
-                <Link to={n.to} className="display block py-5 text-[34px]">
+                <Link to={n.to} className="display block py-3.5 text-[22px]">
                   {n.label}
                 </Link>
               </li>

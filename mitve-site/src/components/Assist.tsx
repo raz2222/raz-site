@@ -162,7 +162,7 @@ export function StorageNotice() {
   return (
     <div role="region" aria-label={L("הודעת עוגיות", "Cookie notice")} className="a11y-ui fixed inset-x-4 bottom-20 z-[58] flex max-w-[520px] flex-wrap items-center gap-x-4 gap-y-2 rounded-[18px] bg-night py-3 pe-3 ps-5 text-[14px] text-paper shadow-xl ring-1 ring-white/10 sm:bottom-4 sm:start-4 sm:end-auto">
       <p className="min-w-0 flex-1 basis-60 text-start">
-        {L("האתר לא משתמש בעוגיות מעקב. בדפדפן נשמרות רק בחירת השפה והעדפות הנגישות שלכם.", "This site uses no tracking cookies. Your browser keeps only your language and accessibility choices.")}{" "}
+        {L("האתר עצמו לא משתמש בעוגיות מעקב. בדפדפן נשמרות רק בחירת השפה והעדפות הנגישות שלכם.", "This site itself uses no tracking cookies. Your browser keeps only your language and accessibility choices.")}{" "}
         <Link to="/privacy" className="underline underline-offset-4">
           {L("פרטיות", "Privacy")}
         </Link>

@@ -14,7 +14,7 @@ const DOCS = (): Record<string, Doc> => ({
     body: [
       [L("מי אנחנו", "Who we are"), L(`האתר של מתווה נבנה ומופעל על ידי Made by RAZ. פניות בנושא פרטיות מגיעות אל ${COMPANY.email}.`, `Mitve's site is built and run by Made by RAZ. Privacy questions go to ${COMPANY.email}.`)],
       [L("מה נשמר", "What we keep"), L("שום דבר. הטופס באתר בודק את מה שהוקלד ולא שולח ולא שומר אותו בשום מקום: אין מסד נתונים, אין מייל ואין צד שלישי שמקבל את הפרטים.", "Nothing. The form checks what was typed and neither sends nor stores it: no database, no email and no third party receives your details.")],
-      [L("עוגיות ומעקב", "Cookies and tracking"), L("באתר אין עוגיות, אין כלי ניתוח ואין פיקסלים של פרסום. הדפדפן זוכר רק את השפה שבחרתם, את העדפות הנגישות ואת סגירת הודעת העוגיות.", "The site sets no cookies and runs no analytics or advertising pixels. Your browser remembers only your language, your accessibility choices and that you closed the cookie notice.")],
+      [L("עוגיות ומעקב", "Cookies and tracking"), L("באתר אין עוגיות, אין כלי ניתוח ואין פיקסלים של פרסום. הדפדפן זוכר רק את השפה שבחרתם, את העדפות הנגישות ואת סגירת הודעת העוגיות. בעמוד צור קשר מוצגת מפה של Google, שנטענת מ-Google ועשויה לשמור עוגיות משלה לפי מדיניות הפרטיות של Google.", "The site sets no cookies and runs no analytics or advertising pixels. Your browser remembers only your language, your accessibility choices and that you closed the cookie notice. The contact page shows a Google map, loaded from Google, which may set its own cookies under the Google privacy policy.")],
     ],
   },
   terms: {

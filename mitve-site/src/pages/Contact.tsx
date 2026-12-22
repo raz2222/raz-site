@@ -7,8 +7,7 @@ import { L, setPageTitle } from "@/lib/i18n"
 
 /** The way to the sales office (Raz, 12-22): the details and the form on one side,
  * a building filling the other half on a desktop, and a map under both. The map is
- * drawn here rather than embedded, so no third party loads and nothing tracks; the
- * two links hand the address to Waze or Google Maps for real directions. */
+ * Google's (see Map below); the two links hand the address to Waze or Google Maps for directions. */
 export function Contact() {
   useEffect(() => setPageTitle(L("צור קשר", "Contact")), [])
   const addr = t(COMPANY.office)
@@ -67,40 +66,13 @@ export function Contact() {
   )
 }
 
-/** A quiet street map around the office, drawn in the site's own colours */
+/** Google's own map of the office (Raz, 12-22), loaded only when it is scrolled near. Google may set its own cookies; the privacy text says so */
 function Map({ label }: { label: string }) {
+  const src = `https://maps.google.com/maps?q=${encodeURIComponent(COMPANY.office[0])}&hl=${L("iw", "en")}&z=16&output=embed`
   return (
     <figure className="relative overflow-hidden bg-paper-2">
-      <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" className="block h-[380px] w-full md:h-auto" role="img" aria-label={L(`מפה: משרד המכירות, ${label}`, `Map: the sales office, ${label}`)}>
-        <rect width="1200" height="460" fill="var(--color-paper-2)" />
-        {/* a park and a block of trees */}
-        <rect x="760" y="40" width="250" height="150" rx="6" fill="#d9dccd" />
-        <rect x="90" y="300" width="170" height="120" rx="6" fill="#d9dccd" />
-        {/* building blocks */}
-        <g fill="#e1dbd4">
-          {[
-            [90, 40, 170, 110], [300, 40, 190, 110], [530, 40, 190, 110],
-            [90, 190, 170, 70], [300, 190, 190, 70], [530, 190, 190, 70], [760, 230, 250, 70],
-            [300, 300, 190, 120], [530, 300, 190, 120], [760, 340, 250, 80], [1050, 40, 110, 380],
-          ].map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} rx="4" />)}
-        </g>
-        {/* streets */}
-        <g stroke="#fbf9f7" strokeLinecap="round">
-          <path d="M0 170H1200M0 280H1200" strokeWidth="18" />
-          <path d="M280 0V460M510 0V460M740 0V460M1030 0V460" strokeWidth="14" />
-          <path d="M0 20 1200 20M0 440H1200M70 0V460" strokeWidth="8" />
-          <path d="M0 400 280 280" strokeWidth="10" />
-        </g>
-        <text x="600" y="165" fill="var(--color-ink-3)" fontSize="13" textAnchor="middle" letterSpacing="1">{L("רחוב הברזל", "HaBarzel St")}</text>
-        <text x="885" y="122" fill="#7d8468" fontSize="13" textAnchor="middle">{L("גינה", "Park")}</text>
-        {/* the office */}
-        <g transform="translate(625 240)">
-          <circle r="34" fill="var(--color-gold)" opacity=".16" />
-          <circle r="12" fill="var(--color-gold)" />
-          <circle r="4.5" fill="#fff" />
-        </g>
-      </svg>
-      <figcaption className="absolute bottom-5 start-5 max-w-[80%] bg-paper px-5 py-4 shadow-[0_10px_30px_rgb(30_29_27/.08)]">
+      <iframe src={src} title={L(`מפה: משרד המכירות, ${label}`, `Map: the sales office, ${label}`)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block h-[380px] w-full border-0 grayscale-[.35] md:h-[460px]" />
+      <figcaption className="pointer-events-none absolute bottom-5 start-5 max-w-[80%] bg-paper px-5 py-4 shadow-[0_10px_30px_rgb(30_29_27/.08)]">
         <p className="label">{L("משרד המכירות", "Sales office")}</p>
         <p className="mt-1 text-[17px]">{label}</p>
       </figcaption>
