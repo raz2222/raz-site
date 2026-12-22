@@ -1,10 +1,7 @@
-import { Film } from "@/components/Film"
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import gsap from "gsap"
+import { useEffect } from "react"
 import ScrollReveal from "@/components/bits/ScrollReveal"
-import { Deck, useDeck } from "@/lib/deck"
 import { Hero } from "@/components/Hero"
-import { Btn, Pic, Reveal } from "@/components/ui"
+import { Pic, Reveal } from "@/components/ui"
 import { PLANS, PROJECTS, STATUS, netArea, t } from "@/lib/data"
 import { LeadForm } from "@/components/LeadForm"
 import { POSTS } from "./Updates"
@@ -64,8 +61,6 @@ export function Home() {
       </section>
 
       <Cards />
-      <Showcase />
-      <Film />
 
       <section className="sec wrap">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr]">
@@ -104,54 +99,6 @@ export function Home() {
         </div>
       </section>
     </>
-  )
-}
-
-/** The projects one at a time on the dark page, with the number large and faint
- * behind the name: the reference's amenities slider, used for the buildings */
-function Showcase() {
-  const [i, setI] = useState(0)
-  const p = PROJECTS[i]
-  const { track, bind, go } = useDeck(PROJECTS.length, i, setI)
-  const text = useRef<HTMLDivElement>(null)
-  /* the words arrive after the picture, one line after another */
-  useLayoutEffect(() => {
-    if (!text.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const t = gsap.fromTo(text.current.querySelectorAll("[data-in]"), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.07 })
-    return () => void t.kill()
-  }, [i])
-  return (
-    <section {...bind} className="on-dark relative touch-pan-y select-none overflow-hidden bg-night text-paper" aria-roledescription={L("גלריית פרויקטים", "project carousel")} aria-label={L("הפרויקטים שלנו", "Our projects")}>
-      <div className="wrap grid min-h-[100dvh] items-center gap-12 py-24 lg:grid-cols-[1fr_1.15fr]">
-        <div ref={text} className="relative" aria-live="polite">
-          <span aria-hidden className="num pointer-events-none absolute -top-[0.55em] start-0 select-none text-[clamp(160px,22vw,320px)] leading-none text-paper/[.06]">
-            0{i + 1}
-          </span>
-          <p data-in className="label relative !text-gold">{t(STATUS[p.status])} · {t(p.city)}</p>
-          <h2 data-in className="display h1 relative mt-6">{t(p.name)}</h2>
-          <p data-in className="relative mt-6 max-w-md text-[18px] leading-relaxed text-paper/70">{t(p.line)}</p>
-          <div data-in className="relative mt-10 flex flex-wrap items-center gap-6">
-            <Btn to={`/projects/${p.slug}`} kind="ink">{L("לפרויקט", "See the project")}</Btn>
-          </div>
-          <div className="relative mt-16 flex items-center gap-5">
-            <button onClick={() => go(-1)} className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:bg-paper hover:text-ink" aria-label={L("הפרויקט הקודם", "Previous project")}>
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.3" className="rtl:-scale-x-100" aria-hidden><path d="M16 10H4m5-5-5 5 5 5" /></svg>
-            </button>
-            <button onClick={() => go(1)} className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:bg-paper hover:text-ink" aria-label={L("הפרויקט הבא", "Next project")}>
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.3" className="rtl:-scale-x-100" aria-hidden><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
-            </button>
-            <div className="flex gap-2" aria-hidden>
-              {PROJECTS.map((_, k) => (
-                <span key={k} className={`h-px transition-all duration-500 ${k === i ? "w-10 bg-gold" : "w-5 bg-paper/30"}`} />
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="relative aspect-[4/5] cursor-grab overflow-hidden active:cursor-grabbing lg:aspect-[5/6]">
-          <Deck count={PROJECTS.length} index={i} track={track} render={(k) => <Pic name={PROJECTS[k].cover} alt={t(PROJECTS[k].images[0].caption)} sizes="(max-width: 1024px) 100vw, 55vw" />} />
-        </div>
-      </div>
-    </section>
   )
 }
 
