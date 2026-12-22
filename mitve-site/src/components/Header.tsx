@@ -14,22 +14,23 @@ const nav = () => [
 /** Raz's own mark (2026-12-22, he holds the rights): a roof drawn in three gold
  * bands, traced to vector from the file he sent. The wordmark sits beside it. */
 export function Logo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
+  /* Raz, 12-22: the name sits centred on the mark's height, and the trade line
+     runs under both, spread letter by letter to exactly their combined width */
   return (
-    <span className={`flex items-center gap-3.5 ${light ? "text-paper" : "text-ink"}`}>
-      <svg viewBox="0 0 97 90" width={small ? 36 : 46} height={small ? 33 : 43} aria-hidden className={light ? "text-[#d6c994]" : "text-gold"}>
-        <path fill="currentColor" d="M36 57.2 24.4 49.6 1 65v24h15.7V70.5ZM1 33.5V49l24-15 55 36.4V89h16V65.2L25.2 18ZM37 9.4l59 39.5V34.1L48.8 2Z" />
-      </svg>
-      {/* the line under the name is spread letter by letter to end exactly where the name ends (Raz, 12-22) */}
-      <span className="inline-grid leading-none">
+    <span className={`inline-grid leading-none ${light ? "text-paper" : "text-ink"}`}>
+      <span className="flex items-center gap-3">
+        <svg viewBox="0 0 97 90" width={small ? 34 : 42} height={small ? 32 : 39} aria-hidden className={`flex-none ${light ? "text-[#d6c994]" : "text-gold"}`}>
+          <path fill="currentColor" d="M36 57.2 24.4 49.6 1 65v24h15.7V70.5ZM1 33.5V49l24-15 55 36.4V89h16V65.2L25.2 18ZM37 9.4l59 39.5V34.1L48.8 2Z" />
+        </svg>
         <span className={`display leading-none ${small ? "text-[28px]" : "text-[34px]"}`}>{L("מתווה", "MITVE")}</span>
-        {!small && (
-          <span aria-label={L("ייזום ובנייה", "Development")} className={`mt-1.5 flex w-0 min-w-full justify-between text-[10px] font-medium ${light ? "text-paper/60" : "text-ink-3"}`}>
-            {[...L("ייזום ובנייה", "DEVELOPMENT")].map((c, i) => (
-              <span key={i} aria-hidden>{c === " " ? "\u00a0" : c}</span>
-            ))}
-          </span>
-        )}
       </span>
+      {!small && (
+        <span aria-label={L("ייזום ובנייה", "Development")} className={`mt-2 flex w-0 min-w-full justify-between text-[10px] font-medium ${light ? "text-paper/60" : "text-ink-3"}`}>
+          {[...L("ייזום ובנייה", "DEVELOPMENT")].map((c, i) => (
+            <span key={i} aria-hidden>{c === " " ? "\u00a0" : c}</span>
+          ))}
+        </span>
+      )}
     </span>
   )
 }
