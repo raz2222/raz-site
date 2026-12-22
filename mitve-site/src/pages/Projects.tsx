@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/PageHead"
 import { useEffect, useState } from "react"
 import { Pic, Reveal } from "@/components/ui"
 import { PROJECTS, STATUS, t, type Project, type Status } from "@/lib/data"
@@ -26,9 +27,9 @@ export function Projects() {
   const list = PROJECTS.filter((p) => f === "all" || p.status === f)
   const tabs: [Status | "all", string][] = [["all", L("הכל", "All")], ...(Object.keys(STATUS) as Status[]).map((s) => [s, t(STATUS[s])] as [Status, string])]
   return (
-    <div className="wrap pb-[clamp(80px,11vw,160px)] pt-[clamp(140px,16vw,220px)]">
-      <p className="label">{L("פרויקטים", "Projects")}</p>
-      <h1 className="display h1 mt-6 max-w-[12ch]">{L("בתים שבנינו ובונים", "Homes built and building")}</h1>
+    <>
+    <PageHead trail={[[L("פרויקטים", "Projects")]]} title={L("בתים שבנינו ובונים", "Homes built and building")} />
+    <div className="wrap pb-[clamp(80px,11vw,160px)]">
       <div className="mt-14 flex flex-wrap gap-2 border-b border-line pb-6" role="tablist" aria-label={L("סינון לפי שלב", "Filter by stage")}>
         {tabs.map(([k, v]) => (
           <button key={k} role="tab" aria-selected={f === k} onClick={() => setF(k)} className={`h-10 rounded-full px-5 text-[14px] transition-colors ${f === k ? "bg-ink text-paper" : "text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink"}`}>
@@ -45,5 +46,6 @@ export function Projects() {
         ))}
       </div>
     </div>
+    </>
   )
 }

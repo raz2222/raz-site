@@ -47,9 +47,13 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-20 flex flex-col gap-3 border-t border-paper/15 pt-8 text-[13px] text-paper/50 md:flex-row md:justify-between">
-          <p>{L("מתווה היא חברה לדוגמה שנבנתה על ידי Made by RAZ. הפרויקטים, המחירים והכתובות אינם אמיתיים.", "Mitve is a sample company built by Made by RAZ. Its projects, prices and addresses are not real.")}</p>
-          <p>{L("ההדמיות להמחשה בלבד", "Renders are illustrative")}</p>
+        <div className="mt-20 flex flex-col gap-3 border-t border-paper/15 pt-8 text-[13px] text-paper/50 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} {L("מתווה ייזום ובנייה · ההדמיות להמחשה בלבד", "Mitve Development · renders are illustrative")}</p>
+          <a href="https://madebyraz.co.il" target="_blank" rel="noopener" className="group flex items-center gap-2.5 text-paper/60 transition-colors hover:text-paper">
+            {L("עיצוב ופיתוח", "Design & build")}
+            <img src="/raz-mark.svg" alt="Made by RAZ" width="22" height="22" className="rounded-[5px] transition-transform duration-500 group-hover:rotate-[-8deg]" />
+            <span className="font-medium tracking-[0.06em]">MADE BY RAZ</span>
+          </a>
         </div>
       </div>
     </footer>

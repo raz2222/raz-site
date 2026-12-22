@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
 import { Btn, Pic, Reveal } from "@/components/ui"
 import { PROJECTS } from "@/lib/data"
@@ -13,10 +14,7 @@ export function About() {
   ]
   return (
     <>
-      <div className="wrap pt-[clamp(140px,16vw,220px)]">
-        <p className="label">{L("החברה", "The company")}</p>
-        <h1 className="display h1 mt-6 max-w-[14ch]">{L("קודם קו, אחר כך קיר", "First a line, then a wall")}</h1>
-      </div>
+      <PageHead trail={[[L("החברה", "The company")]]} title={L("קודם קו, אחר כך קיר", "First a line, then a wall")} img="oren-ext" />
       <section className="sec wrap grid items-center gap-14 md:grid-cols-2 md:gap-24">
         <Reveal>
           <p className="lead">
@@ -33,7 +31,7 @@ export function About() {
           </p>
         </Reveal>
         <Reveal className="relative aspect-[4/5] overflow-hidden">
-          <Pic name="alon-ext" alt={L("בניין אלון, רמת השרון", "Alon, Ramat HaSharon")} sizes="(max-width: 768px) 100vw, 50vw" />
+          <Pic name="alon-ext" alt={L("בניין אלון, רמת השרון", "Alon, Ramat HaSharon")} sizes="(max-width: 768px) 100vw, 50vw" zoom />
           <span className="pill absolute bottom-5 start-5">{L("אלון · רמת השרון", "Alon · Ramat HaSharon")}</span>
         </Reveal>
       </section>
@@ -51,9 +49,9 @@ export function About() {
           </ol>
         </div>
       </section>
-      <section className="sec wrap text-center">
-        <h2 className="display h2 mx-auto max-w-[16ch]">{L("הדרך הכי טובה להכיר אותנו היא לבקר", "The best way to know us is a visit")}</h2>
-        <div className="mt-10 flex justify-center">
+      <section className="sec wrap">
+        <h2 className="display h2 max-w-[16ch]">{L("הדרך הכי טובה להכיר אותנו היא לבקר", "The best way to know us is a visit")}</h2>
+        <div className="mt-10 flex">
           <Btn to="/contact">{L("תיאום פגישה", "Book a visit")}</Btn>
         </div>
       </section>

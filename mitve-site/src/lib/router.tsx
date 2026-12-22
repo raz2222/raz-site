@@ -11,9 +11,13 @@ export function navigate(to: string) {
   if (to === location.pathname + location.hash) return
   history.pushState(null, "", to)
   const hash = to.split("#")[1]
-  if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView())
-  else scrollTo({ top: 0 })
   notify()
+  /* after the new page has rendered, and instantly: html has scroll-behavior
+     smooth, and a smooth scroll from the old page's foot showed the new page's end first */
+  requestAnimationFrame(() => {
+    if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: "instant" })
+    else scrollTo({ top: 0, behavior: "instant" })
+  })
 }
 
 const subscribe = (f: () => void) => {

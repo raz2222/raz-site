@@ -117,7 +117,7 @@ export function FloatingCta() {
   const path = usePath()
   const [formOnScreen, setFormOnScreen] = useState(false)
   useEffect(() => {
-    const forms = document.querySelectorAll("form")
+    const forms = document.querySelectorAll("form, footer")
     if (!forms.length) return setFormOnScreen(false)
     const io = new IntersectionObserver((es) => setFormOnScreen(es.some((e) => e.isIntersecting)))
     forms.forEach((f) => io.observe(f))

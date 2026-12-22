@@ -1,3 +1,6 @@
+import { Film } from "@/components/Film"
+import { openLightbox } from "@/components/Lightbox"
+import { Crumbs } from "@/components/PageHead"
 import { useEffect, useRef, useState } from "react"
 import { LeadForm } from "@/components/LeadForm"
 import { Btn, Pic, Reveal, Spec } from "@/components/ui"
@@ -24,6 +27,9 @@ function Gallery({ p }: { p: P }) {
     const c = el?.children[i] as HTMLElement | undefined
     c?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" })
   }
+  /* a mouse can drag the row the way a finger swipes it; a click that did not drag opens the picture */
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
+  const shots = p.images.map((m) => ({ name: m.src, alt: t(m.caption) }))
   return (
     <section className="sec" aria-label={L("גלריה", "Gallery")}>
       <div className="wrap flex items-end justify-between gap-6">
@@ -36,12 +42,40 @@ function Gallery({ p }: { p: P }) {
           ))}
         </div>
       </div>
-      <div ref={ref} onScroll={onScroll} className="noscroll mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[clamp(20px,5vw,72px)]">
-        {p.images.map((m) => (
+      <div
+        ref={ref}
+        onScroll={onScroll}
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse" || !ref.current) return
+          drag.current = { x: e.clientX, left: ref.current.scrollLeft, moved: false }
+          ref.current.style.scrollSnapType = "none"
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current
+          if (!d || !ref.current) return
+          if (Math.abs(e.clientX - d.x) > 6) d.moved = true
+          ref.current.scrollLeft = d.left - (e.clientX - d.x)
+        }}
+        onPointerUp={() => {
+          const d = drag.current
+          if (!d || !ref.current) return
+          ref.current.style.scrollSnapType = ""
+          if (d.moved) go(at)
+          setTimeout(() => (drag.current = null))
+        }}
+        onPointerLeave={() => drag.current && ref.current && (ref.current.style.scrollSnapType = "", (drag.current = null))}
+        className="noscroll mt-12 flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto px-[clamp(20px,5vw,72px)] active:cursor-grabbing"
+      >
+        {p.images.map((m, i) => (
           <figure key={m.src} className="w-[86vw] shrink-0 snap-start md:w-[62vw]">
-            <div className="aspect-[16/10] overflow-hidden">
-              <Pic name={m.src} alt={t(m.caption)} sizes="(max-width: 768px) 86vw, 62vw" />
-            </div>
+            <button
+              type="button"
+              onClick={() => !drag.current?.moved && openLightbox(shots, i)}
+              aria-label={L(`הגדלת התמונה: ${t(m.caption)}`, `Enlarge: ${t(m.caption)}`)}
+              className="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden"
+            >
+              <Pic name={m.src} alt={t(m.caption)} sizes="(max-width: 768px) 86vw, 62vw" className="pointer-events-none transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]" />
+            </button>
             <figcaption className="mt-4 text-[14px] text-ink-2">{t(m.caption)}</figcaption>
           </figure>
         ))}
@@ -60,7 +94,8 @@ export function Project({ p }: { p: P }) {
         <Pic name={p.cover} alt={t(p.images[0].caption)} eager className="absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/25" />
         <div className="wrap absolute inset-x-0 bottom-0 pb-[clamp(40px,7vw,96px)]">
-          <span className="pill">{t(STATUS[p.status])}</span>
+          <Crumbs light trail={[[L("פרויקטים", "Projects"), "/projects"], [t(p.name)]]} />
+          <span className="pill mt-6">{t(STATUS[p.status])}</span>
           <h1 className="display mt-6 text-[clamp(64px,13vw,200px)] leading-[0.9]">{t(p.name)}</h1>
           <p className="mt-5 text-[18px] text-paper/85">{t(p.address)}</p>
         </div>
@@ -161,6 +196,8 @@ export function Project({ p }: { p: P }) {
           ))}
         </ul>
       </section>
+
+      {p.slug === "nof" && <Film to="" />}
 
       {p.status !== "delivered" && (
         <section id="visit" className="on-dark bg-night text-paper">

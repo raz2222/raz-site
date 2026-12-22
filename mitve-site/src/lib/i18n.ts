@@ -13,11 +13,11 @@ const isLang = (x: unknown): x is Lang => x === "he" || x === "en"
 const META: Record<Lang, { title: string; description: string }> = {
   he: {
     title: "מתווה · ייזום ובנייה",
-    description: "מתווה · חברת ייזום ובנייה. פרויקטים למגורים, תוכניות דירות, מפרט ותיאום פגישה. חברה לדוגמה של Made by RAZ.",
+    description: "מתווה · חברת ייזום ובנייה. פרויקטים למגורים, תוכניות דירות, מפרט ותיאום פגישה.",
   },
   en: {
     title: "Mitve · Development & Construction",
-    description: "Mitve · a residential development company. Projects, apartment plans, specifications and visits. A sample company by Made by RAZ.",
+    description: "Mitve · a residential development company. Projects, apartment plans, specifications and visits.",
   },
 }
 

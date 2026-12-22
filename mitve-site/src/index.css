@@ -114,3 +114,5 @@ html.a11y-readable .display, html.a11y-readable body { font-family: var(--font-s
 html.a11y-links a:not(.a11y-ui):not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
 html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 html.a11y-still .reveal { opacity: 1; transform: none; }
+
+@keyframes headzoom { from { transform: scale(1.06); opacity: 0; } to { transform: scale(1); opacity: 1; } }

@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/PageHead"
 import { useEffect, useMemo, useState } from "react"
 import { PlanThumb } from "@/components/PlanThumb"
 import { Reveal } from "@/components/ui"
@@ -27,10 +28,9 @@ export function Apartments() {
   ]
   const chip = (on: boolean) => `h-10 rounded-full px-5 text-[14px] transition-colors ${on ? "bg-ink text-paper" : "text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:text-ink"}`
   return (
-    <div className="wrap pb-[clamp(80px,11vw,160px)] pt-[clamp(140px,16vw,220px)]">
-      <p className="label">{L("דירות ותוכניות", "Homes and plans")}</p>
-      <h1 className="display h1 mt-6 max-w-[13ch]">{L("כל התוכניות במקום אחד", "Every plan in one place")}</h1>
-      <p className="lead mt-8">{L("השוו בין סוגי הדירות בכל הפרויקטים לפי גודל, שטח ומחיר, ופתחו כל אחת לתוכנית המלאה.", "Compare every home type across our projects by size, area and price, and open any of them to the full plan.")}</p>
+    <>
+    <PageHead trail={[[L("דירות ותוכניות", "Homes and plans")]]} title={L("כל התוכניות במקום אחד", "Every plan in one place")} lead={L("השוו בין סוגי הדירות בכל הפרויקטים לפי גודל, שטח ומחיר, ופתחו כל אחת לתוכנית המלאה.", "Compare every home type across our projects by size, area and price, and open any of them to the full plan.")} />
+    <div className="wrap pb-[clamp(80px,11vw,160px)]">
 
       <div className="mt-14 flex flex-col gap-4 border-b border-line pb-6">
         <div className="flex flex-wrap gap-2" role="group" aria-label={L("גודל", "Size")}>
@@ -52,7 +52,7 @@ export function Apartments() {
 
       <p className="mt-6 text-[14px] text-ink-3" aria-live="polite">{L(`${list.length} סוגי דירות`, `${list.length} home types`)}</p>
       {list.length === 0 ? (
-        <p className="display h3 py-24 text-center text-ink-3">{L("אין דירה שמתאימה לסינון הזה", "No home matches that filter")}</p>
+        <p className="display h3 py-24 text-ink-3">{L("אין דירה שמתאימה לסינון הזה", "No home matches that filter")}</p>
       ) : (
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {list.map(({ p, a }) => {
@@ -81,5 +81,6 @@ export function Apartments() {
         </ul>
       )}
     </div>
+    </>
   )
 }

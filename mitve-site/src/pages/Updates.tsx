@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
 import { Pic, Reveal } from "@/components/ui"
 import { PROJECTS, STATUS, t, type T } from "@/lib/data"
@@ -19,10 +20,7 @@ export function Updates() {
   const date = (d: string) => new Date(d).toLocaleDateString(L("he-IL", "en-GB"), { day: "numeric", month: "long", year: "numeric" })
   return (
     <>
-      <div className="wrap pt-[clamp(140px,16vw,220px)]">
-        <p className="label">{L("עדכוני בנייה", "Site updates")}</p>
-        <h1 className="display h1 mt-6 max-w-[13ch]">{L("איפה כל פרויקט עומד", "Where every project stands")}</h1>
-      </div>
+      <PageHead trail={[[L("עדכוני בנייה", "Site updates")]]} title={L("איפה כל פרויקט עומד", "Where every project stands")} />
       <section className="sec wrap">
         <ul className="border-t border-line">
           {PROJECTS.map((p) => {
@@ -54,7 +52,7 @@ export function Updates() {
             return (
               <Reveal as="article" key={u.slug + u.date}>
                 <div className="aspect-[16/10] overflow-hidden">
-                  <Pic name={u.img} alt={t(p.name)} sizes="(max-width: 768px) 100vw, 50vw" />
+                  <Pic name={u.img} alt={t(p.name)} sizes="(max-width: 768px) 100vw, 50vw" zoom={POSTS.map((x) => ({ name: x.img, alt: t(PROJECTS.find((y) => y.slug === x.slug)!.name) }))} />
                 </div>
                 <p className="label mt-6">
                   <time dateTime={u.date}>{date(u.date)}</time> · {t(p.name)}
@@ -64,7 +62,6 @@ export function Updates() {
             )
           })}
         </div>
-        <p className="mt-16 text-[13px] text-ink-3">{L("העדכונים בעמוד זה הם דוגמה.", "The updates on this page are a sample.")}</p>
       </section>
     </>
   )

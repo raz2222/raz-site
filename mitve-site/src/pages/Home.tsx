@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react"
+import { Film } from "@/components/Film"
+import { useEffect, useRef, useState } from "react"
 import { Hero } from "@/components/Hero"
 import { Btn, Pic, Reveal } from "@/components/ui"
 import { PROJECTS, STATUS, t } from "@/lib/data"
@@ -22,7 +23,7 @@ export function Home() {
 
       <section className="sec wrap grid items-center gap-14 md:grid-cols-2 md:gap-24">
         <Reveal className="relative aspect-[4/5] overflow-hidden">
-          <Pic name="oren-living" alt={L("סלון בדירה בקומה 11, אורן", "A living room on level 11, Oren")} sizes="(max-width: 768px) 100vw, 50vw" />
+          <Pic name="oren-living" alt={L("סלון בדירה בקומה 11, אורן", "A living room on level 11, Oren")} sizes="(max-width: 768px) 100vw, 50vw" zoom />
           <span className="pill absolute bottom-5 start-5">{L("אורן · סלון, קומה 11", "Oren · living room, level 11")}</span>
         </Reveal>
         <Reveal>
@@ -57,6 +58,7 @@ export function Home() {
       </section>
 
       <Showcase />
+      <Film />
 
       <section className="sec wrap">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr]">
@@ -76,11 +78,11 @@ export function Home() {
         </div>
       </section>
 
-      <section className="sec wrap border-t border-line text-center">
+      <section className="sec wrap border-t border-line">
         <Reveal>
           <p className="label">{L("בשיווק עכשיו", "Selling now")}</p>
-          <h2 className="display h1 mx-auto mt-6 max-w-[14ch]">{L(`ארבעה פרויקטים. ${free} בתים פנויים.`, `Four projects. ${free} homes left.`)}</h2>
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
+          <h2 className="display h1 mt-6 max-w-[14ch]">{L(`ארבעה פרויקטים. ${free} בתים פנויים.`, `Four projects. ${free} homes left.`)}</h2>
+          <div className="mt-12 flex flex-wrap gap-4">
             <Btn to="/contact">{L("תיאום פגישה", "Book a visit")}</Btn>
             <Btn to="/projects" kind="ink">{L("כל הפרויקטים", "All projects")}</Btn>
           </div>
@@ -96,8 +98,22 @@ function Showcase() {
   const [i, setI] = useState(0)
   const p = PROJECTS[i]
   const go = (d: number) => setI((x) => (x + d + PROJECTS.length) % PROJECTS.length)
+  /* a sideways swipe or mouse drag moves it on; in Hebrew the next one comes from the left */
+  const from = useRef<{ x: number; y: number } | null>(null)
+  const swipe = {
+    onPointerDown: (e: React.PointerEvent) => (from.current = { x: e.clientX, y: e.clientY }),
+    onPointerUp: (e: React.PointerEvent) => {
+      const f = from.current
+      from.current = null
+      if (!f) return
+      const dx = e.clientX - f.x
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(e.clientY - f.y)) return
+      const rtl = document.documentElement.dir === "rtl"
+      go((dx > 0) === rtl ? 1 : -1)
+    },
+  }
   return (
-    <section className="on-dark relative overflow-hidden bg-night text-paper" aria-roledescription={L("גלריית פרויקטים", "project carousel")} aria-label={L("הפרויקטים שלנו", "Our projects")}>
+    <section {...swipe} className="on-dark relative touch-pan-y select-none overflow-hidden bg-night text-paper" aria-roledescription={L("גלריית פרויקטים", "project carousel")} aria-label={L("הפרויקטים שלנו", "Our projects")}>
       <div className="wrap grid min-h-[100dvh] items-center gap-12 py-24 lg:grid-cols-[1fr_1.15fr]">
         <div className="relative">
           <span aria-hidden className="num pointer-events-none absolute -top-[0.55em] start-0 select-none text-[clamp(160px,22vw,320px)] leading-none text-paper/[.06]">

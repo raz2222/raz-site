@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
 import { Btn, Reveal } from "@/components/ui"
 import { L, setPageTitle } from "@/lib/i18n"
@@ -20,10 +21,7 @@ export function Process() {
   ]
   return (
     <>
-      <div className="wrap pt-[clamp(140px,16vw,220px)]">
-        <p className="label">{L("תהליך הרכישה", "Buying a home")}</p>
-        <h1 className="display h1 mt-6 max-w-[14ch]">{L("שש פגישות מהתוכנית עד המפתח", "Six steps from the plan to the key")}</h1>
-      </div>
+      <PageHead trail={[[L("תהליך הרכישה", "Buying a home")]]} title={L("שישה שלבים מהתוכנית עד המפתח", "Six steps from the plan to the key")} img="alon-living" />
       <section className="sec wrap">
         <ol className="relative border-s border-line ps-8 md:ps-14">
           {steps.map(([k, v], i) => (
@@ -41,7 +39,7 @@ export function Process() {
           <Reveal>
             <p className="label">{L("לוח תשלומים", "Payment schedule")}</p>
             <h2 className="display h2 mt-6">{L("משלמים לפי ההתקדמות", "You pay as it rises")}</h2>
-            <p className="lead mt-6">{L("לוח לדוגמה. כל רכישה מלווה בערבות חוק מכר על כל תשלום.", "A sample schedule. Every payment is covered by a sale law guarantee.")}</p>
+            <p className="lead mt-6">{L("כל תשלום מלווה בערבות חוק מכר מהבנק המלווה.", "Every payment is covered by a sale law guarantee from the project's bank.")}</p>
           </Reveal>
           <dl className="grid grid-cols-2 border-t border-line">
             {pay.map(([n, k]) => (
@@ -53,9 +51,9 @@ export function Process() {
           </dl>
         </div>
       </section>
-      <section className="sec wrap text-center">
-        <h2 className="display h2 mx-auto max-w-[16ch]">{L("הצעד הראשון הוא פגישה", "The first step is a meeting")}</h2>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+      <section className="sec wrap">
+        <h2 className="display h2 max-w-[16ch]">{L("הצעד הראשון הוא פגישה", "The first step is a meeting")}</h2>
+        <div className="mt-10 flex flex-wrap gap-4">
           <Btn to="/contact">{L("תיאום פגישה", "Book a visit")}</Btn>
           <Btn to="/faq" kind="ink">{L("שאלות נפוצות", "Questions")}</Btn>
         </div>

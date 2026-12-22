@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
 import { COMPANY } from "@/lib/data"
 import { L, setPageTitle } from "@/lib/i18n"
@@ -11,7 +12,7 @@ const DOCS = (): Record<string, Doc> => ({
   privacy: {
     title: L("מדיניות פרטיות", "Privacy policy"),
     body: [
-      [L("מי אנחנו", "Who we are"), L(`מתווה היא חברה לדוגמה. האתר נבנה ומופעל על ידי Made by RAZ, ופניות בנושא פרטיות מגיעות אל ${COMPANY.email}.`, `Mitve is a sample company. The site is built and run by Made by RAZ, and privacy questions go to ${COMPANY.email}.`)],
+      [L("מי אנחנו", "Who we are"), L(`האתר של מתווה נבנה ומופעל על ידי Made by RAZ. פניות בנושא פרטיות מגיעות אל ${COMPANY.email}.`, `Mitve's site is built and run by Made by RAZ. Privacy questions go to ${COMPANY.email}.`)],
       [L("מה נשמר", "What we keep"), L("כשממלאים את טופס תיאום הפגישה נשמרים השם, הטלפון, המייל אם נמסר, הפרויקט וההודעה. הם נשמרים במסד נתונים של Supabase ומשמשים רק כדי לחזור אליכם.", "When you fill in the visit form we keep your name, phone, email if given, the project and your message. They are kept in a Supabase database and used only to get back to you.")],
       [L("עוגיות ומעקב", "Cookies and tracking"), L("באתר אין עוגיות, אין כלי ניתוח ואין פיקסלים של פרסום. הדפדפן זוכר רק את השפה שבחרתם, את העדפות הנגישות ואת סגירת הודעת העוגיות.", "The site sets no cookies and runs no analytics or advertising pixels. Your browser remembers only your language, your accessibility choices and that you closed the cookie notice.")],
       [L("מחיקה", "Deletion"), L(`אפשר לבקש לראות או למחוק את הפרטים שמסרתם בכתיבה אל ${COMPANY.email}.`, `You can ask to see or delete what you sent by writing to ${COMPANY.email}.`)],
@@ -20,7 +21,7 @@ const DOCS = (): Record<string, Doc> => ({
   terms: {
     title: L("תנאי שימוש", "Terms of use"),
     body: [
-      [L("אתר לדוגמה", "A sample site"), L("מתווה והפרויקטים שבאתר אינם קיימים. המחירים, הכתובות, השטחים והתוכניות הומצאו להדגמה ואינם הצעה מכל סוג.", "Mitve and its projects do not exist. The prices, addresses, areas and plans are invented for the demonstration and are not an offer of any kind.")],
+      [L("הדמיות ומחירים", "Renders and prices"), L("ההדמיות, התוכניות והשטחים באתר להמחשה בלבד. המחירים עשויים להשתנות, והמידע באתר אינו הצעה מחייבת. התנאים המחייבים הם אלה שבחוזה.", "Renders, plans and areas on this site are illustrative. Prices may change, and nothing here is a binding offer. The binding terms are those in the contract.")],
       [L("הדמיות", "Renders"), L("כל התמונות הן הדמיות ממוחשבות להמחשה בלבד.", "Every picture is a computer rendering, for illustration only.")],
       [L("זכויות", "Rights"), L("העיצוב, הטקסטים וההדמיות שייכים ל־Made by RAZ.", "The design, copy and renders belong to Made by RAZ.")],
     ],
@@ -39,9 +40,10 @@ export function Legal({ doc }: { doc: "privacy" | "terms" | "accessibility" }) {
   const d = DOCS()[doc]
   useEffect(() => setPageTitle(d.title), [d.title])
   return (
-    <div className="wrap max-w-[920px] pb-[clamp(80px,11vw,160px)] pt-[clamp(140px,16vw,220px)]">
-      <h1 className="display h2">{d.title}</h1>
-      <div className="mt-14 border-t border-line">
+    <>
+    <PageHead trail={[[d.title]]} title={d.title} />
+    <div className="wrap pb-[clamp(80px,11vw,160px)]">
+      <div className="mt-14 max-w-[920px] border-t border-line">
         {d.body.map(([k, v]) => (
           <section key={k} className="grid gap-3 border-b border-line py-8 md:grid-cols-[220px_1fr]">
             <h2 className="label !text-ink">{k}</h2>
@@ -50,5 +52,6 @@ export function Legal({ doc }: { doc: "privacy" | "terms" | "accessibility" }) {
         ))}
       </div>
     </div>
+    </>
   )
 }

@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/PageHead"
 import { useEffect } from "react"
 import { Btn } from "@/components/ui"
 import { L, setPageTitle } from "@/lib/i18n"
@@ -13,10 +14,10 @@ export function Faq() {
     [L("אפשר לבקר באתר הבנייה?", "Can I visit the site?"), L("כן, בסיורי רוכשים מסודרים בשלבי שלד וגמר. מסיבות בטיחות אין ביקורים עצמאיים.", "Yes, on organised buyers' visits at frame and finishing. For safety there are no visits on your own.")],
   ]
   return (
-    <div className="wrap max-w-[1000px] pb-[clamp(80px,11vw,160px)] pt-[clamp(140px,16vw,220px)]">
-      <p className="label">{L("שאלות נפוצות", "Questions")}</p>
-      <h1 className="display h1 mt-6">{L("מה שואלים אותנו", "What people ask")}</h1>
-      <div className="mt-14 border-t border-line">
+    <>
+    <PageHead trail={[[L("שאלות נפוצות", "Questions")]]} title={L("מה שואלים אותנו", "What people ask")} />
+    <div className="wrap pb-[clamp(80px,11vw,160px)]">
+      <div className="mt-14 max-w-[1000px] border-t border-line">
         {qs.map(([q, a]) => (
           <details key={q} className="group border-b border-line">
             <summary className="flex min-h-[76px] cursor-pointer list-none items-center justify-between gap-6 py-5 text-[20px] [&::-webkit-details-marker]:hidden">
@@ -27,10 +28,11 @@ export function Faq() {
           </details>
         ))}
       </div>
-      <p className="mt-6 text-[13px] text-ink-3">{L("התשובות בעמוד זה הן דוגמה ואינן ייעוץ משפטי.", "These answers are a sample, not legal advice.")}</p>
+      <p className="mt-6 text-[13px] text-ink-3">{L("התשובות כלליות ואינן ייעוץ משפטי.", "These answers are general, not legal advice.")}</p>
       <div className="mt-14">
         <Btn to="/contact">{L("שאלה אחרת? דברו איתנו", "Another question? Talk to us")}</Btn>
       </div>
     </div>
+    </>
   )
 }

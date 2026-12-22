@@ -1,3 +1,4 @@
+import { LightboxHost } from "./components/Lightbox"
 import { useEffect } from "react"
 import { A11yMenu, FloatingCta, StorageNotice } from "./components/Assist"
 import { Footer } from "./components/Footer"
@@ -70,6 +71,7 @@ export function App() {
       <FloatingCta />
       <StorageNotice />
       <A11yMenu />
+      <LightboxHost />
     </>
   )
 }
