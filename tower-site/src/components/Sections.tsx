@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { Deck, useDeck } from "@/lib/deck"
 import gsap from "gsap"
 import { Reveal } from "@/components/Reveal"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
@@ -184,6 +185,13 @@ export function LifestyleSection() {
   const [tab, setTab] = useState(0)
   const LIFE = life()
   const t = LIFE[tab]
+  const { track, bind, go } = useDeck(LIFE.length, tab, setTab)
+  const text = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!text.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const tw = gsap.fromTo(text.current.querySelectorAll("[data-in]"), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: "power3.out", stagger: 0.06 })
+    return () => void tw.kill()
+  }, [tab])
   return (
     <section id="lifestyle" className="paper sec">
       <div className="mx-auto max-w-[1260px]">
@@ -195,7 +203,7 @@ export function LifestyleSection() {
                 key={l.key}
                 role="tab"
                 aria-selected={i === tab}
-                onClick={() => setTab(i)}
+                onClick={() => i !== tab && (Math.abs(i - tab) === 1 ? go(i - tab) : setTab(i))}
                 className={`-mb-px min-h-12 border-b-2 px-5 text-[15px] transition-colors ${i === tab ? "border-accent text-ink" : "border-transparent text-mute hover:text-ink"}`}
               >
                 {l.label}
@@ -203,15 +211,31 @@ export function LifestyleSection() {
             ))}
           </div>
         </div>
-        <div key={t.key} className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16" role="tabpanel">
           <Reveal clip className="card relative aspect-[16/10] bg-night-3">
-            {t.img ? <img src={t.img} alt="" loading="lazy" className="kenburns h-full w-full object-cover" /> : <NeighbourhoodMap />}
-            {!t.img && <span className="absolute bottom-3 left-4 text-xs text-mute">{L("מפה להמחשה בלבד", "Map for illustration only")}</span>}
+            <div {...bind} className="absolute inset-0 cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing">
+              <Deck
+                count={LIFE.length}
+                index={tab}
+                track={track}
+                render={(k) => {
+                  const it = LIFE[k]
+                  return it.img ? (
+                    <img src={it.img} alt="" loading="lazy" draggable={false} className="kenburns h-full w-full object-cover" />
+                  ) : (
+                    <div className="relative h-full w-full bg-night-3">
+                      <NeighbourhoodMap />
+                      <span className="absolute bottom-3 left-4 text-xs text-mute">{L("מפה להמחשה בלבד", "Map for illustration only")}</span>
+                    </div>
+                  )
+                }}
+              />
+            </div>
           </Reveal>
-          <Reveal delay={150} className="self-center">
-            <h3 className="h3">{t.title}</h3>
-            <p className="mt-5 text-mute">{t.body}</p>
-            <ul className="mt-8 border-t border-line/15">
+          <div ref={text} className="self-center" aria-live="polite">
+            <h3 data-in className="h3">{t.title}</h3>
+            <p data-in className="mt-5 text-mute">{t.body}</p>
+            <ul data-in className="mt-8 border-t border-line/15">
               {t.list.map((x) => (
                 <li key={x} className="flex items-center gap-3 border-b border-line/15 py-3.5 text-[15px]">
                   <span className="block h-1 w-1 flex-none rounded-full bg-accent" />
@@ -219,7 +243,7 @@ export function LifestyleSection() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

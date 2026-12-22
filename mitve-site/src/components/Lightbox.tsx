@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react"
 import { L } from "@/lib/i18n"
 import { img } from "@/lib/data"
+import { Deck, useDeck } from "@/lib/deck"
 
 /** One full-screen viewer for the whole site. Any picture opens it with the set
  * it belongs to; arrows, a swipe, the keyboard and Escape move through it. */
@@ -17,9 +18,8 @@ const useBox = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete
 export function LightboxHost() {
   const s = useBox()
   const close = useRef<HTMLButtonElement>(null)
-  const startX = useRef<number | null>(null)
   const rtl = document.documentElement.dir === "rtl"
-  const go = (d: number) => s && set({ ...s, i: (s.i + d + s.list.length) % s.list.length })
+  const { track, bind, go } = useDeck(s?.list.length ?? 0, s?.i ?? 0, (i) => s && set({ ...s, i }))
 
   useEffect(() => {
     if (!s) return
@@ -54,13 +54,7 @@ export function LightboxHost() {
       aria-label={shot.alt || L("תמונה", "Image")}
       className="fixed inset-0 z-[90] flex flex-col bg-night/95 animate-[fadein_.35s_var(--ease-out-soft)]"
       onClick={() => set(null)}
-      onPointerDown={(e) => (startX.current = e.clientX)}
-      onPointerUp={(e) => {
-        if (startX.current === null || !many) return
-        const dx = e.clientX - startX.current
-        startX.current = null
-        if (Math.abs(dx) > 50) go((dx > 0 ? -1 : 1) * (rtl ? -1 : 1))
-      }}
+      {...bind}
     >
       <div className="flex items-center justify-between p-4 text-[14px] text-paper/70">
         <span className="num">{many ? `${s.i + 1} / ${s.list.length}` : ""}</span>
@@ -68,8 +62,17 @@ export function LightboxHost() {
           <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="m5 5 10 10M15 5 5 15" /></svg>
         </button>
       </div>
-      <div className="relative min-h-0 flex-1 px-4">
-        <img key={shot.name} src={img(shot.name)} alt={shot.alt} draggable={false} onClick={(e) => e.stopPropagation()} className="mx-auto h-full w-full select-none object-contain animate-[fadein_.45s_var(--ease-out-soft)]" />
+      <div className="relative min-h-0 flex-1 touch-pan-y overflow-hidden">
+        <Deck
+          count={s.list.length}
+          index={s.i}
+          track={track}
+          render={(k) => (
+            <div className="h-full px-4">
+              <img src={img(s.list[k].name)} alt={s.list[k].alt} draggable={false} onClick={(e) => e.stopPropagation()} className="mx-auto h-full w-full select-none object-contain" />
+            </div>
+          )}
+        />
       </div>
       <div className="flex min-h-20 items-center justify-center gap-4 p-4">
         {many && (
