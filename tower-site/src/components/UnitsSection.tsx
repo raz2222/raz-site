@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { Reveal } from "@/components/Reveal"
 import { directionLabel, formatPrice, roomsLabel, statusLabel, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
+import { SplitHeading } from "@/components/SplitHeading"
 
 type Props = {
   rooms: RoomKey
@@ -55,9 +56,9 @@ export function UnitsSection({ rooms, onRooms: setRooms, units, loading, error, 
           <p className="kicker">
             {L("מה פנוי", "Availability")}
           </p>
-          <h2 className="headline h2 mt-4">
+          <SplitHeading className="headline h2 mt-4">
             {loading || error ? L("הדירות במגדל.", "Apartments in the tower.") : <><b className="num">{free.length}</b> {L("דירות", "apartments")} <b>{L("עדיין פנויות.", "still available.")}</b></>}
-          </h2>
+          </SplitHeading>
           <p className="mt-6 max-w-[52ch] text-mute">
             {L("המצב מתעדכן ממשרד המכירות. דירה שמורה ממתינה לחתימה, וייתכן שתתפנה.", "The status is updated from the sales office. A reserved apartment is awaiting signature and may become available.")}
             {minPrice > 0 && (

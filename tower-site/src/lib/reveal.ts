@@ -31,7 +31,7 @@ export function useReveal() {
     // or a hidden tab is never seen arriving, so it must not be left waiting
     const shown = (el: HTMLElement) =>
       !el.closest("details:not([open])") && (typeof el.checkVisibility === "function" ? el.checkVisibility() : el.offsetParent !== null)
-    const items = [...found].filter((el) => !el.querySelector(ITEMS) && !el.closest("[data-reveal-clip]") && shown(el))
+    const items = [...found].filter((el) => !el.hasAttribute("data-split") && !el.querySelector(ITEMS) && !el.closest("[data-reveal-clip]") && shown(el))
     const timers = new Set<number>()
     const clear = (el: HTMLElement) => {
       el.removeAttribute("data-rv")

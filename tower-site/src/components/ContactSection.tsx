@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react"
 import { Reveal } from "@/components/Reveal"
 import { unitName, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
+import { SplitHeading } from "@/components/SplitHeading"
 
 type Props = { units: Unit[]; interest: string; onInterest: (id: string) => void }
 type Status = "idle" | "sent"
@@ -51,7 +52,7 @@ export function ContactSection({ units, interest, onInterest }: Props) {
           <p className="kicker">
             {L("צור קשר", "Contact")}
           </p>
-          <h2 className="headline h2 mt-4">{L("בואו לראות את הנוף", "Come see the view")} <b>{L("מהקומה שלכם.", "from your floor.")}</b></h2>
+          <SplitHeading className="headline h2 mt-4">{L("בואו לראות את הנוף", "Come see the view")} <b>{L("מהקומה שלכם.", "from your floor.")}</b></SplitHeading>
           <p className="mt-6 max-w-[44ch] text-mute">
             {L(
               "השאירו פרטים ונחזור אליכם עד סוף יום העסקים הבא, עם תוכניות הדירה, מחיר עדכני ומועד לסיור בדירה לדוגמה.",

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Deck, useDeck } from "@/lib/deck"
 import gsap from "gsap"
 import { Reveal } from "@/components/Reveal"
+import { SplitHeading } from "@/components/SplitHeading"
 import { formatPrice, type Tour, type Unit } from "@/lib/units"
 import { L } from "@/lib/i18n"
 import { Logo } from "@/components/Logo"
@@ -25,9 +26,9 @@ export function Lead({ eyebrow, title, sub, center = false }: { eyebrow: string;
   return (
     <Reveal className={center ? "mx-auto max-w-[760px] text-center" : "max-w-[760px]"}>
       <p className="kicker">{eyebrow}</p>
-      <h2 className="headline h2 mt-4">
+      <SplitHeading key={title} className="headline h2 mt-4">
         <Mixed text={title} />
-      </h2>
+      </SplitHeading>
       {sub && <p className="mt-5 max-w-[52ch] text-[18px] text-mute">{sub}</p>}
     </Reveal>
   )
