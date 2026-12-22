@@ -58,7 +58,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 start-[max(20px,5vw)] flex flex-col gap-4 opacity-0 transition-opacity duration-700 group-data-[done]:opacity-100 max-md:bottom-5 max-md:end-5">
+        <div className="absolute bottom-8 start-[max(20px,5vw)] flex flex-col gap-4 opacity-0 transition-opacity duration-700 group-data-[done]:opacity-100 max-md:bottom-auto max-md:top-[92px] max-md:flex-row max-md:items-center">
           <span className="pill self-start">{L("אורן · תל אביב · בשיווק", "Oren · Tel Aviv · now selling")}</span>
           <Link to="/projects/oren" className="arrow-link self-start">
             {L("לפרויקט", "See the project")}

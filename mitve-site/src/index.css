@@ -86,6 +86,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   mask-image: linear-gradient(to top, #000 calc(var(--edge) - 12%), transparent calc(var(--edge) + 12%));
 }
 .hero-title { opacity: calc(1 - var(--p, 0) * 0.8); }
+/* on a phone the building is as wide as the words, so only stray letters would
+   be left at its sides: let the headline go entirely as the render rises */
+@media (max-width: 767px) { .hero-title { opacity: max(0, calc(1 - var(--p, 0) * 1.6)); } }
 
 .field { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--color-line); padding: 14px 0 12px; font-size: 17px; color: inherit; border-radius: 0; transition: border-color .3s; }
 .field::placeholder { color: var(--color-ink-3); }
