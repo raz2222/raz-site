@@ -66,7 +66,7 @@ export function Hero() {
   const both = (n: string) => ({ src: img(n, true), srcSet: `${img(n, true)} 800w, ${img(n)} 1360w`, sizes: "(max-width: 700px) 92vw, 62vh" })
 
   return (
-    <section ref={sec} className="group relative h-[260svh] max-md:h-[190svh]" aria-label={L("פתיח", "Opening")}>
+    <section ref={sec} className="group relative h-[420svh] max-md:h-[280svh]" aria-label={L("פתיח", "Opening")}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-x-0 bottom-0 top-[76px] flex items-end justify-center">
           <div className="relative aspect-[1360/2048] h-[min(94%,calc(92vw*1.506))]">
