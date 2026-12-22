@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react"
+import gsap from "gsap"
 import { img } from "@/lib/data"
 import { L } from "@/lib/i18n"
 import { Link } from "@/lib/router"
@@ -12,25 +13,47 @@ export function Hero() {
   useEffect(() => {
     const el = sec.current
     if (!el) return
-    let raf = 0
-    const set = () => {
-      raf = 0
+    /* The scroll gives a target; the drawing follows it every frame with an eased
+       step (Raz, 12-22: a wheel moves ~100px a notch, which made the reveal jump
+       in steps). Frame-rate independent, and it stops when it has arrived. */
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+    let target = 0
+    let cur = -1
+    let running = false
+    const read = () => {
       const r = el.getBoundingClientRect()
       const run = r.height - innerHeight
-      const p = Math.min(1, Math.max(0, -r.top / (run || 1)))
+      target = Math.min(1, Math.max(0, -r.top / (run || 1)))
+    }
+    const paint = (p: number) => {
       el.style.setProperty("--p", p.toFixed(4))
       el.toggleAttribute("data-done", p > 0.86)
     }
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(set)
+    const tick = (_t: number, dt: number) => {
+      const k = 1 - Math.exp(-dt / 140) // about 90% of the way in 320ms
+      cur += (target - cur) * k
+      if (Math.abs(target - cur) < 0.0005) {
+        cur = target
+        gsap.ticker.remove(tick)
+        running = false
+      }
+      paint(cur)
     }
-    set()
+    const on = () => {
+      read()
+      if (still || cur < 0) return paint((cur = target))
+      if (!running) {
+        running = true
+        gsap.ticker.add(tick)
+      }
+    }
+    on()
     addEventListener("scroll", on, { passive: true })
     addEventListener("resize", on)
     return () => {
       removeEventListener("scroll", on)
       removeEventListener("resize", on)
-      cancelAnimationFrame(raf)
+      gsap.ticker.remove(tick)
     }
   }, [])
 

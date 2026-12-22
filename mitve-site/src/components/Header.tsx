@@ -14,15 +14,15 @@ const nav = () => [
 /** Raz's own mark (2026-12-22, he holds the rights): a roof drawn in three gold
  * bands, traced to vector from the file he sent. The wordmark sits beside it. */
 export function Logo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
-  /* Raz, 12-22: the name sits centred on the mark's height, and the trade line
+  /* Raz, 12-22: the name stands on the house's base line, and the trade line
      runs under both, spread letter by letter to exactly their combined width */
   return (
     <span className={`inline-grid leading-none ${light ? "text-paper" : "text-ink"}`}>
-      <span className="flex items-center gap-3">
+      <span className="flex items-end gap-3">
         <svg viewBox="0 0 97 90" width={small ? 34 : 42} height={small ? 32 : 39} aria-hidden className={`flex-none ${light ? "text-[#d6c994]" : "text-gold"}`}>
           <path fill="currentColor" d="M36 57.2 24.4 49.6 1 65v24h15.7V70.5ZM1 33.5V49l24-15 55 36.4V89h16V65.2L25.2 18ZM37 9.4l59 39.5V34.1L48.8 2Z" />
         </svg>
-        <span className={`display leading-none ${small ? "text-[28px]" : "text-[34px]"}`}>{L("מתווה", "MITVE")}</span>
+        <span className={`display relative top-[0.31em] leading-[0.74] ${small ? "text-[28px]" : "text-[34px]"}`}>{L("מתווה", "MITVE")}</span>
       </span>
       {!small && (
         <span aria-label={L("ייזום ובנייה", "Development")} className={`mt-2 flex w-0 min-w-full justify-between text-[10px] font-medium ${light ? "text-paper/60" : "text-ink-3"}`}>
