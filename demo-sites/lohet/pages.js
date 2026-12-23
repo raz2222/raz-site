@@ -18,6 +18,32 @@
     } catch (e) { /* נשאר הטקסט הקבוע */ }
   }
 
+  /* ---- המפה: שלוש רמות זום, וגרירה כשהיא מוגדלת ---- */
+  var map = $('[data-map]');
+  if (map) {
+    var view = $('.lo-map__view', map), svg = $('svg', map), Z = [1, 1.7, 2.6], zi = 0, tx = 0, ty = 0, drag = null;
+    var paint = function () {
+      var z = Z[zi], mx = (z - 1) * view.clientWidth / 2, my = (z - 1) * view.clientHeight / 2;
+      tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty));
+      svg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+      map.classList.toggle('is-zoomed', zi > 0);
+      $('[data-zoom="1"]', map).disabled = zi === Z.length - 1;
+      $('[data-zoom="-1"]', map).disabled = zi === 0;
+    };
+    $$('[data-zoom]', map).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = Math.max(0, Math.min(Z.length - 1, zi + Number(b.dataset.zoom))), k = Z[next] / Z[zi];
+        tx *= k; ty *= k; zi = next; paint();
+        if (b.disabled) $('[data-zoom]:not(:disabled)', map).focus();
+      });
+    });
+    view.addEventListener('dblclick', function () { if (zi < Z.length - 1) { zi++; paint(); } });
+    view.addEventListener('pointerdown', function (e) { if (!zi) return; drag = { x: e.clientX - tx, y: e.clientY - ty }; map.classList.add('is-drag'); view.setPointerCapture(e.pointerId); });
+    view.addEventListener('pointermove', function (e) { if (!drag) return; tx = e.clientX - drag.x; ty = e.clientY - drag.y; paint(); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { view.addEventListener(n, function () { drag = null; map.classList.remove('is-drag'); }); });
+    window.addEventListener('resize', paint);
+  }
+
   /* ---- טפסים: בודקים, מציגים אישור, ולא שולחים שום דבר לשום מקום ---- */
   $$('[data-demo-form]').forEach(function (form, n) {
     var done = form.parentNode.querySelector('[data-done]');

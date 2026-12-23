@@ -13,16 +13,63 @@ FAB = '<a class="lo-fab" href="index.html#menu">להתחיל הזמנה</a>'
 WAZE = "https://waze.com/ul?q=%D7%94%D7%A0%D7%A4%D7%97%D7%99%D7%9D%2012%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91&navigate=yes"
 GMAPS = "https://www.google.com/maps/search/?api=1&query=%D7%94%D7%A0%D7%A4%D7%97%D7%99%D7%9D%2012%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91"
 
-MAP = '''<svg viewBox="0 0 420 320" aria-hidden="true" focusable="false">
-  <rect width="420" height="320" fill="#1E3A19"/>
-  <g fill="#254A1F"><rect x="20" y="20" width="120" height="84"/><rect x="170" y="20" width="110" height="84"/><rect x="310" y="20" width="90" height="84"/><rect x="20" y="134" width="120" height="70"/><rect x="310" y="134" width="90" height="70"/><rect x="20" y="234" width="120" height="66"/><rect x="170" y="234" width="110" height="66"/><rect x="310" y="234" width="90" height="66"/></g>
-  <rect x="170" y="134" width="110" height="70" fill="#D1FE17"/>
-  <g stroke="#F8F5EC" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".55"><path d="M0 119h420M0 219h420M155 0v320M295 0v320"/></g>
-  <g fill="#1E3A19"><rect x="48" y="109" width="64" height="20"/><rect x="326" y="209" width="60" height="20"/></g>
-  <g font-family="Rubik,sans-serif" font-weight="700" font-size="13" fill="#F8F5EC" text-anchor="middle"><text x="80" y="124">הנפחים</text><text x="356" y="224">הפלדה</text></g>
-  <g transform="translate(225 150)"><path d="M0 34C-18 12-22 2-22-8a22 22 0 0 1 44 0c0 10-4 20-22 42z" fill="#12220F"/><circle cy="-8" r="9" fill="#F2C4E4"/></g>
-  <text x="225" y="196" font-family="Rubik,sans-serif" font-weight="900" font-size="15" fill="#12220F" text-anchor="middle">לוהט · 12</text>
-</svg>'''
+def _map():
+    """מפת רחובות בסגנון של אפליקציות המפות: רקע בהיר, רחובות לבנים, ציר צהוב, גינה ירוקה וסיכה אדומה.
+    הרחובות בדיוניים כמו הכתובת, ולכן המפה מצוירת ולא מוטמעת: למפה אמיתית אין איפה לשים את הסיכה."""
+    import math, random
+    rnd = random.Random(12)
+    xs = [-150, -20, 110, 240, 400, 530, 660, 790]
+    ys = [-90, 20, 125, 235, 345, 455, 560]
+    MAIN = 400
+    park = (110, 235)
+    out = ['<rect x="-300" y="-300" width="1240" height="1020" fill="#F3F1EC"/>']
+    for a, b in zip(xs, xs[1:]):
+        for c, d in zip(ys, ys[1:]):
+            if (a, c) == park:
+                out.append(f'<rect x="{a + 9}" y="{c + 9}" width="{b - a - 18}" height="{d - c - 18}" rx="10" fill="#CDE9D2"/>')
+                continue
+            x = a + 12
+            while x < b - 30:
+                w = min(rnd.choice([26, 34, 44, 56]), b - 12 - x)
+                for row in (0, 1):
+                    if rnd.random() < .14 or w < 14:
+                        continue
+                    h = rnd.randint(26, (d - c) // 2 - 16)
+                    y = c + 12 if row == 0 else d - 12 - h
+                    out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#E7E3DC"/>')
+                x += w + 5
+    for casing, fill, wide in (("#DADCE0", None, 3), (None, "#FFFFFF", 0)):
+        col = casing or fill
+        for y in ys:
+            out.append(f'<path d="M-300 {y}H940" stroke="{col}" stroke-width="{11 + wide}"/>')
+        for x in xs:
+            if x != MAIN:
+                out.append(f'<path d="M{x} -300V720" stroke="{col}" stroke-width="{11 + wide}"/>')
+    out.append(f'<path d="M{MAIN} -300V720" stroke="#F1C56B" stroke-width="22"/><path d="M{MAIN} -300V720" stroke="#FCE8A6" stroke-width="18"/>')
+    lab = 'font-family="Rubik,Arial,sans-serif" font-size="11" fill="#6F757B" text-anchor="middle"'
+    for x, y, t in ((175, 239, "הנפחים"), (590, 239, "הנפחים"), (175, 129, "המפוח"), (470, 349, "הסדן")):
+        out.append(f'<text x="{x}" y="{y}" {lab}>{t}</text>')
+    out.append(f'<text transform="translate({MAIN + 4} 70) rotate(90)" {lab} fill="#8A6D1C" font-weight="500">דרך הפלדה</text>')
+    out.append(f'<text transform="translate(244 300) rotate(90)" {lab}>האש</text>')
+    A = math.radians(-12)
+    def rot(x, y):
+        dx, dy = x - 320, y - 210
+        return round(320 + dx * math.cos(A) - dy * math.sin(A), 1), round(210 + dx * math.sin(A) + dy * math.cos(A), 1)
+    halo = 'stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"'
+    px, py = rot(322, 212)
+    gx, gy = rot(175, 290)
+    kx, ky = rot(585, 285)
+    bx, by = rot(300, 262)
+    over = ""
+    over += f'<text x="{gx}" y="{gy}" font-family="Rubik,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#3C8046" text-anchor="middle" {halo}>גינת הסדן</text>'
+    over += f'<g transform="translate({kx} {ky})"><circle r="9" fill="#4B7BE5"/><text y="4" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">P</text><text y="24" font-family="Rubik,Arial,sans-serif" font-size="11" font-weight="500" fill="#3D63B8" text-anchor="middle" {halo}>חניון הנפחים</text></g>'
+    over += f'<g transform="translate({bx} {by})"><circle r="7" fill="#F29D38"/><circle r="2.4" fill="#fff"/><text y="21" font-family="Rubik,Arial,sans-serif" font-size="11" font-weight="500" fill="#B4671A" text-anchor="middle" {halo}>המאפייה ממול</text></g>'
+    over += f'<g transform="translate({px} {py})"><ellipse rx="9" ry="3.5" fill="#000" opacity=".22"/><path d="M0 0c-10-14-17-23-17-33a17 17 0 1 1 34 0c0 10-7 19-17 33z" fill="#EA4335" stroke="#B31412" stroke-width="1.2"/><circle cy="-33" r="6" fill="#B31412"/><text x="26" y="-27" font-family="Rubik,Arial,sans-serif" font-size="16" font-weight="700" fill="#C5221F" text-anchor="end" direction="rtl" {halo}>לוהט</text><text x="26" y="-12" font-family="Rubik,Arial,sans-serif" font-size="11" fill="#5F6368" text-anchor="end" direction="rtl" {halo}>סמאש בורגר</text></g>'
+    return ('<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="מפה: לוהט ברחוב הנפחים 12, מול המאפייה וליד חניון הנפחים">'
+            '<g transform="rotate(-12 320 210)" fill="none">' + "".join(out) + "</g>" + over + "</svg>")
+
+
+MAP = _map()
 
 
 def field(label, name, kind="text", extra=""):
@@ -58,7 +105,12 @@ def branch(crumbs):
     <p class="b-lede">{ADDRESS}. פלטה אחת, דלפק שרואים ממנו הכול, ושולחנות שיוצאים למדרכה כשמתחמם.</p>
     <p class="lo-open" data-open>פתוחים כל יום, עד אחרי חצות</p>
     <div class="lo-grid two">
-      <figure class="lo-map">{MAP}<figcaption>מפה מאוירת, לא בקנה מידה</figcaption></figure>
+      <div class="lo-map" data-map>
+        <div class="lo-map__view">{MAP}</div>
+        <div class="lo-map__card"><strong>לוהט</strong><span>{ADDRESS}</span><a href="{GMAPS}" rel="noopener" target="_blank">הצגת מפה גדולה יותר<span class="sr-only"> (נפתח בלשונית חדשה)</span></a></div>
+        <div class="lo-map__zoom"><button type="button" data-zoom="1" aria-label="הגדלת המפה">+</button><button type="button" data-zoom="-1" aria-label="הקטנת המפה" disabled>−</button></div>
+        <span class="lo-map__att">מפה להמחשה</span>
+      </div>
       <div class="lo-card">
         <h2>איך מגיעים</h2>
         <p>{ADDRESS}. הפינה עם השלט הירוק והתור.</p>

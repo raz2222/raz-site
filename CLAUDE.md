@@ -1924,6 +1924,12 @@ Edit the module and run `python3 demo-sites/_base/build.py`, never the HTML.
 - **No phone number and no WhatsApp button.** The business is fictional, and an
   invented number may belong to a real person. This is why the site has no
   click-to-call and no WhatsApp, not an oversight.
+- **The branch map is drawn, not embedded.** Raz asked for a real Google map or
+  one that looks like theirs. The street is fictional (checked: no such street in
+  Tel Aviv), so a real embed has nowhere to drop the pin, and it would also bring
+  Google cookies onto a site whose cookie page says there are none. `_map()` in
+  `lohet_pages.py` draws the same look in SVG; `pages.js` adds zoom and drag. A
+  real embed needs a real address first, which is Raz's call.
 - **Forms send nothing, and cannot leak.** The send control is `type="button"`,
   so even with JavaScript off no field value is ever submitted into the page URL.
   `pages.js` validates, shows the confirmation, and keeps nothing.
