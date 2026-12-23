@@ -37,7 +37,10 @@ export const CATEGORY_EN: Record<string, string> = {
 }
 
 export function translateCategory(category: string): string {
-  return CATEGORY_EN[category] ?? category
+  if (CATEGORY_EN[category]) return CATEGORY_EN[category]
+  // "אתרי <ענף>" chips are derived from the industry, so they translate from it.
+  const field = category.startsWith("אתרי ") ? INDUSTRY_EN[category.slice(5)] : undefined
+  return field ? `${field} Websites` : category
 }
 
 const INDUSTRY_EN: Record<string, string> = {

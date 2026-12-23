@@ -70,3 +70,20 @@ describe("project industry filter", () => {
     expect(activeProjectIndustries([...list, { industry: "ספורט" }])).toEqual(["נדל״ן", "אופנה", "ספורט"])
   })
 })
+
+describe("site kinds by field", () => {
+  const list = [
+    { categories: ["אתרי AI"], industry: "שיווק" },
+    { categories: ["אתרי נדל״ן"], industry: "נדל״ן" },
+    { categories: ["סרטוני AI"], industry: "חינוך" },
+    { categories: ["אפליקציות", "אתרים"], industry: "טכנולוגיה" },
+  ]
+  it("puts a site under אתרי <ענף>, and never a film or an app", () => {
+    expect(visibleProjects(list, "אתרי שיווק")).toEqual([list[0]])
+    expect(visibleProjects(list, "אתרי חינוך")).toEqual([])
+    expect(visibleProjects(list, "אתרי טכנולוגיה")).toEqual([])
+  })
+  it("lists the field chips with the site kinds, without doubling אתרי נדל״ן", () => {
+    expect(activeProjectCategories(list)).toEqual(["אתרים", "אתרי AI", "אתרי נדל״ן", "אתרי שיווק", "אפליקציות", "סרטוני AI"])
+  })
+})

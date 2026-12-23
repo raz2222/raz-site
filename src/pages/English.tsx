@@ -597,9 +597,8 @@ function EnglishTrustProof() {
 export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePath?: string } = {}) {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
-  const [industry, setIndustry] = useState<string>("הכל")
 
-  const filtered = visibleProjects(projects, filter, industry)
+  const filtered = visibleProjects(projects, filter)
 
   return (
     <section id="work" className="py-28 md:py-40 section-divider">
@@ -619,12 +618,12 @@ export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePat
         </Reveal>
 
         <Reveal delay={80} className="mt-8">
-          <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} lang="en" />
+          <ProjectFilters projects={projects} value={filter} onChange={setFilter} lang="en" />
         </Reveal>
 
         {loading && <div className="mt-16 font-mono text-xs text-dim uppercase">Loading…</div>}
 
-        <ProjectRail key={filter + industry} projects={filtered} basePath={workBasePath} lang="en" className="mt-12" />
+        <ProjectRail key={filter} projects={filtered} basePath={workBasePath} lang="en" className="mt-12" />
 
         {!loading && filtered.length === 0 && (
           <p className="mt-16 text-dim text-sm">No work of this type yet.</p>

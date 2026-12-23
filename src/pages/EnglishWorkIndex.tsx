@@ -12,7 +12,6 @@ import { ProjectFilters } from "@/components/ProjectFilters"
 export function EnglishWorkIndex() {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
-  const [industry, setIndustry] = useState<string>("הכל")
   useDocumentMeta("Selected Work · RAZ", "All of Raz Avramov's projects: websites, AI films and visual campaigns.")
   useHreflang("/work", "/en/work")
 
@@ -25,7 +24,7 @@ export function EnglishWorkIndex() {
     }
   }, [])
 
-  const filtered = visibleProjects(projects, filter, industry)
+  const filtered = visibleProjects(projects, filter)
 
   return (
     <>
@@ -54,14 +53,14 @@ export function EnglishWorkIndex() {
       <section dir="ltr" className="pb-28 md:pb-40 text-left">
         <div className="container">
           <Reveal delay={80} className="mt-4">
-            <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} lang="en" />
+            <ProjectFilters projects={projects} value={filter} onChange={setFilter} lang="en" />
           </Reveal>
 
           {loading && (
             <div className="mt-16 font-mono text-xs text-dim uppercase">Loading…</div>
           )}
 
-          <div key={filter + industry} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
+          <div key={filter} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
             {filtered.map((p, i) => (
               <Reveal key={p.slug} delay={Math.min(i, 8) * 50}>
                 <ProjectPosterCard project={p} href={`/en/work/${p.slug}`} lang="en" />

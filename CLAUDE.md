@@ -1295,13 +1295,15 @@ site next to a film next to a site. To reorder within a kind, change
 
 ## Project tags by industry
 
-Every project list has two filter rows, both from `ProjectFilters`: סוג (what was
-made, from `categories`) and ענף (who it was for, from `projects.industry`). Raz
-asked for the second on 2026-12-23 and said plainly that תחומים means industries,
-not kinds of work. One industry per project, typed in the admin's project form;
-`PROJECT_INDUSTRIES` in `src/lib/projectCategories.ts` fixes the order of the
-chips, and an industry it has not met still gets a chip at the end. A project
-with no industry (the studio's own film, `Tutti_ugc`) shows only under הכל.
+Every project list has **one** filter row, from `ProjectFilters`. It was two rows
+(סוג and ענף) for a few hours on 2026-12-23, and Raz rejected that the same day:
+he wanted the row as it was, with the industries added to it as site kinds,
+because "אתרי שיווק" and "אתרי חינוך" are what people search for. So a site with
+`projects.industry` set also belongs to `אתרי <ענף>`, derived in
+`projectCategories()`; nobody types that tag. Films and apps do not get one.
+One industry per project, typed in the admin's project form; it also shows as
+the lime tag on the card. `PROJECT_INDUSTRIES` in `src/lib/projectCategories.ts`
+fixes the order of the chips. Do not bring the second row back.
 Add a new list by rendering `ProjectFilters`, never by copying the chip markup:
 there were five copies of it before.
 

@@ -11,11 +11,10 @@ import { ProjectFilters } from "@/components/ProjectFilters"
 export function WorkIndex() {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
-  const [industry, setIndustry] = useState<string>("הכל")
   usePageSeo("seo_work")
   useHreflang("/work", "/en/work")
 
-  const filtered = visibleProjects(projects, filter, industry)
+  const filtered = visibleProjects(projects, filter)
 
   return (
     <>
@@ -27,14 +26,14 @@ export function WorkIndex() {
       <section className="pb-28 md:pb-40">
         <div className="container">
         <Reveal delay={80} className="mt-4">
-          <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} />
+          <ProjectFilters projects={projects} value={filter} onChange={setFilter} />
         </Reveal>
 
         {loading && (
           <div className="mt-16 font-mono text-xs text-dim uppercase">טוען…</div>
         )}
 
-        <div key={filter + industry} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
+        <div key={filter} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
           {filtered.map((p, i) => (
             <Reveal key={p.slug} delay={Math.min(i, 8) * 50}>
               <ProjectPosterCard project={p} href={`/work/${p.slug}`} />

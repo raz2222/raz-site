@@ -10,9 +10,8 @@ import { visibleProjects } from "@/lib/projectCategories"
 export function SelectedWork() {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
-  const [industry, setIndustry] = useState<string>("הכל")
 
-  const filtered = visibleProjects(projects, filter, industry)
+  const filtered = visibleProjects(projects, filter)
 
   return (
     <section id="work" className="py-28 md:py-40 section-divider">
@@ -32,14 +31,14 @@ export function SelectedWork() {
         </Reveal>
 
         <Reveal delay={80} className="mt-8">
-          <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} />
+          <ProjectFilters projects={projects} value={filter} onChange={setFilter} />
         </Reveal>
 
         {loading && (
           <div className="mt-16 font-mono text-xs text-dim uppercase">טוען…</div>
         )}
 
-        <ProjectRail key={filter + industry} projects={filtered} className="mt-12" />
+        <ProjectRail key={filter} projects={filtered} className="mt-12" />
 
         {!loading && filtered.length === 0 && (
           <p className="mt-16 text-dim text-sm">אין עדיין עבודות מהסוג הזה.</p>

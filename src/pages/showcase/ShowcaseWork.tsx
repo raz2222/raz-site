@@ -21,7 +21,6 @@ gsap.registerPlugin(ScrollTrigger)
 export function ShowcaseWork() {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
-  const [industry, setIndustry] = useState<string>("הכל")
   const gridRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   useDocumentMeta(
@@ -30,7 +29,7 @@ export function ShowcaseWork() {
     "/images/og-image.png"
   )
 
-  const filtered = visibleProjects(projects, filter, industry)
+  const filtered = visibleProjects(projects, filter)
 
   // Cards fade + rise in as the grid scrolls into view, staggered per
   // batch, instead of each card owning its own IntersectionObserver.
@@ -71,12 +70,12 @@ export function ShowcaseWork() {
       <section dir="ltr" className="pb-28 md:pb-40 text-left">
         <div className="container">
           <Reveal delay={80} className="mt-4">
-            <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} lang="en" />
+            <ProjectFilters projects={projects} value={filter} onChange={setFilter} lang="en" />
           </Reveal>
 
           {loading && <div className="mt-16 font-mono text-xs text-dim uppercase">Loading…</div>}
 
-          <div key={filter + industry} ref={gridRef} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
+          <div key={filter} ref={gridRef} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
             {filtered.map((p) => (
               <div key={p.slug} data-work-card style={reducedMotion ? undefined : { opacity: 0 }}>
                 <ProjectPosterCard project={p} href={`/work/${p.slug}`} lang="en" />
