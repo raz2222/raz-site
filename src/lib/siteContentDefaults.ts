@@ -1,13 +1,15 @@
 export type HeroContent = {
   heading_line1: string
   heading_line2: string
+  tagline: string
   subheading: string
   cta_label: string
   stats_line: string
 }
 export const HERO_DEFAULT: HeroContent = {
-  heading_line1: "אתרים וקריאייטיב",
-  heading_line2: "שאי אפשר להתעלם מהם.",
+  heading_line1: "בניית אתרים",
+  heading_line2: "וסרטוני AI לעסקים",
+  tagline: "אתרים וקריאייטיב שאי אפשר להתעלם מהם.",
   subheading: "אני בונה אתרים ויוצר סרטונים וקריאייטיב ב-AI למותגים שרוצים להיראות הרבה יותר טוב בדיגיטל.",
   cta_label: "בואו נדבר ←",
   stats_line: "AI Creative · Web Design · Development",

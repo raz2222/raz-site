@@ -206,6 +206,9 @@ export function Hero() {
             <br />
             <span className="text-gradient-neutral">{hero.heading_line2}</span>
           </h1>
+          {hero.tagline && (
+            <p className="mt-4 font-display font-medium text-[clamp(19px,2.2vw,30px)] leading-snug text-foreground/90">{hero.tagline}</p>
+          )}
         </div>
         <p ref={subRef} className="mt-6 max-w-xl text-dim text-base md:text-lg leading-relaxed">
           {hero.subheading}

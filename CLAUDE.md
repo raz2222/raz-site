@@ -1313,6 +1313,10 @@ title leaking onto `/en` would be worse than not being editable.
 This makes SEO the second thing on the deploy list at the top of this file. An
 edit reaches visitors at once and reaches Google on the next push to `main`.
 
+**The homepage H1 is "בניית אתרים וסרטוני AI לעסקים"** (Raz approved it on
+2026-12-23, for what people search); his line "אתרים וקריאייטיב שאי אפשר להתעלם
+מהם." moved to `tagline` under it. The English homepage kept its own.
+
 **Do not touch the homepage title.** Said on 2026-09-07, about
 `Made by RAZ | סרטוני AI, פרסומות AI ובניית אתרים`. It carries the three head
 terms and it is the string the whole site ranks under. The field exists in the
@@ -1383,7 +1387,8 @@ until he sends a real demo.
 categories alone, on `/work` and on the homepage's עבודות נבחרות (Hebrew and
 English) alike: the homepage filtered by `project_type` until 2026-12-21 and
 put video projects under אתרים. That section sits right under the free AI
-video offer (Raz, same day). The case study's קישור לפרויקט is a full-width
+video offer (Raz, same day). The case study's כניסה לפרויקט (`ProjectLink`, also
+floating at the bottom of the screen since 2026-12-23) is a full-width
 button, centred, at the bottom of the details block, on every screen size (Raz, 2026-12-20: apps and ads were showing under אתרים).
 `project_type` only picks the case study template, and the iPhone app and a UGC
 ad both ride on the website template; an `אפליקציות` project is never a site.

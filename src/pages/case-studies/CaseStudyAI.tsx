@@ -3,6 +3,7 @@ import { ImageLightbox } from "@/components/ImageLightbox"
 import { LinkedText } from "@/components/LinkedText"
 import { Link } from "react-router-dom"
 import type { ProjectRow } from "@/lib/supabase"
+import { ProjectLink } from "@/components/ProjectLink"
 import { Reveal } from "@/components/Reveal"
 import { Breadcrumbs } from "@/components/Breadcrumbs"
 import { AutoVideo } from "@/components/AutoVideo"
@@ -86,16 +87,7 @@ export function CaseStudyAI({ project, next }: { project: ProjectRow; next: Proj
             </MetaItem>
           )}
         </div>
-        {project.live_url && (
-          <a
-            href={project.live_url}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center w-full mt-10 text-center font-mono text-sm md:text-base font-bold uppercase tracking-wide bg-[#D1FE17] text-black rounded-[8px] px-6 py-4 hover:brightness-110 transition-[filter]"
-          >
-            קישור לפרויקט ←
-          </a>
-        )}
+        {project.live_url && <ProjectLink href={project.live_url} />}
       </Reveal>
 
       <section className="py-24 md:py-32">

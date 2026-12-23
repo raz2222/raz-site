@@ -47,6 +47,7 @@ const BLOCKS: BlockConfig[] = [
     fields: [
       { kind: "text", key: "heading_line1", label: "כותרת · שורה 1" },
       { kind: "text", key: "heading_line2", label: "כותרת · שורה 2" },
+      { kind: "text", key: "tagline", label: "משפט מתחת לכותרת" },
       { kind: "textarea", key: "subheading", label: "תת-כותרת", rows: 2 },
       { kind: "text", key: "cta_label", label: "טקסט כפתור" },
       { kind: "text", key: "stats_line", label: "שורת הוכחה (מספרים/ניסיון)" },
