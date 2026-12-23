@@ -1966,6 +1966,20 @@ it afterwards.
   in a frame and running axe in it. The result is written by hand into
   `_base/axe-results.json`, which the accessibility statement prints.
 
+**Where the domains stand (12-23).** Raz approved buying `lohet.site` and `livclinic.site`
+($1.49 each for the first year, $27 a year after) and said "as we did in real estate".
+There he bought the domains himself in the Vercel dashboard, so no session holds the
+registrant details, and the connector's `buy_domain` needs a name, phone and postal
+address on every call: it cannot buy without him supplying them, and they are not to be
+invented or written into this file. Chrome is not signed in to Vercel either. Nothing
+has been bought. Two Vercel projects already exist for the day the domains do,
+`lohet-burger` and `liv-clinic`, each linked to the site's own GitHub repository (not to
+this one, so a push here does not spend deployments on them). Their first deployment was
+refused by the 100-a-day limit and will happen on the next `publish.sh` after it clears.
+Then: add the domain to its project, set `domain` and `live=True` in `build.py`, build,
+publish, and add the Search Console TXT record through Vercel DNS as on the real-estate
+sites.
+
 ## The burger site's inner pages
 
 `demo-sites/_base/lohet_pages.py` generates Lohet's branch, FAQ, allergens, club,
