@@ -1326,8 +1326,8 @@ grid, two across on a phone, because a rail hides nineteen of twenty.
   have neither a cover nor a video and show a grey card until they get one.
 - **The name on the card is the title up to the first ` · `.** Titles stay
   written for search; the card takes the head.
-- `BrowserProjectCard` is no longer used by a list. It is still imported by the
-  case study pages; do not bring it back to a list.
+- `BrowserProjectCard` is no longer used by a project list. The service pages
+  still use it for their "relevant projects" block.
 
 What her site does that this one does not, and why it was left: her projects
 link straight to the client's live site and have no case study page. Ours keep
