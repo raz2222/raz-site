@@ -510,12 +510,18 @@ html.a11y-motion .lost-0{animation:none}
   .bx-price{font-size:48px}
 }
 
-/* ---- תצוגת המודלים האמיתיים ---- */
-.bx-gl{position:absolute;inset:0;width:100%;height:100%;display:none}
-.bx.is-gl .bx-gl{display:block}
-.bx.is-gl .bx-stack{display:none}
-.bx-load{position:absolute;inset:0;display:none;place-items:center;font:700 30px var(--disp);letter-spacing:.02em;color:var(--must)}
-.bx.is-loading .bx-load{display:grid}
-.bx.is-loading .bx-stack,.bx.is-loading .bx-hint{visibility:hidden}
-@media(prefers-reduced-motion:no-preference){.bx.is-loading .bx-load{animation:bx-pulse 1.1s ease-in-out infinite}}
-@keyframes bx-pulse{50%{opacity:.45}}
+/* ---- בורגר משכבות צילום: כל רכיב הוא תמונה אמיתית ---- */
+.bx-photo{position:absolute;left:50%;top:50%;width:0;height:0;display:none}
+.bx.is-photo .bx-photo{display:block}
+.bx.is-photo .bx-stack,.bx.is-photo .bx-floor{display:none}
+.bx.is-photo .bx-stage{cursor:default;touch-action:pan-y}
+.ph{position:absolute;left:0;top:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph::before{content:"";position:absolute;inset:auto 6% -7% 6%;height:46%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.26),transparent);z-index:-1;pointer-events:none}
+.ph-in{position:relative}
+.ph img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ph.k-pickles .ph-in{aspect-ratio:2.5/1}
+.ph.k-pickles img{position:absolute;width:42%}
+.ph.k-pickles img:nth-child(1){left:0;bottom:0;rotate:-14deg}
+.ph.k-pickles img:nth-child(2){left:30%;bottom:26%;rotate:22deg}
+.ph.k-pickles img:nth-child(3){left:58%;bottom:2%;rotate:-38deg}
+.ph.is-lock{cursor:default}
