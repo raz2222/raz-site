@@ -1975,19 +1975,22 @@ it afterwards.
   in a frame and running axe in it. The result is written by hand into
   `_base/axe-results.json`, which the accessibility statement prints.
 
-**Where the domains stand (12-23).** Raz approved buying `lohet.site` and `livclinic.site`
-($1.49 each for the first year, $27 a year after) and said "as we did in real estate".
-There he bought the domains himself in the Vercel dashboard, so no session holds the
-registrant details, and the connector's `buy_domain` needs a name, phone and postal
-address on every call: it cannot buy without him supplying them, and they are not to be
-invented or written into this file. Chrome is not signed in to Vercel either. Nothing
-has been bought. Two Vercel projects already exist for the day the domains do,
-`lohet-burger` and `liv-clinic`, each linked to the site's own GitHub repository (not to
-this one, so a push here does not spend deployments on them). Their first deployment was
-refused by the 100-a-day limit and will happen on the next `publish.sh` after it clears.
-Then: add the domain to its project, set `domain` and `live=True` in `build.py`, build,
-publish, and add the Search Console TXT record through Vercel DNS as on the real-estate
-sites.
+**Where the domains stand (12-24).** `lohet.site` and `livclinic.site` are registered in
+the Vercel team, $1.49 each for the first year, with **auto-renew off**: the renewal is $27
+a year, so they expire on 2027-12-24 unless Raz decides otherwise. Each is attached to its
+own project (`lohet-burger`, `liv-clinic`), `www` redirects 308 to the apex, and `build.py`
+has `domain` set and `live=True`, so robots, the sitemap and the canonical are on the
+domain and indexing is open. The projects are linked to the sites' own GitHub repositories,
+not to this one, so a push here spends no deployments on them. **Their first deployment has
+not happened**: Vercel refused it under the 100-a-day limit on the hobby plan, and nothing
+retries by itself. `bash demo-sites/_base/publish.sh` after the limit clears triggers it;
+until then the domains serve nothing. Still to do once they load: the Search Console TXT
+record through Vercel DNS, as on the real-estate sites, and the two demo sites in the
+portfolio on the main site (a main-site change, so it waits for his yes).
+The registrant details for a domain purchase are the same on every call and are in the
+memory note `domain-registrant-details`, never in this file: this repository is public.
+A session that needs them and does not find them should search the transcripts for an
+earlier `buy_domain` call before asking Raz, who has had to repeat them once already.
 
 ## The burger site's inner pages
 
