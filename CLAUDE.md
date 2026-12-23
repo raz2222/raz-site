@@ -1797,3 +1797,13 @@ that stacking on 2026-12-23, so anything else pinned to the bottom of a phone
 screen goes under it, never over it. Its choices are classes on `<html>`
 (`a11y-contrast`, `a11y-links`, `a11y-motion`, `a11y-font`) plus a root font
 size, styled at the end of `src/index.css` and kept in `localStorage`.
+
+## The baseline for every other site
+
+`.claude/skills/site-baseline/` is this site's basics written down for reuse:
+header, footer, the four legal pages, cookie consent, accessibility, security
+headers, forms, inner pages, blog and SEO plumbing, each with the file paths it
+was read from and a static Hebrew snippet. Raz asked for it on 2026-12-23 so
+every site he builds comes out with the same structure. Its "Known gaps"
+section lists what this site itself still lacks; those are findings, not
+approved work. When something basic changes here, change the skill with it.
