@@ -1825,29 +1825,33 @@ that have no Hebrew and make the Hebrew. `fonts-lab/` is the pilot, built
 before any shop so the quality is judged first.
 
 - **`build.py` is the whole foundry.** Each letter is centre lines on a
-  6-unit grid (`SKEL`); a style in `STYLES` scales the grid, rounds the
-  corners and gives the lines a weight, and fontTools writes TTF and WOFF2
-  into `dist/`. Needs `pip install fonttools shapely brotli`; nothing on
-  Vercel runs it.
-- **Raz called the first two "very basic" the same day.** What he means by a
-  font worth selling is a loud display face with character: Fontiada's Turbo
-  (black, wide, thick beams) and the Bowlby One headlines on thunder-buns.com.
-  Round two is `fat`, drawn next to Bowlby One, with `fat-fast` (leaning left,
-  the way Hebrew reads) and `fat-3d` (block shadow). Do not offer him plain
-  text sans faces again.
-- **A black weight needs its own skeletons** (`FAT_SKEL`): pe and tet keep
-  only a tooth, he and qof a short leg, digits get thinner beams, and
-  three-stem letters are widened per letter (`wide`). Horizontals come out
-  thicker than stems by buffering in a squashed space and stretching back.
-- **The first two**, names temporary: `geo` (sits next to Poppins Medium)
-  and `narrow` (next to Bebas Neue). 55 glyphs each, one weight, no niqqud,
-  no kerning, outlines are straight segments rather than curves, no OTF.
+  6-unit grid (`SKEL`); a style scales the grid, shapes the corners, gives the
+  lines a weight and may run effects (slant, block shadow, outline, inline,
+  stripes, pixels, a wobbling hand). fontTools writes TTF and WOFF2 into
+  `dist/` and the list into `fonts.js`. Needs `pip install fonttools shapely
+  brotli`; nothing on Vercel runs it. A new font is one line in `CATALOG`.
+- **Raz called the first two (a geometric and a narrow sans) "very basic".**
+  What he means by a font worth selling is a loud display face with
+  character: Fontiada's Turbo (black, wide, thick beams) and the Bowlby One
+  headlines on thunder-buns.com. He liked the fat one ("יפה") and asked for
+  about fifty. Do not lead with plain text sans faces again.
+- **52 fonts, nine drawing families** (geometric, round, narrow, techno, fat,
+  beams, broad pen, pixel, hand), names temporary and not checked against
+  existing font names. They are one set of skeletons under different
+  parameters, not 52 separate drawings; Raz was told so and marks keepers on
+  the page ("לסמן", kept in his browser, with a copy button). 53 Hebrew
+  glyphs each, no Latin, no niqqud, no kerning, straight segments, no OTF.
+- **A heavy weight swaps skeletons by itself** (`FAT_SKEL`, past `HEAVY`): pe
+  and tet keep only a tooth, he and qof a short leg, digits get thinner
+  beams. `GAP` widens a letter until its tightest counter survives the weight.
+  Beams come out thicker than stems by buffering in a squashed space.
 - **Nothing is read from the Latin font's file, and its name is never ours.**
   Only its proportions were measured (stem, heights). A Hebrew derived from an
   OFL font's outlines would have to stay OFL and could not be sold on its
   own; a commercial name is a trademark. Drawn from scratch, own name,
   "pairs with X" at most. Not vetted by a lawyer.
-- `index.html` is the tester (own text, size, dark, glyph grid). Raz sees it
+- `index.html` is the catalogue (own text, size, dark, family filter, glyph
+  grid, marking). Raz sees it
   as a private Claude artifact, "פיילוט פונטים עבריים"; it is not deployed.
 - No shop, cart or payment exists. Those wait on Raz approving the letters.
 

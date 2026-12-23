@@ -1,13 +1,14 @@
 """Builds the pilot Hebrew fonts from skeletons drawn here.
 
 Every letter is a set of centre lines on a 6-unit-high grid (SKEL). A style
-scales the grid, rounds the corners and gives the lines a thickness. Nothing is
-read from any existing font file.
+scales the grid, shapes the corners, gives the lines a weight, and may run
+effects over the result (slant, block shadow, outline, stripes, pixels).
+Nothing is read from any existing font file.
 
     pip install fonttools shapely brotli
-    python3 build.py
+    python3 build.py            # writes dist/*.ttf, dist/*.woff2 and fonts.js
 """
-import math, os
+import json, math, os, random
 from shapely.geometry import LineString, Point, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
@@ -18,6 +19,7 @@ from fontTools.ttLib import TTFont
 
 D = -2.4   # descender depth, in grid units
 A = 8.4    # lamed's ascender
+H = 700    # height of a Hebrew letter in font units
 
 def dot(x, y): return ("dot", x, y)
 
@@ -78,18 +80,9 @@ SKEL = {
 }
 SKEL["9"] = [[(4.2-x, 6-y) for x, y in SKEL["6"][0]]]
 
-STYLES = {
- # Geometric, one stroke weight, round bowls: drawn to sit next to a
- # geometric Latin sans of medium weight (stem about 110, x-height 550).
- "geo": dict(name="Pilot Geo", ux=88, uy=85.5, t=108, fillet=175, round_dot=True, sb=62),
- # Narrow, heavy, squared with tight corners: drawn to sit next to a
- # condensed all-caps display face 700 high.
- "narrow": dict(name="Pilot Narrow", ux=56, uy=98.3, t=110, fillet=42, round_dot=False, sb=40,
-   # letters with three stems need the room a narrow grid does not give them
-   wide={"ש":1.25,"ט":1.35,"₪":2.0,"מ":1.15,"ע":1.15,"א":1.15,"פ":1.1,"צ":1.1,"ץ":1.15,"ת":1.1}),
-}
-
-# Heavy-weight skeletons: at this weight a pe cannot curl and a mem needs air.
+# Heavy beams leave no room for a curl in pe or a long leg in he: these
+# replace the letters above once the horizontal weight passes HEAVY.
+HEAVY = 170
 FAT_SKEL = {
  "פ": [[(0,0),(4.7,0),(4.7,6),(0.4,6),(0.4,4.75)]],
  "ף": [[(4.7,D),(4.7,6),(0.4,6),(0.4,4.75)]],
@@ -100,111 +93,256 @@ FAT_SKEL = {
  "ל": [[(0.2,7.9),(0.2,6),(4.4,6),(4.4,3.6),(2.0,0)]],
  "ך": [[(0,6),(4.4,6),(4.4,-1.9)]], "ן": [[(0,6),(1.3,6),(1.3,-1.9)]],
  "ץ": [[(0.4,6),(2.3,3.2),(2.3,-1.9)], [(4.4,6),(4.2,4.6),(2.3,3.2)]],
+ "?": [[(0.3,4.9),(1.3,6),(2.4,6),(3.4,4.9),(3.4,4.3),(1.85,3.4),(1.85,3.2)], dot(1.85,0.1)],
+ "!": [[(0.5,6),(0.5,3.5)], dot(0.5,0.1)],
 }
-FAT = dict(ux=95, uy=77.5, t=250, th=235, fillet=55, round_dot=False, sb=22, soften=16, skel=FAT_SKEL,
-           digit=dict(t=215, th=150),
-           wide={"ש":1.5,"ט":1.45,"₪":2.1,"מ":1.35,"ע":1.25,"א":1.3,"צ":1.25,"ץ":1.25,"ת":1.3,"ג":1.2,"ס":1.05,
-                 "נ":1.25,"ו":1.0,"ז":1.25,"2":1.25,"3":1.25,"4":1.3,"5":1.25,"6":1.25,"7":1.2,"8":1.25,"9":1.25,"0":1.25,"?":1.6})
-STYLES["fat"] = dict(FAT, name="Pilot Fat")
-# leans the way Hebrew is read, to the left
-STYLES["fat-fast"] = dict(FAT, name="Pilot Fat Fast", slant=-0.2)
-# a solid block shadow down and to the left, a hairline of air between it and the face
-STYLES["fat-3d"] = dict(FAT, name="Pilot Fat 3D", shadow=(-64, -64), gap=20, t=225, th=212, soften=10)
+# Tightest distance between two stems of a letter, in grid units. A letter is
+# widened until that gap holds a counter worth having at the style's weight.
+GAP = {"ש":2.7,"ט":2.05,"₪":1.45,"מ":2.1,"ע":3.4,"א":3.0,"צ":2.9,"ץ":2.1,"ת":3.4,"ג":3.2,"נ":2.7,"?":3.0}
+GAP.update({d: 3.0 for d in "023456789"})
 
-def fillet(pts, r):
-    """Round each inner vertex of a line with a quadratic arc."""
+def fillet(pts, r, segs=12):
+    """Round (segs=12) or chamfer (segs=1) each inner vertex of a line."""
     closed = pts[0] == pts[-1] and len(pts) > 3
     n = len(pts); out = []
-    idx = range(n - 1) if closed else range(n)
-    for i in idx:
+    for i in (range(n - 1) if closed else range(n)):
         b = pts[i]
-        if not closed and i in (0, n - 1):
+        if r <= 0 or (not closed and i in (0, n - 1)):
             out.append(b); continue
         a = pts[i - 1] if i > 0 else pts[n - 2]
         c = pts[i + 1]
         la = math.dist(a, b); lc = math.dist(b, c)
+        if la < 1e-6 or lc < 1e-6: out.append(b); continue
         d = min(r, la / 2, lc / 2)
         p = (b[0] + (a[0]-b[0]) * d / la, b[1] + (a[1]-b[1]) * d / la)
         q = (b[0] + (c[0]-b[0]) * d / lc, b[1] + (c[1]-b[1]) * d / lc)
-        for k in range(13):
-            s = k / 12
+        for k in range(segs + 1):
+            s = k / segs
             out.append(((1-s)**2*p[0] + 2*s*(1-s)*b[0] + s*s*q[0],
                         (1-s)**2*p[1] + 2*s*(1-s)*b[1] + s*s*q[1]))
     if closed: out.append(out[0])
     return out
 
-def outline(ch, st):
-    t = st["t"]; th = st.get("th", t)
-    if ch.isdigit() and "digit" in st:
-        t = st["digit"]["t"]; th = st["digit"]["th"]
-    k = t / th            # draw in a squashed space so horizontals come out thicker
+def strokes(ch, st, heavy):
+    sk = SKEL[ch]
+    if heavy and ch in FAT_SKEL: sk = FAT_SKEL[ch]
+    if st.get("snap"):   # pixel styles: every point on the grid
+        sk = [s if s[0] == "dot" else [(round(x), round(y)) for x, y in s] for s in sk]
+    w = st.get("wobble")
+    if w:                # a hand that does not hit the same spot twice
+        rnd = random.Random(st["key"] + ch)
+        out = []
+        for s in sk:
+            if s[0] == "dot": out.append(s); continue
+            pts = []
+            for i, p in enumerate(s):
+                if i: pts.append(((s[i-1][0]+p[0])/2, (s[i-1][1]+p[1])/2))
+                pts.append(p)
+            out.append([(x + rnd.uniform(-w, w), y + rnd.uniform(-w, w)) for x, y in pts])
+        sk = out
+    return sk
+
+def base_shape(ch, st):
+    thin = ch.isdigit() or ch == "?"
+    if "nib" in st:
+        a, b, deg = st["nib"]
+        if thin: a = min(a, 76)
+        phi = math.radians(deg)
+        th = 2 * math.hypot(a * math.cos(phi), b * math.sin(phi)); t = 2.6 * b
+    else:
+        t = st["t"]; th = st.get("th", t)
+        if thin and th > 150: th = 150; t = min(t, 215)
+    heavy = th >= HEAVY
+    ux = st["ux"]
+    need = (t + max(45, 0.5 * t)) / (GAP.get(ch, 4.4) * ux)
+    ux *= min(2.2, max(1, need))
+    uy = (H - th) / 6
+    sk = strokes(ch, st, heavy)
     parts = []; ys = []
-    ux = st["ux"] * st.get("wide", {}).get(ch, 1)
-    uy = (700 - th) / 6 if "th" in st else st["uy"]
-    for s in st.get("skel", {}).get(ch, SKEL[ch]):
+    if "nib" in st:
+        def inv(g): return affinity.scale(affinity.rotate(g, -deg, origin=(0, 0)), 1, b/a, origin=(0, 0))
+        def fwd(g): return affinity.rotate(affinity.scale(g, 1, a/b, origin=(0, 0)), deg, origin=(0, 0))
+        for s in sk:
+            if s[0] == "dot":
+                parts.append(fwd(inv(Point(s[1]*ux, s[2]*uy)).buffer(b * 1.15, 24)))
+            else:
+                line = LineString(fillet([(x*ux, y*uy) for x, y in s], st["fillet"]))
+                parts.append(fwd(inv(line).buffer(b, 24)))
+        return affinity.translate(unary_union(parts), 0, th/2)
+    k = t / th               # draw in a squashed space so beams come out thicker than stems
+    rc = st.get("cap") == "round"
+    for s in sk:
         if s[0] == "dot":
-            r = t * 0.62 if "th" not in st else t * 0.42
+            r = t * (0.62 if th < HEAVY else 0.42)
             c = (s[1]*ux, (s[2]*uy + r - th/2 + 2) * k)
-            parts.append(Point(c).buffer(r, 24) if st["round_dot"] else box(c[0]-r, c[1]-r*k, c[0]+r, c[1]+r*k))
+            sq = st.get("dot") != "round" and not rc
+            parts.append(box(c[0]-r, c[1]-r*k, c[0]+r, c[1]+r*k) if sq else Point(c).buffer(r, 24))
             ys += [c[1] - r*k + t/2, c[1] + r*k - t/2]
             continue
         pts = [(x*ux, y*uy*k) for x, y in s]
         ys += [p[1] for p in pts]
         closed = pts[0] == pts[-1] and len(pts) > 3
-        line = LineString(fillet(pts, st["fillet"]))
-        parts.append(line.buffer(t/2, 16, cap_style=1 if closed else 3, join_style=1))
+        line = LineString(fillet(pts, st.get("fillet", 0), st.get("segs", 12)))
+        sharp = st.get("fillet", 0) == 0 or st.get("segs", 12) == 1
+        parts.append(line.buffer(t/2, 16, cap_style=1 if (closed or rc) else 3,
+                                 join_style=2 if sharp and not rc else 1, mitre_limit=2.0))
     shape = unary_union(parts)
-    # square caps overshoot on slanted strokes: cut flat at the stroke's own limits
-    shape = shape.intersection(box(-9999, min(ys) - t/2, 9999, max(ys) + t/2))
+    if not rc:   # square caps overshoot on slanted strokes: cut flat at the stroke's own limits
+        shape = shape.intersection(box(-9999, min(ys) - t/2, 9999, max(ys) + t/2))
     shape = affinity.scale(shape, 1, 1/k, origin=(0, 0))
-    shape = affinity.translate(shape, 0, th/2)
-    if st.get("soften"):
-        r = st["soften"]
-        shape = shape.buffer(-r, 8).buffer(r, 8).buffer(r, 8).buffer(-r, 8)
+    return affinity.translate(shape, 0, th/2)
+
+def soften(s, r): return s.buffer(-r, 8).buffer(r, 8).buffer(r, 8).buffer(-r, 8)
+
+def fx(shape, st):
+    if shape.is_empty: return shape
+    if st.get("soften"): shape = soften(shape, st["soften"])
+    if st.get("pixel"):
+        cell = st["pixel"]; x0, y0, x1, y1 = shape.bounds; cells = []
+        gap = st.get("pixgap", 0)
+        for i in range(math.floor(x0 / cell), math.ceil(x1 / cell) + 1):
+            for j in range(math.floor(y0 / cell) - 1, math.ceil(y1 / cell) + 1):
+                sq = box(i*cell, j*cell, (i+1)*cell, (j+1)*cell)
+                if shape.intersection(sq).area >= st.get("cover", 0.5) * cell * cell:
+                    c = sq.centroid
+                    cells.append(c.buffer(cell * 0.43, 12) if st.get("pixdot")
+                                 else box(i*cell + gap, j*cell + gap, (i+1)*cell - gap, (j+1)*cell - gap))
+        shape = unary_union(cells)
+    if st.get("outline"):
+        shape = shape.difference(shape.buffer(-st["outline"], 8))
+    if st.get("inline"):
+        inset, w = st["inline"]
+        shape = shape.difference(shape.buffer(-inset, 8).difference(shape.buffer(-inset - w, 8)))
+    if st.get("slice"):       # one clean cut through the middle
+        y, w = st["slice"]; shape = shape.difference(box(-9999, y, 9999, y + w))
+    if st.get("stripes"):     # lines that thicken toward the foot
+        cuts = [box(-9999, y, 9999, y + w) for y, w in st["stripes"]]
+        shape = shape.difference(unary_union(cuts))
     if st.get("slant"):
         shape = affinity.affine_transform(shape, [1, st["slant"], 0, 1, 0, 0])
     if st.get("shadow"):
         dx, dy = st["shadow"]; n = 16
         ext = unary_union([affinity.translate(shape, dx*i/n, dy*i/n) for i in range(1, n + 1)])
-        shape = unary_union([shape, ext.difference(shape.buffer(st["gap"], 8))])
-        shape = shape.buffer(0)
-    shape = shape.simplify(0.6)
-    shape = affinity.translate(shape, st["sb"] - shape.bounds[0], 0)
-    return shape, round(shape.bounds[2] + st["sb"])
+        shape = unary_union([shape, ext.difference(shape.buffer(st.get("gap", 20), 8))]).buffer(0)
+    return shape
+
+def outline(ch, st):
+    shape = fx(base_shape(ch, st), st).simplify(0.6)
+    sb = st.get("sb", max(18, round(66 - 0.18 * st.get("t", 80))))
+    shape = affinity.translate(shape, sb - shape.bounds[0], 0)
+    return shape, round(shape.bounds[2] + sb), sb
 
 def glyph(shape):
     pen = TTGlyphPen(None)
-    polys = [shape] if shape.geom_type == "Polygon" else list(shape.geoms)
+    polys = [shape] if shape.geom_type == "Polygon" else [g for g in shape.geoms if g.geom_type == "Polygon"]
     for poly in polys:
         poly = orient(poly, -1)
         for ring in [poly.exterior, *poly.interiors]:
             pts = [(round(x), round(y)) for x, y in ring.coords[:-1]]
+            if len(pts) < 3: continue
             pen.moveTo(pts[0])
             for p in pts[1:]: pen.lineTo(p)
             pen.closePath()
     return pen.glyph()
 
-def build(key):
-    st = STYLES[key]
-    order = [".notdef", "space"]; cmap = {32: "space"}; glyphs = {}; adv = {}
-    e = TTGlyphPen(None); glyphs[".notdef"] = e.glyph(); adv[".notdef"] = 500
-    e = TTGlyphPen(None); glyphs["space"] = e.glyph(); adv["space"] = round(st["ux"] * 2.6)
+# ---------------------------------------------------------------- the catalogue
+# family, key, Hebrew name, one line, parameters. Names are placeholders.
+STRIPES = [(60, 14), (140, 20), (225, 28), (318, 38)]
+FATB = dict(ux=95, t=250, th=235, fillet=55, soften=16)
+CATALOG = [
+ # geometric: one weight of line, round bowls
+ ("גאומטרי", "geo-light", "קו דק", "גאומטרי דק ואוורירי", dict(ux=88, t=58, fillet=175)),
+ ("גאומטרי", "geo", "קו", "גאומטרי במשקל בינוני", dict(ux=88, t=108, fillet=175)),
+ ("גאומטרי", "geo-bold", "קו עבה", "גאומטרי מודגש", dict(ux=92, t=158, fillet=150)),
+ ("גאומטרי", "geo-wide", "מרחב", "גאומטרי רחב לכותרות שקטות", dict(ux=124, t=96, fillet=200)),
+ ("גאומטרי", "geo-wide-light", "מרחב דק", "רחב ודק, אופנתי", dict(ux=124, t=46, fillet=200)),
+ # round: round ends too
+ ("עגול", "round-light", "חלוק דק", "קצוות עגולים, דק", dict(ux=88, t=66, fillet=175, cap="round")),
+ ("עגול", "round", "חלוק", "קצוות עגולים, ידידותי", dict(ux=90, t=122, fillet=160, cap="round")),
+ ("עגול", "round-black", "בועה", "עגול ושמן, לילדים ולאוכל", dict(ux=98, t=215, th=215, fillet=90, cap="round")),
+ ("עגול", "round-outline", "בועה חלולה", "בועה בקו מתאר", dict(ux=98, t=215, th=215, fillet=90, cap="round", outline=26)),
+ ("עגול", "round-3d", "בועה תלת־ממד", "בועה עם צל בלוק", dict(ux=98, t=200, th=200, fillet=90, cap="round", shadow=(-58, -58), gap=18)),
+ # narrow
+ ("צר", "narrow-light", "עמוד דק", "צר ודק", dict(ux=56, t=58, fillet=42)),
+ ("צר", "narrow", "עמוד", "צר וכבד לכותרות", dict(ux=56, t=110, fillet=42)),
+ ("צר", "narrow-black", "עמוד שחור", "צר ושחור, לפוסטרים", dict(ux=60, t=170, th=190, fillet=30, soften=8)),
+ ("צר", "narrow-fast", "עמוד מהיר", "צר ונטוי", dict(ux=56, t=110, fillet=42, slant=-0.2)),
+ ("צר", "narrow-stripes", "עמוד פסים", "צר עם פסי מהירות", dict(ux=60, t=170, th=190, fillet=30, stripes=STRIPES)),
+ # square and techno
+ ("טכנו", "square", "זווית", "פינות חדות, משקל אחיד", dict(ux=88, t=104, fillet=0)),
+ ("טכנו", "square-bold", "זווית עבה", "פינות חדות, מודגש", dict(ux=92, t=165, fillet=0)),
+ ("טכנו", "chamfer", "משושה", "פינות קטומות", dict(ux=88, t=96, fillet=120, segs=1)),
+ ("טכנו", "chamfer-bold", "משושה עבה", "פינות קטומות, כבד", dict(ux=94, t=190, th=190, fillet=110, segs=1)),
+ ("טכנו", "chamfer-fast", "משושה מהיר", "קטום ונטוי, ספורט", dict(ux=94, t=190, th=190, fillet=110, segs=1, slant=-0.22)),
+ ("טכנו", "chamfer-inline", "משושה ניאון", "קטום עם קו פנימי", dict(ux=94, t=190, th=190, fillet=110, segs=1, inline=(68, 26))),
+ # fat
+ ("שמן", "fat", "גוש", "שחור, רחב, קורות עבות", dict(FATB)),
+ ("שמן", "fat-fast", "גוש מהיר", "נטוי לכיוון הקריאה", dict(FATB, slant=-0.2)),
+ ("שמן", "fat-3d", "גוש תלת־ממד", "עם צל בלוק", dict(FATB, t=225, th=212, soften=10, shadow=(-64, -64), gap=20)),
+ ("שמן", "fat-outline", "גוש חלול", "קו מתאר בלבד", dict(FATB, outline=30)),
+ ("שמן", "fat-inline", "גוש ניאון", "קו לבן בפנים", dict(FATB, inline=(84, 24))),
+ ("שמן", "fat-slice", "גוש חתוך", "חתך אחד באמצע", dict(FATB, slice=(338, 24))),
+ ("שמן", "fat-stripes", "גוש פסים", "פסי מהירות רטרו", dict(FATB, stripes=STRIPES)),
+ ("שמן", "fat-fast-stripes", "גוש טורבינה", "נטוי עם פסים", dict(FATB, stripes=STRIPES, slant=-0.2)),
+ ("שמן", "fat-square", "בלוק", "בלי שום עיגול", dict(ux=95, t=250, th=235, fillet=0)),
+ ("שמן", "fat-wide", "גוש רחב", "רחב במיוחד", dict(FATB, ux=128)),
+ ("שמן", "fat-soft", "מרשמלו", "פינות רכות מאוד", dict(ux=98, t=240, th=225, fillet=95, soften=44)),
+ # beams: thick horizontals over thin stems, the classic Hebrew poster
+ ("קורות", "beam", "קורה", "קורות עבות, רגליים דקות", dict(ux=74, t=84, th=175, fillet=0)),
+ ("קורות", "beam-narrow", "קורה צרה", "קורות עבות, צר", dict(ux=54, t=70, th=165, fillet=0)),
+ ("קורות", "beam-black", "קורה שחורה", "ניגוד חזק, כבד", dict(ux=84, t=130, th=235, fillet=0)),
+ ("קורות", "beam-round", "קורה רכה", "קורות עבות, פינות עגולות", dict(ux=78, t=90, th=180, fillet=70)),
+ ("קורות", "beam-3d", "קורה תלת־ממד", "קורות עם צל", dict(ux=84, t=120, th=215, fillet=0, shadow=(-52, -52), gap=16)),
+ ("קורות", "stem", "עמודים", "ניגוד הפוך: רגליים עבות, קורות דקות", dict(ux=98, t=215, th=92, fillet=40)),
+ ("קורות", "stem-narrow", "עמודים צר", "ניגוד הפוך, צר", dict(ux=62, t=150, th=80, fillet=20)),
+ # broad pen
+ ("קולמוס", "nib-light", "קולמוס דק", "קולמוס רחב, עדין", dict(ux=84, nib=(78, 22, 14), fillet=120, sb=34)),
+ ("קולמוס", "nib", "קולמוס", "קולמוס רחב, קצוות עגולים", dict(ux=84, nib=(108, 36, 14), fillet=120, sb=30)),
+ ("קולמוס", "nib-bold", "קולמוס עבה", "קולמוס כבד", dict(ux=92, nib=(128, 54, 14), fillet=110, sb=26)),
+ ("קולמוס", "nib-flat", "קולמוס ישר", "ניגוד חד, רשמי", dict(ux=82, nib=(118, 20, 0), fillet=90, sb=34)),
+ ("קולמוס", "nib-fast", "קולמוס נטוי", "קולמוס בזווית, נטוי", dict(ux=84, nib=(104, 34, 32), fillet=120, sb=30, slant=-0.16)),
+ ("קולמוס", "nib-narrow", "קולמוס צר", "קולמוס צר לכותרות", dict(ux=58, nib=(112, 30, 10), fillet=60, sb=28)),
+ # pixel
+ ("פיקסל", "pixel", "פיקסל", "שבעה פיקסלים לגובה", dict(ux=100, t=100, fillet=0, snap=True, pixel=100, cover=0.4, sb=50)),
+ ("פיקסל", "pixel-led", "נורות", "שלט נורות", dict(ux=100, t=100, fillet=0, snap=True, pixel=100, cover=0.4, pixdot=True, sb=50)),
+ ("פיקסל", "pixel-grid", "אריחים", "פיקסלים עם רווח", dict(ux=100, t=100, fillet=0, snap=True, pixel=100, cover=0.4, pixgap=7, sb=50)),
+ ("פיקסל", "pixel-fat", "ארקייד", "שמן, שמונה ביט", dict(ux=95, t=250, th=235, fillet=0, pixel=47, cover=0.5)),
+ # by hand
+ ("יד", "hand", "טוש", "טוש עבה, קצת עקום", dict(ux=90, t=112, fillet=60, cap="round", wobble=0.3)),
+ ("יד", "hand-thin", "עיפרון", "קו יד דק", dict(ux=90, t=46, fillet=60, cap="round", wobble=0.3)),
+ ("יד", "hand-fat", "מספריים", "גזור מנייר, שמן ועקום", dict(ux=98, t=240, th=225, fillet=0, wobble=0.24)),
+]
+
+def build(key, name, st):
+    st = dict(st, key=key)
+    order = [".notdef", "space"]; cmap = {32: "space"}; glyphs = {}; met = {}
+    for g, w in ((".notdef", 500), ("space", round(st["ux"] * 2.6))):
+        glyphs[g] = TTGlyphPen(None).glyph(); met[g] = (w, 0)
     for ch in SKEL:
         gn = "uni%04X" % ord(ch)
-        shape, w = outline(ch, st)
-        order.append(gn); cmap[ord(ch)] = gn; glyphs[gn] = glyph(shape); adv[gn] = w
+        shape, w, sb = outline(ch, st)
+        order.append(gn); cmap[ord(ch)] = gn; glyphs[gn] = glyph(shape); met[gn] = (w, sb)
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
-    fb.setupHorizontalMetrics({g: (adv[g], st["sb"] if g.startswith("uni") else 0) for g in order})
+    fb.setupHorizontalMetrics(met)
     fb.setupHorizontalHeader(ascent=1000, descent=-320)
-    fb.setupNameTable({"familyName": st["name"], "styleName": "Regular"})
+    fb.setupNameTable({"familyName": "Pilot " + key, "styleName": "Regular"})
     fb.setupOS2(sTypoAscender=1000, sTypoDescender=-320, usWinAscent=1000, usWinDescent=320)
     fb.setupPost()
-    os.makedirs("dist", exist_ok=True)
     ttf = f"dist/{key}.ttf"; fb.save(ttf)
-    f = TTFont(ttf, recalcBBoxes=True); f.save(ttf)   # real side bearings
     f = TTFont(ttf); f.flavor = "woff2"; f.save(f"dist/{key}.woff2")
-    print(key, len(order), "glyphs", os.path.getsize(f"dist/{key}.woff2"), "bytes woff2")
+    return os.path.getsize(f"dist/{key}.woff2")
 
 if __name__ == "__main__":
-    for k in STYLES: build(k)
+    os.makedirs("dist", exist_ok=True)
+    keep = {k + e for _, k, *_ in CATALOG for e in (".ttf", ".woff2")}
+    for f in os.listdir("dist"):
+        if f not in keep: os.remove(os.path.join("dist", f))
+    total = 0
+    for fam, key, name, line, st in CATALOG:
+        total += build(key, name, st)
+    with open("fonts.js", "w", encoding="utf-8") as f:
+        f.write("window.FONTS=" + json.dumps(
+            [dict(f=fam, k=key, n=name, d=line) for fam, key, name, line, _ in CATALOG],
+            ensure_ascii=False) + ";\nwindow.GLYPHS=" + json.dumps("".join(SKEL), ensure_ascii=False) + ";\n")
+    print(len(CATALOG), "fonts,", len(SKEL) + 2, "glyphs each,", total // 1024, "KB of woff2")
