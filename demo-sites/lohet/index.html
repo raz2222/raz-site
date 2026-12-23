@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>לוהט · סמאש בורגר (אתר דוגמה)</title>
 <meta name="description" content="לוהט הוא מותג בדיוני של סמאש בורגר. אתר דוגמה שנבנה על ידי Made by RAZ.">
-<meta name="theme-color" content="#2A1033">
+<meta name="theme-color" content="#12220F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -24,38 +24,63 @@
 
 <header class="nav">
   <a class="logo" href="#top" aria-label="לוהט, לראש העמוד">לוהט<b>.</b></a>
-  <nav aria-label="ניווט ראשי">
-    <a href="#menu">תפריט</a>
-    <a href="#how">איך מכינים</a>
+  <nav class="pill" aria-label="ניווט ראשי">
+    <a href="#how">מי אנחנו</a>
     <a href="#wall">אנשים</a>
-    <a href="#sides">תוספות</a>
+    <a href="#menu">תפריט</a>
+    <a class="po" href="#order">להזמנה</a>
   </nav>
-  <a class="btn sm" href="#order">להזמנה</a>
 </header>
 
 <main id="top">
 <section class="hero">
-  <h1 class="rise big">
-    <span class="ln"><span>מועכים.</span></span>
-    <span class="ln"><span>צורבים.</span></span>
-    <span class="ln out"><span>נוגסים.</span></span>
-  </h1>
-  <div class="hero-card">
-    <img src="img/hero.webp" alt="ידיים מחזיקות סמאש בורגר כפול עם גבינה נמסה" width="1900" height="1069" fetchpriority="high">
-    <span class="badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#c">כפול בשר · כפול גבינה · כפול מפיות · </textPath></text></svg><em>₪58</em></span>
+  <img class="hero-bg" src="img/hero.webp" alt="ידיים מחזיקות סמאש בורגר כפול עם גבינה נמסה" width="1900" height="1069" fetchpriority="high">
+  <div class="hero-in">
+    <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span>
+    <h1 class="rise big">
+      <span class="ln"><span>מועכים. צורבים.</span></span>
+      <span class="ln"><span class="y">נוגסים.</span></span>
+    </h1>
   </div>
   <div class="hero-foot">
-    <p>שני קציצות דקות, קצוות פריכים, גבינה שנמסה עד הלחמנייה. זה כל הסיפור, ואנחנו מכינים אותו טוב.</p>
-    <a class="btn" href="#menu">לתפריט</a>
+    <p>שתי קציצות דקות, קצוות פריכים, גבינה שנמסה עד הלחמנייה.</p>
+    <a class="btn" href="#menu">מה על השולחן</a>
   </div>
 </section>
 
 <div class="shout" aria-hidden="true"><div class="shout-track">סמאש · פריך · עסיסי · חם · סמאש · פריך · עסיסי · חם · סמאש · פריך · עסיסי · חם ·</div></div>
 
-<section class="menu" id="menu">
-  <svg class="drip" data-fill="#FFC83D" aria-hidden="true"><path/></svg>
+<section class="how" id="how">
+  <svg class="drip" data-fill="#D1FE17" aria-hidden="true"><path/></svg>
+  <div class="wrap how-grid">
+    <div class="how-pic"><img src="img/p3.webp" alt="טבח מועך כדור בשר על פלטה לוהטת" width="800" height="1067" loading="lazy"></div>
+    <div class="how-copy">
+      <h2 class="rise"><span class="ln"><span>שלוש שאלות.</span></span><span class="ln"><span class="r">שלוש תשובות.</span></span></h2>
+      <ol class="steps">
+        <li><b>01</b><div><h3>מי אנחנו?</h3><p>ארבעה חברים ופלטה אחת. פתחנו כי רצינו בורגר שלא מתנצל על כלום.</p></div></li>
+        <li><b>02</b><div><h3>מה אנחנו עושים?</h3><p>מועכים תשעים גרם בשר על ברזל ב-260 מעלות, תשעים שניות, גבינה מיד. זה הכול.</p></div></li>
+        <li><b>03</b><div><h3>איפה אנחנו?</h3><p>ברחוב הנפחים 12, ובמשלוח לכל העיר עד שתיים בלילה.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="wall">
+  <svg class="drip" data-fill="#F8F5EC" aria-hidden="true"><path/></svg>
   <div class="wrap">
-    <h2 class="rise"><span class="ln"><span>ארבעה בורגרים.</span></span><span class="ln"><span class="y">אפס פשרות.</span></span></h2>
+    <h2 class="rise"><span class="ln"><span>אף אחד לא נראה טוב</span></span><span class="ln"><span class="y">באמצע ביס.</span></span></h2>
+    <div class="shots">
+      <figure data-speed="-40"><img src="img/p1.webp" alt="בחור בכובע צמר אדום נוגס בבורגר" width="800" height="1067" loading="lazy"><figcaption>הביס הגדול</figcaption></figure>
+      <figure data-speed="50"><img src="img/p4.webp" alt="שולחן מלא בורגרים, צ'יפס ובקבוקי שתייה מלמעלה" width="800" height="1067" loading="lazy"><figcaption>שולחן 7</figcaption></figure>
+      <figure data-speed="-70"><img src="img/p2.webp" alt="בחורה במעיל צהוב יושבת על המדרכה עם בורגר" width="800" height="1067" loading="lazy"><figcaption>מלכת המדרכה</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="table" id="menu">
+  <svg class="drip" data-fill="#1E3A19" aria-hidden="true"><path/></svg>
+  <div class="wrap">
+    <h2 class="rise"><span class="ln"><span>מה על השולחן?</span></span></h2>
     <div class="items">
       <article class="item">
         <div class="pic"><img src="img/classic.webp" alt="סמאש בורגר קלאסי כפול" width="900" height="900" loading="lazy"></div>
@@ -82,40 +107,7 @@
         <div class="row"><strong>₪64</strong><button class="btn sm add" type="button" data-name="הפטריות" data-price="64">הוסיפו</button></div>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="how" id="how">
-  <svg class="drip" data-fill="#2A1033" aria-hidden="true"><path/></svg>
-  <div class="wrap how-grid">
-    <div class="how-pic"><img src="img/p3.webp" alt="טבח מועך כדור בשר על פלטה לוהטת" width="800" height="1067" loading="lazy"></div>
-    <div class="how-copy">
-      <h2 class="rise"><span class="ln"><span>תשעים גרם.</span></span><span class="ln"><span class="r">תשעים שניות.</span></span></h2>
-      <ol class="steps">
-        <li><b>01</b><div><h3>כדור, לא קציצה</h3><p>הבשר נטחן בבוקר ומגולגל לכדורים של תשעים גרם. בלי תבלינים, בלי תוספות.</p></div></li>
-        <li><b>02</b><div><h3>מועכים חזק</h3><p>הכדור נמעך על פלטה ב-260 מעלות. כל מה שנוגע בברזל הופך לקרום.</p></div></li>
-        <li><b>03</b><div><h3>גבינה מיד</h3><p>הופכים פעם אחת, מניחים גבינה, סוגרים בלחמנייה חמה ומגישים.</p></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="wall" id="wall">
-  <svg class="drip" data-fill="#FFF3DC" aria-hidden="true"><path/></svg>
-  <div class="wrap">
-    <h2 class="rise"><span class="ln"><span>אף אחד לא נראה טוב</span></span><span class="ln"><span class="y">באמצע ביס.</span></span></h2>
-    <div class="shots">
-      <figure data-speed="-40"><img src="img/p1.webp" alt="בחור בכובע צמר אדום נוגס בבורגר" width="800" height="1067" loading="lazy"><figcaption>יום חמישי, 23:40</figcaption></figure>
-      <figure data-speed="50"><img src="img/p4.webp" alt="שולחן מלא בורגרים, צ'יפס ובקבוקי שתייה מלמעלה" width="800" height="1067" loading="lazy"><figcaption>שולחן 7</figcaption></figure>
-      <figure data-speed="-70"><img src="img/p2.webp" alt="בחורה במעיל צהוב יושבת על המדרכה עם בורגר" width="800" height="1067" loading="lazy"><figcaption>בחוץ, כי לא היה מקום</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sides" id="sides">
-  <svg class="drip" data-fill="#CC3008" aria-hidden="true"><path/></svg>
-  <div class="wrap">
-    <h2 class="rise"><span class="ln"><span>מה עוד על השולחן</span></span></h2>
+    <h3 class="sub" id="sides">ועוד ליד</h3>
     <ul class="side-list">
       <li><span class="n">01</span><h3>צ'יפס כפול טיגון</h3><p>פריך מבחוץ, רך מבפנים, עם מלח גס.</p><strong>₪22</strong></li>
       <li><span class="n">02</span><h3>טבעות בצל</h3><p>בלילת בירה, מטוגנות להזמנה.</p><strong>₪26</strong></li>

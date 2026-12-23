@@ -1,4 +1,4 @@
-:root{--red:#CC3008;--plum:#2A1033;--cream:#FFF3DC;--must:#FFC83D;--card:#FBF0DA;--disp:"Karantina","Rubik",sans-serif;--body:"Rubik",system-ui,sans-serif}
+:root{--pink:#F2C4E4;--red:#1E3A19;--plum:#12220F;--cream:#F8F5EC;--must:#D1FE17;--card:#FBF0DA;--disp:"Karantina","Rubik",sans-serif;--body:"Rubik",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--plum);color:var(--cream);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -119,7 +119,7 @@ section{position:relative}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 .foot h4{font:700 34px/1 var(--disp);color:var(--must);margin-bottom:10px}
 .foot p{font-size:16px}
-.fine{width:min(1240px,92vw);margin:50px auto 0;font-size:14px;opacity:.85;border-top:1px solid rgba(255,243,220,.25);padding-top:20px}
+.fine{width:min(1240px,92vw);margin:50px auto 0;font-size:14px;opacity:.85;border-top:1px solid rgba(248,245,236,.25);padding-top:20px}
 
 /* cart + toast */
 .cart{position:fixed;bottom:18px;inset-inline-start:18px;z-index:95;min-height:52px;padding:10px 22px;background:var(--must);color:var(--plum);font:900 17px var(--body);border:3px solid var(--plum);box-shadow:5px 5px 0 var(--plum);rotate:-2deg;cursor:pointer}
@@ -164,3 +164,57 @@ section{position:relative}
   .track,.badge svg{animation:none}
   *{transition-duration:.01ms!important}
 }
+
+/* --- second pass: full-bleed hero, pill nav, one table band --- */
+.nav{padding:16px 3vw}
+.logo{background:var(--cream);color:var(--plum);padding:8px 26px 4px;border-radius:999px;font-size:42px}
+.logo b{color:var(--red)}
+.foot .logo{background:none;color:var(--cream);padding:0}
+.foot .logo b{color:var(--must)}
+.nav nav.pill{display:flex;align-items:center;gap:4px;background:var(--must);border-radius:999px;padding:6px 6px 6px 8px}
+.nav nav.pill a{color:var(--plum);border:0;padding:10px 16px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}
+.nav nav.pill a:hover{background:rgba(18,34,15,.12)}
+.nav nav.pill a.po{background:var(--cream)}
+.nav nav.pill a.po:hover{background:#fff}
+.hero{min-height:100svh;padding:150px 4vw 60px;display:flex;flex-direction:column;justify-content:space-between;background:var(--plum)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,34,15,.62) 0%,rgba(18,34,15,.12) 45%,rgba(18,34,15,.55) 100%);pointer-events:none}
+.hero-in{position:relative;z-index:3;width:max-content;max-width:100%;margin-inline:auto}
+.rise.big{font-size:clamp(56px,11.5vw,190px);line-height:.82;text-shadow:0 6px 0 rgba(18,34,15,.55)}
+.hero-foot{margin:0 auto;width:min(1180px,100%)}
+.hero-foot p{font-size:21px;font-weight:700;text-shadow:0 2px 10px rgba(18,34,15,.7)}
+.spark{position:absolute;width:clamp(54px,8vw,120px);aspect-ratio:1;background:var(--must);clip-path:polygon(50% 0,61% 31%,93% 20%,72% 46%,100% 62%,67% 66%,70% 100%,50% 74%,30% 100%,33% 66%,0 62%,28% 46%,7% 20%,39% 31%);animation:spin 14s linear infinite}
+.spark.s1{top:-9%;inset-inline-start:-9%}
+.spark.s2{bottom:-4%;inset-inline-end:-10%;background:var(--red);animation-direction:reverse}
+.spark.s3{top:44%;inset-inline-end:-13%;width:clamp(30px,4vw,60px);background:var(--cream)}
+.how{padding:210px 0 130px}
+.table{background:var(--must);color:var(--plum);padding:210px 0 130px}
+.table .item{border:4px solid var(--plum);box-shadow:8px 8px 0 var(--plum)}
+.table .sub{font:700 clamp(50px,6vw,90px)/.9 var(--disp);margin-top:90px}
+.table .side-list{margin-top:26px}
+@media (max-width:760px){
+  .nav nav.pill a:not(.po):not([href="#menu"]){display:none}
+  .logo{font-size:34px;padding:6px 20px 3px}
+  .hero{padding:140px 5vw 40px}
+  .rise.big{font-size:15.5vw}
+  .hero-foot{margin:0;flex-direction:column;align-items:flex-start}
+  .table{padding:150px 0 90px}
+  .table .item{box-shadow:5px 5px 0 var(--plum)}
+  .spark.s3{display:none}
+}
+@media (prefers-reduced-motion:reduce){.spark{animation:none}}
+/* entrance tweens start off to the side; clip keeps that from becoming a sideways scroll (clip, not hidden, so sticky still works) */
+html,body{overflow-x:clip}
+section,.foot{overflow-x:clip}
+
+/* palette pass: dark green, lime, pale pink buttons */
+.btn,.cart{background:var(--pink)}
+.nav nav.pill a.po{background:var(--cream)}
+.spark.s2{background:var(--pink)}
+.logo b{color:var(--plum)}
+.foot .logo b{color:var(--must)}
+.half .k{background:var(--pink)}
+.how-pic img{box-shadow:12px 12px 0 var(--must)}
+.wall .shots img{box-shadow:10px 10px 0 var(--must)}
+.wall .shots figcaption{background:var(--pink)}
+.hero .y{color:var(--pink)}

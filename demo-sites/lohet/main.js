@@ -44,8 +44,9 @@
 
   /* כותרות שעולות מלמטה */
   gsap.from('.hero .ln>span', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: .12, delay: .15 });
-  gsap.from('.hero-card', { y: 120, rotate: 6, opacity: 0, duration: 1.1, ease: 'power3.out', delay: .45 });
-  gsap.from('.badge', { scale: 0, rotate: -90, duration: .8, ease: 'back.out(1.8)', delay: 1.1 });
+  gsap.from('.hero-bg', { scale: 1.18, duration: 1.8, ease: 'power3.out' });
+  gsap.from('.spark', { scale: 0, duration: .7, ease: 'back.out(2.2)', stagger: .12, delay: .7 });
+  gsap.from('.hero-foot > *', { y: 40, opacity: 0, duration: .7, stagger: .1, delay: .9 });
   gsap.utils.toArray('h2.rise').forEach(function (h) {
     gsap.from(h.querySelectorAll('.ln>span'), { yPercent: 115, duration: .9, ease: 'power4.out', stagger: .1, scrollTrigger: { trigger: h, start: 'top 85%' } });
   });
@@ -64,7 +65,7 @@
 
   var mm = gsap.matchMedia();
   mm.add('(min-width: 761px)', function () {
-    gsap.to('.hero-card', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.utils.toArray('.shots figure').forEach(function (f) {
       gsap.fromTo(f, { y: -Number(f.dataset.speed) }, { y: Number(f.dataset.speed), ease: 'none', scrollTrigger: { trigger: '.shots', start: 'top bottom', end: 'bottom top', scrub: .6 } });
     });

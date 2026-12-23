@@ -93,7 +93,7 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
       <Nav />
       <main id="main">{children}</main>
       <Footer />
-      <div className="h-16 md:hidden" aria-hidden="true" />
+      <div className="h-20 md:hidden" aria-hidden="true" />
       <WhatsAppButton />
       <AccessibilityWidget />
       <MobileStickyBar />

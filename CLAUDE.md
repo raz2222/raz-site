@@ -1777,9 +1777,13 @@ app and are not deployed with it.
   Higgsfield on 2026-12-23 (17 images, about 0.75 credits each), stored as WebP
   in each site's `img/`. The footer says so. Generating more is still a paid
   step Raz approves first. `zrima` has no photographs.
-- **A genre is a reference, never a template.** `lohet` took its genre from a
-  site Raz liked; the name, palette, type and the cheese-drip section edges are
-  its own. Do not rebuild a specific existing site.
+- **A reference is followed, not copied.** `lohet` follows a burger site Raz
+  liked: at his request it has the same section order, the same kinds of motion
+  and a dark green, lime and pink palette. He also asked for a one-to-one copy,
+  which was declined. The name, logo, Hebrew type, copy, photographs and the
+  cheese-drip section edges are its own, and stay that way.
+- **Entrance tweens that start off to the side need `overflow-x: clip`** on the
+  section. Without it a phone gets a sideways scroll until the tween fires.
 - **To check one in the built-in browser, finish the tweens by hand.** The pane
   throttles animation when hidden, so a screenshot catches GSAP mid-flight and
   smooth scrolling never arrives. Scroll with `scrollTo`, then set
@@ -1792,11 +1796,16 @@ app and are not deployed with it.
 ## The accessibility menu
 
 `AccessibilityWidget` floats bottom-left on every public page: above the phone's
-sticky bar on mobile, above the WhatsApp button on desktop. Raz asked for exactly
+bar on mobile, above the WhatsApp button on desktop. Raz asked for exactly
 that stacking on 2026-12-23, so anything else pinned to the bottom of a phone
 screen goes under it, never over it. Its choices are classes on `<html>`
 (`a11y-contrast`, `a11y-links`, `a11y-motion`, `a11y-font`) plus a root font
 size, styled at the end of `src/index.css` and kept in `localStorage`.
+
+The phone's bottom bar (`MobileStickyBar`) is a floating rounded bar the full
+width of the screen: home, work, WhatsApp, and the lime contact button taking
+the rest. Raz approved that shape the same day, after first rejecting a narrow
+centred pill.
 
 ## The baseline for every other site
 

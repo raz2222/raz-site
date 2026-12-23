@@ -122,7 +122,7 @@ export function AccessibilityWidget() {
   return (
     <div
       dir={isEnglish ? "ltr" : "rtl"}
-      className="a11y-widget fixed left-3 md:left-6 z-50 bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-24"
+      className="a11y-widget fixed left-3 md:left-6 z-50 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-24"
     >
       {open && (
         <div
