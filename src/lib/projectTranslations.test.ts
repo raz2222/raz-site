@@ -16,6 +16,7 @@ describe("project translations", () => {
     "real-estate-website",
     "migdal-nof",
     "mitve",
+    "buyrobots",
     "positivus",
   ]
 
