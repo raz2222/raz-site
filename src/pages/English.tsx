@@ -1014,16 +1014,16 @@ export function English() {
   return (
     <div dir="ltr" className="text-left">
       <EnglishHero />
-      <EnglishSelectedWork />
-      <EnglishAbout />
       <EnglishExperiments />
       <EnglishAIVideoOffer />
       <EnglishWhatIDo />
       <EnglishAIExperienceTeaser />
       <EnglishPositioning />
       <EnglishTrustProof />
+      <EnglishSelectedWork />
       <EnglishFeaturedCaseStudy />
       <EnglishProcess />
+      <EnglishAbout />
       <EnglishModernization />
       <EnglishHomeFaq />
       <EnglishFinalCTA />
