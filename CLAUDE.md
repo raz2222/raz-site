@@ -1915,6 +1915,26 @@ payment. It is a simulation and says so on every step.
 - The tracker runs on timers (about 25 seconds) and the receipt uses a stepped
   ease so the paper advances in jerks like a thermal printer.
 
+## Liv, the clinic demo
+
+- **The logo is the serif one.** Raz picked the footer's Frank Ruhl Libre wordmark
+  over the header's on 2026-12-23, and was unhappy when a font change for the body
+  text quietly swapped it for IBM Plex. Body text is IBM Plex Sans Hebrew; the
+  word "Liv" in the header, the footer and the menu stays Frank Ruhl Libre. A font
+  change to one must not touch the other.
+- **Mobile header order is his:** menu on the right, logo centred, the booking
+  button on the left.
+- **A page that overflows to the left looks fine to `scrollWidth`.** In RTL the
+  booking widget was 1024px wide on a 375px phone and `scrollWidth - innerWidth`
+  still read 0, because the excess sits at negative x. The cause was a `1fr` grid
+  column holding a horizontally scrolling row; `1fr` means `minmax(auto,1fr)` and
+  grows to its widest child. Use `minmax(0,1fr)`, and check widths by comparing
+  element rectangles to the viewport, not by the page's scroll width.
+- **Nothing that carries content waits on a scroll animation to become visible on
+  a phone.** The treatment steps were hidden until a GSAP trigger fired, and on
+  his phone they never showed. They now use an observer plus a plain scroll check,
+  and are visible with no script at all.
+
 ## Putting a demo site on its own domain
 
 Both demo sites are built to go live from one setting. In `demo-sites/_base/build.py`

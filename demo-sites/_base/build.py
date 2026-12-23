@@ -33,7 +33,7 @@ SITES = {
         home_title="Liv · קליניקה לאסתטיקה רפואית בתל אביב", live_title="Liv · קליניקה לאסתטיקה רפואית · אתר קונספט של Made by RAZ",
         favicon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F6F1EA"/><path d="M24 16v32h18" fill="none" stroke="#3B4A3F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         skip_index=("404.html", "thank-you.html"),
-        fonts="IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700",
+        fonts="IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700",
         theme="#F6F1EA",
         header=liv_pages.HEADER,
         tagline="טיפולי עור · הזרקות · לייזר",

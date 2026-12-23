@@ -18,6 +18,23 @@
   })
   open(panels[0])
 
+  /* הפס הרץ: משכפלים את הקבוצה עד שהיא ממלאת את המסך פעמיים, ומזיזים בדיוק רוחב של קבוצה אחת.
+     כך אין קפיצה בסוף הסיבוב ואין רגע שבו הפס נגמר, בכל רוחב מסך. */
+  $$("[data-marquee]").forEach((track) => {
+    const first = $(".mq-group", track)
+    const fit = () => {
+      const w = first.getBoundingClientRect().width
+      if (!w) return
+      const need = Math.ceil(innerWidth / w) + 1
+      while (track.children.length < need) track.appendChild(first.cloneNode(true))
+      track.style.setProperty("--mq", w + "px")
+      track.style.setProperty("--mq-t", Math.round(w / 38) + "s")
+    }
+    fit()
+    addEventListener("resize", fit)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit)
+  })
+
   /* the manifest is split into words so each can light up on its own */
   const reveal = $("#reveal")
   reveal.innerHTML = reveal.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ")
@@ -78,7 +95,6 @@
   /* המלצות נכנסות מוטות ומתיישרות; קלפי הטיפול מרימים את התמונה בריחוף */
   gsap.from(".quote", { rotate: (i) => (i % 2 ? 4 : -4), y: 70, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.14, scrollTrigger: { trigger: ".quotes", start: "top 82%" } })
   gsap.from(".bk", { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".book", start: "top 75%" } })
-  gsap.to(".marquee-track", { skewX: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.4 } })
 
   addEventListener("load", () => ScrollTrigger.refresh())
 })()

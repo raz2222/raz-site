@@ -25,6 +25,39 @@
     v.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
 
+  /* ---- חצים לרצועת הטיפולים. בעברית "הבא" הוא שמאלה, ולכן הגלילה שלילית ---- */
+  $$('[data-treat-nav]').forEach(function (nav) {
+    var v = $('.treat-view', nav.closest('.treat')), btns = $$('.tnav', nav);
+    if (!v) return;
+    nav.hidden = false;
+    var step = function () { var c = $('.tcard', v); return c ? c.getBoundingClientRect().width + 26 : 300; };
+    var sync = function () {
+      var max = v.scrollWidth - v.clientWidth, at = Math.abs(v.scrollLeft);
+      btns.forEach(function (b) { b.disabled = +b.dataset.dir < 0 ? at < 4 : at > max - 4; });
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { v.scrollBy({ left: -step() * +b.dataset.dir, behavior: reduce ? 'auto' : 'smooth' }); }); });
+    v.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  });
+
+  /* ---- התפריט במובייל: תמונה בקשת ליד כל קישור, וכרטיס של הקליניקה בתחתית ---- */
+  var menu = $('#b-menu');
+  if (menu) {
+    var PIC = { 'treatments.html': 'facial', 'about.html': 'room', 'testimonials.html': 'firming', 'faq.html': 'serum', 'blog.html': 'laser' };
+    $$('.b-menu__links a', menu).forEach(function (a, i) {
+      var k = PIC[a.getAttribute('href')];
+      if (k) a.insertAdjacentHTML('afterbegin', '<span class="lv-menu__ph"><img src="img/' + k + '.webp" alt="" width="92" height="112" loading="lazy" decoding="async"></span>');
+      a.insertAdjacentHTML('beforeend', '<span class="lv-menu__n" aria-hidden="true">0' + (i + 1) + '</span>');
+    });
+    var legal = $('.b-menu__legal', menu);
+    if (legal) legal.insertAdjacentHTML('beforebegin', '<a class="lv-menu__card" href="about.html"><img src="img/hero.webp" alt="" loading="lazy" decoding="async"><b>שדרות ההשכלה 9, תל אביב</b><span>ראשון עד חמישי · 09:00 עד 19:00</span></a>');
+    var mbtn = $('.b-menu-btn');
+    if (G && mbtn) mbtn.addEventListener('click', function () {
+      G.from($$('.b-menu__links li', menu), { y: 26, opacity: 0, duration: .6, ease: 'power3.out', stagger: .06, clearProps: 'all' });
+      G.from($$('.lv-menu__ph', menu), { scale: .6, duration: .7, ease: 'back.out(1.8)', stagger: .06, clearProps: 'all' });
+      G.from($$('.b-menu__cta, .lv-menu__card', menu), { y: 30, opacity: 0, duration: .6, ease: 'power3.out', stagger: .08, delay: .3, clearProps: 'all' });
+    });
+  }
+
   /* ---- כפתור שנמשך אל הסמן ---- */
   if (G && matchMedia('(hover: hover) and (pointer: fine)').matches) $$('[data-magnet]').forEach(function (b) {
     b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); G.to(b, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4, ease: 'power3.out' }); });
@@ -86,14 +119,27 @@
         return function () { $$('[data-wheel]').forEach(function (w) { w.classList.remove('is-wheel'); $$('.lv-wheel__dot', w).forEach(function (d) { d.remove(); }); G.set($$('li', w), { clearProps: 'all' }); }); };
       });
       mm.add('(max-width: 1024px)', function () {
+        /* במסך צר השלבים לא תלויים בגלילה של GSAP: כל שלב נדלק כשהוא נכנס למסך, והקו נמתח עד אליו */
+        var ios = [];
         $$('.lv-steps').forEach(function (ol) {
-          var lis = $$('li', ol); ol.style.setProperty('--p', 0);
-          G.from(lis, { x: 40, opacity: 0, duration: .8, stagger: .15, ease: 'power3.out', scrollTrigger: { trigger: ol, start: 'top 85%', once: true } });
-          ScrollTrigger.create({ trigger: ol, start: 'top 75%', end: 'bottom 60%', scrub: .6, onUpdate: function (self) {
-            ol.style.setProperty('--p', self.progress.toFixed(3));
-            lis.forEach(function (li, i) { li.classList.toggle('on', self.progress >= i / lis.length - .01); });
-          } });
+          var lis = $$('li', ol), seen = 0;
+          if (!('IntersectionObserver' in window)) return;
+          ol.classList.add('is-line'); ol.style.setProperty('--p', 0);
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var k = lis.indexOf(e.target); seen = Math.max(seen, k + 1);
+              lis.forEach(function (li, n) { if (n < seen) li.classList.add('in', 'on'); });
+              ol.style.setProperty('--p', (seen / lis.length).toFixed(3));
+              io.unobserve(e.target);
+            });
+          }, { rootMargin: '0px 0px -12% 0px' });
+          lis.forEach(function (li) { io.observe(li); });
+          ios.push(io);
+          /* רשת ביטחון: אם משום מה הצופה לא ירה, גלילה רגילה מגלה את השלבים */
+          addEventListener('scroll', function () { if (seen < lis.length && ol.getBoundingClientRect().top < innerHeight * .7) { seen = lis.length; lis.forEach(function (li) { li.classList.add('in', 'on'); }); ol.style.setProperty('--p', 1); } }, { passive: true });
         });
+        return function () { ios.forEach(function (io) { io.disconnect(); }); $$('.lv-steps').forEach(function (ol) { ol.classList.remove('is-line'); ol.style.removeProperty('--p'); $$('li', ol).forEach(function (li) { li.classList.remove('in', 'on'); }); }); };
       });
     }
   }
@@ -141,7 +187,7 @@
         }).join('') + '</div><div class="bk-actions"><button class="btn btn-dark" type="button" data-next' + (st.t ? '' : ' disabled') + '>ממשיכות למועד <span class="arr">←</span></button></div>';
       } else if (step === 1) {
         h = '<h2 class="bk-h" tabindex="-1">מתי נוח לך?</h2><div class="bk-days" role="group" aria-label="בחירת יום">' + days.map(function (x, i) {
-          return '<button class="bk-day" type="button" data-day="' + i + '" aria-pressed="' + (st.d && +st.d === +x) + '" aria-label="' + dayLabel(x) + '"><small>' + DAYS[x.getDay()] + '</small><b>' + x.getDate() + '</b><small>' + MONTHS[x.getMonth()].slice(1) + '</small></button>';
+          return '<button class="bk-day" type="button" data-day="' + i + '" aria-pressed="' + (st.d && +st.d === +x) + '"><small>' + DAYS[x.getDay()] + '</small><b>' + x.getDate() + '</b><small>' + MONTHS[x.getMonth()].slice(1) + '</small></button>';
         }).join('') + '</div><p class="bk-sub" id="bk-sub">' + (st.d ? 'שעות פנויות ב' + dayLabel(st.d) : 'בחרי יום כדי לראות שעות פנויות') + '</p><div class="bk-times" role="group" aria-labelledby="bk-sub">' + (st.d ? slotsFor(st.d).map(function (o) {
           return '<button class="bk-time" type="button" data-time="' + o.s + '"' + (o.taken ? ' disabled aria-label="' + o.s + ', תפוס"' : '') + ' aria-pressed="' + (st.time === o.s) + '">' + o.s + '</button>';
         }).join('') : '') + '</div><div class="bk-actions"><button class="bk-back" type="button" data-prev>חזרה לטיפול</button><button class="btn btn-dark" type="button" data-next' + (st.d && st.time ? '' : ' disabled') + '>ממשיכות לפרטים <span class="arr">←</span></button></div>';

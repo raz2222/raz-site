@@ -81,10 +81,12 @@ em{font-style:normal;color:var(--clay)}
 .ring-text text{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.2em;fill:var(--ink)}
 @keyframes spin{to{rotate:360deg}}
 .marquee{margin-top:76px;overflow:hidden;padding:22px 0;border-block:1px solid var(--line)}
-.marquee-track{display:flex;align-items:center;gap:44px;width:max-content;animation:mq 38s linear infinite;direction:ltr}
+.marquee-track{display:flex;width:max-content;animation:mq var(--mq-t,38s) linear infinite;direction:ltr}
+/* כל קבוצה נושאת את הרווח שאחריה, כך שרוחב קבוצה אחת הוא בדיוק מרחק הלולאה */
+.mq-group{display:flex;align-items:center;gap:44px;padding-inline-end:44px;flex:none}
 .marquee-track span{font-family:var(--serif);font-size:clamp(24px,3vw,40px);font-weight:300;white-space:nowrap}
 .marquee-track i{width:12px;height:12px;border-radius:50%;background:var(--clay);flex:none}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{to{transform:translateX(calc(var(--mq,50%) * -1))}}
 
 /* manifest · words light up as you read */
 .manifest{padding:130px 0}
@@ -289,7 +291,10 @@ em{font-weight:500}
 .lv-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative;padding-top:34px}
 .lv-steps--4{grid-template-columns:repeat(4,1fr)}
 .lv-steps::before,.lv-steps::after{content:"";position:absolute;top:0;inset-inline:0;height:1.5px;background:rgba(246,241,234,.22)}
-.lv-steps::after{background:var(--blush);transform:scaleX(var(--p,1));transform-origin:right}
+.lv-steps::after{background:var(--blush);transform:scaleX(var(--p,1));transform-origin:right;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+/* בלי JS השלבים פשוט גלויים. עם JS הם נכנסים אחד אחד כשהם מגיעים למסך */
+.lv-steps.is-line li{opacity:0;translate:26px 0;transition:opacity .7s,translate .7s cubic-bezier(.2,.7,.2,1)}
+.lv-steps.is-line li.in{opacity:1;translate:none}
 .lv-steps li{position:relative;transition:opacity .5s}
 .lv-steps li::before{content:"";position:absolute;top:-40px;inset-inline-start:0;width:13px;height:13px;border-radius:50%;background:var(--ink);border:1.5px solid var(--blush);transition:background .4s,scale .4s}
 .lv-steps li.on::before{background:var(--blush);scale:1.25}
@@ -339,8 +344,8 @@ em{font-weight:500}
 a.tcard{color:inherit}
 
 /* ---- קביעת תור ---- */
-.bk{margin-top:44px;display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start}
-.bk-main{background:#fff;border-radius:var(--r);padding:clamp(22px,3.4vw,44px);min-height:480px}
+.bk{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}
+.bk-main{background:#fff;border-radius:var(--r);padding:clamp(22px,3.4vw,44px);min-height:480px;min-width:0}
 .bk-prog{list-style:none;padding:0;display:flex;gap:8px;margin-bottom:30px}
 .bk-prog li{flex:1;font-size:13px;font-weight:700;color:var(--ink-2);padding-top:10px;border-top:3px solid var(--line);transition:border-color .5s,color .5s}
 .bk-prog li.on{border-color:var(--ink);color:var(--ink)}
@@ -407,11 +412,12 @@ a.tcard{color:inherit}
 .lv-pop__later{font-weight:500;border-bottom:1.5px solid currentColor;min-height:44px}
 
 @media(max-width:1024px){
-  .lv-hero--art .lv-hero__grid,.lv-split,.home-faq .wrap,.bk{grid-template-columns:1fr}
+  .lv-hero--art .lv-hero__grid,.lv-split,.home-faq .wrap{grid-template-columns:1fr}
+  .bk{grid-template-columns:minmax(0,1fr)}
   .lv-cards,.lv-posts,.quotes--wall{grid-template-columns:repeat(2,1fr)}
   .lv-steps,.lv-steps--4{grid-template-columns:1fr 1fr}
   .home-faq .h2{position:static}
-  .bk-side{position:static;order:-1;grid-template-columns:1fr}
+  .bk-side{position:static;grid-template-columns:1fr;min-width:0}
   .bk-side dl{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
@@ -462,3 +468,56 @@ a.tcard{color:inherit}
 @media(max-width:1024px){.treat-view{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;cursor:grab}.treat-track{transform:none!important}}
 /* ניגודיות: הטקסט הקטן בפוטר נשאר קטן, אבל לא שקוף */
 html[data-site="liv"] .b-foot__credit p{opacity:1}
+@media(max-width:640px){
+  .bk-main{min-height:0;padding:22px 18px 26px}
+  .bk-prog li{font-size:12px}
+  .bk-actions .btn{flex:1 1 100%;justify-content:center}
+}
+
+/* ===== הלוגו: הסריף שהיה בפוטר, עכשיו גם בהדר ובתפריט ===== */
+html[data-site="liv"] .logo,html[data-site="liv"] .b-foot__mark,html[data-site="liv"] .b-menu__top>span{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:900;letter-spacing:-.04em}
+
+/* ===== הדר במובייל: תפריט מימין, לוגו באמצע, כפתור משמאל ===== */
+@media(max-width:1024px){
+  html[data-site="liv"] .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px}
+  html[data-site="liv"] .nav .b-menu-btn{order:-1;justify-self:start}
+  html[data-site="liv"] .nav .logo{justify-self:center;margin:0;padding-inline-start:6px}
+  html[data-site="liv"] .nav .btn{justify-self:end}
+}
+@media(max-width:640px){
+  html[data-site="liv"] .nav .btn{padding:0 16px;min-height:44px;font-size:14px}
+  html[data-site="liv"] .nav .btn .arr{display:none}
+}
+
+/* ===== התפריט הנפתח: כהה, עם תמונה בקשת ליד כל קישור ===== */
+html[data-site="liv"] .b-menu{background:var(--ink);color:var(--bg);padding:16px 22px 28px;gap:18px;--b-line:rgba(246,241,234,.16);--b-muted:rgba(246,241,234,.78)}
+html[data-site="liv"] .b-menu__top{font-size:30px;line-height:1}
+html[data-site="liv"] .b-menu__top>span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blush);margin-inline-start:3px;vertical-align:top}
+html[data-site="liv"] .b-menu__top>span{direction:ltr}
+html[data-site="liv"] .b-menu__close{font-size:18px}
+html[data-site="liv"] .b-menu__links a{min-height:74px;gap:16px;font-family:var(--sans);font-size:21px;font-weight:400;letter-spacing:-.01em}
+.lv-menu__ph{flex:none;width:46px;height:56px;border-radius:999px 999px 12px 12px;overflow:hidden;background:rgba(246,241,234,.1)}
+.lv-menu__ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lv-menu__n{margin-inline-start:auto;font-size:13px;font-weight:300;color:var(--blush);letter-spacing:.04em}
+html[data-site="liv"] .b-menu__cta{background:var(--blush);color:var(--ink);min-height:54px;font-size:17px}
+.lv-menu__card{position:relative;display:grid;align-content:end;gap:2px;min-height:150px;border-radius:26px;overflow:hidden;padding:18px 20px;color:#fff;isolation:isolate}
+.lv-menu__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lv-menu__card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,38,34,.86),rgba(20,38,34,.1) 70%)}
+.lv-menu__card b{font-size:18px;font-weight:500}
+.lv-menu__card span{font-size:14px;font-weight:300}
+html[data-site="liv"] .b-menu__legal{margin-top:0;font-size:13px}
+
+/* ===== חצים לקרוסלת הטיפולים, רק כשהיא נגללת ביד ===== */
+.treat-nav{display:none;gap:10px}
+.tnav{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(246,241,234,.5);display:grid;place-items:center;color:var(--bg);transition:background .25s,color .25s,opacity .25s}
+.tnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tnav:hover:not(:disabled){background:var(--bg);color:var(--ink)}
+.tnav:disabled{opacity:.3;cursor:default}
+@media(max-width:1024px){
+  .treat-nav:not([hidden]){display:flex}
+  .treat-head{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+  .treat-head .h2{flex:1 1 100%}
+  .treat-head .hint{flex:1 1 0;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+html.a11y-motion .marquee-track{animation:none}
