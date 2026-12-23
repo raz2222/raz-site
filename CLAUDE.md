@@ -1939,6 +1939,9 @@ payment. It is a simulation and says so on every step.
 - **The accessibility button wears the site's own colours** (Raz, 12-23): dark green with the pink icon on both demo sites, set per site in its `style.css`, not the default blue from `base.css`.
 - **The menu's close mark is drawn with two bars,** not the ✕ character, which sat off centre in its circle in every font tried.
 
+- **The home page's H1 says what the place is** (Raz, 12-23: the poetic line was "unclear and not fit for SEO"). It reads "אסתטיקה רפואית בתל אביב, בלי הגזמות"; the tagline "עור שנראה כמו שלך, ביום טוב" opens the paragraph under it. A demo's H1 is the search phrase first, as on the main site's guides.
+- **A card that opens has to say so.** The four "שלא נתפשר עליהם" cards carry a round plus that becomes a minus on the open one, and a one-line hint above them. Raz could not tell they opened.
+
 ## Putting a demo site on its own domain
 
 Both demo sites are built to go live from one setting. In `demo-sites/_base/build.py`

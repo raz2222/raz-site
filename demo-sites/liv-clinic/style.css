@@ -538,3 +538,29 @@ html[data-site="liv"] .b-a11y__btn{background:#1F3A34;color:#E9B9A6;border-color
 html[data-site="liv"] .b-a11y__panel button[aria-pressed="true"]{background:#1F3A34;border-color:#1F3A34;color:#fff}
 html[data-site="liv"] .b-a11y__panel a{color:#1F3A34}
 html[data-site="liv"] .b-a11y :focus-visible{outline-color:#1F3A34}
+
+/* ===== כותרת ההירו: שלוש שורות, והראשונה ארוכה יותר, ולכן הגופן קטן מעט ===== */
+.hero .display{font-size:clamp(40px,6.2vw,98px)}
+.hero .lead strong{font-weight:600}
+
+/* ===== ארבעת הכרטיסים: עיגול עם פלוס אומר שכרטיס נפתח, ומינוס מסמן את הפתוח ===== */
+.pt{display:inline-block;position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;transition:background .35s,color .35s}
+.pt::before,.pt::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:1.5px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pt::after{transform:translate(-50%,-50%) rotate(90deg)}
+.panel .pt{position:absolute;z-index:2;bottom:26px;inset-inline-end:26px}
+.panel.open .pt{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.panel.open .pt::after{transform:translate(-50%,-50%)}
+@media(min-width:1025px){.panel.open .pt{bottom:auto;top:26px}}
+.panel:not(.open){cursor:pointer}
+.panel:not(.open):hover .pt{background:var(--fg);color:var(--bg)}
+.panels-hint{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.panels-hint .pt{width:26px;height:26px}
+.panels-hint .pt::before,.panels-hint .pt::after{width:10px}
+.approach .panels{margin-top:34px}
+@media(max-width:1024px){
+  .panel .pt{bottom:auto;top:22px;inset-inline-end:20px;width:36px;height:36px}
+  .panel .ico{inset-inline-end:auto;inset-inline-start:22px}
+  .panel h3{padding-inline-start:56px;padding-inline-end:46px;min-height:40px;display:flex;align-items:center}
+  .panel p{padding-inline-start:56px}
+  .panel::after{left:70px}
+}
