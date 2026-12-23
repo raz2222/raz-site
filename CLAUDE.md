@@ -1281,11 +1281,7 @@ each topic ranks by itself. The copy is edited in `/admin/services`.
   that the deployed bundle has no `HUB_META` for used to crash the tab, so the
   order is: deploy, insert, then deploy again so prerender and the sitemap pick
   the pages up.
-- **Not live yet, as of 2026-12-23.** The code is on `main` but Vercel refused
-  the build: "Deployment rate limited, retry in 24 hours". The rows are not in
-  the database. To finish: get one production deploy of `main` through, run
-  `scripts/seed/automation-hub.sql`, then deploy once more. Delete this bullet
-  when `/services/automation` answers 200.
+- **Live since 2026-12-23.** The rows were seeded from `scripts/seed/automation-hub.sql` after the bundle that knows the hub had deployed.
 - **Routes are whitelisted in four places**: `src/App.tsx`,
   `src/lib/known-routes.ts`, `vercel.json` and `scripts/generate-sitemap.mjs`.
 
