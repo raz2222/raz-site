@@ -6,7 +6,8 @@
     ],
     "categories": [
       "אתרים",
-      "אתרי AI"
+      "אתרי AI",
+      "אתרי נדל״ן"
     ],
     "category": "נדל״ן",
     "challenges": [
@@ -86,7 +87,7 @@
       }
     ],
     "id": "01930e4c-9553-4a19-b15a-7d126655e93f",
-    "live_url": "https://tower-site-razor3.vercel.app",
+    "live_url": "https://noftower.com",
     "meta_description": null,
     "meta_title": null,
     "number": "PROJECT 15",
@@ -953,6 +954,136 @@
     "thumb_class": "normal",
     "thumb_image": "/images/projects/positivus/cover.webp",
     "title": "Positivus · דף נחיתה דו-לשוני לסוכנות שיווק דיגיטלי",
+    "video": null,
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
+      "Higgsfield",
+      "Kling"
+    ],
+    "categories": [
+      "אתרים",
+      "אתרי AI",
+      "אתרי נדל״ן"
+    ],
+    "category": "נדל״ן",
+    "challenges": [
+      {
+        "title": "חברה שלמה, לא בניין אחד",
+        "description": "אתר של פרויקט מוכר מקום אחד. אתר של יזם צריך להציג חברה, כמה פרויקטים בשלבים שונים והרבה סוגי דירות, בלי שהגולש ילך לאיבוד בדרך לדירה שמתאימה לו."
+      },
+      {
+        "title": "תוכניות שאפשר לקרוא",
+        "description": "באתרים של יזמים תוכנית הדירה היא הרבה פעמים תמונה סרוקה שאי אפשר לקרוא בטלפון. קונה רוצה לדעת מה הגודל של כל חדר ולהשוות בין דירה לדירה."
+      },
+      {
+        "title": "בניינים שלא קיימים",
+        "description": "ארבעה פרויקטים היו צריכים ארבעה אופיים שונים, מבחוץ ומבפנים, ועדיין להיראות כמו עבודה של חברה אחת."
+      }
+    ],
+    "client_name": "פרויקט קונספט",
+    "concept": true,
+    "created_at": "2026-12-23T07:41:07.072302+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח",
+      "AI",
+      "מושן"
+    ],
+    "draft": false,
+    "duration": "דצמבר 2026",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/mitve/s01.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/mitve/s02.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/mitve/s03.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/mitve/s04.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/mitve/s05.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/mitve/s06.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/mitve/s07.webp",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "abba81cd-a2a8-4a01-9f7c-4220be48436b",
+    "live_url": "https://mitvehomes.com",
+    "meta_description": null,
+    "meta_title": null,
+    "number": "PROJECT 16",
+    "overview": "אתר קונספט שעיצבתי ובניתי למתווה, חברת ייזום ובנייה בדיונית. הרעיון עובר בכל האתר: קודם קו, אחר כך קיר. הוא נפתח בשרטוט של בניין שהופך בגלילה לבניין הגמור, וממשיך לארבעה פרויקטים, 13 סוגי דירות, תוכניות עם מידות ותהליך רכישה ברור, בעברית ובאנגלית.",
+    "project_type": "website",
+    "results": [
+      "אתר יזם שלם: פרויקטים, דירות, תוכניות, תהליך רכישה, עדכוני בנייה, שאלות ויצירת קשר",
+      "13 סוגי דירות שאפשר לסנן ולהשוות, במחשב ובטלפון",
+      "כל התמונות הופקו ב-AI, בלי יום צילום",
+      "עברית ואנגלית מלאות, עם הצהרת נגישות, מדיניות פרטיות ותנאי שימוש"
+    ],
+    "role": "אפיון, מיתוג, הפקת AI, עיצוב UI/UX ופיתוח",
+    "slug": "mitve",
+    "solutions": [
+      {
+        "title": "פתיח שמשרטט את הבניין",
+        "description": "המסך הראשון הוא שרטוט אדריכלי בקווים. בגלילה הוא הופך לבניין הגמור בשעת דמדומים, והרעיון של החברה ברור עוד לפני שקראו עליה מילה."
+      },
+      {
+        "title": "כל התוכניות במקום אחד",
+        "description": "13 סוגי דירות מכל הפרויקטים בעמוד אחד, עם סינון לפי מספר חדרים, פרויקט ומה שעוד פנוי, ולכל דירה שטח, מחיר התחלתי וכמה נותרו."
+      },
+      {
+        "title": "תוכניות דירה שמצוירות בקוד",
+        "description": "כל תוכנית מצוירת כ-SVG לפי מידות החדרים, ולכן היא חדה בכל מסך, והחדרים והשטחים רשומים לידה גם כטקסט. חתך תלת-ממדי של הדירה מסתובב בגרירה."
+      },
+      {
+        "title": "מותג מהקו הראשון",
+        "description": "לוגו שבנוי מקו של גג, נייר חם, דיו כהה וזהב אחד. אותה שפה עוברת בכותרות, בתוכניות, בכפתורים ובעמודים המשפטיים."
+      },
+      {
+        "title": "קריא לגוגל ול-AI",
+        "description": "כל 28 העמודים נכתבים כ-HTML מלא בזמן הבנייה, כל אחד עם כותרת, תיאור ותמונת שיתוף משלו, כך שמנועי חיפוש ועוזרי AI קוראים את התוכן בלי להריץ את האתר."
+      }
+    ],
+    "sort_order": -5,
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "GSAP",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/mitve/cover.webp",
+    "title": "מתווה · אתר לחברת ייזום ובנייה",
     "video": null,
     "year": "2026"
   },
