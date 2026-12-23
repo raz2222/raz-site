@@ -1816,3 +1816,27 @@ was read from and a static Hebrew snippet. Raz asked for it on 2026-12-23 so
 every site he builds comes out with the same structure. Its "Known gaps"
 section lists what this site itself still lacks; those are findings, not
 approved work. When something basic changes here, change the skill with it.
+
+## Hebrew fonts pilot (fonts-lab/)
+
+Raz asked on 2026-12-23 whether a font shop like fontiada.com could be built
+with fonts of our own, then set the direction: take popular Latin typefaces
+that have no Hebrew and make the Hebrew. `fonts-lab/` is the pilot, built
+before any shop so the quality is judged first.
+
+- **`build.py` is the whole foundry.** Each letter is centre lines on a
+  6-unit grid (`SKEL`); a style in `STYLES` scales the grid, rounds the
+  corners and gives the lines a weight, and fontTools writes TTF and WOFF2
+  into `dist/`. Needs `pip install fonttools shapely brotli`; nothing on
+  Vercel runs it.
+- **Two styles so far**, names temporary: `geo` (sits next to Poppins Medium)
+  and `narrow` (next to Bebas Neue). 55 glyphs each, one weight, no niqqud,
+  no kerning, outlines are straight segments rather than curves, no OTF.
+- **Nothing is read from the Latin font's file, and its name is never ours.**
+  Only its proportions were measured (stem, heights). A Hebrew derived from an
+  OFL font's outlines would have to stay OFL and could not be sold on its
+  own; a commercial name is a trademark. Drawn from scratch, own name,
+  "pairs with X" at most. Not vetted by a lawyer.
+- `index.html` is the tester (own text, size, dark, glyph grid). Raz sees it
+  as a private Claude artifact, "פיילוט פונטים עבריים"; it is not deployed.
+- No shop, cart or payment exists. Those wait on Raz approving the letters.
