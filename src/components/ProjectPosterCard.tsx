@@ -92,7 +92,21 @@ export function ProjectPosterCard({
           className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.9] transition-transform duration-700 group-hover:scale-105"
         />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-neutral-800 to-neutral-950" />
+        // No cover and no film yet (two rows on 2026-12-23). A flat grey card
+        // read as a broken image, so the card is set in type until it has one.
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-neutral-950">
+          <div className="absolute -top-1/4 left-1/2 h-[70%] w-[140%] -translate-x-1/2 rounded-full bg-[#D1FE17]/15 blur-3xl" />
+          <div
+            dir="ltr"
+            className="absolute inset-x-0 top-[10%] text-center font-display font-black uppercase leading-[0.9] text-[2.6rem] sm:text-[3.6rem] text-transparent [-webkit-text-stroke:1px_rgba(209,254,23,0.45)] whitespace-nowrap"
+          >
+            {[0, 1, 2].map((i) => (
+              <div key={i} className={i === 1 ? "[-webkit-text-stroke:1px_rgba(209,254,23,0.9)]" : undefined}>
+                {project.slug.split(/[_-]/)[0].slice(0, 8)}
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
