@@ -741,6 +741,7 @@ export function Footer() {
             Made by RAZ
           </a>
         </p>
+        <p className="mt-2 text-[11px]">{L("אתר תצוגה · Made by RAZ", "Showcase site · Made by RAZ")}</p>
       </div>
     </footer>
   )

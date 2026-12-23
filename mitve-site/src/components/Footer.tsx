@@ -54,6 +54,7 @@ export function Footer() {
             <img src="/raz-mark.svg" alt="Made by RAZ" width="22" height="22" className="rounded-[5px] transition-transform duration-500 group-hover:rotate-[-8deg]" />
             <span className="font-medium tracking-[0.06em]">MADE BY RAZ</span>
           </a>
+          <p className="text-[11px] text-paper/60">{L("אתר תצוגה · Made by RAZ", "Showcase site · Made by RAZ")}</p>
         </div>
       </div>
     </footer>

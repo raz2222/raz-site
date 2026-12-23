@@ -940,7 +940,7 @@ and the number on the contract cannot drift.
 
 A fictional residential tower, built 2026-12-05 as a portfolio piece after Raz
 sent two real-estate reels. It is its own site: `tower-site/` in this
-repository, its own `package.json`, its own Vercel project (`tower-site`, live at https://tower-site-razor3.vercel.app,
+repository, its own `package.json`, its own Vercel project (`tower-site`, live at https://noftower.com,
 root directory `tower-site`, skipped when nothing under it changed). The main
 site's `tsc`, vitest and oxlint all ignore that folder. The footer says
 "פרויקט לדוגמה"; there is no real developer, address or phone behind it.
@@ -1673,3 +1673,5 @@ A fictional development company, built 2026-12-22 after Raz sent aria-residence.
   - Legal: Mitve's terms no longer mention a binding contract, both name the renderings as AI-made, Mitve's privacy gained hosting and rights. The tower's privacy no longer says the form reaches the database. Still not vetted by a lawyer.
   - Database: policies and grants on the `tower_*` and `mitve_leads` tables re-read and right; the advisors' warnings are the main site's `admin_*` functions, which each check `is_site_owner()`.
 - **Vercel's Hobby plan allows 100 deployments a day across all projects, and one push here makes three.** On 12-22 it ran out and pushes silently did not go live. Batch commits into one push and check the live site before saying something is up.
+- **"אתר תצוגה · Made by RAZ" at the foot of both sites (Raz, 12-23: "really, really small"),** 11px, under the credit. It replaces his earlier wish to keep it to the terms and the form; keep it there once the real domains are connected.
+- **The real domains (Raz bought them 12-23, through Vercel, auto-renew on, $11.90 a year each):** Mitve is https://mitvehomes.com and the tower https://noftower.com. `www` and the old `mitve-site.vercel.app` / `tower-site-rho.vercel.app` redirect to them with 308; the `-razor3` aliases stay noindex. DNS is on Vercel, so a Search Console TXT record can be added from here.

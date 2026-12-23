@@ -54,5 +54,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tower-site-rho.vercel.app"
+        }
+      ],
+      "destination": "https://noftower.com/:path*",
+      "statusCode": 308
+    }
   ]
 }
