@@ -1281,6 +1281,11 @@ each topic ranks by itself. The copy is edited in `/admin/services`.
   that the deployed bundle has no `HUB_META` for used to crash the tab, so the
   order is: deploy, insert, then deploy again so prerender and the sitemap pick
   the pages up.
+- **Not live yet, as of 2026-12-23.** The code is on `main` but Vercel refused
+  the build: "Deployment rate limited, retry in 24 hours". The rows are not in
+  the database. To finish: get one production deploy of `main` through, run
+  `scripts/seed/automation-hub.sql`, then deploy once more. Delete this bullet
+  when `/services/automation` answers 200.
 - **Routes are whitelisted in four places**: `src/App.tsx`,
   `src/lib/known-routes.ts`, `vercel.json` and `scripts/generate-sitemap.mjs`.
 
@@ -1293,6 +1298,13 @@ site next to a film next to a site. To reorder within a kind, change
 `sort_order`; do not sort in a component.
 
 ## The one thing that needs a deploy
+
+**Deploys are rationed.** The account is on Vercel's hobby plan, capped at 100
+deployments a day, and one push to `main` spends three: `raz-site`,
+`mitve-site` and `tower-site` all build from this repository. About thirty
+pushes in a day exhausts it, and Vercel then refuses every build for 24 hours
+without retrying the ones it refused. Batch commits and push once per sitting.
+The refusal shows on the commit: `gh api repos/raz2222/raz-site/commits/<sha>/status`.
 
 Prerendered HTML and `dist/sitemap.xml` are both produced at build time. A guide
 whose date arrives between deploys is live for visitors and absent from the
