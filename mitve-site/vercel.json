@@ -50,6 +50,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mitve-site.vercel.app"
+        }
+      ],
+      "destination": "https://mitvehomes.com/",
+      "statusCode": 308
+    },
+    {
       "source": "/:path*",
       "has": [
         {
