@@ -43,6 +43,10 @@
 
   if (!window.gsap || reduce) { words.forEach((w) => w.classList.add("on")); return }
   gsap.registerPlugin(ScrollTrigger)
+  /* בטלפון הגלילה רצה בנפרד מהסקריפט, ולכן כל תמונה שזזה או גדלה לפי מיקום הגלילה נראית קופצת.
+     תנועה שצמודה לגלילה נשארת רק למסך עם עכבר. במגע נשארות הכניסות החד-פעמיות. */
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches
+  ScrollTrigger.config({ ignoreMobileResize: true })
 
   /* entrance */
   gsap.from(".display .line > span", { yPercent: 115, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.1 })
@@ -52,8 +56,10 @@
   ScrollTrigger.batch(".rv", { start: "top 88%", once: true, onEnter: (els) => gsap.from(els, { y: 34, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, clearProps: "transform" }) })
 
   $$(".float").forEach((el, i) => gsap.to(el, { y: i ? 14 : -12, duration: 3 + i, ease: "sine.inOut", yoyo: true, repeat: -1 }))
-  gsap.to(".arch:not(.small)", { backgroundPosition: "50% 30%", yPercent: -6, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } })
-  gsap.to(".arch.small", { yPercent: -22, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } })
+  if (fine) {
+    gsap.to(".arch:not(.small)", { yPercent: -6, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } })
+    gsap.to(".arch.small", { yPercent: -22, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } })
+  }
 
   /* manifest */
   ScrollTrigger.create({
@@ -77,7 +83,7 @@
   /* journey: each card shrinks and blurs a little as the next one covers it */
   const cards = $$(".scard")
   cards.forEach((c, i) => {
-    if (i === cards.length - 1) return
+    if (i === cards.length - 1 || !fine) return
     gsap.to(c, {
       scale: 0.93 - (cards.length - 2 - i) * 0.015, filter: "blur(3px)", ease: "none",
       scrollTrigger: { trigger: cards[i + 1], start: "top 85%", end: "top 25%", scrub: true },
@@ -88,7 +94,7 @@
   cards.forEach((c) => {
     gsap.from($$(".ico [pathLength]", c), { strokeDashoffset: 1, duration: 1.1, ease: "power2.inOut", stagger: 0.12, scrollTrigger: { trigger: c, start: "top 78%" } })
     gsap.from($$(".ico .a", c), { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.2)", delay: 0.8, scrollTrigger: { trigger: c, start: "top 78%" } })
-    gsap.fromTo(c, { "--gy": "18%" }, { "--gy": "-6%", ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "top 20%", scrub: true } })
+    if (fine) gsap.fromTo(c, { "--gy": "18%" }, { "--gy": "-6%", ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "top 20%", scrub: true } })
   })
   gsap.from(".panel", { y: 60, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, clearProps: "transform,opacity", scrollTrigger: { trigger: ".panels", start: "top 82%" } })
 

@@ -1942,6 +1942,9 @@ payment. It is a simulation and says so on every step.
 - **The home page's H1 says what the place is** (Raz, 12-23: the poetic line was "unclear and not fit for SEO"). It reads "אסתטיקה רפואית בתל אביב, בלי הגזמות"; the tagline "עור שנראה כמו שלך, ביום טוב" opens the paragraph under it. A demo's H1 is the search phrase first, as on the main site's guides.
 - **A card that opens has to say so.** The four "שלא נתפשר עליהם" cards carry a round plus that becomes a minus on the open one, and a one-line hint above them. Raz could not tell they opened.
 
+- **On a touch screen no image moves or scales with the scroll position** (Raz, 12-23: "the pictures jump while scrolling, all over the site"). A phone scrolls apart from the script, so a scrubbed scale or parallax on a picture arrives a frame late and reads as jumping. `fine` (`(hover: hover) and (pointer: fine)`) gates every scroll-linked motion in `main.js` and `site.js`; on touch a picture only settles once as it enters. Hover zooms are inside `@media(hover:hover)`. The same rule belongs on any site built from this base.
+- **The hero's last line is "אצל רופאת עור".** "בלי הגזמות" was tried there and Raz did not like it; do not bring it back into the heading.
+
 ## Putting a demo site on its own domain
 
 Both demo sites are built to go live from one setting. In `demo-sites/_base/build.py`

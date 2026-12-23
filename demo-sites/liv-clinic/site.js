@@ -86,12 +86,17 @@
     });
     if (inner) G.from('.nav', { yPercent: -160, duration: .8, ease: 'power3.out' });
     if (window.ScrollTrigger) {
+      var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      ScrollTrigger.config({ ignoreMobileResize: true });
       ScrollTrigger.batch('[data-rise]', { start: 'top 90%', once: true, onEnter: function (els) { G.from(els, { y: 36, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, clearProps: 'transform,opacity' }); } });
       $$('[data-clip]').forEach(function (el) {
         G.from(el, { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-        var img = $('img', el); if (img) G.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+        /* במסך עם עכבר התמונה מתכווצת לאט עם הגלילה. במגע זה נראה כקפיצות, ולכן שם היא רק מתיישבת פעם אחת. */
+        var img = $('img', el); if (!img) return;
+        if (fine) G.fromTo(img, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: .8 } });
+        else G.from(img, { scale: 1.14, duration: 1.6, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
-      $$('[data-scale]').forEach(function (el) { G.from(el, { scale: .92, borderRadius: 90, scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 50%', scrub: 1 } }); });
+      if (fine) $$('[data-scale]').forEach(function (el) { G.from(el, { scale: .92, borderRadius: 90, scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 50%', scrub: 1 } }); });
       $$('[data-count]').forEach(function (el) {
         var to = +el.dataset.count, o = { v: 0 };
         G.to(o, { v: to, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: function () { el.textContent = Math.round(o.v); } });
