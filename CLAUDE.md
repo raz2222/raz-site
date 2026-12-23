@@ -1309,6 +1309,30 @@ with no industry (the studio's own film, `Tutti_ugc`) shows only under הכל.
 Add a new list by rendering `ProjectFilters`, never by copying the chip markup:
 there were five copies of it before.
 
+## The project card is a poster
+
+Raz pointed at shiruziel.com on 2026-12-23 and asked for the projects to look
+like hers, phone and desktop. Every list now draws `ProjectPosterCard`: a tall
+3:5 card, the picture filling it, the short name and two tags on top (industry
+in lime, then the kind of work). The homepage shows them as `ProjectRail`, one
+sideways line with a progress bar and arrows; `/work` shows the same cards in a
+grid, two across on a phone, because a rail hides nineteen of twenty.
+
+- **A site's picture is tiled, not cropped.** The card rotates a sheet of the
+  project's own screens: `thumb_image` first, then the image stills in
+  `gallery`. A 16:10 screenshot cropped to 3:5 showed a strip of nothing. A site
+  with fewer than two images falls back to the single cover.
+- **A film's picture is its loop**, full bleed. `Snake_jewlery` and `Tutti_ugc`
+  have neither a cover nor a video and show a grey card until they get one.
+- **The name on the card is the title up to the first ` · `.** Titles stay
+  written for search; the card takes the head.
+- `BrowserProjectCard` is no longer used by a list. It is still imported by the
+  case study pages; do not bring it back to a list.
+
+What her site does that this one does not, and why it was left: her projects
+link straight to the client's live site and have no case study page. Ours keep
+the case study, because those pages rank.
+
 ## The one thing that needs a deploy
 
 **Deploys are rationed.** The account is on Vercel's hobby plan, capped at 100

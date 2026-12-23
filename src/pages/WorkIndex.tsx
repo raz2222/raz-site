@@ -1,13 +1,11 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
 import { useProjects } from "@/hooks/useProjects"
 import { visibleProjects } from "@/lib/projectCategories"
 import { usePageSeo } from "@/hooks/usePageSeo"
 import { useHreflang } from "@/hooks/useHreflang"
-import { AutoVideo } from "@/components/AutoVideo"
 import { Reveal } from "@/components/Reveal"
 import { PageHeader } from "@/components/PageHeader"
-import { BrowserProjectCard } from "@/components/BrowserProjectCard"
+import { ProjectPosterCard } from "@/components/ProjectPosterCard"
 import { ProjectFilters } from "@/components/ProjectFilters"
 
 export function WorkIndex() {
@@ -36,44 +34,10 @@ export function WorkIndex() {
           <div className="mt-16 font-mono text-xs text-dim uppercase">טוען…</div>
         )}
 
-        <div key={filter + industry} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-t border-white/10 animate-[fadeIn_0.3s_ease]">
+        <div key={filter + industry} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
           {filtered.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 60} className="bg-background p-8 md:p-10">
-              <div className="flex justify-between items-start gap-6 mb-6">
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wide text-dim mb-2">
-                    {p.number} {p.concept && "· קונספט"}
-                  </div>
-                  <div className="font-display text-2xl md:text-3xl font-medium">{p.title}</div>
-                </div>
-                <div className="text-right font-mono text-[11px] text-dim uppercase max-w-[220px]">
-                  {p.category}
-                </div>
-              </div>
-              {p.project_type === "website" ? (
-                <BrowserProjectCard project={p} />
-              ) : (
-                <Link
-                  to={`/work/${p.slug}`}
-                  className="block relative overflow-hidden rounded-sm bg-neutral-900 aspect-[4/3] border border-[#D1FE17]/70 hover:border-[#D1FE17] transition-colors duration-200"
-                >
-                  {p.video && (
-                    <AutoVideo
-                      src={p.video}
-                      className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85]"
-                    />
-                  )}
-                  <span className="absolute bottom-4 right-4 font-mono text-[11px] uppercase tracking-wide text-white/80">
-                    צפייה ←
-                  </span>
-                </Link>
-              )}
-              <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-dim uppercase">
-                {p.disciplines.map((d) => (
-                  <span key={d}>{d}</span>
-                ))}
-                <span>{p.year}</span>
-              </div>
+            <Reveal key={p.slug} delay={Math.min(i, 8) * 50}>
+              <ProjectPosterCard project={p} href={`/work/${p.slug}`} />
             </Reveal>
           ))}
         </div>

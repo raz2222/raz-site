@@ -101,3 +101,14 @@ export function visibleProjects<T extends Filterable>(projects: T[], filter: str
     .sort((a, b) => a.rank - b.rank || a.i - b.i)
     .map((x) => x.p)
 }
+
+/**
+ * The one word for what a project is, for the tag on its card: its most
+ * specific category. "אתרים" is the parent of every site kind, so it loses to
+ * "אתרי נדל״ן" or "דפי נחיתה" when a project carries both.
+ */
+export function projectKindLabel(p: Filterable): string | null {
+  const own = p.categories ?? []
+  if (own.includes("אפליקציות")) return "אפליקציות"
+  return own.find((c) => c !== "אתרים") ?? own[0] ?? null
+}

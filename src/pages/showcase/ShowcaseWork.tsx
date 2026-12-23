@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react"
-import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useProjects } from "@/hooks/useProjects"
@@ -9,10 +8,9 @@ import { useReducedMotion } from "@/hooks/useReducedMotion"
 import { AutoVideo } from "@/components/AutoVideo"
 import { Reveal } from "@/components/Reveal"
 import { Breadcrumbs } from "@/components/Breadcrumbs"
-import { BrowserProjectCard } from "@/components/BrowserProjectCard"
+import { ProjectPosterCard } from "@/components/ProjectPosterCard"
 import { ShowcaseRevealText } from "@/components/showcase/ShowcaseRevealText"
 import { SHOWCASE_EASE } from "@/lib/showcaseMotion"
-import { getProjectTranslation, translateLabels, translateCategory } from "@/lib/projectTranslations"
 import { ProjectFilters } from "@/components/ProjectFilters"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -78,60 +76,12 @@ export function ShowcaseWork() {
 
           {loading && <div className="mt-16 font-mono text-xs text-dim uppercase">Loading…</div>}
 
-          <div
-            key={filter + industry}
-            ref={gridRef}
-            className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-t border-white/10 animate-[fadeIn_0.3s_ease]"
-          >
-            {filtered.map((p) => {
-              const t = getProjectTranslation(p.slug)
-              return (
-                <div
-                  key={p.slug}
-                  data-work-card
-                  style={reducedMotion ? undefined : { opacity: 0 }}
-                  className="bg-background p-8 md:p-10"
-                >
-                  <div className="flex justify-between items-start gap-6 mb-6">
-                    <div>
-                      <div className="font-mono text-[11px] uppercase tracking-wide text-dim mb-2">
-                        {p.number} {p.concept && "· Concept"}
-                      </div>
-                      <div className="font-display text-2xl md:text-3xl font-medium">{p.title}</div>
-                    </div>
-                    <div className="text-right font-mono text-[11px] text-dim uppercase max-w-[220px]">{t?.category ?? translateCategory(p.category)}</div>
-                  </div>
-                  {p.project_type === "website" ? (
-                    <div className="group/card relative overflow-hidden rounded-lg">
-                      <BrowserProjectCard project={p} href={`/work/${p.slug}`} className="transition-transform duration-500 group-hover/card:scale-[1.03]" />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
-                    </div>
-                  ) : (
-                    <Link
-                      to={`/work/${p.slug}`}
-                      className="group/card block relative overflow-hidden rounded-sm bg-neutral-900 aspect-[4/3] border border-[#D1FE17]/70 hover:border-[#D1FE17] transition-colors duration-200"
-                    >
-                      {p.video && (
-                        <AutoVideo
-                          src={p.video}
-                          className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover/card:scale-110"
-                        />
-                      )}
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
-                      <span className="absolute bottom-4 left-4 font-mono text-[11px] uppercase tracking-wide text-white/80 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
-                        View →
-                      </span>
-                    </Link>
-                  )}
-                  <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-dim uppercase">
-                    {translateLabels(p.disciplines).map((d) => (
-                      <span key={d}>{d}</span>
-                    ))}
-                    <span>{p.year}</span>
-                  </div>
-                </div>
-              )
-            })}
+          <div key={filter + industry} ref={gridRef} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 animate-[fadeIn_0.3s_ease]">
+            {filtered.map((p) => (
+              <div key={p.slug} data-work-card style={reducedMotion ? undefined : { opacity: 0 }}>
+                <ProjectPosterCard project={p} href={`/work/${p.slug}`} lang="en" />
+              </div>
+            ))}
           </div>
 
           {!loading && filtered.length === 0 && <p className="mt-16 text-dim text-sm">No projects in this category yet.</p>}
