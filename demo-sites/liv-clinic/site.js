@@ -88,7 +88,10 @@
     if (window.ScrollTrigger) {
       var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
       ScrollTrigger.config({ ignoreMobileResize: true });
-      ScrollTrigger.batch('[data-rise]', { start: 'top 90%', once: true, onEnter: function (els) { G.from(els, { y: 36, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, clearProps: 'transform,opacity' }); } });
+      /* מוסתר מהטעינה ולא ברגע הכניסה למסך, אחרת האלמנט מהבהב: נראה, נעלם, חוזר. */
+      var rise = $$('[data-rise]');
+      G.set(rise, { y: fine ? 36 : 14, opacity: 0 });
+      ScrollTrigger.batch(rise, { start: 'top 94%', once: true, onEnter: function (els) { G.to(els, { y: 0, opacity: 1, duration: fine ? .9 : .6, ease: 'power3.out', stagger: fine ? .08 : .04, overwrite: true, clearProps: 'transform,opacity' }); } });
       $$('[data-clip]').forEach(function (el) {
         G.from(el, { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
         /* במסך עם עכבר התמונה מתכווצת לאט עם הגלילה. במגע זה נראה כקפיצות, ולכן שם היא רק מתיישבת פעם אחת. */

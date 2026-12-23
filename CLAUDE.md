@@ -1945,6 +1945,9 @@ payment. It is a simulation and says so on every step.
 - **On a touch screen no image moves or scales with the scroll position** (Raz, 12-23: "the pictures jump while scrolling, all over the site"). A phone scrolls apart from the script, so a scrubbed scale or parallax on a picture arrives a frame late and reads as jumping. `fine` (`(hover: hover) and (pointer: fine)`) gates every scroll-linked motion in `main.js` and `site.js`; on touch a picture only settles once as it enters. Hover zooms are inside `@media(hover:hover)`. The same rule belongs on any site built from this base.
 - **The hero's last line is "אצל רופאת עור".** "בלי הגזמות" was tried there and Raz did not like it; do not bring it back into the heading.
 
+- **A scroll reveal hides its element at load, never at the moment it enters the screen.** `gsap.from` inside a `ScrollTrigger.batch` `onEnter` lets the element paint, then hides it, then fades it back. In Raz's screen recording of 12-23 the blog picture is on screen for five frames and gone on the sixth; that was the "jumping", and removing the parallax the round before did not touch it. The fix is `gsap.set` for the hidden state up front and `gsap.to` on enter, in `main.js` (`.rv`) and `site.js` (`[data-rise]`). One entrance per element as well: `.quote.rv` carried two and sat at a tenth of its opacity for a second before snapping in.
+- **When he sends a screen recording, measure it before guessing.** `ffmpeg` contact sheets show where to look; small gray frames and a row-profile match between consecutive frames give the scroll distance per frame, and what is left over after undoing the scroll is the thing that moved. The first fix here was written without the recording and missed.
+
 ## Putting a demo site on its own domain
 
 Both demo sites are built to go live from one setting. In `demo-sites/_base/build.py`

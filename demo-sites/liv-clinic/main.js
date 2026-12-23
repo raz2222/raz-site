@@ -53,7 +53,11 @@
   gsap.from(".arch", { clipPath: "inset(100% 0 0 0 round 999px 999px 34px 34px)", duration: 1.3, ease: "power3.inOut", stagger: 0.18, delay: 0.2 })
   gsap.from(".chip, .ring-text", { opacity: 0, scale: 0.8, duration: 0.8, ease: "back.out(1.6)", stagger: 0.14, delay: 0.9 })
   gsap.from(".nav", { yPercent: -160, duration: 0.8, ease: "power3.out", clearProps: "transform" })
-  ScrollTrigger.batch(".rv", { start: "top 88%", once: true, onEnter: (els) => gsap.from(els, { y: 34, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, clearProps: "transform" }) })
+  /* מה שנחשף בגלילה מוסתר כבר בטעינה. כשמסתירים רק ברגע הכניסה למסך, האלמנט נראה לרגע, נעלם ואז חוזר,
+     וזו הקפיצה שרואים בטלפון. ההמלצות יוצאות מהרשימה: יש להן כניסה משלהן, ושתי כניסות על אותו אלמנט נלחמות. */
+  const rv = $$(".rv").filter((el) => !el.classList.contains("quote"))
+  gsap.set(rv, { y: fine ? 34 : 14, opacity: 0 })
+  ScrollTrigger.batch(rv, { start: "top 94%", once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: fine ? 0.9 : 0.6, ease: "power3.out", stagger: fine ? 0.1 : 0.05, overwrite: true, clearProps: "transform,opacity" }) })
 
   $$(".float").forEach((el, i) => gsap.to(el, { y: i ? 14 : -12, duration: 3 + i, ease: "sine.inOut", yoyo: true, repeat: -1 }))
   if (fine) {
