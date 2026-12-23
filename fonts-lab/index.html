@@ -56,13 +56,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <p class="note">גרסת פיילוט: 53 תווים עבריים בכל פונט (אותיות, סופיות, ספרות, פיסוק, ₪), בלי אותיות לטיניות, בלי ניקוד ובלי התאמת רווחים בין זוגות אותיות. השמות זמניים. הסימון נשמר בדפדפן הזה בלבד.</p>
 </main>
 <script src="fonts.js"></script>
+<script src="fonts-x.js"></script>
 <script>
-const F=window.FONTS,G=window.GLYPHS,$=i=>document.getElementById(i);
+const F=[...window.XFONTS,...window.FONTS.filter(f=>f.f==="שמן")],G=window.GLYPHS,$=i=>document.getElementById(i);
 const css=document.createElement("style");
 css.textContent=F.map(f=>`@font-face{font-family:"p-${f.k}";src:url(dist/${f.k}.woff2) format("woff2");font-display:swap}`).join("");
 document.head.append(css);
 const fams=[...new Set(F.map(f=>f.f))];
-$("sub").textContent=`${F.length} פונטים עבריים שצוירו מאפס, ב-${fams.length} משפחות ציור. כתבו טקסט משלכם, סננו לפי משפחה, וסמנו את מי ששווה להשאיר.`;
+$("sub").textContent=`${F.length} פונטים עבריים: 16 שנבנו מפונטים לטיניים קיימים, ועוד המשפחה השמנה שלנו. כתבו טקסט משלכם, סננו לפי משפחה, וסמנו את מי ששווה להשאיר.`;
 $("title").style.fontFamily='"p-fat",system-ui';
 let fam="הכל",picked=new Set();
 try{picked=new Set(JSON.parse(localStorage.getItem("fonts-picked")||"[]"))}catch(e){}
@@ -74,7 +75,7 @@ function list(){const L=$("list");L.textContent="";
     const s=document.createElement("section");s.className="font";
     const h=document.createElement("div");h.className="head";
     const b=document.createElement("b");b.textContent=f.n;
-    const d=document.createElement("span");d.textContent=`${f.f} · ${f.d}`;
+    const d=document.createElement("span");d.textContent=f.s?`${f.d} · מבוסס על ${f.s.replace(/([a-z])([A-Z])/g,"$1 $2")}`:`${f.f} · ${f.d}`;
     const g=document.createElement("button");g.type="button";g.textContent="כל התווים";
     const k=document.createElement("button");k.type="button";
     const setK=()=>{k.textContent=picked.has(f.k)?"מסומן ✓":"לסמן";k.setAttribute("aria-pressed",picked.has(f.k))};setK();

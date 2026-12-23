@@ -1850,6 +1850,21 @@ before any shop so the quality is judged first.
   OFL font's outlines would have to stay OFL and could not be sold on its
   own; a commercial name is a trademark. Drawn from scratch, own name,
   "pairs with X" at most. Not vetted by a lawyer.
+- **Raz rejected the 52 on 2026-12-23: "most are ugly".** He wants unique,
+  crazy Latin display fonts turned into Hebrew, not variations of one
+  skeleton. `hebraize.py` does that: each Hebrew letter is a recipe over the
+  source font's own Latin glyphs (kaf a mirrored C, resh an L turned round,
+  tet a G on its back, finals stretched below the line), so the texture and
+  oddities come across. 16 fonts, keys `x-*`, listed in `fonts-x.js`; the
+  page shows these plus the fat family and nothing else from `build.py`.
+- **Sources are Apache 2.0 only** (`sources/`, from google/fonts `apache/`,
+  licence read from each file's name table). Apache allows selling a modified
+  version under another name with the notice kept; OFL does not allow selling
+  the font on its own, so no OFL source goes in, and no commercial font ever.
+  Each built font carries the source's copyright line and the licence. Thin
+  handwriting sources were tried and dropped as weak. Not vetted by a lawyer.
+- Known weak letters in the recipe set: ע is a Y, א an X, צ a mirrored Z, ף
+  shows artefacts in a few fonts. A keeper gets those drawn by hand.
 - `index.html` is the catalogue (own text, size, dark, family filter, glyph
   grid, marking). Raz sees it
   as a private Claude artifact, "פיילוט פונטים עבריים"; it is not deployed.
