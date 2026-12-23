@@ -1935,6 +1935,10 @@ payment. It is a simulation and says so on every step.
   his phone they never showed. They now use an observer plus a plain scroll check,
   and are visible with no script at all.
 
+- **The clinic's blog articles are full length** (Raz, 12-23: "not ready for SEO, terribly short", at about 160 words each). They live in `demo-sites/_base/liv_posts.py`, 760 words or more each, measured by `words()` in `liv_pages.py`, with a three-line summary on top, lists, links to the treatment pages and questions at the end. The body carries no `data-rise`: an article must read with no script.
+- **The accessibility button wears the site's own colours** (Raz, 12-23): dark green with the pink icon on both demo sites, set per site in its `style.css`, not the default blue from `base.css`.
+- **The menu's close mark is drawn with two bars,** not the ✕ character, which sat off centre in its circle in every font tried.
+
 ## Putting a demo site on its own domain
 
 Both demo sites are built to go live from one setting. In `demo-sites/_base/build.py`

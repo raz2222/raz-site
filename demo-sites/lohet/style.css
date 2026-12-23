@@ -653,3 +653,9 @@ html.a11y-motion .lost-0{animation:none}
   .lo-card{padding:20px}
   .lo-stamp{rotate:none}
 }
+
+/* ===== תפריט הנגישות בצבעי המותג: ירוק עם ורוד ===== */
+html[data-site="lohet"] .b-a11y__btn{background:#1E3A19;color:#F2C4E4;border-color:#F8F5EC}
+html[data-site="lohet"] .b-a11y__panel button[aria-pressed="true"]{background:#1E3A19;border-color:#1E3A19;color:#fff}
+html[data-site="lohet"] .b-a11y__panel a{color:#1E3A19}
+html[data-site="lohet"] .b-a11y :focus-visible{outline-color:#1E3A19}

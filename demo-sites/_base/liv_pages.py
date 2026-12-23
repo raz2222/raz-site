@@ -1,3 +1,4 @@
+import re
 """Liv · the inner pages of the clinic demo: treatments, a page per treatment,
 the clinic, testimonials, questions, a journal, booking and contact.
 build.py imports this and writes the pages on the shared shell.
@@ -69,26 +70,7 @@ FAQ = [
     ]),
 ]
 
-POSTS = [
-    dict(slug="filler-duration", title="כמה זמן מחזיקה חומצה היאלורונית", img="filler.webp", date="14 בדצמבר 2026", mins=3,
-         lede="התשובה הקצרה: בין חצי שנה לשנה וחצי. התשובה הארוכה תלויה בשלושה דברים.",
-         secs=[("האזור", "באזורים שזזים הרבה, כמו סביב הפה, החומר מתפרק מהר יותר. בלחיים ובקו הלסת הוא נשאר זמן רב יותר."),
-               ("החומר", "יש חומצות רכות למראה עדין, וצפופות יותר לבניית נפח. הצפופות מחזיקות יותר, אבל הן לא מתאימות לכל אזור."),
-               ("הגוף שלך", "קצב חילוף החומרים משפיע. מי שמתאמנת הרבה תראה לרוב תוצאה שדועכת מוקדם יותר."),
-               ("מה עושים עם זה", "לא ממהרים לחדש. בביקורת משווים צילומים, ומוסיפים רק היכן שבאמת חסר.")]),
-    dict(slug="laser-summer", title="לייזר בקיץ: מה מותר ומה עדיף לדחות", img="laser.webp", date="2 בדצמבר 2026", mins=3,
-         lede="השמש הישראלית היא השיקול המרכזי. חלק מהטיפולים עוברים את הקיץ בשלום, ואחרים לא.",
-         secs=[("מה אפשר", "טיפולים שטחיים ועדינים, עם הקפדה על מקדם הגנה גבוה, מתאימים גם ביולי."),
-               ("מה עדיף לדחות", "טיפולים עמוקים לכתמים ולצלקות. עור שזה עתה טופל ונחשף לשמש עלול לפתח כתמים חדשים."),
-               ("שיזוף זה עצירה", "לא מטפלים בלייזר בעור שזוף. מחכים שלושה עד ארבעה שבועות מהחשיפה האחרונה."),
-               ("אז מתי", "אוקטובר עד מרץ הם החודשים הנוחים. מי שמתכננת סדרה כדאי שתתחיל בסתיו.")]),
-    dict(slug="three-step-routine", title="שגרת טיפוח בשלושה צעדים, וזה מספיק", img="serum.webp", date="18 בנובמבר 2026", mins=2,
-         lede="רוב המדפים עמוסים מדי. לעור בריא מספיקים שלושה צעדים, אם מתמידים בהם.",
-         secs=[("ניקוי", "פעם ביום, בערב, עם תכשיר עדין. בבוקר מספיקים מים פושרים."),
-               ("טיפול", "חומר פעיל אחד שמתאים לבעיה שלך. לא ארבעה במקביל."),
-               ("הגנה", "מקדם הגנה כל בוקר, גם בחורף וגם במשרד. זה הצעד שעושה את ההבדל הגדול ביותר."),
-               ("ומה עם כל השאר", "סרומים ומסכות הם תוספת. הם לא מחליפים שגרה פשוטה שמבצעים כל יום.")]),
-]
+from liv_posts import POSTS  # the articles are long, so they have a file of their own
 
 HOURS = [("ראשון עד חמישי", "09:00 עד 19:00"), ("שישי", "09:00 עד 13:00"), ("שבת", "סגור")]
 ADDRESS = "שדרות ההשכלה 9, תל אביב"
@@ -154,6 +136,20 @@ def tcard(t):
 
 def quote(q, i=0):
     return f'<figure class="quote{" alt" if i % 3 == 1 else ""}" data-rise><blockquote>{q[0]}</blockquote><figcaption>{q[1]}<span>{q[2]}</span></figcaption></figure>'
+
+
+def words(p):
+    """Hebrew words in an article, measured and not estimated."""
+    parts = [p["lede"]] + p["tldr"] + [x for q in p["faqs"] for x in q]
+    for h, blocks in p["secs"]:
+        parts.append(h)
+        for x in blocks:
+            parts += x if isinstance(x, list) else [x]
+    return len(re.findall(r"[\u0590-\u05FF][\u0590-\u05FF\u05F3\u05F4\"'־-]*", re.sub(r"<[^>]+>", " ", " ".join(parts))))
+
+
+for _p in POSTS:
+    _p["mins"] = max(2, round(words(_p) / 190))
 
 
 def pcard(p):
@@ -230,13 +226,17 @@ def pages():
         hero([(None, "שאלות ותשובות")], "שאלות ותשובות", "כל מה ששואלות <em>לפני</em>", "לא מצאת תשובה? בייעוץ הראשון יש 45 דקות בדיוק בשביל זה.") +
         f'<section class="lv-sec"><div class="wrap lv-narrow">{groups}</div></section>' + cta())
 
-    out["blog.html"] = ("בלוג", "מאמרים קצרים של קליניקת Liv על טיפוח, על הזרקות ועל לייזר, בלי הבטחות ובלי מילים גדולות.",
-        hero([(None, "בלוג")], "בלוג", "דברים שכדאי <em>לדעת</em>", "מאמרים קצרים, בגובה העיניים. בלי הבטחות ובלי מילים גדולות.") +
+    out["blog.html"] = ("בלוג", "הבלוג של קליניקת Liv: מאמרים של רופאת עור על חומצה היאלורונית, על לייזר ועל שגרת טיפוח, בלי הבטחות ובלי מילים גדולות.",
+        hero([(None, "בלוג")], "בלוג", "דברים שכדאי <em>לדעת</em>", "מאמרים בגובה העיניים, מפי רופאת עור. בלי הבטחות ובלי מילים גדולות.") +
         f'<section class="lv-sec"><div class="wrap"><div class="lv-posts">{"".join(pcard(p) for p in POSTS)}</div></div></section>' + cta())
 
     for p in POSTS:
         rest = [x for x in POSTS if x is not p]
-        body = "".join(f'<h2 data-rise>{h}</h2><p data-rise>{b}</p>' for h, b in p["secs"])
+        # nothing in the body waits on a scroll animation: an article has to be readable with no script
+        block = lambda x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>" if isinstance(x, list) else f"<p>{x}</p>"
+        body = (f'<aside class="lv-tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">בקצרה</h2><ul>{"".join(f"<li>{x}</li>" for x in p["tldr"])}</ul></aside>'
+                + "".join(f"<h2>{h}</h2>" + "".join(block(x) for x in blocks) for h, blocks in p["secs"])
+                + "<h2>שאלות נפוצות</h2>" + faq_list(p["faqs"]).replace(" data-rise", ""))
         out[f'blog-{p["slug"]}.html'] = (p["title"], p["lede"],
             f'''<article class="lv-article">
   <div class="wrap lv-narrow">
