@@ -1915,6 +1915,23 @@ payment. It is a simulation and says so on every step.
 - The tracker runs on timers (about 25 seconds) and the receipt uses a stepped
   ease so the paper advances in jerks like a thermal printer.
 
+## The burger site's inner pages
+
+`demo-sites/_base/lohet_pages.py` generates Lohet's branch, FAQ, allergens, club,
+events and careers pages; `build.py` wraps each in the shared inner-page shell.
+Edit the module and run `python3 demo-sites/_base/build.py`, never the HTML.
+
+- **No phone number and no WhatsApp button.** The business is fictional, and an
+  invented number may belong to a real person. This is why the site has no
+  click-to-call and no WhatsApp, not an oversight.
+- **Forms send nothing, and cannot leak.** The send control is `type="button"`,
+  so even with JavaScript off no field value is ever submitted into the page URL.
+  `pages.js` validates, shows the confirmation, and keeps nothing.
+- **The floating order button is mobile only.** On the home page it is the cart
+  itself (`#cart` in `order.js`): "להתחיל הזמנה" when empty, "לתשלום" with the
+  count and total once something is in. Inner pages carry a plain link, `.lo-fab`.
+  Both leave 76px on the left for the accessibility button.
+
 ## The burger opens into real ingredients
 
 `demo-sites/lohet/builder.js` ("מה יש בפנים?") holds the state of one burger and

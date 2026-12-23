@@ -10,6 +10,7 @@ text: see .claude/skills/site-baseline/reference/03-legal-pages.md.
 import json, pathlib, re, shutil, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import liv_pages
+import lohet_pages
 
 BASE = pathlib.Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -56,18 +57,25 @@ SITES = {
     <a href="index.html#how">מי אנחנו</a>
     <a href="index.html#wall">אנשים</a>
     <a href="index.html#menu">תפריט</a>
+    <a href="branch.html">הסניף</a>
+    <a class="more" href="faq.html">שאלות ותשובות</a>
+    <a class="more" href="allergens.html">אלרגנים</a>
+    <a class="more" href="club.html">המועדון</a>
+    <a class="more" href="events.html">אירועים</a>
+    <a class="more" href="careers.html">עבודה אצלנו</a>
     <a class="po" href="index.html#order">להזמנה</a>
   </nav>
 </header>''',
         tagline="סמאש בורגר. זה הכול.",
         sitemap=[("#how", "מי אנחנו"), ("#wall", "אנשים"), ("#menu", "תפריט"), ("#sides", "ועוד ליד"), ("#order", "להזמנה")],
-        columns='''<div><h2>שעות</h2><p>ראשון עד חמישי · 12:00 עד 02:00</p><p>שישי ושבת · 13:00 עד 03:00</p></div>
-      <div><h2>איפה</h2><p>רחוב הנפחים 12, תל אביב</p><p>משלוחים בכל העיר</p></div>''',
+        columns='<nav aria-label="עוד בלוהט"><h2>עוד בלוהט</h2><ul>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in lohet_pages.MORE) + '</ul></nav>'
+            + '<div><h2>שעות</h2>' + "".join(f"<p>{d} · {h}</p>" for d, h in lohet_pages.HOURS) + '</div>'
+            + '<div><h2>איפה</h2><p>' + lohet_pages.ADDRESS + '</p><p>משלוחים בכל העיר</p></div>',
         mark="לוהט.",
-        fictional="אתר קונספט של Made by RAZ. המותג, המחירים וההזמנה להמחשה: אין חיוב ושום דבר לא נשלח. התמונות נוצרו בבינה מלאכותית.",
-        collected="באתר אין טופס יצירת קשר. בתהליך ההזמנה להדגמה אפשר להקליד שם, טלפון וכתובת למשלוח. הפרטים נשארים בזיכרון העמוד עד שסוגרים או מרעננים אותו: הם לא נשלחים לשרת ולא נשמרים בדפדפן. פרטי התשלום שמוצגים הם כרטיס דוגמה קבוע שאי אפשר לשנות, ואין חיוב.",
+        fictional="אתר קונספט של Made by RAZ. המותג, המחירים, הציטוטים וההזמנה להמחשה: אין חיוב ושום דבר לא נשלח. התמונות נוצרו בבינה מלאכותית.",
+        collected="בתהליך ההזמנה להדגמה אפשר להקליד שם, טלפון וכתובת למשלוח. בטופסי המועדון, האירועים והעבודה אפשר להקליד שם, טלפון ופרטים על הבקשה. בכל המקרים הפרטים נשארים בזיכרון העמוד עד שסוגרים או מרעננים אותו: הם לא נשלחים לשרת ולא נשמרים בדפדפן. פרטי התשלום שמוצגים הם כרטיס דוגמה קבוע שאי אפשר לשנות, ואין חיוב.",
         middle=("הזמנות, תשלום ומשלוחים", "לוהט הוא מותג בדיוני. אי אפשר להזמין אוכל דרך האתר: ההזמנה, התשלום, מעקב המשלוח והקבלה הם הדמיה בלבד. אין חיוב, שום דבר לא נשלח ואין שליח. המחירים להמחשה. באתר של מסעדה אמיתית הסעיף הזה מפרט את תנאי ההזמנה, המשלוח, הביטול וההחזר."),
-        measures="קישור דילוג לתוכן, סימון פוקוס גלוי, תוויות לכל שדה בתהליך ההזמנה, חלון הזמנה שנסגר במקש Escape ומחזיר את הפוקוס, תפריט נייד, טקסט חלופי לתמונות, וכיבוד ההגדרה ״הפחתת תנועה״ של המכשיר",
+        measures="קישור דילוג לתוכן, סימון פוקוס גלוי, תוויות לכל שדה בתהליך ההזמנה ובטפסים, הודעות שגיאה שמקושרות לשדה, טבלת אלרגנים עם כותרות שורה ועמודה, חלון הזמנה שנסגר במקש Escape ומחזיר את הפוקוס, תפריט נייד, טקסט חלופי לתמונות, וכיבוד ההגדרה ״הפחתת תנועה״ של המכשיר",
         thanks=None,
         lost='''    <div class="lost">
       <div class="lost-plate" aria-hidden="true"><span class="lost-4">4</span><span class="lost-0"><i></i><i></i><i></i><i></i><i></i></span><span class="lost-4">4</span></div>
@@ -78,7 +86,7 @@ SITES = {
       <p class="b-fine">אפשר גם לזרוק את מה שנשאר.</p>
     </div>
     <div class="toys lost-toys" data-toys="14" aria-hidden="true"></div>''',
-        scripts=["base.js", "toys.js"],
+        scripts=["base.js", "toys.js", "pages.js"],
     ),
 }
 
@@ -234,6 +242,8 @@ def build(slug, s):
     <ol class="b-steps">{steps}</ol>
     <div class="b-actions"><a class="b-btn" href="index.html">חזרה לעמוד הבית ←</a><a class="b-btn b-btn--line" href="treatments.html">לטיפולים</a></div>
     <p class="b-fine">{t["note"]}</p>''')
+    if slug == "lohet":
+        pages.update(lohet_pages.pages(crumbs))
     for name, (title, desc, body) in pages.items():
         (out / name).write_text(page(s, title, desc, body), encoding="utf-8")
     if slug == "liv-clinic":
