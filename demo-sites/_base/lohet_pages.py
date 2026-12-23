@@ -155,8 +155,8 @@ def club(crumbs):
 
 
 def events(crumbs):
-    packs = [("משרד רעב", "עד 40 איש", 65, "סמאש קלאסי, צ'יפס ולימונדה. מגיעים, מקימים פלטה, ותוך שעה כולם אכלו."), ("יום הולדת", "עד 80 איש", 78, "שלושה בורגרים לבחירה, טבעות בצל ומילקשייק. הפלטה עובדת שעתיים."), ("חתונה באמצע הלילה", "100 איש ומעלה", 92, "כל התפריט, צוות של ארבעה ופלטה כפולה. מגיעים ב-01:00, כשכולם שוב רעבים.")]
-    cards = "".join(f'<div class="lo-card{" pink" if i == 1 else ""}"><span class="lo-num">{size}</span><h2>{t}</h2><p>{d}</p><strong class="lo-price">₪{p} לאיש</strong></div>' for i, (t, size, p, d) in enumerate(packs))
+    packs = [("משרד רעב", "עד 40 אנשים", 65, "סמאש קלאסי, צ'יפס ולימונדה. מגיעים, מקימים פלטה, ותוך שעה כולם אכלו."), ("יום הולדת", "עד 80 אנשים", 78, "שלושה בורגרים לבחירה, טבעות בצל ומילקשייק. הפלטה עובדת שעתיים."), ("חתונה באמצע הלילה", "100 אנשים ומעלה", 92, "כל התפריט, צוות של ארבעה ופלטה כפולה. מגיעים ב-01:00, כשכולם שוב רעבים.")]
+    cards = "".join(f'<div class="lo-card{" pink" if i == 1 else ""}"><span class="lo-num">{size}</span><h2>{t}</h2><p>{d}</p><strong class="lo-price">₪{p} לאדם</strong></div>' for i, (t, size, p, d) in enumerate(packs))
     radios = "".join(f'<label class="lo-pick"><input type="radio" name="pack" value="{p}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, (t, _, p, _) in enumerate(packs))
     return f'''{crumbs("אירועים")}
     <p class="b-lede">הפלטה נוסעת. אנחנו מגיעים עם הברזל, הבשר והלחמניות, ומועכים אצלכם מול האורחים.</p>
@@ -166,7 +166,7 @@ def events(crumbs):
         <h2>כמה זה יוצא בערך</h2>
         <fieldset class="lo-picks"><legend>סוג האירוע</legend>{radios}</fieldset>
         <label>כמה אנשים<input type="range" name="people" min="20" max="250" step="5" value="60"></label>
-        <p class="lo-calc" aria-live="polite"><span data-calc-people>60</span> איש · <strong data-calc-total>₪3,900</strong></p>
+        <p class="lo-calc" aria-live="polite"><span data-calc-people>60</span> אנשים · <strong data-calc-total>₪3,900</strong></p>
         <p class="lo-form__fine">הערכה בלבד. המחירים להמחשה.</p>
       </div>
       <div class="lo-card">
