@@ -17,8 +17,9 @@ import { FinalCTA } from "@/components/FinalCTA"
 import { useHreflang } from "@/hooks/useHreflang"
 import { usePageSeo } from "@/hooks/usePageSeo"
 
-// Experiments (the AI showreel) sits right after the Hero on purpose — it's the strongest
-// "show, don't tell" proof of range and needs to land before a visitor decides to keep scrolling.
+// The order follows what a visitor has to believe, in turn: the figures, the
+// work, the person behind it, then the AI showreel and the offer. Raz approved
+// this on 2026-12-23; before it the work sat fourth and "אני רז" eleventh.
 export function Home() {
   // The homepage is the one page whose <head> ships in index.html, so this
   // starts out setting the title it already has. It is here so an edit in
@@ -30,16 +31,16 @@ export function Home() {
     <>
       <Hero />
       <HomeStats />
+      <SelectedWork />
+      <About />
       <Experiments />
       <AIVideoOffer />
-      <SelectedWork />
       <WhatIDo />
       <AIExperienceTeaser />
       <Positioning />
       <TrustProof />
       <FeaturedCaseStudy />
       <Process />
-      <About />
       <Modernization />
       <Testimonials />
       <HomeFaq />

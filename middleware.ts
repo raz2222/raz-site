@@ -23,7 +23,7 @@ const HAS_FILE_EXTENSION = /\.[a-zA-Z0-9]+$/
 
 // Markdown variant — served to agents/tools that explicitly ask for it via
 // Accept: text/markdown (see wantsMarkdown below).
-const NOT_FOUND_MARKDOWN = `# 404 — הדף הזה לא קיים
+const NOT_FOUND_MARKDOWN = `# 404 · הדף הזה לא קיים
 
 הכתובת שביקשתם לא נמצאה באתר madebyraz.co.il. הנה כמה כתובות שכן קיימות:
 
@@ -41,7 +41,7 @@ const NOT_FOUND_HTML = `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
-    <title>404 — הדף לא נמצא · RAZ</title>
+    <title>404 · הדף לא נמצא · RAZ</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
     <style>
       :root { color-scheme: dark; }
@@ -68,13 +68,13 @@ const NOT_FOUND_HTML = `<!doctype html>
   </head>
   <body>
     <main>
-      <h1>404 — הדף הזה לא קיים</h1>
+      <h1>404 · הדף הזה לא קיים</h1>
       <p>הכתובת שביקשתם לא נמצאה באתר madebyraz.co.il. הנה כמה כתובות שכן קיימות:</p>
       <ul>
-        <li><a href="/">Homepage — https://madebyraz.co.il/</a></li>
-        <li><a href="/sitemap.xml">Sitemap — https://madebyraz.co.il/sitemap.xml</a></li>
-        <li><a href="/llms.txt">Agent instructions — https://madebyraz.co.il/llms.txt</a></li>
-        <li><a href="/guides">Guides index — https://madebyraz.co.il/guides</a></li>
+        <li><a href="/">Homepage · https://madebyraz.co.il/</a></li>
+        <li><a href="/sitemap.xml">Sitemap · https://madebyraz.co.il/sitemap.xml</a></li>
+        <li><a href="/llms.txt">Agent instructions · https://madebyraz.co.il/llms.txt</a></li>
+        <li><a href="/guides">Guides index · https://madebyraz.co.il/guides</a></li>
       </ul>
     </main>
   </body>

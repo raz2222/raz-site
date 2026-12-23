@@ -1824,3 +1824,13 @@ and 7 years, both given by Raz on 2026-12-23, and 100+ guides, counted from the
 `guides` table that day. As of that date the rest of the site still says six
 years (meta description, the About text in `site_content`, the landing pages,
 `/en`); changing those is his call and was put to him, not done.
+
+## The homepage order
+
+Hero, the three figures, the work, "אני רז", and only then the AI showreel and
+the free-video offer; `/en` mirrors it. Raz approved this on 2026-12-23 after it
+had first been done without asking and reverted. The same approval covered four
+baseline fixes: HSTS, `Permissions-Policy` and COOP in `vercel.json` (HSTS
+without `includeSubDomains`, COOP as `same-origin-allow-popups`, both chosen to
+be safe for subdomains and popups nobody has audited), the middle dot in the 404
+pages, `noindex` on both thank-you pages, and a 44px menu button.
