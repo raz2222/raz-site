@@ -305,7 +305,7 @@ export function Nav() {
             aria-label={open ? (isEnglish ? "Close menu" : "סגור תפריט") : isEnglish ? "Open menu" : "פתח תפריט"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="md:hidden w-9 h-9 flex items-center justify-center"
+            className="md:hidden w-11 h-11 flex items-center justify-center"
           >
             <span className="relative w-5 h-4 flex flex-col justify-between">
               <span className={cn("block h-[1.5px] w-full bg-current transition-transform duration-300", open && "translate-y-[7px] rotate-45")} />

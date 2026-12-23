@@ -12,7 +12,7 @@ import { formatSlot } from "@/lib/slotFormat"
 // Mirrors /thank-you: what happens next, by when, and a way to skip the wait.
 
 export function EnglishThankYou() {
-  useDocumentMeta("Thank you · RAZ", "Got your details. I'll get back to you by the end of the next business day.")
+  useDocumentMeta("Thank you · RAZ", "Got your details. I'll get back to you by the end of the next business day.", undefined, undefined, { noindex: true })
   const { content: contact } = useSiteContent("shared_contact", CONTACT_INFO_DEFAULT)
   const lead = useSubmittedLead()
   const [booked, setBooked] = useState<string | null>(null)

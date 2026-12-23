@@ -12,7 +12,7 @@
  * The strings are the ones a crawler sees, taken from src/lib/routeMeta.ts (and
  * from index.html for the homepage), not the shorter ones the pages used to pass
  * to useDocumentMeta. Those two had drifted: /about was indexed as
- * "רז אברמוב · 200+ אתרים ו-6 שנות פיתוח" while its own tab said "עליי · RAZ".
+ * "רז אברמוב · 200+ אתרים ו-7 שנות פיתוח" while its own tab said "עליי · RAZ".
  * An SEO editor that shows a title Google never had is worse than no editor, so
  * there is now one string per page and the tab matches the search result. */
 export type PageSeo = {
@@ -25,11 +25,11 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeo> = {
   seo_home: {
     meta_title: "Made by RAZ | סרטוני AI, פרסומות AI ובניית אתרים",
     meta_description:
-      "סרטוני AI, פרסומות וקריאייטיב למותגים, לצד עיצוב ופיתוח אתרים. מעל 200 אתרים ו־6 שנות ניסיון בדיגיטל. בואו ניצור משהו שאי אפשר להתעלם ממנו.",
+      "סרטוני AI, פרסומות וקריאייטיב למותגים, לצד עיצוב ופיתוח אתרים. מעל 200 אתרים ו־7 שנות ניסיון בדיגיטל. בואו ניצור משהו שאי אפשר להתעלם ממנו.",
     og_image: "",
   },
   seo_about: {
-    meta_title: "רז אברמוב · 200+ אתרים ו-6 שנות פיתוח | Made by RAZ",
+    meta_title: "רז אברמוב · 200+ אתרים ו-7 שנות פיתוח | Made by RAZ",
     meta_description: "רז אברמוב · מפתח קריאייטיב שעובד בצומת שבין עיצוב, טכנולוגיה ו-AI.",
     og_image: "",
   },

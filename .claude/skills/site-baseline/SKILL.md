@@ -121,8 +121,6 @@ Do not present any of these as an existing practice.
 - **No per-category cookie toggles.** The banner is accept or decline for everything non-essential.
 - **No 44px rule on the public site.** It appears in the admin and the boot fallback only; the public menu button is 36px.
 - **No lawyer and no licensed accessibility auditor** has reviewed any of the text.
-- **The main site's headers are weaker than its two sibling sites.** No HSTS, `Permissions-Policy` or `Cross-Origin-Opener-Policy` in the root `vercel.json`. New sites take the stricter set.
-- **The 404 pages break the em dash rule** (`middleware.ts`, `public/404.html`). Do not copy that string.
 - **The skip link is Hebrew on `/en` too.**
 - **Breadcrumbs are plain spans**, not a `nav` with a list.
 - **"Related articles" is the next three in order**, not a topical match.

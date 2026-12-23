@@ -36,7 +36,7 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
 }
 
 export function ThankYou() {
-  useDocumentMeta("תודה · RAZ", "קיבלתי את הפרטים, אחזור אליכם עד סוף יום העסקים הבא.")
+  useDocumentMeta("תודה · RAZ", "קיבלתי את הפרטים, אחזור אליכם עד סוף יום העסקים הבא.", undefined, undefined, { noindex: true })
   const lead = useSubmittedLead()
   const { content: contact } = useSiteContent("shared_contact", CONTACT_INFO_DEFAULT)
   const { content: page } = useSiteContent("thank_you_page", THANK_YOU_DEFAULT)

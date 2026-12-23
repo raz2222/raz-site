@@ -1840,3 +1840,22 @@ before any shop so the quality is judged first.
 - `index.html` is the tester (own text, size, dark, glyph grid). Raz sees it
   as a private Claude artifact, "פיילוט פונטים עבריים"; it is not deployed.
 - No shop, cart or payment exists. Those wait on Raz approving the letters.
+
+## The figures under the hero
+
+`HomeStats` shows three numbers on both homepages: 200+ sites and landing pages
+7 years and 30 happy clients, all three given by Raz on 2026-12-23 (he turned
+down a guide count taken from the data). The same day he had every "six years" on the site changed
+to seven: meta descriptions and titles, the About text, the landing pages, `/en`,
+and two rows in the database (`site_content.home_about`, the `web-design` hub's
+meta description). The number goes up by hand; nothing computes it.
+
+## The homepage order
+
+Hero, the three figures, the work, "אני רז", and only then the AI showreel and
+the free-video offer; `/en` mirrors it. Raz approved this on 2026-12-23 after it
+had first been done without asking and reverted. The same approval covered four
+baseline fixes: HSTS, `Permissions-Policy` and COOP in `vercel.json` (HSTS
+without `includeSubDomains`, COOP as `same-origin-allow-popups`, both chosen to
+be safe for subdomains and popups nobody has audited), the middle dot in the 404
+pages, `noindex` on both thank-you pages, and a 44px menu button.

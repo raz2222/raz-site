@@ -1,3 +1,4 @@
+import { HomeStats } from "@/components/HomeStats"
 import { ExperimentTiles } from "@/components/ExperimentTiles"
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
@@ -207,7 +208,7 @@ export function EnglishHero() {
           )}
         </div>
         <div className="mt-5 font-mono text-[11px] uppercase tracking-widest text-dim">
-          200+ websites · 6 years experience · design / development / AI
+          200+ websites · 7 years experience · design / development / AI
         </div>
       </div>
 
@@ -577,7 +578,7 @@ function EnglishTrustProof() {
         </Reveal>
         <Reveal delay={60} className="mt-6 max-w-2xl space-y-3">
           <p className="text-dim text-base md:text-lg leading-relaxed">200+ websites isn't a number I made up for the headline.</p>
-          <p className="text-dim text-base md:text-lg leading-relaxed">I've been building websites for six years, and built more than 200 of them for businesses and companies along the way.</p>
+          <p className="text-dim text-base md:text-lg leading-relaxed">I've been building websites for seven years, and built more than 200 of them for businesses and companies along the way.</p>
           <p className="text-dim text-base md:text-lg leading-relaxed">Some simple. Some complex. Some ridiculously good-looking.</p>
           <p className="text-dim text-base md:text-lg leading-relaxed">But in the end, all of them had to actually work.</p>
         </Reveal>
@@ -775,7 +776,7 @@ export function EnglishAbout({ showAboutLink = true }: { showAboutLink?: boolean
             </Reveal>
             <Reveal delay={100}>
               <p className="text-dim text-base md:text-lg leading-relaxed mb-4">
-                I&apos;ve been building websites for six years and built more than 200 of them. In recent years I've
+                I&apos;ve been building websites for seven years and built more than 200 of them. In recent years I've
                 also gone deep into AI, but I'm less interested in being an "AI person" and more in what you can do
                 with it once you already know how to design, develop and think creatively.
               </p>
@@ -1014,16 +1015,17 @@ export function English() {
   return (
     <div dir="ltr" className="text-left">
       <EnglishHero />
+      <HomeStats lang="en" />
+      <EnglishSelectedWork />
+      <EnglishAbout />
       <EnglishExperiments />
       <EnglishAIVideoOffer />
       <EnglishWhatIDo />
       <EnglishAIExperienceTeaser />
       <EnglishPositioning />
       <EnglishTrustProof />
-      <EnglishSelectedWork />
       <EnglishFeaturedCaseStudy />
       <EnglishProcess />
-      <EnglishAbout />
       <EnglishModernization />
       <EnglishHomeFaq />
       <EnglishFinalCTA />
