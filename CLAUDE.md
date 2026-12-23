@@ -1765,16 +1765,35 @@ A fictional development company, built 2026-12-22 after Raz sent aria-residence.
 ## Demo sites for the portfolio
 
 `demo-sites/` holds standalone static sites built to show a niche, not client
-work: `zrima` (a SaaS product) and `liv-clinic` (a private aesthetics clinic).
+work: `zrima` (a SaaS product), `liv-clinic` (a private aesthetics clinic) and
+`lohet` (a smash-burger brand, in the loud fat-type food genre).
 Each is plain `index.html`, `style.css`, `main.js` with GSAP vendored beside it,
 so it opens from any static host with no build. They are not part of the Vite
 app and are not deployed with it.
 
 - **Every one says it is fictional**, in the footer, and carries `noindex`. The
   forms send nothing.
-- **The clinic uses gradient stand-ins where photographs belong.** Generating
-  real images is a paid step Raz approves first.
+- **The clinic and the burger site use AI photographs**, generated with
+  Higgsfield on 2026-12-23 (17 images, about 0.75 credits each), stored as WebP
+  in each site's `img/`. The footer says so. Generating more is still a paid
+  step Raz approves first. `zrima` has no photographs.
+- **A genre is a reference, never a template.** `lohet` took its genre from a
+  site Raz liked; the name, palette, type and the cheese-drip section edges are
+  its own. Do not rebuild a specific existing site.
+- **To check one in the built-in browser, finish the tweens by hand.** The pane
+  throttles animation when hidden, so a screenshot catches GSAP mid-flight and
+  smooth scrolling never arrives. Scroll with `scrollTo`, then set
+  `progress(1)` on the tweens before judging layout.
 - **The motion follows the GSAP templates from Shir's course, rewritten.** The
   templates themselves are paid material that lives outside this public
   repository and is never committed here.
 - Preview both with the `demo-sites` launch config (port 5180).
+
+## The accessibility menu
+
+`AccessibilityWidget` floats bottom-left on every public page: above the phone's
+sticky bar on mobile, above the WhatsApp button on desktop. Raz asked for exactly
+that stacking on 2026-12-23, so anything else pinned to the bottom of a phone
+screen goes under it, never over it. Its choices are classes on `<html>`
+(`a11y-contrast`, `a11y-links`, `a11y-motion`, `a11y-font`) plus a root font
+size, styled at the end of `src/index.css` and kept in `localStorage`.

@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer"
 import { Home } from "@/pages/Home"
 import { WhatsAppButton } from "@/components/WhatsAppButton"
 import { MobileStickyBar } from "@/components/MobileStickyBar"
+import { AccessibilityWidget } from "@/components/AccessibilityWidget"
 import { ScrollToTop } from "@/components/ScrollToTop"
 import { CookieConsent } from "@/components/CookieConsent"
 import { WhatsAppMessageContext } from "@/hooks/useWhatsAppMessage"
@@ -94,6 +95,7 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
       <Footer />
       <div className="h-16 md:hidden" aria-hidden="true" />
       <WhatsAppButton />
+      <AccessibilityWidget />
       <MobileStickyBar />
       <CookieConsent />
     </>
