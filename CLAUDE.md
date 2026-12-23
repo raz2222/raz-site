@@ -1778,3 +1778,19 @@ app and are not deployed with it.
   templates themselves are paid material that lives outside this public
   repository and is never committed here.
 - Preview both with the `demo-sites` launch config (port 5180).
+
+## The homepage order, and the phone's floating nav
+
+Since 2026-12-23 the homepage runs Hero, the work, "אני רז", and only then the
+AI showreel and the free-video offer; `/en` mirrors it. Before that the work was
+fourth and the person eleventh. Raz approved the change after comparing his
+homepage with a competitor's, so do not move the showreel back above the work
+without him asking.
+
+`MobileStickyBar` is a floating pill on phones: home, work, WhatsApp, and the
+lime contact button. Each target is 44px.
+
+Two things from that comparison are still open and need facts only Raz has: a
+strip of **real** client logos under the hero (most projects in the table are
+concepts or his own products, so the list cannot be derived from `projects`),
+and three result numbers. Never invent either.
