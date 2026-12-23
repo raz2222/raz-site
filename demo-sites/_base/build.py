@@ -255,7 +255,7 @@ def build(slug, s):
         html = re.sub(r"<footer class=\"foot\">.*?</footer>", lambda m: block, html, flags=re.S)
     idx.write_text(html, encoding="utf-8")
 
-    csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'" + (" blob:" if slug == "lohet" else "") + "; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
     hdr = lambda k, v: {"key": k, "value": v}
     (out / "vercel.json").write_text(json.dumps({
         "cleanUrls": True, "trailingSlash": False,

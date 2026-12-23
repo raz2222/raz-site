@@ -1,13 +1,16 @@
 /* לוהט · "מה יש בפנים": הבורגר נפתח בתלת ממד לשכבות, ואפשר להוציא ולהוסיף רכיבים.
-   הכול מצויר ב-CSS, בלי תמונות. השכבות הן דיסקיות בתוך מרחב preserve-3d,
-   וכל שינוי במנה נכנס או יוצא באנימציה. ההוספה לסל עוברת דרך window.lohetAdd של order.js. */
+   שתי תצוגות לאותו מצב:
+   1. מודלים אמיתיים (gl.js, three.js) לבורגר שיש לכל רכיביו קובץ ב-models/. נטען רק בפתיחה.
+   2. דיסקיות מצוירות ב-CSS לשאר הבורגרים, וגם כגיבוי אם WebGL או הטעינה נכשלים.
+   בשתיהן GSAP מזיז "מטרה" לכל שכבה (אלמנט או פרוקסי) עם אותם מאפיינים: x, y, z, rotationZ, opacity, scale.
+   ההוספה לסל עוברת דרך window.lohetAdd של order.js. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
   var G = window.gsap;
 
-  /* סוגי שכבות: h גובה בפיקסלים, t מספר פרוסות שנותנות עובי */
+  /* סוגי שכבות: h גובה בפיקסלים, t מספר פרוסות שנותנות עובי (לתצוגת ה-CSS) */
   var KIND = {
     bottom: { label: 'לחמנייה תחתונה', h: 26, t: 7, lock: true },
     top: { label: 'לחמנייה עליונה', h: 46, t: 12, lock: true },
@@ -36,14 +39,18 @@
     'הפטריות': ['bottom', 'truffle', 'patty', 'swiss', 'mushroom', 'rocket', 'top']
   };
   var PIECES = { pickles: 5, jalapeno: 6, mushroom: 6, bacon: 3, crispy: 9, onion: 10, rocket: 7 };
+  /* רכיבים שיש להם מודל אמיתי ב-models/. חייב להתאים ל-SPEC ב-_base/lohet-gl.js */
+  var REAL = ['top', 'bottom', 'patty', 'cheddar', 'pickles', 'onion', 'sauce'];
+  var isReal = function (k) { return REAL.indexOf(k) > -1; };
 
-  var box, stage, stack, list, priceEl, addBtn, openBtn, title, desc, opener, cur, layers, exploded, spin, rot = { x: 62, z: -28 }, uid = 0;
+  var box, stage, stack, priceEl, addBtn, openBtn, title, desc, opener, cur, layers = [], exploded, spin, rot = { x: 62, z: -28 }, uid = 0;
+  var view = null, gl = false, glBroken = false, token = 0;
 
   function build() {
     box = document.createElement('div');
     box.className = 'bx'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'bx-title');
     box.innerHTML = '<div class="bx-in"><button class="bx-x" type="button" aria-label="סגירה">✕</button>' +
-      '<div class="bx-stage" aria-hidden="true"><div class="bx-floor"></div><div class="bx-stack"></div><p class="bx-hint">גררו כדי לסובב</p></div>' +
+      '<div class="bx-stage" aria-hidden="true"><div class="bx-floor"></div><div class="bx-stack"></div><p class="bx-load">מרכיבים את הבורגר…</p><p class="bx-hint">גררו כדי לסובב</p></div>' +
       '<div class="bx-side"><p class="bx-k">מה יש בפנים</p><h2 id="bx-title"></h2><p class="bx-desc"></p>' +
       '<button class="bx-open" type="button" aria-pressed="true"></button>' +
       '<h3>מה בפנים</h3><ul class="bx-list" id="bx-in"></ul><h3>להוסיף</h3><ul class="bx-list" id="bx-ex"></ul>' +
@@ -69,8 +76,8 @@
     box.addEventListener('pointerover', function (e) { var b = e.target.closest('[data-layer]'); if (b) glow(+b.dataset.layer); });
     box.addEventListener('focusin', function (e) { var b = e.target.closest('[data-layer]'); if (b) glow(+b.dataset.layer); });
     addBtn.addEventListener('click', function () {
-      if (!window.lohetAdd) return;
-      window.lohetAdd({ name: name(), price: price(), icon: 'burger', img: cur.img }, stack);
+      if (!window.lohetAdd || !layers.length) return;
+      window.lohetAdd({ name: name(), price: price(), icon: 'burger', img: cur.img }, gl ? view.canvas : stack);
       close();
     });
 
@@ -79,17 +86,20 @@
     stage.addEventListener('pointerdown', function (e) { down = true; px = e.clientX; py = e.clientY; stage.setPointerCapture(e.pointerId); if (spin) spin.pause(); });
     stage.addEventListener('pointermove', function (e) {
       if (!down) return;
-      rot.z += (e.clientX - px) * .5; rot.x = Math.max(38, Math.min(80, rot.x - (e.clientY - py) * .3)); px = e.clientX; py = e.clientY; turn();
+      rot.z += (e.clientX - px) * .5; rot.x = Math.max(38, Math.min(84, rot.x - (e.clientY - py) * .3)); px = e.clientX; py = e.clientY; turn();
     });
     var up = function () { if (!down) return; down = false; if (spin && !reduce) spin.play(); };
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   }
 
-  function turn() { stack.style.transform = 'rotateX(' + rot.x + 'deg) rotateZ(' + rot.z + 'deg)'; }
+  function turn() {
+    if (gl) { view.state.rx = rot.x; view.state.rz = rot.z; }
+    else stack.style.transform = 'rotateX(' + rot.x + 'deg) rotateZ(' + rot.z + 'deg)';
+  }
   function label() { openBtn.textContent = exploded ? 'לסגור את הבורגר' : 'לפתוח את הבורגר'; openBtn.setAttribute('aria-pressed', String(exploded)); }
 
-  /* שכבה אחת: כמה פרוסות זו מעל זו, ובשכבות מפוזרות כמה חתיכות קטנות */
-  function make(kind) {
+  /* שכבה מצוירת: כמה פרוסות זו מעל זו, ובשכבות מפוזרות כמה חתיכות קטנות */
+  function drawn(kind) {
     var k = KIND[kind], el = document.createElement('div'), n = PIECES[kind] || 1, html = '';
     el.className = 'bx-layer k-' + kind;
     for (var p = 0; p < n; p++) {
@@ -100,28 +110,43 @@
       html += '</i>';
     }
     el.innerHTML = html;
-    return { id: ++uid, kind: kind, el: el, on: true, extra: false };
+    return el;
   }
+  /* שכבה אחת, בתצוגה שפעילה עכשיו. t היא המטרה ש-GSAP מזיז */
+  function make(kind) {
+    var l = { id: ++uid, kind: kind, on: true, extra: false };
+    if (gl) { var m = view.add(kind, kind === 'cheddar' ? (uid % 2) * 45 : uid * 73 % 360); l.t = m.p; l.h = m.h; }
+    else { l.el = drawn(kind); l.t = l.el; l.h = KIND[kind].h; }
+    return l;
+  }
+  function put(l, props) {
+    if (G) G.set(l.t, props);
+    else if (gl) for (var k in props) l.t[k] = props[k];
+    else if (props.z != null) l.el.style.transform = 'translateZ(' + props.z + 'px)';
+  }
+  function seen(l, yes) { if (gl) l.t.visible = yes; else l.el.style.visibility = yes ? '' : 'hidden'; }
 
   function active() { return layers.filter(function (l) { return l.on; }); }
 
   /* מחשב גובה לכל שכבה: סגור צמוד, פתוח עם רווח */
   function layout(dur) {
-    var gap = exploded ? (innerWidth < 861 ? 13 : 34) : 0, z = 0, act = active(), total = act.reduce(function (a, l) { return a + KIND[l.kind].h + gap; }, -gap);
+    var small = innerWidth < 861, gap = exploded ? (gl ? (small ? 26 : 40) : (small ? 13 : 34)) : 0, z = 0, act = active();
+    var total = act.reduce(function (a, l) { return a + l.h + gap; }, -gap);
     act.forEach(function (l, i) {
-      var to = z - total / 2; z += KIND[l.kind].h + gap;
-      if (G && !reduce && dur) G.to(l.el, { z: to, duration: dur, ease: exploded ? 'back.out(1.5)' : 'power3.inOut', delay: exploded ? i * .04 : (act.length - i) * .025, overwrite: 'auto' });
-      else if (G) G.set(l.el, { z: to }); else l.el.style.transform = 'translateZ(' + to + 'px)';
+      var to = z - total / 2; z += l.h + gap;
+      if (G && !reduce && dur) G.to(l.t, { z: to, duration: dur, ease: exploded ? 'back.out(1.5)' : 'power3.inOut', delay: exploded ? i * .04 : (act.length - i) * .025, overwrite: 'auto' });
+      else put(l, { z: to });
     });
+    if (gl) view.fit(total, !dur);
   }
 
+  function extras() { return gl ? EXTRAS.filter(function (e) { return isReal(e.kind); }) : EXTRAS; }
   function render() {
     var ins = layers.filter(function (l) { return !KIND[l.kind].lock; });
     $('#bx-in', box).innerHTML = ins.map(function (l) {
-      var ex = l.extra ? EXTRAS.filter(function (e) { return e.kind === l.kind; })[0] : null;
-      return '<li><button type="button" class="bx-chip" data-layer="' + l.id + '" aria-pressed="' + l.on + '"><i class="dot k-' + l.kind + '"></i><span>' + KIND[l.kind].label + (ex ? ' · נוסף' : '') + '</span><em>' + (l.on ? 'להוציא' : 'להחזיר') + '</em></button></li>';
+      return '<li><button type="button" class="bx-chip" data-layer="' + l.id + '" aria-pressed="' + l.on + '"><i class="dot k-' + l.kind + '"></i><span>' + KIND[l.kind].label + (l.extra ? ' · נוסף' : '') + '</span><em>' + (l.on ? 'להוציא' : 'להחזיר') + '</em></button></li>';
     }).join('');
-    $('#bx-ex', box).innerHTML = EXTRAS.map(function (e) {
+    $('#bx-ex', box).innerHTML = extras().map(function (e) {
       return '<li><button type="button" class="bx-chip plus" data-extra="' + e.kind + '"><i class="dot k-' + e.kind + '"></i><span>' + KIND[e.kind].label + '</span><em>+ ₪' + e.price + '</em></button></li>';
     }).join('');
     var p = price(); if (priceEl.dataset.v !== String(p)) {
@@ -140,51 +165,81 @@
     var m = out.concat(plus); return cur.name + (m.length ? ' (' + m.join(', ') + ')' : '');
   }
   function byId(id) { return layers.filter(function (l) { return l.id === id; })[0]; }
-  function glow(id) { var l = byId(id); if (!l || !l.on || !G || reduce) return; G.fromTo(l.el, { scale: 1.12 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.5)', overwrite: 'auto' }); }
+  function glow(id) { var l = byId(id); if (!l || !l.on || !G || reduce) return; G.fromTo(l.t, { scale: 1.12 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.5)', overwrite: 'auto' }); }
 
   /* רכיב יוצא: עף הצידה ונעלם. רכיב חוזר: נופל מלמעלה ונוחת */
   function toggle(id) {
     var l = byId(id); if (!l) return; l.on = !l.on;
     if (!l.on) {
-      if (G && !reduce) G.to(l.el, { x: (l.id % 2 ? 1 : -1) * 320, y: -80, rotationZ: (l.id % 2 ? 1 : -1) * 120, opacity: 0, duration: .8, ease: 'power2.in', overwrite: true, onComplete: function () { l.el.style.visibility = 'hidden'; } });
-      else { l.el.style.visibility = 'hidden'; }
+      var side = l.id % 2 ? 1 : -1;
+      if (G && !reduce) G.to(l.t, { x: side * 320, y: -80, rotationZ: side * 120, opacity: 0, duration: .8, ease: 'power2.in', overwrite: true, onComplete: function () { if (!l.on) seen(l, false); } });
+      else seen(l, false);
     } else drop(l);
     layout(.9); render();
     var b = $('[data-layer="' + id + '"]', box); if (b) b.focus();
   }
   function drop(l) {
-    l.el.style.visibility = '';
+    seen(l, true);
     layout(0);
-    if (G && !reduce) { var z = G.getProperty(l.el, 'z'); G.fromTo(l.el, { x: 0, y: 0, rotationZ: 0, opacity: 0, z: z + 260 }, { opacity: 1, z: z, duration: 1.05, ease: 'bounce.out', overwrite: true }); }
-    else if (G) G.set(l.el, { x: 0, y: 0, rotationZ: 0, opacity: 1 });
+    if (G && !reduce) { var z = +G.getProperty(l.t, 'z'); G.fromTo(l.t, { x: 0, y: 0, rotationZ: 0, opacity: 0, z: z + 260 }, { opacity: 1, z: z, duration: 1.05, ease: 'bounce.out', overwrite: true }); }
+    else put(l, { x: 0, y: 0, rotationZ: 0, opacity: 1 });
   }
   function extra(kind) {
     var l = make(kind); l.extra = true;
-    var at = layers.length - 1; layers.splice(at, 0, l); stack.insertBefore(l.el, layers[at + 1].el);
-    drop(l); layout(.6); render();
+    var at = layers.length - 1; layers.splice(at, 0, l);
+    if (!gl) stack.insertBefore(l.el, layers[at + 1].el);
+    drop(l); layout(.9); render();
     var b = $('[data-layer="' + l.id + '"]', box); if (b) b.focus();
   }
 
+  /* טוען את התצוגה האמיתית פעם אחת. נכשל? נשארים עם הדיסקיות המצוירות */
+  function real(kinds) {
+    var need = kinds.concat(EXTRAS.map(function (e) { return e.kind; }).filter(isReal));
+    return import('./gl.js').then(function (m) { return view ? view.ensure(need).then(function () { return view; }) : m.createView(stage, need); });
+  }
+  function webgl() { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } }
+
   function open(item, from) {
     if (!box) build();
-    cur = item; opener = from; exploded = false; rot = { x: 62, z: -28 };
+    cur = item; opener = from; rot = { x: 62, z: -28 }; layers = []; var mine = ++token;
     title.textContent = item.name; desc.textContent = item.desc; priceEl.dataset.v = ''; priceEl.textContent = '₪' + item.price;
-    stack.innerHTML = ''; layers = BURGERS[item.name].map(make); layers.forEach(function (l) { stack.appendChild(l.el); });
-    turn(); layout(0); render(); label();
+    stack.innerHTML = ''; $('#bx-in', box).innerHTML = ''; $('#bx-ex', box).innerHTML = ''; exploded = false; label();
+    if (view) { view.stop(); view.clear(); }
+    gl = false; box.classList.remove('is-gl');
     box.hidden = false; document.body.style.overflow = 'hidden';
     var main = $('main'); if (main) main.inert = true;
     $('.bx-x', box).focus();
     if (G && !reduce) {
       G.fromTo(box, { opacity: 0 }, { opacity: 1, duration: .3 });
       G.fromTo('.bx-side > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .05, delay: .15, ease: 'power3.out' });
-      G.fromTo(stack, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8, ease: 'back.out(1.6)' });
+    }
+    var kinds = BURGERS[item.name];
+    if (!glBroken && kinds.every(isReal) && webgl()) {
+      box.classList.add('is-loading');
+      real(kinds).then(function (v) { view = v; if (mine !== token || box.hidden) return; gl = true; start(); },
+        function () { glBroken = true; if (mine !== token || box.hidden) return; start(); });
+    } else start();
+  }
+  function start() {
+    box.classList.remove('is-loading'); box.classList.toggle('is-gl', gl);
+    if (gl) { view.clear(); view.start(); }
+    layers = BURGERS[cur.name].map(make);
+    if (!gl) layers.forEach(function (l) { stack.appendChild(l.el); });
+    exploded = false; turn(); layout(0); render(); label();
+    if (G && !reduce) {
+      if (gl) G.fromTo(view.state, { s: .3 }, { s: 1, duration: .9, ease: 'back.out(1.6)' });
+      else G.fromTo(stack, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8, ease: 'back.out(1.6)' });
       if (spin) spin.kill();
       spin = G.to(rot, { z: '+=360', duration: 48, ease: 'none', repeat: -1, onUpdate: turn });
-      G.delayedCall(.7, function () { if (box.hidden) return; exploded = true; layout(1.6); label(); });
+      var mine = token;
+      G.delayedCall(.8, function () { if (box.hidden || mine !== token) return; exploded = true; layout(1.6); label(); });
     } else { exploded = true; layout(0); label(); }
   }
   function close() {
+    token++;
     if (spin) { spin.kill(); spin = null; }
+    if (view) { view.stop(); view.clear(); }
+    layers = [];
     box.hidden = true; document.body.style.overflow = '';
     var main = $('main'); if (main) main.inert = false;
     if (opener && opener.focus) opener.focus();

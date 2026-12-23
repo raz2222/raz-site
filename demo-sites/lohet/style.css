@@ -509,3 +509,13 @@ html.a11y-motion .lost-0{animation:none}
   .bx-side h2{font-size:52px}
   .bx-price{font-size:48px}
 }
+
+/* ---- תצוגת המודלים האמיתיים ---- */
+.bx-gl{position:absolute;inset:0;width:100%;height:100%;display:none}
+.bx.is-gl .bx-gl{display:block}
+.bx.is-gl .bx-stack{display:none}
+.bx-load{position:absolute;inset:0;display:none;place-items:center;font:700 30px var(--disp);letter-spacing:.02em;color:var(--must)}
+.bx.is-loading .bx-load{display:grid}
+.bx.is-loading .bx-stack,.bx.is-loading .bx-hint{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.bx.is-loading .bx-load{animation:bx-pulse 1.1s ease-in-out infinite}}
+@keyframes bx-pulse{50%{opacity:.45}}

@@ -1914,3 +1914,33 @@ payment. It is a simulation and says so on every step.
   "not prominent enough, and not the logo".
 - The tracker runs on timers (about 25 seconds) and the receipt uses a stepped
   ease so the paper advances in jerks like a thermal printer.
+
+## The burger opens into real ingredients
+
+`demo-sites/lohet/builder.js` ("מה יש בפנים?") holds the state of one burger and
+draws it two ways. A burger whose every ingredient has a file in
+`demo-sites/lohet/models/` renders as real 3D models through `gl.js`; any other
+burger, and any browser where WebGL or the load fails, falls back to the drawn
+CSS discs. Both views move the same GSAP targets, so explode, remove and add
+behave identically.
+
+- **`gl.js` is a build output.** The source is `demo-sites/_base/lohet-gl.js`;
+  the header of that file has the one esbuild line. three.js and esbuild are
+  installed in a scratch folder, never added to this repo's dependencies. The
+  bundle loads only when a burger is opened.
+- **One model per ingredient, not per burger.** A bun, a patty or a slice of
+  cheese is generated once and reused by every burger that has it. `REAL` in
+  `builder.js` and `SPEC` in `lohet-gl.js` must list the same kinds. A new
+  burger needs only the ingredients it does not share.
+- **How a model is made.** A studio photo of the single ingredient on plain grey
+  (Higgsfield image, under 1 credit), then image-to-3D (38 credits each, measured
+  2026-12-23). The raw file is about 12 MB; `gltf-transform optimize` with
+  `--texture-size 1024 --texture-compress webp --compress quantize` brings it to
+  0.1 to 0.8 MB. Quantize, not meshopt: meshopt needs WebAssembly, which the
+  site's CSP would have to be loosened for.
+- **Washed-out colour is the renderer, not the model.** ACES tone mapping plus
+  the generated metalness map turned a seared patty pink and the sauce white.
+  The loader now zeroes metalness on every material and the renderer uses
+  neutral tone mapping; keep both when adding ingredients.
+- The burger's `vercel.json` allows `blob:` in `connect-src`, because the glTF
+  loader fetches embedded textures through blob URLs. The clinic's does not.
