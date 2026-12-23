@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>פיילוט פונטים עבריים</title>
 <meta name="claude:search" content="Test page for two pilot Hebrew display fonts drawn from scratch as companions to popular Latin typefaces: a geometric sans and a narrow heavy headline face. Type your own Hebrew text, change the size and colours, and see every glyph in a grid. Light page, large type, a font specimen or type tester.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bowlby+One&family=Poppins:wght@500&display=swap">
 <style>
 @font-face{font-family:"Pilot Geo";src:url(dist/geo.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA;font-display:block}
 @font-face{font-family:"Pilot Narrow";src:url(dist/narrow.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA;font-display:block}
 @font-face{font-family:"Pilot Geo All";src:url(dist/geo.woff2) format("woff2")}
 @font-face{font-family:"Pilot Narrow All";src:url(dist/narrow.woff2) format("woff2")}
+@font-face{font-family:"Pilot Fat";src:url(dist/fat.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA;font-display:block}
+@font-face{font-family:"Pilot Fat All";src:url(dist/fat.woff2) format("woff2")}
+@font-face{font-family:"Pilot Fat Fast";src:url(dist/fat-fast.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA;font-display:block}
+@font-face{font-family:"Pilot Fat Fast All";src:url(dist/fat-fast.woff2) format("woff2")}
+@font-face{font-family:"Pilot Fat 3D";src:url(dist/fat-3d.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA;font-display:block}
+@font-face{font-family:"Pilot Fat 3D All";src:url(dist/fat-3d.woff2) format("woff2")}
+.fat{font-family:"Pilot Fat","Bowlby One",sans-serif}.fast{font-family:"Pilot Fat Fast","Bowlby One",sans-serif}.d3{font-family:"Pilot Fat 3D","Bowlby One",sans-serif}
+.grid.fat div{font-family:"Pilot Fat All"}.grid.fast div{font-family:"Pilot Fat Fast All"}.grid.d3 div{font-family:"Pilot Fat 3D All"}
+.poster{border-radius:18px;padding:clamp(22px,5vw,56px);margin:26px 0 0;background:#17301c;color:#d4f03c;line-height:1.02;font-size:clamp(44px,10.5vw,128px);overflow:hidden}
+.poster small{display:block;font-size:.34em;color:#f7b6d2;margin-top:.5em;line-height:1.15}
+.poster.b{background:#f7b6d2;color:#17301c}.poster.b small{color:#17301c}
+.fat.sample,.fast.sample,.d3.sample{line-height:1.08}
 :root{--bg:#f4f1ea;--ink:#16161a;--mute:#6b6862;--line:#d9d4c8;--acc:#1f4fd8}
 body.dark{--bg:#121214;--ink:#f4f1ea;--mute:#9a968d;--line:#2c2c31;--acc:#b9f24a}
 *{box-sizing:border-box}
@@ -40,14 +52,34 @@ section{padding:34px 0;border-bottom:1px solid var(--line)}
 </head>
 <body>
 <main>
-<h1>פיילוט פונטים עבריים</h1>
-<p class="sub">שני פונטים עבריים שצוירו מאפס, כל אחד כבן זוג לפונט לטיני פופולרי שאין לו עברית. כתבו טקסט משלכם ובדקו.</p>
+<h1>פיילוט פונטים עבריים · סבב 2</h1>
+<p class="sub">סבב שני: פונט תצוגה שמן ורועש בשלוש גרסאות, שצויר מאפס כבן זוג ל-Bowlby One. מתחתיו שני הפונטים מהסבב הראשון. כתבו טקסט משלכם ובדקו.</p>
 
 <div class="bar">
   <textarea id="txt" rows="1" aria-label="הטקסט לבדיקה">בניית אתרים וסרטוני AI לעסקים</textarea>
   <label class="size">גודל <input id="size" type="range" min="20" max="200" value="84"> <span id="sizeOut">84</span></label>
   <button id="theme" type="button">רקע כהה</button>
 </div>
+
+<section>
+  <div class="tag"><b>פיילוט שמן</b><span>שחור, רחב, קורות עבות · לצד Bowlby One</span></div>
+  <div class="sample fat" data-s></div>
+  <div class="poster fat">המבורגר שמכה כמו ברק<small>BURGERS THAT HIT · פתוח עד 02:00</small></div>
+  <div class="grid fat" data-g></div>
+</section>
+
+<section>
+  <div class="tag"><b>פיילוט שמן מהיר</b><span>אותו פונט, נטוי לכיוון הקריאה</span></div>
+  <div class="sample fast" data-s></div>
+  <div class="grid fast" data-g></div>
+</section>
+
+<section>
+  <div class="tag"><b>פיילוט שמן תלת־ממד</b><span>אותו פונט עם צל בלוק</span></div>
+  <div class="sample d3" data-s></div>
+  <div class="poster b d3">מבצע סוף עונה<small>עד 50% על הכל</small></div>
+  <div class="grid d3" data-g></div>
+</section>
 
 <section>
   <div class="tag"><b>פיילוט גאומטרי</b><span>משקל אחיד, קשתות עגולות · לצד Poppins Medium</span></div>
@@ -63,7 +95,7 @@ section{padding:34px 0;border-bottom:1px solid var(--line)}
   <div class="grid narrow" data-g></div>
 </section>
 
-<p class="note">גרסת פיילוט: 55 תווים בכל פונט (אותיות, סופיות, ספרות, פיסוק, ₪), משקל אחד, בלי ניקוד ובלי התאמת רווחים בין זוגות אותיות. האותיות הלטיניות בדף הן של Poppins ושל Bebas Neue עצמם, להשוואה בלבד. השמות זמניים.</p>
+<p class="note">גרסת פיילוט: 55 תווים בכל פונט (אותיות, סופיות, ספרות, פיסוק, ₪), משקל אחד, בלי ניקוד ובלי התאמת רווחים בין זוגות אותיות. האותיות הלטיניות בדף הן של Bowlby One, Poppins ו-Bebas Neue עצמם, להשוואה בלבד. השמות זמניים.</p>
 </main>
 <script>
 const CH="אבגדהוזחטיכךלמםנןסעפףצץקרשת0123456789.,:;!?-־()/'\"׳״₪";

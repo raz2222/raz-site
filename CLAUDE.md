@@ -1829,7 +1829,17 @@ before any shop so the quality is judged first.
   corners and gives the lines a weight, and fontTools writes TTF and WOFF2
   into `dist/`. Needs `pip install fonttools shapely brotli`; nothing on
   Vercel runs it.
-- **Two styles so far**, names temporary: `geo` (sits next to Poppins Medium)
+- **Raz called the first two "very basic" the same day.** What he means by a
+  font worth selling is a loud display face with character: Fontiada's Turbo
+  (black, wide, thick beams) and the Bowlby One headlines on thunder-buns.com.
+  Round two is `fat`, drawn next to Bowlby One, with `fat-fast` (leaning left,
+  the way Hebrew reads) and `fat-3d` (block shadow). Do not offer him plain
+  text sans faces again.
+- **A black weight needs its own skeletons** (`FAT_SKEL`): pe and tet keep
+  only a tooth, he and qof a short leg, digits get thinner beams, and
+  three-stem letters are widened per letter (`wide`). Horizontals come out
+  thicker than stems by buffering in a squashed space and stretching back.
+- **The first two**, names temporary: `geo` (sits next to Poppins Medium)
   and `narrow` (next to Bebas Neue). 55 glyphs each, one weight, no niqqud,
   no kerning, outlines are straight segments rather than curves, no OTF.
 - **Nothing is read from the Latin font's file, and its name is never ours.**

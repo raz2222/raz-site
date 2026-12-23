@@ -61,8 +61,8 @@ SKEL = {
         (0.3,2.2),(0.3,1.1),(1.4,0),(2.8,0),(3.9,1.1),(3.9,2.2),(2.8,3.2)]],
  ".": [dot(0.5,0.1)],
  ",": [[(0.8,0.5),(0.2,-1.2)]],
- ":": [dot(0.5,0.1), dot(0.5,3.6)],
- ";": [[(0.8,0.5),(0.2,-1.2)], dot(0.75,3.6)],
+ ":": [dot(0.5,0.1), dot(0.5,4.3)],
+ ";": [[(0.8,0.5),(0.2,-1.2)], dot(0.75,4.3)],
  "!": [[(0.5,6),(0.5,1.9)], dot(0.5,0.1)],
  "?": [[(0.3,4.7),(1.3,6),(2.4,6),(3.4,4.7),(3.4,3.9),(1.85,2.6),(1.85,1.9)], dot(1.85,0.1)],
  "-": [[(0.3,2.8),(2.7,2.8)]],
@@ -89,6 +89,28 @@ STYLES = {
    wide={"ש":1.25,"ט":1.35,"₪":2.0,"מ":1.15,"ע":1.15,"א":1.15,"פ":1.1,"צ":1.1,"ץ":1.15,"ת":1.1}),
 }
 
+# Heavy-weight skeletons: at this weight a pe cannot curl and a mem needs air.
+FAT_SKEL = {
+ "פ": [[(0,0),(4.7,0),(4.7,6),(0.4,6),(0.4,4.75)]],
+ "ף": [[(4.7,D),(4.7,6),(0.4,6),(0.4,4.75)]],
+ "ט": [[(0.3,6),(0.3,0),(4.7,0),(4.7,6),(2.7,6),(2.7,4.75)]],
+ "מ": [[(0.2,6),(4.9,6),(4.9,0),(2.7,0)], [(1.5,6),(0.3,0)]],
+ "ה": [[(0,6),(4.6,6),(4.6,0)], [(0.3,0),(0.3,1.6)]],
+ "ק": [[(0,6),(4.7,6),(4.7,2.6),(3.0,0.6)], [(0.5,1.6),(0.5,-1.9)]],
+ "ל": [[(0.2,7.9),(0.2,6),(4.4,6),(4.4,3.6),(2.0,0)]],
+ "ך": [[(0,6),(4.4,6),(4.4,-1.9)]], "ן": [[(0,6),(1.3,6),(1.3,-1.9)]],
+ "ץ": [[(0.4,6),(2.3,3.2),(2.3,-1.9)], [(4.4,6),(4.2,4.6),(2.3,3.2)]],
+}
+FAT = dict(ux=95, uy=77.5, t=250, th=235, fillet=55, round_dot=False, sb=22, soften=16, skel=FAT_SKEL,
+           digit=dict(t=215, th=150),
+           wide={"ש":1.5,"ט":1.45,"₪":2.1,"מ":1.35,"ע":1.25,"א":1.3,"צ":1.25,"ץ":1.25,"ת":1.3,"ג":1.2,"ס":1.05,
+                 "נ":1.25,"ו":1.0,"ז":1.25,"2":1.25,"3":1.25,"4":1.3,"5":1.25,"6":1.25,"7":1.2,"8":1.25,"9":1.25,"0":1.25,"?":1.6})
+STYLES["fat"] = dict(FAT, name="Pilot Fat")
+# leans the way Hebrew is read, to the left
+STYLES["fat-fast"] = dict(FAT, name="Pilot Fat Fast", slant=-0.2)
+# a solid block shadow down and to the left, a hairline of air between it and the face
+STYLES["fat-3d"] = dict(FAT, name="Pilot Fat 3D", shadow=(-64, -64), gap=20, t=225, th=212, soften=10)
+
 def fillet(pts, r):
     """Round each inner vertex of a line with a quadratic arc."""
     closed = pts[0] == pts[-1] and len(pts) > 3
@@ -112,16 +134,21 @@ def fillet(pts, r):
     return out
 
 def outline(ch, st):
-    t = st["t"]; parts = []; ys = []
+    t = st["t"]; th = st.get("th", t)
+    if ch.isdigit() and "digit" in st:
+        t = st["digit"]["t"]; th = st["digit"]["th"]
+    k = t / th            # draw in a squashed space so horizontals come out thicker
+    parts = []; ys = []
     ux = st["ux"] * st.get("wide", {}).get(ch, 1)
-    for s in SKEL[ch]:
+    uy = (700 - th) / 6 if "th" in st else st["uy"]
+    for s in st.get("skel", {}).get(ch, SKEL[ch]):
         if s[0] == "dot":
-            c = (s[1]*ux, s[2]*st["uy"] + t*0.12)
-            r = t * 0.62
-            parts.append(Point(c).buffer(r, 24) if st["round_dot"] else box(c[0]-r, c[1]-r, c[0]+r, c[1]+r))
-            ys += [c[1] - r + t/2, c[1] + r - t/2]
+            r = t * 0.62 if "th" not in st else t * 0.42
+            c = (s[1]*ux, (s[2]*uy + r - th/2 + 2) * k)
+            parts.append(Point(c).buffer(r, 24) if st["round_dot"] else box(c[0]-r, c[1]-r*k, c[0]+r, c[1]+r*k))
+            ys += [c[1] - r*k + t/2, c[1] + r*k - t/2]
             continue
-        pts = [(x*ux, y*st["uy"]) for x, y in s]
+        pts = [(x*ux, y*uy*k) for x, y in s]
         ys += [p[1] for p in pts]
         closed = pts[0] == pts[-1] and len(pts) > 3
         line = LineString(fillet(pts, st["fillet"]))
@@ -129,9 +156,20 @@ def outline(ch, st):
     shape = unary_union(parts)
     # square caps overshoot on slanted strokes: cut flat at the stroke's own limits
     shape = shape.intersection(box(-9999, min(ys) - t/2, 9999, max(ys) + t/2))
+    shape = affinity.scale(shape, 1, 1/k, origin=(0, 0))
+    shape = affinity.translate(shape, 0, th/2)
+    if st.get("soften"):
+        r = st["soften"]
+        shape = shape.buffer(-r, 8).buffer(r, 8).buffer(r, 8).buffer(-r, 8)
+    if st.get("slant"):
+        shape = affinity.affine_transform(shape, [1, st["slant"], 0, 1, 0, 0])
+    if st.get("shadow"):
+        dx, dy = st["shadow"]; n = 16
+        ext = unary_union([affinity.translate(shape, dx*i/n, dy*i/n) for i in range(1, n + 1)])
+        shape = unary_union([shape, ext.difference(shape.buffer(st["gap"], 8))])
+        shape = shape.buffer(0)
     shape = shape.simplify(0.6)
-    minx = shape.bounds[0]
-    shape = affinity.translate(shape, st["sb"] - minx, t/2)
+    shape = affinity.translate(shape, st["sb"] - shape.bounds[0], 0)
     return shape, round(shape.bounds[2] + st["sb"])
 
 def glyph(shape):
