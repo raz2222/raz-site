@@ -69,6 +69,16 @@ SITES = {
         middle=("הזמנות, תשלום ומשלוחים", "לוהט הוא מותג בדיוני. אי אפשר להזמין אוכל דרך האתר: ההזמנה, התשלום, מעקב המשלוח והקבלה הם הדמיה בלבד. אין חיוב, שום דבר לא נשלח ואין שליח. המחירים להמחשה. באתר של מסעדה אמיתית הסעיף הזה מפרט את תנאי ההזמנה, המשלוח, הביטול וההחזר."),
         measures="קישור דילוג לתוכן, סימון פוקוס גלוי, תוויות לכל שדה בתהליך ההזמנה, חלון הזמנה שנסגר במקש Escape ומחזיר את הפוקוס, תפריט נייד, טקסט חלופי לתמונות, וכיבוד ההגדרה ״הפחתת תנועה״ של המכשיר",
         thanks=None,
+        lost='''    <div class="lost">
+      <div class="lost-plate" aria-hidden="true"><span class="lost-4">4</span><span class="lost-0"><i></i><i></i><i></i><i></i><i></i></span><span class="lost-4">4</span></div>
+      <p class="b-eyebrow">( 404 )</p>
+      <h1>מישהו אכל את העמוד הזה.</h1>
+      <p class="b-lede">חיפשנו מתחת לחסה, מאחורי החמוצים ובתוך שקית המשלוח. נשארו רק פירורים. הבורגרים, לעומת זאת, עדיין כאן.</p>
+      <div class="b-actions"><a class="b-btn" href="index.html#menu">לתפריט, לפני שייגמר ←</a><a class="b-btn b-btn--line" href="index.html">לעמוד הבית</a></div>
+      <p class="b-fine">אפשר גם לזרוק את מה שנשאר.</p>
+    </div>
+    <div class="toys lost-toys" data-toys="14" aria-hidden="true"></div>''',
+        scripts=["base.js", "toys.js"],
     ),
 }
 
@@ -210,7 +220,7 @@ def build(slug, s):
         "terms.html": ("תנאי שימוש", f"תנאי השימוש באתר הדוגמה של {n}.", terms),
         "cookies.html": ("מדיניות עוגיות", f"כל מה שאתר הדוגמה של {n} שומר בדפדפן שלכם.", cookies),
         "accessibility.html": ("הצהרת נגישות", f"מה נעשה ומה נבדק בנגישות של אתר הדוגמה של {n}.", access),
-        "404.html": ("העמוד לא נמצא", "העמוד שחיפשתם לא קיים.", f'''    <p class="b-eyebrow">( 404 )</p>
+        "404.html": ("העמוד לא נמצא", "העמוד שחיפשתם לא קיים.", s.get("lost") or f'''    <p class="b-eyebrow">( 404 )</p>
     <h1>העמוד הזה לא קיים</h1>
     <p class="b-lede">ייתכן שהכתובת הוקלדה לא נכון, או שהעמוד הוסר.</p>
     <div class="b-actions"><a class="b-btn" href="index.html">לעמוד הבית ←</a></div>'''),
@@ -252,7 +262,7 @@ def build(slug, s):
         "headers": [{"source": "/(.*)", "headers": [
             hdr("Content-Security-Policy", csp), hdr("X-Frame-Options", "DENY"), hdr("X-Content-Type-Options", "nosniff"),
             hdr("Referrer-Policy", "strict-origin-when-cross-origin"), hdr("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"),
-            hdr("Permissions-Policy", "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()"),
+            hdr("Permissions-Policy", "accelerometer=(self), camera=(), geolocation=(), gyroscope=(self), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()"),
             hdr("Cross-Origin-Opener-Policy", "same-origin"), hdr("X-Robots-Tag", "noindex"),
         ]}],
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

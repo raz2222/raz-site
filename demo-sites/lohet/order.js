@@ -74,6 +74,8 @@
     return l;
   }
 
+  window.lohetAdd = add; /* builder.js מוסיף דרכו בורגר שהורכב */
+
   /* הפריט קופץ למרכז המסך ואז עף למקום שלו במגש */
   function fly(l, from) {
     var slot = trayItems.children[lines.indexOf(l)];
