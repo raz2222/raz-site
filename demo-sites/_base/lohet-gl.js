@@ -7,18 +7,20 @@
      npx @gltf-transform/cli optimize in.glb out.glb --texture-size 1024 --texture-compress webp --compress quantize --simplify-ratio 0.5
    builder.js מחזיק את מצב המנה ומזיז "פרוקסי" לכל שכבה עם GSAP; כאן רק מציירים אותו. */
 import {
-  Box3, Color, DirectionalLight, Group, PerspectiveCamera, PMREMGenerator,
+  Box3, BufferGeometry, Color, Float32BufferAttribute, Mesh, DirectionalLight, Group, PerspectiveCamera, PMREMGenerator,
   NeutralToneMapping, Scene, SRGBColorSpace, Vector3, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-/* קוטר כל רכיב ביחידות הבמה (הלחמנייה היא 230), והגובה המרבי שלו: מודל שיצא עבה מדי נמעך */
+/* קוטר כל רכיב ביחידות הבמה (הלחמנייה היא 230), והגובה המרבי שלו: מודל שיצא עבה מדי נמעך.
+   over: פרוסה שנמסה (גבינה). המודל מיושר לעובי thick, וכל מה שיוצא מעבר לרדיוס over (שפת הקציצה)
+   מתקפל למטה. המצב השטוח והמצב המקופל הם שני קצוות של morph, ו-melt של השכבה נע ביניהם */
 const SPEC = {
   top: { file: 'top', d: 230, max: 96, env: 0.85 },
   bottom: { file: 'bottom', d: 230, max: 48 },
-  patty: { file: 'patty', d: 244, max: 30 },
-  cheddar: { file: 'cheddar', d: 208, max: 22, env: 0.95 },
+  patty: { file: 'patty', d: 236, max: 30 },
+  cheddar: { file: 'cheddar', d: 222, thick: 6, over: 119, bend: 11, env: 0.95 },
   pickles: { file: 'pickle', d: 70, max: 9, ring: 4, r: 64, env: 0.9 },
   onion: { file: 'onion', d: 176, max: 15 },
   sauce: { file: 'sauce', d: 196, max: 9 },
@@ -27,6 +29,46 @@ export const KINDS = Object.keys(SPEC);
 
 const loader = new GLTFLoader();
 const cache = {}, ready = {};
+/* פרוסה שטוחה, ומטרת morph שבה הפינות יורדות סביב עיגול ברדיוס over */
+function drape(scene, s) {
+  scene.updateMatrixWorld(true);
+  const parts = [], box = new Box3(), v = new Vector3();
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const src = o.geometry.attributes.position, pos = new Float32Array(src.count * 3);
+    for (let i = 0; i < src.count; i++) { v.fromBufferAttribute(src, i).applyMatrix4(o.matrixWorld); v.toArray(pos, i * 3); box.expandByPoint(v); }
+    parts.push({ o, pos });
+  });
+  const size = box.getSize(new Vector3()), mid = box.getCenter(new Vector3());
+  const k = s.d / Math.max(size.x, size.z), ky = s.thick / size.y, top = 1.25, arc = s.bend * top;
+  const holder = new Group();
+  for (const { o, pos } of parts) {
+    const bent = new Float32Array(pos.length);
+    for (let i = 0; i < pos.length; i += 3) {
+      const x = (pos[i] - mid.x) * k, y = (pos[i + 1] - box.min.y) * ky, z = (pos[i + 2] - mid.z) * k;
+      pos[i] = x; pos[i + 1] = y; pos[i + 2] = z;
+      const r = Math.hypot(x, z), d = r - s.over;
+      let r2 = r, drop = 0;
+      if (d > 0) {
+        if (d <= arc) { const a = d / s.bend; r2 = s.over + s.bend * Math.sin(a); drop = s.bend * (1 - Math.cos(a)); }
+        else { const e = d - arc; r2 = s.over + s.bend * Math.sin(top) + e * Math.cos(top); drop = s.bend * (1 - Math.cos(top)) + e * Math.sin(top); }
+      }
+      const f = r ? r2 / r : 1;
+      bent[i] = x * f; bent[i + 1] = y - drop; bent[i + 2] = z * f;
+    }
+    const geo = new BufferGeometry(), to = new BufferGeometry();
+    geo.setIndex(o.geometry.index); to.setIndex(o.geometry.index);
+    geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', o.geometry.attributes.uv);
+    to.setAttribute('position', new Float32BufferAttribute(bent, 3));
+    geo.computeVertexNormals(); to.computeVertexNormals();
+    geo.morphAttributes.position = [to.attributes.position];
+    geo.morphAttributes.normal = [to.attributes.normal];
+    holder.add(new Mesh(geo, o.material));
+  }
+  return { holder, h: s.thick };
+}
+
 function model(kind) {
   const s = SPEC[kind];
   return cache[kind] || (cache[kind] = loader.loadAsync('models/' + s.file + '.glb').then((g) => {
@@ -38,6 +80,7 @@ function model(kind) {
       if (s.tint) m.color = new Color(s.tint);
       m.needsUpdate = true;
     });
+    if (s.over) return (ready[kind] = drape(obj, s));
     const box = new Box3().setFromObject(obj), size = box.getSize(new Vector3()), mid = box.getCenter(new Vector3());
     const k = s.d / Math.max(size.x, size.z), ky = Math.min(k, s.max / size.y);
     obj.scale.set(k, ky, k);
@@ -86,6 +129,7 @@ export async function createView(stage, kinds) {
       it.obj.position.set(p.x, p.z, -p.y);
       it.obj.rotation.y = (it.yaw + p.rotationZ) * Math.PI / 180;
       it.obj.scale.setScalar(p.scale * (0.35 + 0.65 * o));
+      for (const m of it.soft) m.morphTargetInfluences[0] = p.melt;
     }
     renderer.render(scene, camera);
   }
@@ -100,7 +144,8 @@ export async function createView(stage, kinds) {
         c.position.set(Math.cos(a) * s.r, 0, Math.sin(a) * s.r); c.rotation.y = a * 1.7; obj.add(c);
       } else obj.add(m.holder.clone());
       root.add(obj);
-      const it = { obj, yaw: yaw || 0, p: { x: 0, y: 0, z: 0, rotationZ: 0, opacity: 1, scale: 1, visible: true } };
+      const soft = []; obj.traverse((o) => { if (o.morphTargetInfluences) soft.push(o); });
+      const it = { obj, soft, yaw: yaw || 0, p: { x: 0, y: 0, z: 0, rotationZ: 0, opacity: 1, scale: 1, melt: 1, visible: true } };
       items.push(it);
       return { p: it.p, h: m.h };
     },

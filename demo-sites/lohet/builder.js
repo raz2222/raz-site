@@ -42,6 +42,9 @@
   /* רכיבים שיש להם מודל אמיתי ב-models/. חייב להתאים ל-SPEC ב-_base/lohet-gl.js */
   var REAL = ['top', 'bottom', 'patty', 'cheddar', 'pickles', 'onion', 'sauce'];
   var isReal = function (k) { return REAL.indexOf(k) > -1; };
+  /* גבינה לא קופצת: היא נוחתת שטוחה ואז נמסה, והפינות יורדות סביב הקציצה */
+  var MELTS = { cheddar: 1, swiss: 1, hot: 1 };
+  function melt(l, delay) { if (gl && MELTS[l.kind] && G && !reduce) G.fromTo(l.t, { melt: 0 }, { melt: 1, duration: 1.5, delay: delay, ease: 'power2.inOut' }); }
 
   var box, stage, stack, priceEl, addBtn, openBtn, title, desc, opener, cur, layers = [], exploded, spin, rot = { x: 62, z: -28 }, uid = 0;
   var view = null, gl = false, glBroken = false, token = 0;
@@ -181,7 +184,11 @@
   function drop(l) {
     seen(l, true);
     layout(0);
-    if (G && !reduce) { var z = +G.getProperty(l.t, 'z'); G.fromTo(l.t, { x: 0, y: 0, rotationZ: 0, opacity: 0, z: z + 260 }, { opacity: 1, z: z, duration: 1.05, ease: 'bounce.out', overwrite: true }); }
+    if (G && !reduce) {
+      var z = +G.getProperty(l.t, 'z'), soft = gl && MELTS[l.kind];
+      G.fromTo(l.t, { x: 0, y: 0, rotationZ: 0, opacity: 0, z: z + 260 }, { opacity: 1, z: z, duration: soft ? .55 : 1.05, ease: soft ? 'power2.in' : 'bounce.out', overwrite: true });
+      melt(l, .5);
+    }
     else put(l, { x: 0, y: 0, rotationZ: 0, opacity: 1 });
   }
   function extra(kind) {
@@ -227,7 +234,7 @@
     if (!gl) layers.forEach(function (l) { stack.appendChild(l.el); });
     exploded = false; turn(); layout(0); render(); label();
     if (G && !reduce) {
-      if (gl) G.fromTo(view.state, { s: .3 }, { s: 1, duration: .9, ease: 'back.out(1.6)' });
+      if (gl) { G.fromTo(view.state, { s: .3 }, { s: 1, duration: .9, ease: 'back.out(1.6)' }); layers.forEach(function (l, i) { melt(l, .9 + i * .08); }); }
       else G.fromTo(stack, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8, ease: 'back.out(1.6)' });
       if (spin) spin.kill();
       spin = G.to(rot, { z: '+=360', duration: 48, ease: 'none', repeat: -1, onUpdate: turn });

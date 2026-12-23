@@ -1942,5 +1942,12 @@ behave identically.
   the generated metalness map turned a seared patty pink and the sauce white.
   The loader now zeroes metalness on every material and the renderer uses
   neutral tone mapping; keep both when adding ingredients.
+- **Cheese is bent in code, not modelled bent.** The generated slice came out as
+  a stiff board, and scaling it only made a flatter or taller board. `drape()` in
+  `lohet-gl.js` flattens the slice and builds a morph target where everything
+  past the patty's rim folds down; the layer's `melt` value moves between the
+  two, so a slice lands flat and then melts. Any other soft ingredient gets the
+  same treatment through `over` in `SPEC`. Its model is kept unsimplified, since
+  the fold needs the vertices.
 - The burger's `vercel.json` allows `blob:` in `connect-src`, because the glTF
   loader fetches embedded textures through blob URLs. The clinic's does not.
