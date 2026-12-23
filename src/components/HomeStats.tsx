@@ -1,19 +1,18 @@
 import { Reveal } from "./Reveal"
 
-/** Three figures under the hero. The first two are Raz's own, given by him on
- * 2026-12-23. The third is counted from the `guides` table (100 published that
- * day, one more each day), so "100+" stays true. Never add a figure here that
- * neither he nor the data supplied. */
+/** Three figures under the hero, all Raz's own, given by him on 2026-12-23.
+ * He replaced a guide count taken from the data with the client figure.
+ * Never add a figure here that he did not supply. */
 const STATS = {
   he: [
     { value: "+200", label: "אתרים ודפי נחיתה שבניתי" },
     { value: "7", label: "שנים בבניית אתרים" },
-    { value: "+100", label: "מדריכים באתר על אתרים ו-AI" },
+    { value: "30", label: "לקוחות מרוצים" },
   ],
   en: [
     { value: "200+", label: "websites and landing pages built" },
     { value: "7", label: "years building websites" },
-    { value: "100+", label: "guides on websites and AI, in Hebrew" },
+    { value: "30", label: "happy clients" },
   ],
 }
 
