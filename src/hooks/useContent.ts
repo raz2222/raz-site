@@ -150,6 +150,7 @@ export type FaqTopic =
   | "AI"
   | "סרטוני AI"
   | "צילום AI"
+  | "אוטומציות"
   | "תהליך עבודה"
   | "מחירים"
 
@@ -161,6 +162,7 @@ export const FAQ_TOPICS: FaqTopic[] = [
   "AI",
   "סרטוני AI",
   "צילום AI",
+  "אוטומציות",
   "תהליך עבודה",
   "מחירים",
 ]
@@ -180,6 +182,12 @@ const SUBSERVICE_TOPIC: Record<string, FaqTopic> = {
   "ai-photography": "צילום AI",
   "creative-direction": "AI",
   "concept-development": "AI",
+  "website-chatbot": "אוטומציות",
+  "whatsapp-bot": "אוטומציות",
+  "business-process-automation": "אוטומציות",
+  "lead-automation": "אוטומציות",
+  "ai-agents": "אוטומציות",
+  integrations: "אוטומציות",
 }
 
 export type FaqHubItem = { q: string; a: string; topic: FaqTopic; source?: string; sourceHref?: string; serviceSlug?: string }

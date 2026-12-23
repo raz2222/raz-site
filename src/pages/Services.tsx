@@ -5,6 +5,8 @@ import { useHreflang } from "@/hooks/useHreflang"
 import { Reveal } from "@/components/Reveal"
 import { PageHeader } from "@/components/PageHeader"
 import { AutoVideo } from "@/components/AutoVideo"
+import { AutomationFlow } from "@/components/AutomationFlow"
+import { AUTOMATION_FLOWS } from "@/lib/automationFlows"
 
 export function Services() {
   useDocumentMeta(
@@ -39,6 +41,8 @@ export function Services() {
                           src={sub.hero_video}
                           className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
                         />
+                      ) : AUTOMATION_FLOWS[sub.slug] ? (
+                        <AutomationFlow steps={AUTOMATION_FLOWS[sub.slug].he} compact className="absolute inset-0" />
                       ) : (
                         <div className="absolute inset-0 bg-gradient-to-br from-neutral-800 to-neutral-950" />
                       )}

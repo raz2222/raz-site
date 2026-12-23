@@ -14,7 +14,7 @@ describe("sitemap-data re-exports (used by scripts/generate-sitemap.mjs)", () =>
     expect(SUB_SERVICES_EN.length).toBeGreaterThan(0)
     for (const s of SUB_SERVICES_EN) {
       expect(typeof s.slug).toBe("string")
-      expect(["web-design", "ai-content"]).toContain(s.hubSlug)
+      expect(["web-design", "ai-content", "automation"]).toContain(s.hubSlug)
     }
   })
 })

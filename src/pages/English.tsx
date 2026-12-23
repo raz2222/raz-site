@@ -17,6 +17,8 @@ import { useCarouselProgress, CarouselProgressBar } from "@/components/CarouselP
 import { translateCategory, translateLabels, getProjectTranslation } from "@/lib/projectTranslations"
 import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
 import { cn } from "@/lib/utils"
+import { AutomationFlow } from "@/components/AutomationFlow"
+import { HUB_FLOW } from "@/lib/automationFlows"
 
 const CLIPS = [
   "/videos/raz-showreel.mp4",
@@ -346,6 +348,14 @@ const PILLARS = [
     items: ["AI Commercials", "Product Films", "Campaign Visuals", "Social Content", "AI Photography", "Creative Direction"],
     cta: "See projects →",
   },
+  {
+    slug: "automation",
+    title: "Business Automation",
+    video: null,
+    description: "Chatbots, WhatsApp bots, AI agents and the connections between your systems, so the work that repeats itself every day happens without anyone doing it by hand.",
+    items: ["Website Chatbot", "WhatsApp Bot", "Process Automation", "Lead & CRM Automation", "AI Agents", "System Integrations"],
+    cta: "Save me the hours →",
+  },
 ]
 
 function EnglishWhatIDo() {
@@ -358,7 +368,7 @@ function EnglishWhatIDo() {
         <Reveal className="font-mono text-xs uppercase tracking-wide text-dim mb-4">What I Do</Reveal>
         <Reveal delay={60}>
           <h2 className="font-display font-bold text-[clamp(30px,4.6vw,54px)] leading-[1.15] tracking-[-0.04em] text-gradient-accent text-shimmer">
-            Mainly two things.
+            Mainly three things.
           </h2>
         </Reveal>
 
@@ -381,9 +391,15 @@ function EnglishWhatIDo() {
 
         <div key={activeHub} className="grid md:grid-cols-2 gap-16 mt-12 animate-[fadeIn_0.4s_ease]">
           <Reveal>
-            <div className="relative aspect-video rounded-sm overflow-hidden bg-neutral-900">
-              <AutoVideo src={pillar.video} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.9]" />
-            </div>
+            {pillar.video ? (
+              <div className="relative aspect-video rounded-sm overflow-hidden bg-neutral-900">
+                <AutoVideo src={pillar.video} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.9]" />
+              </div>
+            ) : (
+              <div className="rounded-2xl surface-raised border border-[#D1FE17]/25 md:aspect-video flex">
+                <AutomationFlow steps={HUB_FLOW.en} autoLabel="Automatic" triggerLabel="Trigger" className="flex-1" />
+              </div>
+            )}
           </Reveal>
           <Reveal delay={60}>
             <p className="text-dim text-base md:text-lg leading-relaxed mb-8">{pillar.description}</p>
@@ -396,7 +412,7 @@ function EnglishWhatIDo() {
               ))}
             </div>
             <Link
-              to="/en/services"
+              to={`/en/services/${pillar.slug}`}
               className="inline-flex items-center justify-center w-full sm:w-fit mt-8 font-mono text-sm font-bold uppercase tracking-wide bg-[#D1FE17] text-black rounded-[8px] px-6 py-3 hover:scale-105 transition-transform"
             >
               {pillar.cta}

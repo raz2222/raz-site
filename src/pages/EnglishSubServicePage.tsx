@@ -10,6 +10,8 @@ import { PageHeader } from "@/components/PageHeader"
 import { BrowserProjectCard } from "@/components/BrowserProjectCard"
 import { ProjectVideoCard } from "@/components/ProjectVideoCard"
 import { AutoVideo } from "@/components/AutoVideo"
+import { AutomationFlow } from "@/components/AutomationFlow"
+import { AUTOMATION_FLOWS } from "@/lib/automationFlows"
 import { cn } from "@/lib/utils"
 
 function PrimaryCta({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
@@ -118,13 +120,21 @@ export function EnglishSubServicePage() {
         title={sub.title}
         subtitle={sub.tagline}
         cta={<PrimaryCta onClick={() => openModal()}>{hub.ctaLabel} →</PrimaryCta>}
-        video={sub.heroVideo}
+        video={sub.heroVideo ?? null}
         align="left"
       />
 
       <section className="py-16 border-t border-white/10">
         <div className="container max-w-3xl">
           <p className="text-lg leading-relaxed text-foreground/85">{sub.explanation}</p>
+          {AUTOMATION_FLOWS[sub.slug] && (
+            <Reveal className="mt-10">
+              <div className="font-mono text-xs uppercase tracking-wide text-dim mb-4">What it looks like running</div>
+              <div className="rounded-2xl surface-raised border border-[#D1FE17]/25">
+                <AutomationFlow steps={AUTOMATION_FLOWS[sub.slug].en} autoLabel="Automatic" triggerLabel="Trigger" />
+              </div>
+            </Reveal>
+          )}
         </div>
       </section>
 
@@ -260,6 +270,7 @@ export function EnglishSubServicePage() {
       )}
 
       {(() => {
+        if (hub.slug === "automation") return null
         const relevantType = hub.slug === "web-design" ? "website" : "ai"
         const relevantProjects = projects.filter((p) => p.project_type === relevantType).slice(0, 3)
         if (relevantProjects.length === 0) return null

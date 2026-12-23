@@ -196,6 +196,7 @@ function AdminServicesInner() {
                 >
                   <option value="web-design">בניית אתרים</option>
                   <option value="ai-content">יצירת תוכן ב-AI</option>
+                  <option value="automation">אוטומציות לעסק</option>
                 </select>
               </div>
               <Field label="כותרת" value={subForm.title} onChange={(v) => setSubForm({ ...subForm, title: v })} />

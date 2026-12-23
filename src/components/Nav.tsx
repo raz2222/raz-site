@@ -22,6 +22,20 @@ const WEB_ITEMS: DropdownItem[] = [
   { label: "אתרים אינטראקטיביים", href: "/services/web-design/interactive-websites" },
 ]
 
+const AUTO_ITEMS: DropdownItem[] = [
+  { label: "צ'אטבוט לאתר", href: "/services/automation/website-chatbot" },
+  { label: "בוט וואטסאפ", href: "/services/automation/whatsapp-bot" },
+  { label: "אוטומציות פנימיות", href: "/services/automation/business-process-automation" },
+  { label: "סוכני AI", href: "/services/automation/ai-agents" },
+]
+
+const AUTO_ITEMS_EN: DropdownItem[] = [
+  { label: "Website Chatbot", href: "/en/services/automation/website-chatbot" },
+  { label: "WhatsApp Bot", href: "/en/services/automation/whatsapp-bot" },
+  { label: "Process Automation", href: "/en/services/automation/business-process-automation" },
+  { label: "AI Agents", href: "/en/services/automation/ai-agents" },
+]
+
 const AI_ITEMS_EN: DropdownItem[] = [
   { label: "Product Videos", href: "/en/services/ai-content/product-videos" },
   { label: "Creative Direction", href: "/en/services/ai-content/creative-direction" },
@@ -186,6 +200,7 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const [mobileAiOpen, setMobileAiOpen] = useState(false)
   const [mobileWebOpen, setMobileWebOpen] = useState(false)
+  const [mobileAutoOpen, setMobileAutoOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const isEnglish = useLocation().pathname.startsWith("/en")
   const { openModal } = useContactModal()
@@ -248,6 +263,7 @@ export function Nav() {
               <>
                 <NavDropdown label="AI Content" items={AI_ITEMS_EN} viewAllHref="/en/services/ai-content" viewAllLabel="All AI services →" isEnglish={true} />
                 <NavDropdown label="Web Design" items={WEB_ITEMS_EN} viewAllHref="/en/services/web-design" viewAllLabel="All web design services →" isEnglish={true} />
+                <NavDropdown label="Automation" items={AUTO_ITEMS_EN} viewAllHref="/en/services/automation" viewAllLabel="All automation services →" isEnglish={true} />
                 <Link to="/en/work" className="hover:opacity-60 transition-opacity">Work</Link>
                 <Link to="/en/about" className="hover:opacity-60 transition-opacity">About</Link>
               </>
@@ -255,6 +271,7 @@ export function Nav() {
               <>
                 <NavDropdown label="יצירת תוכן AI" items={AI_ITEMS} viewAllHref="/services/ai-content" viewAllLabel="כל שירותי ה-AI →" isEnglish={false} />
                 <NavDropdown label="בניית אתרים" items={WEB_ITEMS} viewAllHref="/services/web-design" viewAllLabel="כל שירותי בניית האתרים →" isEnglish={false} />
+                <NavDropdown label="אוטומציות" items={AUTO_ITEMS} viewAllHref="/services/automation" viewAllLabel="כל שירותי האוטומציה →" isEnglish={false} />
                 <Link to="/work" className="hover:opacity-60 transition-opacity">עבודות</Link>
                 <Link to="/about" className="hover:opacity-60 transition-opacity">אודות</Link>
               </>
@@ -333,6 +350,16 @@ export function Nav() {
                 onNavigate={closeMobile}
                 isEnglish
               />
+              <MobileAccordion
+                label="Automation"
+                items={AUTO_ITEMS_EN}
+                viewAllHref="/en/services/automation"
+                viewAllLabel="All automation services →"
+                open={mobileAutoOpen}
+                onToggle={() => setMobileAutoOpen((v) => !v)}
+                onNavigate={closeMobile}
+                isEnglish
+              />
               <Link to="/en/work" tabIndex={open ? 0 : -1} onClick={closeMobile} className="font-display font-bold text-4xl">
                 Work
               </Link>
@@ -358,6 +385,15 @@ export function Nav() {
                 viewAllLabel="כל שירותי בניית האתרים →"
                 open={mobileWebOpen}
                 onToggle={() => setMobileWebOpen((v) => !v)}
+                onNavigate={closeMobile}
+              />
+              <MobileAccordion
+                label="אוטומציות"
+                items={AUTO_ITEMS}
+                viewAllHref="/services/automation"
+                viewAllLabel="כל שירותי האוטומציה →"
+                open={mobileAutoOpen}
+                onToggle={() => setMobileAutoOpen((v) => !v)}
                 onNavigate={closeMobile}
               />
               <Link to="/work" tabIndex={open ? 0 : -1} onClick={closeMobile} className="font-display font-bold text-4xl">

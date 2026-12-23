@@ -6,6 +6,14 @@ import { useHreflang } from "@/hooks/useHreflang"
 import { Reveal } from "@/components/Reveal"
 import { AutoVideo } from "@/components/AutoVideo"
 import { Breadcrumbs } from "@/components/Breadcrumbs"
+import { AutomationFlow } from "@/components/AutomationFlow"
+import { AUTOMATION_FLOWS } from "@/lib/automationFlows"
+
+const HUB_LABEL: Record<string, string> = {
+  "web-design": "Web Design",
+  "ai-content": "AI Content",
+  automation: "Business Automation",
+}
 
 export function EnglishServices() {
   useDocumentMeta(
@@ -54,13 +62,17 @@ export function EnglishServices() {
                   className="group block rounded-xl overflow-hidden surface-raised hover:bg-white/[0.08] transition-colors h-full"
                 >
                   <div className="relative aspect-[4/3] bg-neutral-900 overflow-hidden">
-                    <AutoVideo
-                      src={sub.heroVideo}
-                      className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
-                    />
+                    {sub.heroVideo ? (
+                      <AutoVideo
+                        src={sub.heroVideo}
+                        className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : AUTOMATION_FLOWS[sub.slug] ? (
+                      <AutomationFlow steps={AUTOMATION_FLOWS[sub.slug].en} compact className="absolute inset-0" />
+                    ) : null}
                   </div>
                   <div className="p-5">
-                    <div className="font-mono text-[11px] uppercase tracking-wide text-dim mb-2">{sub.hubSlug === "web-design" ? "Web Design" : "AI Content"}</div>
+                    <div className="font-mono text-[11px] uppercase tracking-wide text-dim mb-2">{HUB_LABEL[sub.hubSlug]}</div>
                     <div className="font-display font-medium text-xl mb-2 group-hover:text-[#D1FE17] transition-colors">
                       {sub.title}
                     </div>

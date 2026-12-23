@@ -5,11 +5,20 @@ import { AutoVideo } from "./AutoVideo"
 import { Eyebrow } from "./Eyebrow"
 import { useServiceHubs, useSubServices } from "@/hooks/useContent"
 import { cn } from "@/lib/utils"
+import { AutomationFlow } from "./AutomationFlow"
+import { HUB_FLOW } from "@/lib/automationFlows"
 
-const HUB_META: Record<string, { video: string; cta: string }> = {
+// Automation has no film: its picture is a flow running (AutomationFlow).
+// FALLBACK_META covers a hub added in the admin before it is listed here, which
+// used to read `.video` off undefined and take the homepage down on a tap.
+const HUB_META: Record<string, { video: string | null; cta: string }> = {
   "web-design": { video: "/videos/raz-showreel-7.mp4", cta: "אני צריך אתר ←" },
   "ai-content": { video: "/videos/raz-showreel-2.mp4", cta: "לראות פרויקטים ←" },
+  automation: { video: null, cta: "לחסוך לי שעות עבודה ←" },
 }
+const FALLBACK_META = { video: null, cta: "לכל השירותים ←" }
+
+const COUNT_WORD: Record<number, string> = { 2: "שני", 3: "שלושה", 4: "ארבעה" }
 
 export function WhatIDo() {
   const [activeHub, setActiveHub] = useState<string>("ai-content")
@@ -17,7 +26,7 @@ export function WhatIDo() {
   const { subServices } = useSubServices()
   const hub = serviceHubs.find((h) => h.slug === activeHub)
   const items = subServices.filter((s) => s.hub_slug === activeHub)
-  const meta = HUB_META[activeHub]
+  const meta = HUB_META[activeHub] ?? FALLBACK_META
 
   if (!hub) return null
 
@@ -29,7 +38,7 @@ export function WhatIDo() {
         </Reveal>
         <Reveal delay={60}>
           <h2 className="font-display font-bold text-[clamp(30px,4.6vw,54px)] leading-[1.15] tracking-[-0.04em] text-gradient-accent text-shimmer">
-            בעיקר שני דברים.
+            בעיקר {COUNT_WORD[serviceHubs.length] ?? "כמה"} דברים.
           </h2>
         </Reveal>
 
@@ -52,9 +61,15 @@ export function WhatIDo() {
 
         <div key={activeHub} className="grid md:grid-cols-2 gap-16 mt-12 animate-[fadeIn_0.4s_ease]">
           <Reveal>
-            <div className="relative aspect-video rounded-sm overflow-hidden bg-neutral-900">
-              <AutoVideo src={meta.video} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.9]" />
-            </div>
+            {meta.video ? (
+              <div className="relative aspect-video rounded-sm overflow-hidden bg-neutral-900">
+                <AutoVideo src={meta.video} className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.9]" />
+              </div>
+            ) : (
+              <div className="rounded-2xl surface-raised border border-[#D1FE17]/25 md:aspect-video flex">
+                <AutomationFlow steps={HUB_FLOW.he} className="flex-1" />
+              </div>
+            )}
           </Reveal>
           <Reveal delay={60}>
             <div className="space-y-3 mb-8">

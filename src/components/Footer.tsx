@@ -38,6 +38,7 @@ export function Footer({
   // full, and so the links point at the sub-service pages themselves.
   const webServices = subServices.filter((s) => s.hub_slug === "web-design")
   const aiServices = subServices.filter((s) => s.hub_slug === "ai-content")
+  const automationServices = subServices.filter((s) => s.hub_slug === "automation")
   const { projects } = useProjects()
   const aiProjects = projects.filter((p) => p.project_type === "ai")
   const websiteProjects = projects.filter((p) => p.project_type === "website")
@@ -57,7 +58,7 @@ export function Footer({
               </div>
             )}
             {!hideSitemap && (
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10 md:flex-1">
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-10 md:flex-1">
                 <div className="flex flex-col gap-3">
                   <div className="font-mono text-base font-bold uppercase tracking-wide">Sitemap</div>
                   <div className="flex flex-col gap-2.5 font-mono text-sm font-medium uppercase tracking-wide">
@@ -89,6 +90,17 @@ export function Footer({
                     ))}
                   </div>
                 </div>
+
+                {automationServices.length > 0 && (
+                  <div className="flex flex-col gap-3">
+                    <div className="font-mono text-base font-bold uppercase tracking-wide">Automation</div>
+                    <div className="flex flex-col gap-2.5 font-mono text-sm font-medium">
+                      {automationServices.map((s) => (
+                        <Link key={s.slug} to={`/en/services/${s.hub_slug}/${s.slug}`} className="hover:opacity-60 transition-opacity">{translateSubServiceTitle(s.slug, s.title)}</Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex flex-col gap-3">
                   <div className="font-mono text-base font-bold uppercase tracking-wide">AI Work</div>
@@ -141,7 +153,7 @@ export function Footer({
 
         <div className="flex flex-col md:flex-row gap-x-16 gap-y-12 mb-10">
           {!hideSitemap && (
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10 text-right md:flex-1">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-10 text-right md:flex-1">
               <div className="flex flex-col items-start gap-3">
                 <div className="font-mono text-base font-bold uppercase tracking-wide">מפת אתר</div>
                 <div className="flex flex-col items-start gap-2.5 font-mono text-sm font-medium uppercase tracking-wide">
@@ -175,6 +187,17 @@ export function Footer({
                   ))}
                 </div>
               </div>
+
+              {automationServices.length > 0 && (
+                <div className="flex flex-col items-start gap-3">
+                  <div className="font-mono text-base font-bold uppercase tracking-wide">אוטומציות</div>
+                  <div className="flex flex-col items-start gap-2.5 font-mono text-sm font-medium">
+                    {automationServices.map((s) => (
+                      <Link key={s.slug} to={`/services/${s.hub_slug}/${s.slug}`} className="hover:opacity-60 transition-opacity">{s.title}</Link>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="flex flex-col items-start gap-3">
                 <div className="font-mono text-base font-bold uppercase tracking-wide">פרויקטי AI</div>

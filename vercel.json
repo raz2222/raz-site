@@ -425,6 +425,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/services/automation",
+      "destination": "/index.html"
+    },
+    {
       "source": "/ai-creative",
       "destination": "/index.html"
     },
@@ -518,6 +522,10 @@
     },
     {
       "source": "/en/services/ai-content",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/services/automation",
       "destination": "/index.html"
     },
     {

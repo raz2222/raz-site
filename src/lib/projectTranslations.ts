@@ -54,6 +54,12 @@ export const SUB_SERVICE_TITLE_EN: Record<string, string> = {
   "ai-photography": "AI Photography",
   "creative-direction": "Creative Direction",
   "concept-development": "Concept Development",
+  "website-chatbot": "Website Chatbot",
+  "whatsapp-bot": "WhatsApp Bot",
+  "business-process-automation": "Process Automation",
+  "lead-automation": "Lead & CRM Automation",
+  "ai-agents": "AI Agents",
+  integrations: "System Integrations",
 }
 
 export function translateSubServiceTitle(slug: string, fallback: string): string {

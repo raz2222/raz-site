@@ -14,6 +14,7 @@ import { faqPageJsonLd } from "@/lib/faqSchema"
 const SERVICE_LABEL_EN: Record<string, string> = {
   "web-design": "Web Design",
   "ai-content": "AI Content",
+  automation: "Business Automation",
 }
 
 export function EnglishGuideArticle() {

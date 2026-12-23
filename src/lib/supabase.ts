@@ -515,6 +515,10 @@ export type LeadRow = {
   meeting_invited_at: string | null
 }
 
+// The three lines of business. A third value here needs the same value in the
+// two CHECK constraints on `service_hubs.slug` and `sub_services.hub_slug`.
+export type HubSlug = "web-design" | "ai-content" | "automation"
+
 export type SubServiceProcessStep = { title: string; text: string }
 export type SubServiceFaq = { q: string; a: string }
 
@@ -524,7 +528,7 @@ export type SubServiceRow = {
   meta_description: string | null
   seo_h1: string | null
   slug: string
-  hub_slug: "web-design" | "ai-content"
+  hub_slug: HubSlug
   title: string
   tagline: string
   hero_video: string | null
@@ -593,7 +597,7 @@ export type ServiceHubRow = {
   meta_title: string | null
   meta_description: string | null
   seo_h1: string | null
-  slug: "web-design" | "ai-content"
+  slug: HubSlug
   title: string
   tagline: string
   hero_description: string

@@ -23,6 +23,7 @@ const GuidesIndex = lazy(() => import("@/pages/GuidesIndex").then((m) => ({ defa
 const GuideArticle = lazy(() => import("@/pages/GuideArticle").then((m) => ({ default: m.GuideArticle })))
 const Services = lazy(() => import("@/pages/Services").then((m) => ({ default: m.Services })))
 const WebDesignHub = lazy(() => import("@/pages/hubs/WebDesignHub").then((m) => ({ default: m.WebDesignHub })))
+const AutomationHub = lazy(() => import("@/pages/hubs/AutomationHub").then((m) => ({ default: m.AutomationHub })))
 const AIContentHub = lazy(() => import("@/pages/hubs/AIContentHub").then((m) => ({ default: m.AIContentHub })))
 const SubServicePage = lazy(() => import("@/pages/SubServicePage").then((m) => ({ default: m.SubServicePage })))
 const AiCreativePage = lazy(() => import("@/pages/AiCreativePage").then((m) => ({ default: m.AiCreativePage })))
@@ -47,6 +48,7 @@ const EnglishGuidesIndex = lazy(() => import("@/pages/EnglishGuidesIndex").then(
 const EnglishGuideArticle = lazy(() => import("@/pages/EnglishGuideArticle").then((m) => ({ default: m.EnglishGuideArticle })))
 const EnglishExperimentsIndex = lazy(() => import("@/pages/EnglishExperimentsIndex").then((m) => ({ default: m.EnglishExperimentsIndex })))
 const EnglishWebDesignHub = lazy(() => import("@/pages/hubs/EnglishWebDesignHub").then((m) => ({ default: m.EnglishWebDesignHub })))
+const EnglishAutomationHub = lazy(() => import("@/pages/hubs/EnglishAutomationHub").then((m) => ({ default: m.EnglishAutomationHub })))
 const EnglishAIContentHub = lazy(() => import("@/pages/hubs/EnglishAIContentHub").then((m) => ({ default: m.EnglishAIContentHub })))
 const EnglishSubServicePage = lazy(() => import("@/pages/EnglishSubServicePage").then((m) => ({ default: m.EnglishSubServicePage })))
 const AdminDashboard = lazy(() => import("@/pages/AdminDashboard").then((m) => ({ default: m.AdminDashboard })))
@@ -187,6 +189,7 @@ function App() {
       <Route path="/services" element={<PublicLayout><Services /></PublicLayout>} />
       <Route path="/services/web-design" element={<PublicLayout><WebDesignHub /></PublicLayout>} />
       <Route path="/services/ai-content" element={<PublicLayout><AIContentHub /></PublicLayout>} />
+      <Route path="/services/automation" element={<PublicLayout><AutomationHub /></PublicLayout>} />
       <Route path="/services/:hubSlug/:subSlug" element={<PublicLayout><SubServicePage /></PublicLayout>} />
       <Route path="/ai-creative" element={<PublicLayout><AiCreativePage /></PublicLayout>} />
       <Route path="/web-development" element={<PublicLayout><WebDevelopmentPage /></PublicLayout>} />
@@ -211,6 +214,7 @@ function App() {
       <Route path="/en/experiments" element={<PublicLayout><EnglishExperimentsIndex /></PublicLayout>} />
       <Route path="/en/services/web-design" element={<PublicLayout><EnglishWebDesignHub /></PublicLayout>} />
       <Route path="/en/services/ai-content" element={<PublicLayout><EnglishAIContentHub /></PublicLayout>} />
+      <Route path="/en/services/automation" element={<PublicLayout><EnglishAutomationHub /></PublicLayout>} />
       <Route path="/en/services/:hubSlug/:subSlug" element={<PublicLayout><EnglishSubServicePage /></PublicLayout>} />
       <Route path="/admin" element={<AdminRoute />} />
       <Route path="/admin/clients" element={<AdminClients />} />
