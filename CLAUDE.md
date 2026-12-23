@@ -1821,9 +1821,10 @@ approved work. When something basic changes here, change the skill with it.
 
 `HomeStats` shows three numbers on both homepages: 200+ sites and landing pages
 7 years and 30 happy clients, all three given by Raz on 2026-12-23 (he turned
-down a guide count taken from the data). As of that date the rest of the site still says six
-years (meta description, the About text in `site_content`, the landing pages,
-`/en`); changing those is his call and was put to him, not done.
+down a guide count taken from the data). The same day he had every "six years" on the site changed
+to seven: meta descriptions and titles, the About text, the landing pages, `/en`,
+and two rows in the database (`site_content.home_about`, the `web-design` hub's
+meta description). The number goes up by hand; nothing computes it.
 
 ## The homepage order
 

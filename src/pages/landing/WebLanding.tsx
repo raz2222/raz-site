@@ -319,7 +319,7 @@ function Hero({ projects, loading, onOpenForm }: { projects: ProjectRow[]; loadi
             <WhatsAppCta />
           </Reveal>
           <Reveal delay={230} className="mt-6 font-mono text-[11px] uppercase tracking-wide text-dim">
-            200+ אתרים · 6 שנות ניסיון · עיצוב + פיתוח
+            200+ אתרים · 7 שנות ניסיון · עיצוב + פיתוח
           </Reveal>
           <ResponseTimeNote className="mt-3" />
         </div>
@@ -614,7 +614,7 @@ function AboutRaz() {
               </h2>
             </Reveal>
             <Reveal delay={80} className="space-y-3 text-dim text-base md:text-lg leading-relaxed">
-              <p>אני מפתח אתרים כבר שש שנים ובניתי לאורך הדרך יותר מ-200 אתרים לעסקים וחברות.</p>
+              <p>אני מפתח אתרים כבר שבע שנים ובניתי לאורך הדרך יותר מ-200 אתרים לעסקים וחברות.</p>
               <p>אני מגיע מפיתוח, אבל אני לא רוצה לבנות אתר שרק &quot;עובד&quot;.</p>
               <p>אני רוצה שהוא ייראה טוב, יהיה נעים להשתמש בו ויהיה מספיק פשוט כדי שהעסק יוכל לחיות איתו גם אחרי ההשקה.</p>
               <p>את העיצוב, הפיתוח והחשיבה הטכנית אני מחבר לתהליך אחד. בלי להעביר את הפרויקט בין חמישה אנשים בדרך.</p>
@@ -895,7 +895,7 @@ export function WebLanding() {
             <WhatsAppCta />
           </Reveal>
           <Reveal delay={230} className="mt-6 font-mono text-[11px] uppercase tracking-wide text-dim">
-            200+ אתרים · 6 שנות ניסיון
+            200+ אתרים · 7 שנות ניסיון
           </Reveal>
           <ResponseTimeNote className="mt-3 justify-center" />
         </div>

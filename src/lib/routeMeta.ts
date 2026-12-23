@@ -72,7 +72,7 @@ const HE_STATIC: Record<string, StaticEntry> = {
   "/": {
     title: "Made by RAZ | סרטוני AI, פרסומות AI ובניית אתרים",
     description:
-      "סרטוני AI, פרסומות וקריאייטיב למותגים, לצד עיצוב ופיתוח אתרים. מעל 200 אתרים ו־6 שנות ניסיון בדיגיטל. בואו ניצור משהו שאי אפשר להתעלם ממנו.",
+      "סרטוני AI, פרסומות וקריאייטיב למותגים, לצד עיצוב ופיתוח אתרים. מעל 200 אתרים ו־7 שנות ניסיון בדיגיטל. בואו ניצור משהו שאי אפשר להתעלם ממנו.",
     image: `${SITE}/images/og-image.png`,
   },
   // Hardcoded rather than resolved from `projects`: /work/serve is its own page
@@ -115,7 +115,7 @@ const HE_STATIC: Record<string, StaticEntry> = {
     alternates: { he: "/services", en: "/en/services" },
   },
   "/about": {
-    title: "רז אברמוב · 200+ אתרים ו-6 שנות פיתוח | Made by RAZ",
+    title: "רז אברמוב · 200+ אתרים ו-7 שנות פיתוח | Made by RAZ",
     description: "רז אברמוב · מפתח קריאייטיב שעובד בצומת שבין עיצוב, טכנולוגיה ו-AI.",
     alternates: { he: "/about", en: "/en/about" },
   },
@@ -142,7 +142,7 @@ const HE_STATIC: Record<string, StaticEntry> = {
   "/web-development": {
     title: "פיתוח אתרים ב-React ו-Next.js · קוד מותאם אישית | Made by RAZ",
     description:
-      "פיתוח אתרים בקוד: React, Next.js, אינטגרציות ומערכות מותאמות אישית, לפרויקטים שתבנית מוכנה כבר לא מספיקה להם. מעל 200 אתרים ו-6 שנות פיתוח.",
+      "פיתוח אתרים בקוד: React, Next.js, אינטגרציות ומערכות מותאמות אישית, לפרויקטים שתבנית מוכנה כבר לא מספיקה להם. מעל 200 אתרים ו-7 שנות פיתוח.",
   },
   "/privacy": {
     title: "מדיניות פרטיות · RAZ",
@@ -204,7 +204,7 @@ const EN_STATIC: Record<string, StaticEntry> = {
     alternates: { he: "/services", en: "/en/services" },
   },
   "/en/about": {
-    title: "Raz Avramov · 200+ websites, 6 years building | Made by RAZ",
+    title: "Raz Avramov · 200+ websites, 7 years building | Made by RAZ",
     description: "Raz Avramov · a creative developer working at the intersection of design, technology and AI.",
     alternates: { he: "/about", en: "/en/about" },
   },

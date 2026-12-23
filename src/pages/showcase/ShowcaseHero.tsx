@@ -189,7 +189,7 @@ export function ShowcaseHero() {
               Let&apos;s talk →
             </button>
           </div>
-          <div className="mt-5 font-mono text-[11px] uppercase tracking-widest text-dim">200+ websites · 6 years experience · design / development / AI</div>
+          <div className="mt-5 font-mono text-[11px] uppercase tracking-widest text-dim">200+ websites · 7 years experience · design / development / AI</div>
         </div>
 
         <div className="px-5 md:px-12 pb-8 flex items-end justify-between">

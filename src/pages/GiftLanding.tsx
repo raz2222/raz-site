@@ -455,7 +455,7 @@ function GiftFooter() {
       <div className="container flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
         <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
           <Wordmark className="h-5 w-auto" />
-          <span className="font-mono text-[11px] uppercase tracking-wide text-dim">200+ אתרים · 6 שנות ניסיון · WEB + AI</span>
+          <span className="font-mono text-[11px] uppercase tracking-wide text-dim">200+ אתרים · 7 שנות ניסיון · WEB + AI</span>
         </div>
         <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-wide text-dim">
           <LegalLink to="/privacy" className="hover:text-[#D1FE17] transition-colors">פרטיות</LegalLink>
