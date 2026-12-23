@@ -67,6 +67,14 @@
     })
   })
 
+  /* האייקונים של המסע מציירים את עצמם כשהכרטיס נכנס, והמספר הגדול שמאחור נע לאט יותר מהכרטיס */
+  cards.forEach((c) => {
+    gsap.from($$(".ico [pathLength]", c), { strokeDashoffset: 1, duration: 1.1, ease: "power2.inOut", stagger: 0.12, scrollTrigger: { trigger: c, start: "top 78%" } })
+    gsap.from($$(".ico .a", c), { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.2)", delay: 0.8, scrollTrigger: { trigger: c, start: "top 78%" } })
+    gsap.fromTo(c, { "--gy": "18%" }, { "--gy": "-6%", ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "top 20%", scrub: true } })
+  })
+  gsap.from(".panel", { y: 60, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, clearProps: "transform,opacity", scrollTrigger: { trigger: ".panels", start: "top 82%" } })
+
   /* המלצות נכנסות מוטות ומתיישרות; קלפי הטיפול מרימים את התמונה בריחוף */
   gsap.from(".quote", { rotate: (i) => (i % 2 ? 4 : -4), y: 70, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.14, scrollTrigger: { trigger: ".quotes", start: "top 82%" } })
   gsap.from(".bk", { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".book", start: "top 75%" } })

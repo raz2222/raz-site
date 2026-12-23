@@ -1,5 +1,5 @@
 :root{
-  --bg:#F6F1EA; --ink:#1F3A34; --ink-2:#5C6F69; --line:#DDD3C5; --blush:#E9B9A6; --sand:#EADFD0; --sage:#C9D6C4; --clay:#A9623F;
+  --bg:#F6F1EA; --ink:#1F3A34; --ink-2:#4F625C; --line:#DDD3C5; --blush:#E9B9A6; --sand:#EADFD0; --sage:#C9D6C4; --clay:#A9623F;
   --serif:"IBM Plex Sans Hebrew",system-ui,sans-serif; --sans:"IBM Plex Sans Hebrew",system-ui,sans-serif; --latin:"IBM Plex Sans Hebrew",system-ui,sans-serif;
   --r:30px; --wrap:1240px;
 }
@@ -105,16 +105,29 @@ em{font-style:normal;color:var(--clay)}
 .tcard em{font-family:var(--serif);font-size:15px;padding-inline:8px}
 .tcard h3{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.1;padding-inline:8px}
 .tcard p{font-weight:300;opacity:.8;padding-inline:8px}
-.meta{margin:10px 8px 0;font-size:14px;border-top:1px solid rgba(246,241,234,.18);padding-top:12px;opacity:.75}
+.meta{margin:10px 8px 0;font-size:14px;border-top:1px solid rgba(246,241,234,.18);padding-top:12px}
+.tcard .meta{color:#D5D6CE}
 
 /* approach · panels that open */
 .approach{padding:130px 0}
 .panels{display:flex;gap:14px;margin-top:60px;height:440px}
 .panel{position:relative;flex:1;min-width:0;border-radius:var(--r);background:var(--bg);color:var(--fg);padding:28px;overflow:hidden;transition:flex .7s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;justify-content:flex-end}
 .panel.open{flex:3.4}
-.panel .num{position:absolute;top:24px;inset-inline-start:28px;font-family:var(--serif);font-size:20px}
+.ico{width:48px;height:48px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+.ico .a{fill:var(--acc,var(--clay));stroke:none}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.panel .ico{position:absolute;top:26px;inset-inline-start:26px;width:52px;height:52px}
+.panel.open .ico [pathLength]{animation:draw .9s .1s cubic-bezier(.6,0,.2,1) both}
+.panel.open .ico .a{transform-box:fill-box;transform-origin:center;animation:pop .5s .7s cubic-bezier(.3,1.6,.5,1) both}
+/* המספר גדול ונבלע ברקע. הוא מצויר ב-CSS מתוך data-n, כך שקורא מסך לא מקריא אותו */
+.panel::after,.scard::after{content:attr(data-n);position:absolute;z-index:0;pointer-events:none;font-family:var(--serif);font-weight:600;line-height:.74;letter-spacing:-.06em;color:currentColor;opacity:.07;direction:ltr}
+.panel::after{left:-.03em;bottom:0;font-size:clamp(170px,19vw,300px);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1);transform:translateY(8%)}
+.panel.open::after{opacity:.1;transform:none}
+.panel>*{position:relative;z-index:1}
 .panel h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,40px);font-weight:500;line-height:1.05;white-space:nowrap}
-.panel:not(.open) h3{writing-mode:vertical-rl;position:absolute;top:66px;inset-inline-start:24px;animation:pin .5s both}
+.panel:not(.open) h3{writing-mode:vertical-rl;position:absolute;top:92px;inset-inline-start:30px;animation:pin .5s both}
 .panel.open h3{animation:pin .5s .15s both}
 @keyframes pin{from{opacity:0}to{opacity:1}}
 .panel p{max-width:24em;font-size:18px;font-weight:300;margin-top:12px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;height:0}
@@ -126,8 +139,11 @@ em{font-style:normal;color:var(--clay)}
 .journey-side{position:sticky;top:130px;display:grid;gap:22px;justify-items:start}
 .journey-side p{font-weight:300;font-size:19px;max-width:20em}
 .stack{display:grid;gap:26px}
-.scard{position:sticky;top:calc(120px + var(--i,0) * 22px);background:var(--c);color:var(--t,var(--ink));border-radius:var(--r);padding:40px 38px 46px;min-height:300px;box-shadow:0 -20px 50px -40px rgba(31,58,52,.6),0 0 0 1px rgba(31,58,52,.06);transform-origin:top center;will-change:transform,filter}
-.scard em{font-size:15px;font-weight:700;color:inherit;opacity:.6}
+.scard{position:sticky;top:calc(120px + var(--i,0) * 22px);background:var(--c);color:var(--t,var(--ink));border-radius:var(--r);padding:40px 38px 46px;min-height:300px;box-shadow:0 -20px 50px -40px rgba(31,58,52,.6),0 0 0 1px rgba(31,58,52,.06);transform-origin:top center;will-change:transform,filter;overflow:hidden}
+.scard::after{left:.05em;bottom:0;font-size:clamp(220px,24vw,360px);transform:translateY(var(--gy,0))}
+.scard>*{position:relative;z-index:1}
+.scard .ico{display:block;width:54px;height:54px;margin-bottom:26px}
+.scard em{font-size:15px;font-weight:700;color:inherit;opacity:.85}
 .scard h3{font-family:var(--serif);font-size:clamp(32px,3.6vw,54px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:10px}
 .scard p{font-weight:300;font-size:19px;max-width:26em;margin-top:14px}
 
@@ -138,7 +154,7 @@ em{font-style:normal;color:var(--clay)}
 .quote.alt{background:var(--ink);color:var(--bg);margin-top:44px}
 .quote blockquote{font-family:var(--serif);font-size:23px;line-height:1.35;font-weight:400}
 .quote blockquote::before{content:"״";display:block;font-size:60px;line-height:.6;color:var(--clay);margin-bottom:6px}
-.quote figcaption{font-size:15px;font-weight:700;opacity:.7}
+.quote figcaption{font-size:15px;font-weight:700;opacity:.85}
 
 /* book */
 .book{background:var(--sand);padding:0 0 70px}
@@ -169,8 +185,10 @@ em{font-style:normal;color:var(--clay)}
   .quote.alt{margin-top:0}
   .panels{flex-direction:column;height:auto}
   .panel{flex:none!important;min-height:86px;justify-content:flex-start;padding:24px 26px 24px 26px}
-  .panel .num{position:static;margin-bottom:6px}
-  .panel h3,.panel:not(.open) h3{position:static;writing-mode:horizontal-tb;white-space:normal;animation:none}
+  .panel .ico{top:20px;inset-inline-start:auto;inset-inline-end:22px;width:42px;height:42px}
+  .panel::after{font-size:150px;left:66px;bottom:auto;top:10px;transform:none}
+  .panel h3{padding-inline-end:52px}
+  .panel h3,.panel:not(.open) h3{position:relative;top:auto;inset-inline-start:auto;writing-mode:horizontal-tb;white-space:normal;animation:none}
   .panel p{height:0;margin-top:0}
   .panel.open p{height:auto;margin-top:10px}
   .treat-view{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -442,3 +460,5 @@ a.tcard{color:inherit}
 .lv-wheel.is-wheel .lv-steps b{font-size:17px}
 
 @media(max-width:1024px){.treat-view{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;cursor:grab}.treat-track{transform:none!important}}
+/* ניגודיות: הטקסט הקטן בפוטר נשאר קטן, אבל לא שקוף */
+html[data-site="liv"] .b-foot__credit p{opacity:1}

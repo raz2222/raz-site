@@ -27,6 +27,12 @@ CONTACT_LINK = f'<a href="{CONTACT}" rel="noopener">עמוד יצירת הקשר
 SITES = {
     "liv-clinic": dict(
         key="liv", name="Liv", kind="קליניקה בדיונית",
+        domain=None, live=False,
+        home_desc="Liv · אתר קונספט לקליניקה לאסתטיקה רפואית: טיפולים ומחירים, קביעת תור אינטראקטיבית, בלוג והמלצות. עיצוב ופיתוח Made by RAZ.",
+        work="אתר קונספט לקליניקה לאסתטיקה רפואית",
+        home_title="Liv · קליניקה לאסתטיקה רפואית בתל אביב", live_title="Liv · קליניקה לאסתטיקה רפואית · אתר קונספט של Made by RAZ",
+        favicon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F6F1EA"/><path d="M24 16v32h18" fill="none" stroke="#3B4A3F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        skip_index=("404.html", "thank-you.html"),
         fonts="IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700",
         theme="#F6F1EA",
         header=liv_pages.HEADER,
@@ -49,6 +55,12 @@ SITES = {
     ),
     "lohet": dict(
         key="lohet", name="לוהט", kind="מותג בדיוני",
+        domain=None, live=False,
+        home_desc="לוהט · אתר קונספט לסמאש בורגר: בורגר שנפתח לרכיבים, הזמנה אינטראקטיבית, מעקב משלוח וקבלה מודפסת. עיצוב ופיתוח Made by RAZ.",
+        work="אתר קונספט למסעדת סמאש בורגר",
+        home_title="לוהט · סמאש בורגר בתל אביב", live_title="לוהט · סמאש בורגר · אתר קונספט של Made by RAZ",
+        favicon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#12220F"/><path d="M32 10c12 13 18 22 12 34-4 7-12 10-20 6-9-5-9-16-4-22 1 5 4 8 7 8 0-9 2-17 5-26z" fill="#D1FE17"/></svg>',
+        skip_index=("404.html",),
         fonts="Karantina:wght@700&family=Rubik:wght@400;500;700;900",
         theme="#12220F",
         header='''<header class="nav">
@@ -95,6 +107,43 @@ AXE = json.loads((BASE / "axe-results.json").read_text(encoding="utf-8")) if (BA
 LEGAL = [("privacy.html", "מדיניות פרטיות"), ("terms.html", "תנאי שימוש"), ("cookies.html", "מדיניות עוגיות"), ("accessibility.html", "הצהרת נגישות")]
 
 
+TODAY = "2026-12-23"
+
+
+def url_of(s, path):
+    return "https://" + s["domain"] + "/" + ("" if path == "index.html" else path)
+
+
+def seo(s, path, title, desc):
+    """תגיות הראש שתלויות בעלייה לאוויר. בלי domain: רק תיאור, noindex ואייקון.
+    עם domain: קנוניקל, Open Graph ונתונים מובנים. האינדוקס נפתח רק כש-live=True.
+    הנתונים המובנים מתארים את מה שהאתר באמת: עבודת קונספט של Made by RAZ, לא עסק פעיל.
+    לכן אין כאן Restaurant, LocalBusiness, Review או FAQPage: הם היו טוענים דבר לא נכון."""
+    index = s.get("domain") and s.get("live") and path not in s.get("skip_index", ())
+    out = [f'<meta name="description" content="{desc}">',
+           f'<meta name="robots" content="{"index,follow,max-image-preview:large" if index else "noindex"}">',
+           '<link rel="icon" href="favicon.svg" type="image/svg+xml">']
+    if s.get("domain"):
+        u, base = url_of(s, path), "https://" + s["domain"]
+        full = title if path == "index.html" else f'{title} · {s["name"]}'
+        out += [f'<link rel="canonical" href="{u}">',
+                '<meta property="og:type" content="website">', f'<meta property="og:site_name" content="{s["name"]}">', '<meta property="og:locale" content="he_IL">',
+                f'<meta property="og:title" content="{full}">', f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{u}">',
+                f'<meta property="og:image" content="{base}/img/og.jpg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                '<meta name="twitter:card" content="summary_large_image">', '<meta name="author" content="Made by RAZ">']
+        maker = {"@type": "Organization", "name": "Made by RAZ", "url": "https://madebyraz.co.il"}
+        if path == "index.html":
+            graph = [{"@type": "WebSite", "@id": base + "/#site", "url": base + "/", "name": s["name"], "inLanguage": "he", "description": desc, "creator": maker},
+                     {"@type": "CreativeWork", "@id": base + "/#work", "url": base + "/", "name": f'{s["name"]} · {s["work"]}', "genre": "Concept website", "inLanguage": "he",
+                      "description": desc, "creator": maker, "isPartOf": {"@id": base + "/#site"}}]
+        else:
+            graph = [{"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "בית", "item": base + "/"},
+                {"@type": "ListItem", "position": 2, "name": title, "item": u}]}]
+        out.append('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>")
+    return "\n".join(out)
+
+
 def footer(s, home=""):
     cols = "".join(f'<li><a href="{home if h.startswith("#") else ""}{h}">{t}</a></li>' for h, t in s["sitemap"])
     legal = "".join(f'<li><a href="{f}">{t}</a></li>' for f, t in LEGAL)
@@ -111,21 +160,20 @@ def footer(s, home=""):
     <span class="b-foot__mark" aria-hidden="true">{s["mark"]}</span>
     <div class="b-foot__credit">
       <p>© 2026 {s["name"]} · {s["fictional"]}</p>
-      <a class="b-made" href="https://madebyraz.co.il" rel="noopener" aria-label="עיצוב ופיתוח Made by RAZ">{RAZ_MARK}<small>עיצוב ופיתוח אתרים</small></a>
+      <a class="b-made" href="https://madebyraz.co.il" rel="noopener" aria-label="עיצוב ופיתוח אתרים · Made by RAZ">{RAZ_MARK}<small>עיצוב ופיתוח אתרים</small></a>
     </div>
   </div>
 </footer>'''
 
 
-def page(s, title, desc, body, raw=False):
+def page(s, title, desc, body, raw=False, path=""):
     return f'''<!doctype html>
 <html lang="he" dir="rtl" data-site="{s["key"]}"{' data-menu-host=".pill"' if s["key"] == "lohet" else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title} · {s["name"]}</title>
-<meta name="description" content="{desc}">
-<meta name="robots" content="noindex">
+{seo(s, path, title, desc)}
 <meta name="theme-color" content="{s["theme"]}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,11 +293,11 @@ def build(slug, s):
     if slug == "lohet":
         pages.update(lohet_pages.pages(crumbs))
     for name, (title, desc, body) in pages.items():
-        (out / name).write_text(page(s, title, desc, body), encoding="utf-8")
+        (out / name).write_text(page(s, title, desc, body, path=name), encoding="utf-8")
     if slug == "liv-clinic":
         extra = liv_pages.pages()
         for name, (title, desc, body) in extra.items():
-            (out / name).write_text(page(s, title, desc, '<main id="main" class="lv-page">\n' + body + '\n</main>', raw=True), encoding="utf-8")
+            (out / name).write_text(page(s, title, desc, '<main id="main" class="lv-page">\n' + body + '\n</main>', raw=True, path=name), encoding="utf-8")
         (out / "data.js").write_text(liv_pages.data_js(), encoding="utf-8")
         pages = {**pages, **extra}
 
@@ -263,21 +311,59 @@ def build(slug, s):
         html = re.sub(r"<!-- base:footer -->.*?<!-- /base:footer -->", lambda m: block, html, flags=re.S)
     else:
         html = re.sub(r"<footer class=\"foot\">.*?</footer>", lambda m: block, html, flags=re.S)
+    # בתוצאות החיפוש הכותרת אומרת מה האתר באמת. מי שמחפש בורגר בתל אביב לא אמור לקבל מסעדה שלא קיימת.
+    home_title = s["live_title"] if s.get("domain") and s.get("live") else s["home_title"]
+    html = re.sub(r"<title>.*?</title>", lambda m: f"<title>{home_title}</title>", html, count=1)
+    head = "<!-- base:seo -->\n" + seo(s, "index.html", home_title, s["home_desc"]) + "\n<!-- /base:seo -->"
+    if "<!-- base:seo -->" in html:
+        html = re.sub(r"<!-- base:seo -->.*?<!-- /base:seo -->", lambda m: head, html, flags=re.S)
+    else:
+        html = re.sub(r'<meta name="description"[^>]*>\n<meta name="robots"[^>]*>', lambda m: head, html, count=1)
+        assert "<!-- base:seo -->" in html, slug
     idx.write_text(html, encoding="utf-8")
+
+    # ---- קבצי שורש: אייקון, security.txt, ובעלייה לאוויר גם robots, sitemap ו-llms ----
+    (out / "favicon.svg").write_text(s["favicon"] + "\n", encoding="utf-8")
+    (out / ".well-known").mkdir(exist_ok=True)
+    (out / ".well-known" / "security.txt").write_text(f"Contact: {CONTACT}\nExpires: 2027-12-23T00:00:00.000Z\nPreferred-Languages: he, en\n" + (f'Canonical: https://{s["domain"]}/.well-known/security.txt\n' if s.get("domain") else ""), encoding="utf-8")
+    for f in ("robots.txt", "sitemap.xml", "llms.txt"):
+        if (out / f).exists():
+            (out / f).unlink()
+    if s.get("domain"):
+        base = "https://" + s["domain"]
+        listed = ["index.html"] + sorted(n for n in pages if n not in s.get("skip_index", ()))
+        if s.get("live"):
+            (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+            (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"  <url><loc>{url_of(s, n)}</loc><lastmod>{TODAY}</lastmod></url>\n" for n in listed) + "</urlset>\n", encoding="utf-8")
+        else:
+            (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+        lines = "\n".join(f"- [{'עמוד הבית' if n == 'index.html' else pages[n][0]}]({url_of(s, n)})" + ("" if n == "index.html" else f": {pages[n][1]}") for n in listed)
+        (out / "llms.txt").write_text("# " + s["name"] + " · " + s["work"] + "\n\n> " + s["home_desc"] + "\n\n"
+            + s["name"] + " אינו עסק פעיל. זהו אתר קונספט שעוצב ופותח על ידי Made by RAZ (https://madebyraz.co.il), סטודיו לבניית אתרים וליצירה בבינה מלאכותית. "
+            + "השם, הכתובת, המחירים והציטוטים באתר להמחשה בלבד, והתמונות נוצרו בבינה מלאכותית. אי אפשר להזמין, לקבוע תור או לשלם דרך האתר, והטפסים שבו לא שולחים דבר.\n\n"
+            + "מי שרוצה אתר כזה לעסק אמיתי פונה ל-Made by RAZ: " + CONTACT + "\n\n## עמודים\n\n" + lines + "\n", encoding="utf-8")
 
     csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
     hdr = lambda k, v: {"key": k, "value": v}
     (out / "vercel.json").write_text(json.dumps({
-        "cleanUrls": True, "trailingSlash": False,
+        "cleanUrls": False, "trailingSlash": False,
         "headers": [{"source": "/(.*)", "headers": [
             hdr("Content-Security-Policy", csp), hdr("X-Frame-Options", "DENY"), hdr("X-Content-Type-Options", "nosniff"),
             hdr("Referrer-Policy", "strict-origin-when-cross-origin"), hdr("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"),
             hdr("Permissions-Policy", "accelerometer=(self), camera=(), geolocation=(), gyroscope=(self), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()"),
-            hdr("Cross-Origin-Opener-Policy", "same-origin"), hdr("X-Robots-Tag", "noindex"),
-        ]}],
+            hdr("Cross-Origin-Opener-Policy", "same-origin"),
+        ] + ([] if s.get("domain") and s.get("live") else [hdr("X-Robots-Tag", "noindex")])}],
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(slug, "·", len(pages), "pages")
 
+
+# DRY_DOMAIN=example.test python3 build.py מראה איך האתרים ייראו אחרי עלייה לאוויר, בלי לשנות את ההגדרות.
+# אחרי הרצה כזו מריצים שוב בלי המשתנה, כדי שהקבצים יחזרו למצב האמיתי.
+import os
+if os.environ.get("DRY_DOMAIN"):
+    for s in SITES.values():
+        s["domain"], s["live"] = os.environ["DRY_DOMAIN"], True
 
 for slug, s in SITES.items():
     build(slug, s)

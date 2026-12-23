@@ -1915,6 +1915,33 @@ payment. It is a simulation and says so on every step.
 - The tracker runs on timers (about 25 seconds) and the receipt uses a stepped
   ease so the paper advances in jerks like a thermal printer.
 
+## Putting a demo site on its own domain
+
+Both demo sites are built to go live from one setting. In `demo-sites/_base/build.py`
+each site has `domain=None, live=False`. Set `domain` and the build writes the
+canonical tags, Open Graph, `llms.txt` and a blocking `robots.txt`; set
+`live=True` as well and it opens indexing, writes `sitemap.xml` and drops the
+`noindex` header. `DRY_DOMAIN=example.test python3 demo-sites/_base/build.py`
+previews that output without changing the setting; run the build again without
+it afterwards.
+
+- **Search engines are told the truth.** On the page the site reads like a real
+  business, which is what Raz wants a client to feel. In search it is described
+  as what it is: the live title and description say concept site by Made by RAZ,
+  the structured data is `CreativeWork` with Made by RAZ as creator, and
+  `llms.txt` says nobody can order or book there. There is deliberately no
+  `Restaurant`, `LocalBusiness`, `Review` or `FAQPage` markup, because the
+  address, the reviews and the prices are invented. Someone searching for a
+  burger in Tel Aviv must not be sent to a restaurant that does not exist.
+- **The security headers only exist on Vercel.** `vercel.json` carries the CSP,
+  HSTS and the rest; GitHub Pages ignores that file. A site on its own domain
+  should be a Vercel project for that reason.
+- **URLs keep `.html`.** `cleanUrls` is off so the canonical address is the same
+  file on both hosts.
+- **Accessibility is checked on every page at two widths**, by loading each page
+  in a frame and running axe in it. The result is written by hand into
+  `_base/axe-results.json`, which the accessibility statement prints.
+
 ## The burger site's inner pages
 
 `demo-sites/_base/lohet_pages.py` generates Lohet's branch, FAQ, allergens, club,
