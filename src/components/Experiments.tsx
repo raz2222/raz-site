@@ -1,7 +1,7 @@
+import { ExperimentTiles } from "./ExperimentTiles"
 import { Link } from "react-router-dom"
 import { experiments } from "@/lib/data"
 import { Reveal } from "./Reveal"
-import { AutoVideo } from "./AutoVideo"
 import { Eyebrow } from "./Eyebrow"
 
 export function Experiments() {
@@ -22,23 +22,7 @@ export function Experiments() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-2 md:grid-cols-3 gap-3">
-          {experiments.map((e, i) => (
-            <Reveal
-              key={e.title}
-              delay={i * 60}
-              className="relative aspect-square rounded-xl overflow-hidden bg-neutral-900 group"
-            >
-              <AutoVideo
-                src={e.video}
-                className="absolute inset-0 w-full h-full object-cover contrast-[1.05] brightness-[0.85] transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="absolute bottom-3 left-3 font-mono text-[11px] uppercase tracking-wide text-white/70">
-                {e.title}
-              </span>
-            </Reveal>
-          ))}
-        </div>
+        <ExperimentTiles items={experiments} slider className="mt-14" />
 
         <Reveal className="mt-12">
           <Link
