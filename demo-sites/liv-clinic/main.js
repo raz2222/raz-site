@@ -31,7 +31,7 @@
   gsap.from(".display .line > span", { yPercent: 115, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.1 })
   gsap.from(".arch", { clipPath: "inset(100% 0 0 0 round 999px 999px 34px 34px)", duration: 1.3, ease: "power3.inOut", stagger: 0.18, delay: 0.2 })
   gsap.from(".chip, .ring-text", { opacity: 0, scale: 0.8, duration: 0.8, ease: "back.out(1.6)", stagger: 0.14, delay: 0.9 })
-  gsap.from(".nav", { yPercent: -160, duration: 0.8, ease: "power3.out" })
+  gsap.from(".nav", { yPercent: -160, duration: 0.8, ease: "power3.out", clearProps: "transform" })
   ScrollTrigger.batch(".rv", { start: "top 88%", once: true, onEnter: (els) => gsap.from(els, { y: 34, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, clearProps: "transform" }) })
 
   $$(".float").forEach((el, i) => gsap.to(el, { y: i ? 14 : -12, duration: 3 + i, ease: "sine.inOut", yoyo: true, repeat: -1 }))
@@ -67,8 +67,10 @@
     })
   })
 
-  gsap.from(".book-box", { scale: 0.93, scrollTrigger: { trigger: ".book-box", start: "top 95%", end: "top 45%", scrub: 1 } })
-  gsap.from(".book-art", { scale: 1.2, scrollTrigger: { trigger: ".book-box", start: "top bottom", end: "bottom top", scrub: 1 } })
+  /* המלצות נכנסות מוטות ומתיישרות; קלפי הטיפול מרימים את התמונה בריחוף */
+  gsap.from(".quote", { rotate: (i) => (i % 2 ? 4 : -4), y: 70, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.14, scrollTrigger: { trigger: ".quotes", start: "top 82%" } })
+  gsap.from(".bk", { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".book", start: "top 75%" } })
+  gsap.to(".marquee-track", { skewX: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.4 } })
 
   addEventListener("load", () => ScrollTrigger.refresh())
 })()

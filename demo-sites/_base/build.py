@@ -7,7 +7,9 @@ base.js, and the footer between the <!-- base:footer --> markers in index.html.
 The text describes what these demo sites really do. A client site needs its own
 text: see .claude/skills/site-baseline/reference/03-legal-pages.md.
 """
-import json, pathlib, re, shutil
+import json, pathlib, re, shutil, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import liv_pages
 
 BASE = pathlib.Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -24,30 +26,24 @@ CONTACT_LINK = f'<a href="{CONTACT}" rel="noopener">עמוד יצירת הקשר
 SITES = {
     "liv-clinic": dict(
         key="liv", name="Liv", kind="קליניקה בדיונית",
-        fonts="Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700",
+        fonts="IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700",
         theme="#F6F1EA",
-        header='''<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Liv, לעמוד הבית">Liv<i></i></a>
-  <nav class="nav-links" aria-label="ניווט ראשי">
-    <a href="index.html#treatments">טיפולים</a>
-    <a href="index.html#approach">הגישה</a>
-    <a href="index.html#journey">התהליך</a>
-    <a href="index.html#voices">מטופלות מספרות</a>
-  </nav>
-  <a class="btn btn-dark btn-sm" href="index.html#book">לקביעת ייעוץ <span class="arr">←</span></a>
-</header>''',
+        header=liv_pages.HEADER,
         tagline="טיפולי עור · הזרקות · לייזר",
-        sitemap=[("#treatments", "טיפולים"), ("#approach", "הגישה"), ("#journey", "התהליך"), ("#voices", "מטופלות מספרות"), ("#book", "קביעת ייעוץ")],
-        columns="",
+        sitemap=[("treatments.html", "טיפולים ומחירים"), ("about.html", "הקליניקה"), ("testimonials.html", "המלצות"), ("faq.html", "שאלות ותשובות"), ("blog.html", "בלוג"), ("book.html", "קביעת תור"), ("contact.html", "יצירת קשר")],
+        columns='<div><h2>שעות</h2>' + "".join(f"<p>{d} · {h}</p>" for d, h in liv_pages.HOURS) + '</div><div><h2>איפה</h2><p>' + liv_pages.ADDRESS + '</p><p>קומה 3 · מעלית</p></div>',
+        scripts=["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js", "data.js", "base.js", "site.js"],
+        keys=[("liv-popup", "נשמר ב-sessionStorage. מסמן שחלון ההצעה לייעוץ ראשון כבר הוצג, כדי שלא יופיע שוב באותו ביקור. נמחק כשסוגרים את הלשונית.")],
         mark="Liv",
-        fictional="Liv היא קליניקה בדיונית, והציטוטים והמחירים להמחשה בלבד. התמונות נוצרו בבינה מלאכותית.",
-        collected="בטופס קביעת הייעוץ אפשר להקליד שם מלא ומספר טלפון. הטופס להדגמה בלבד: הפרטים לא נשלחים לשרת, לא נשמרים ולא מגיעים לאף אחד. אחרי השליחה מוצג עמוד תודה, והפרטים נמחקים עם המעבר אליו.",
-        middle=("תורים, טיפולים ומחירים", "Liv היא קליניקה בדיונית. אי אפשר לקבוע דרך האתר תור או ייעוץ, והציטוטים והמחירים שמופיעים בו הם להמחשה בלבד. שום דבר באתר אינו מידע רפואי או תחליף לייעוץ אצל רופאה. באתר של קליניקה אמיתית הסעיף הזה מפרט את תנאי קביעת התור, הביטול והתשלום."),
+        fictional="אתר קונספט של Made by RAZ. הקליניקה, הציטוטים והמחירים להמחשה, והתמונות נוצרו בבינה מלאכותית.",
+        collected="בקביעת התור ובטופס יצירת הקשר אפשר להקליד שם מלא ומספר טלפון, ולבחור טיפול, יום ושעה. באתר הקונספט הזה הפרטים נשארים בדפדפן שלכם בלבד: הם לא נשלחים לשרת, לא נשמרים ולא מגיעים לאף אחד. קובץ היומן שאפשר להוריד בסוף קביעת התור נוצר במכשיר שלכם.",
+        middle=("תורים, טיפולים ומחירים", "Liv היא קליניקה בדיונית. קביעת התור באתר היא הדמיה ואינה יוצרת תור בפועל, והציטוטים והמחירים שמופיעים בו הם להמחשה בלבד. שום דבר באתר אינו מידע רפואי או תחליף לייעוץ אצל רופאה. באתר של קליניקה אמיתית הסעיף הזה מפרט את תנאי קביעת התור, הביטול והתשלום."),
         measures="קישור דילוג לתוכן, סימון פוקוס גלוי, תוויות לכל שדה בטופס והודעות שגיאה שמקושרות לשדה, תפריט נייד שנסגר במקש Escape ומחזיר את הפוקוס, טקסט חלופי לתמונות, וכיבוד ההגדרה ״הפחתת תנועה״ של המכשיר",
         thanks=dict(
-            lede="זה אתר דוגמה: הפרטים שהקלדת לא נשלחו ולא נשמרו, ואף אחד לא יחזור אלייך.",
-            title="מה קורה כאן בקליניקה אמיתית",
-            steps=["הקליניקה מקבלת את הפרטים וחוזרת בטלפון לתיאום מועד.", "בייעוץ הראשון משוחחים, מצלמים ובונים תוכנית אישית.", "יוצאים מהייעוץ עם מחיר כתוב, לפני כל טיפול."],
+            lede="בדרך כלל חוזרות תוך יום עסקים אחד, בשעות הפעילות.",
+            title="מה קורה עכשיו",
+            note="אתר קונספט: הפרטים שהקלדת לא נשלחו ולא נשמרו.",
+            steps=["חוזרות אלייך בטלפון לתיאום מועד.", "בייעוץ הראשון משוחחים, מצלמים ובונים תוכנית אישית.", "יוצאים מהייעוץ עם מחיר כתוב, לפני כל טיפול."],
         ),
     ),
     "lohet": dict(
@@ -66,9 +62,9 @@ SITES = {
         tagline="סמאש בורגר. זה הכול.",
         sitemap=[("#how", "מי אנחנו"), ("#wall", "אנשים"), ("#menu", "תפריט"), ("#sides", "ועוד ליד"), ("#order", "להזמנה")],
         columns='''<div><h2>שעות</h2><p>ראשון עד חמישי · 12:00 עד 02:00</p><p>שישי ושבת · 13:00 עד 03:00</p></div>
-      <div><h2>איפה</h2><p>רחוב הנפחים 12 (כתובת בדיונית)</p><p>טלפון להמחשה · 03-0000000</p></div>''',
+      <div><h2>איפה</h2><p>רחוב הנפחים 12, תל אביב</p><p>משלוחים בכל העיר</p></div>''',
         mark="לוהט.",
-        fictional="לוהט הוא מותג בדיוני, והמחירים להמחשה בלבד. ההזמנה, התשלום, המשלוח והקבלה הם הדמיה: אין חיוב ושום דבר לא נשלח. התמונות נוצרו בבינה מלאכותית.",
+        fictional="אתר קונספט של Made by RAZ. המותג, המחירים וההזמנה להמחשה: אין חיוב ושום דבר לא נשלח. התמונות נוצרו בבינה מלאכותית.",
         collected="באתר אין טופס יצירת קשר. בתהליך ההזמנה להדגמה אפשר להקליד שם, טלפון וכתובת למשלוח. הפרטים נשארים בזיכרון העמוד עד שסוגרים או מרעננים אותו: הם לא נשלחים לשרת ולא נשמרים בדפדפן. פרטי התשלום שמוצגים הם כרטיס דוגמה קבוע שאי אפשר לשנות, ואין חיוב.",
         middle=("הזמנות, תשלום ומשלוחים", "לוהט הוא מותג בדיוני. אי אפשר להזמין אוכל דרך האתר: ההזמנה, התשלום, מעקב המשלוח והקבלה הם הדמיה בלבד. אין חיוב, שום דבר לא נשלח ואין שליח. המחירים להמחשה. באתר של מסעדה אמיתית הסעיף הזה מפרט את תנאי ההזמנה, המשלוח, הביטול וההחזר."),
         measures="קישור דילוג לתוכן, סימון פוקוס גלוי, תוויות לכל שדה בתהליך ההזמנה, חלון הזמנה שנסגר במקש Escape ומחזיר את הפוקוס, תפריט נייד, טקסט חלופי לתמונות, וכיבוד ההגדרה ״הפחתת תנועה״ של המכשיר",
@@ -82,7 +78,7 @@ LEGAL = [("privacy.html", "מדיניות פרטיות"), ("terms.html", "תנא
 
 
 def footer(s, home=""):
-    cols = "".join(f'<li><a href="{home}{h}">{t}</a></li>' for h, t in s["sitemap"])
+    cols = "".join(f'<li><a href="{home if h.startswith("#") else ""}{h}">{t}</a></li>' for h, t in s["sitemap"])
     legal = "".join(f'<li><a href="{f}">{t}</a></li>' for f, t in LEGAL)
     return f'''<footer class="b-foot">
   <div class="b-wrap">
@@ -96,14 +92,14 @@ def footer(s, home=""):
     </ul>
     <span class="b-foot__mark" aria-hidden="true">{s["mark"]}</span>
     <div class="b-foot__credit">
-      <p>{s["fictional"]} האתר הוא עבודת דוגמה.</p>
-      <a class="b-made" href="https://madebyraz.co.il" rel="noopener" aria-label="עיצוב ופיתוח Made by RAZ"><small>עיצוב ופיתוח</small>{RAZ_MARK}</a>
+      <p>© 2026 {s["name"]} · {s["fictional"]}</p>
+      <a class="b-made" href="https://madebyraz.co.il" rel="noopener" aria-label="עיצוב ופיתוח Made by RAZ">{RAZ_MARK}<small>עיצוב ופיתוח אתרים</small></a>
     </div>
   </div>
 </footer>'''
 
 
-def page(s, title, desc, body):
+def page(s, title, desc, body, raw=False):
     return f'''<!doctype html>
 <html lang="he" dir="rtl" data-site="{s["key"]}"{' data-menu-host=".pill"' if s["key"] == "lohet" else ""}>
 <head>
@@ -119,21 +115,20 @@ def page(s, title, desc, body):
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="base.css">
 </head>
-<body class="b-inner">
+<body class="b-inner{" lv-inner" if raw else ""}">
 <a class="skip-link" href="#main">דלג לתוכן</a>
 
 {s["header"]}
 
-<main id="main" class="b-page">
+{body if raw else f'''<main id="main" class="b-page">
   <div class="b-wrap">
 {body}
   </div>
-</main>
+</main>'''}
 
 {footer(s, "index.html")}
 
-<script src="base.js"></script>
-</body>
+{"".join(f'<script src="{x}"></script>' + chr(10) for x in s.get("scripts", ["base.js"]))}</body>
 </html>
 '''
 
@@ -192,7 +187,7 @@ def build(slug, s):
         "העמוד מפרט את כל מה שהאתר שומר בדפדפן שלכם, ולא יותר. הטקסט לא נבדק על ידי עורך דין.", [
         ("בלי עוגיות מדידה", p("האתר לא מודד גלישה ולא מציג פרסום. אין בו Google Analytics, אין פיקסל של Meta ואין כלי מעקב אחר. לכן אין בו חלון הסכמה, ואין מה לאשר או לדחות.")),
         ("עוגיות", p("האתר לא כותב עוגיות בכלל.")),
-        ("נתונים שהאתר עצמו שומר בדפדפן", f'<ul class="b-keys"><li><code dir="ltr">{s["key"]}-a11y</code><p>נשמר ב-localStorage. מחזיק את הבחירות שלכם בתפריט הנגישות: גודל טקסט, ניגודיות, הדגשת קישורים, עצירת אנימציות וגופן קריא. נכתב רק אחרי ששיניתם אחת מהן, ונמחק בלחיצה על ״איפוס״ בתפריט.</p></li></ul>'),
+        ("נתונים שהאתר עצמו שומר בדפדפן", f'<ul class="b-keys"><li><code dir="ltr">{s["key"]}-a11y</code><p>נשמר ב-localStorage. מחזיק את הבחירות שלכם בתפריט הנגישות: גודל טקסט, ניגודיות, הדגשת קישורים, עצירת אנימציות וגופן קריא. נכתב רק אחרי ששיניתם אחת מהן, ונמחק בלחיצה על ״איפוס״ בתפריט.</p></li>' + "".join(f'<li><code dir="ltr">{k}</code><p>{d}</p></li>' for k, d in s.get("keys", [])) + '</ul>'),
         ("צדדים שלישיים", p("Google Fonts: הגופנים נטענים משרתי Google, והטעינה חושפת ל-Google את כתובת ה-IP שלכם. האתר לא מטמיע סרטונים, מפות, צ׳אט או רשתות חברתיות.")),
         ("איך משנים את הבחירה", p("אין בחירה לשנות, כי אין עוגיות. את העדפות הנגישות מאפסים מתפריט הנגישות, ואפשר גם למחוק את נתוני האתר מהגדרות הדפדפן.")),
     ])
@@ -223,14 +218,20 @@ def build(slug, s):
     t = s["thanks"]
     if t:
         steps = "".join(f"<li><span>{x}</span></li>" for x in t["steps"])
-        pages["thank-you.html"] = ("תודה", "אתר דוגמה: הפרטים לא נשלחו ולא נשמרו.", f'''    <p class="b-chip">אתר דוגמה</p>
-    <h1>תודה.</h1>
+        pages["thank-you.html"] = ("תודה", "אתר דוגמה: הפרטים לא נשלחו ולא נשמרו.", f'''    <h1>תודה.</h1>
     <p class="b-lede">{t["lede"]}</p>
     <h2 class="b-h2">{t["title"]}</h2>
     <ol class="b-steps">{steps}</ol>
-    <div class="b-actions"><a class="b-btn" href="index.html">חזרה לעמוד הבית ←</a><a class="b-btn b-btn--line" href="index.html#treatments">לטיפולים</a></div>''')
+    <div class="b-actions"><a class="b-btn" href="index.html">חזרה לעמוד הבית ←</a><a class="b-btn b-btn--line" href="treatments.html">לטיפולים</a></div>
+    <p class="b-fine">{t["note"]}</p>''')
     for name, (title, desc, body) in pages.items():
         (out / name).write_text(page(s, title, desc, body), encoding="utf-8")
+    if slug == "liv-clinic":
+        extra = liv_pages.pages()
+        for name, (title, desc, body) in extra.items():
+            (out / name).write_text(page(s, title, desc, '<main id="main" class="lv-page">\n' + body + '\n</main>', raw=True), encoding="utf-8")
+        (out / "data.js").write_text(liv_pages.data_js(), encoding="utf-8")
+        pages = {**pages, **extra}
 
     for f in ("base.css", "base.js"):
         shutil.copyfile(BASE / f, out / f)
