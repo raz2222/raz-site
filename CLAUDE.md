@@ -1759,3 +1759,20 @@ A fictional development company, built 2026-12-22 after Raz sent aria-residence.
 - **The domains' registrant contact is verified** (checked with Vercel 12-23).
 - **Search Console (12-23):** Raz verified mitvehomes.com and noftower.com as Domain properties and submitted both sitemaps. The `google-site-verification` TXT records live in Vercel DNS; do not delete them, Google rechecks.
 - **AI Creative tiles (`ExperimentTiles`, Raz 12-23):** framed, name under the picture; on the home pages a sideways slider on a phone, on /experiments a grid with wider gaps.
+
+## Demo sites for the portfolio
+
+`demo-sites/` holds standalone static sites built to show a niche, not client
+work: `zrima` (a SaaS product) and `liv-clinic` (a private aesthetics clinic).
+Each is plain `index.html`, `style.css`, `main.js` with GSAP vendored beside it,
+so it opens from any static host with no build. They are not part of the Vite
+app and are not deployed with it.
+
+- **Every one says it is fictional**, in the footer, and carries `noindex`. The
+  forms send nothing.
+- **The clinic uses gradient stand-ins where photographs belong.** Generating
+  real images is a paid step Raz approves first.
+- **The motion follows the GSAP templates from Shir's course, rewritten.** The
+  templates themselves are paid material that lives outside this public
+  repository and is never committed here.
+- Preview both with the `demo-sites` launch config (port 5180).
