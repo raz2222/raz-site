@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-site="liv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,8 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="base.css">
 </head>
 <body>
+<a class="skip-link" href="#main">דלג לתוכן</a>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Liv">Liv<i></i></a>
@@ -25,7 +27,7 @@
   <a class="btn btn-dark btn-sm" href="#book">לקביעת ייעוץ <span class="arr">←</span></a>
 </header>
 
-<main id="top">
+<main id="main">
 
 <section class="hero">
   <div class="wrap hero-grid">
@@ -126,11 +128,12 @@
       <div class="book-copy">
         <h2 class="h2"><span class="thin">נתחיל</span> <em>בשיחה</em></h2>
         <p>השאירי פרטים ונחזור אלייך לתיאום ייעוץ ראשון של 45 דקות.</p>
-        <form class="form" id="form" novalidate>
+        <form class="form" id="form" novalidate data-lead data-next="thank-you.html">
           <label>שם מלא<input name="name" autocomplete="name" required></label>
           <label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+          <div class="b-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="b-consent"><input type="checkbox" name="consent" required><span>קראתי ואני מסכים/ה ל<a href="privacy.html">מדיניות הפרטיות</a>, ומאשר/ת שהפרטים שמסרתי ישמשו ליצירת קשר בלבד. *</span></label>
           <button class="btn btn-dark" type="submit">לקביעת ייעוץ <span class="arr">←</span></button>
-          <p class="form-note" id="form-note" role="status"></p>
         </form>
       </div>
     </div>
@@ -139,15 +142,26 @@
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a class="logo" href="#top">Liv<i></i></a>
-    <p>Liv היא קליניקה בדיונית, והציטוטים והמחירים להמחשה בלבד. התמונות נוצרו בבינה מלאכותית. האתר הוא עבודת דוגמה · עיצוב ופיתוח <a href="https://madebyraz.co.il" rel="noopener">Made by RAZ</a></p>
+<!-- base:footer -->
+<footer class="b-foot">
+  <div class="b-wrap">
+    <p class="b-foot__tagline">טיפולי עור · הזרקות · לייזר</p>
+    <div class="b-foot__cols">
+      <nav aria-label="מפת אתר"><h2>מפת אתר</h2><ul><li><a href="#treatments">טיפולים</a></li><li><a href="#approach">הגישה</a></li><li><a href="#journey">התהליך</a></li><li><a href="#voices">מטופלות מספרות</a></li><li><a href="#book">קביעת ייעוץ</a></li></ul></nav>
+      
+    </div>
+    <ul class="b-foot__legal">
+      <li><a href="https://madebyraz.co.il/contact" rel="noopener">יצירת קשר</a></li><li><a href="privacy.html">מדיניות פרטיות</a></li><li><a href="terms.html">תנאי שימוש</a></li><li><a href="cookies.html">מדיניות עוגיות</a></li><li><a href="accessibility.html">הצהרת נגישות</a></li>
+    </ul>
+    <span class="b-foot__mark" aria-hidden="true">Liv</span>
+    <p class="b-foot__credit">Liv היא קליניקה בדיונית, והציטוטים והמחירים להמחשה בלבד. התמונות נוצרו בבינה מלאכותית. האתר הוא עבודת דוגמה · עיצוב ופיתוח <a href="https://madebyraz.co.il" rel="noopener">Made by RAZ</a></p>
   </div>
 </footer>
+<!-- /base:footer -->
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
+<script src="base.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

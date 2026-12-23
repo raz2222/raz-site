@@ -1,5 +1,5 @@
 :root{
-  --bg:#F6F1EA; --ink:#1F3A34; --ink-2:#5C6F69; --line:#DDD3C5; --blush:#E9B9A6; --sand:#EADFD0; --sage:#C9D6C4; --clay:#C98B73;
+  --bg:#F6F1EA; --ink:#1F3A34; --ink-2:#5C6F69; --line:#DDD3C5; --blush:#E9B9A6; --sand:#EADFD0; --sage:#C9D6C4; --clay:#A9623F;
   --serif:"Frank Ruhl Libre",Georgia,serif; --sans:Assistant,system-ui,sans-serif;
   --r:30px; --wrap:1240px;
 }
@@ -202,3 +202,8 @@ em{font-style:normal;color:var(--clay)}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal .w{opacity:1}
 }
+
+/* ---------- site baseline: values for base.css ---------- */
+:root{--b-bg:#F6F1EA;--b-fg:#1F3A34;--b-muted:#4F625C;--b-line:#DDD3C5;--b-accent:#1F3A34;--b-on-accent:#F6F1EA;--b-card:#EADFD0;--b-display:"Frank Ruhl Libre",Georgia,serif;--b-foot-bg:#EADFD0;--b-mark-dir:ltr}
+.b-foot__mark{color:var(--ink);text-align:end}
+@media(max-width:1024px){header .b-menu-btn{display:inline-flex}.nav .logo{margin-inline-end:auto}.nav{gap:10px}}

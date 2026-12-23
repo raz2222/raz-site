@@ -1,6 +1,6 @@
 /* לוהט · אתר דוגמה. אין שליחת נתונים: העגלה והכפתורים מדגימים התנהגות בלבד. */
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
 
   /* נזילות בין המקטעים: נבנות לפי רוחב המסך כדי שלא יימתחו */
   function rand(i, k) { var x = Math.sin((i + 1) * 12.9898 * (k + 1.7)) * 43758.5453; return x - Math.floor(x); }
@@ -24,20 +24,7 @@
   buildDrips();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(buildDrips, 150); });
 
-  /* עגלה להדגמה */
-  var cart = document.getElementById('cart'), toast = document.getElementById('toast'), count = 0, total = 0, tt;
-  function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2600); }
-  document.querySelectorAll('.add').forEach(function (b) {
-    b.addEventListener('click', function () {
-      count++; total += Number(b.dataset.price);
-      cart.hidden = false;
-      cart.textContent = 'ההזמנה שלי · ' + count + ' · ₪' + total;
-      say(b.dataset.name + ' בפנים');
-      if (window.gsap && !reduce) gsap.fromTo(cart, { scale: 1.25 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.45)' });
-    });
-  });
-  cart.addEventListener('click', function () { document.getElementById('order').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-  document.querySelectorAll('.half').forEach(function (h) { h.addEventListener('click', function () { say(h.dataset.msg); }); });
+  /* העגלה, ההזמנה, התשלום, המעקב והקבלה נמצאים ב-order.js */
 
   if (!window.gsap || reduce) return;
   gsap.registerPlugin(ScrollTrigger);

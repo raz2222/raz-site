@@ -1859,3 +1859,48 @@ baseline fixes: HSTS, `Permissions-Policy` and COOP in `vercel.json` (HSTS
 without `includeSubDomains`, COOP as `same-origin-allow-popups`, both chosen to
 be safe for subdomains and popups nobody has audited), the middle dot in the 404
 pages, `noindex` on both thank-you pages, and a 44px menu button.
+
+## The baseline on the demo sites
+
+`liv-clinic` and `lohet` carry the site baseline from `.claude/skills/site-baseline`.
+`zrima` does not: Raz asked for those two only (2026-12-23). The main site is the
+reference the skill was written from, so the skill is never "applied" back to it.
+
+- **`demo-sites/_base/` is the source.** `base.css` and `base.js` (skip link,
+  accessibility menu, mobile menu, lead form with consent and honeypot, footer,
+  legal page shell) and `build.py`, which writes each site's privacy, terms,
+  cookies, accessibility, thank-you and 404 pages, its `vercel.json`, its copy of
+  the two base files, and the footer between the `base:footer` markers in
+  `index.html`. Edit there and run `python3 demo-sites/_base/build.py`; never edit
+  a generated page or a copied `base.*`.
+- **A site sets its look through `--b-*` variables** at the end of its own
+  `style.css`. A rule there that must beat `base.css` needs more specificity,
+  because `base.css` loads second.
+- **No cookie banner, on purpose.** The demo sites measure nothing and write no
+  cookies, and the skill says such a site gets no banner. The cookies page says so
+  and lists the one key the code writes, `<site>-a11y`.
+- **Deliberately not done, with the reason:** no JSON-LD, canonical, sitemap or
+  robots.txt (the sites are `noindex` and have no domain); no analytics events;
+  no `/en`; the legal pages point to Made by RAZ's contact page because a
+  fictional business has no address of its own.
+- **The accessibility statements quote a real axe run** (WCAG 2 A and AA, desktop
+  width, 2026-12-23), stored in `_base/axe-results.json`. axe is not a dependency:
+  it was fetched with `npm pack axe-core` into a scratch folder and loaded into
+  the local page. Re-run it before changing the date. Scroll-driven text must be
+  at rest when it runs, or mid-transition colours show up as contrast failures.
+- **Text enlargement uses `zoom` on `body`**, because the demo sites size type in
+  pixels and a root font-size change would do nothing.
+
+## The order flow on the burger demo
+
+`demo-sites/lohet/order.js`: cart, details, payment, delivery tracking and a
+receipt that prints out of a slot. Raz asked for the full experience including
+payment. It is a simulation and says so on every step.
+
+- **There are no card fields.** Payment shows one fixed demo card. A demo that
+  accepted a typed card number would be collecting payment details under a false
+  pretence, so do not add inputs there.
+- **Nothing is stored or sent.** The order lives in page memory; no storage key,
+  no request. If that changes, the privacy and cookies pages change with it.
+- The tracker runs on timers (about 25 seconds) and the receipt uses a stepped
+  ease so the paper advances in jerks like a thermal printer.

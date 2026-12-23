@@ -31,6 +31,14 @@ obligations and the plumbing.
    and the form's own defences; ship-safe is the full abuse and cost audit and
    is not repeated here.
 
+## A working static implementation
+
+`demo-sites/_base/` in the raz-site repository is this baseline built for static
+HTML: `base.css`, `base.js` and a `build.py` that generates the legal pages, the
+thank-you page, the 404, the footer and `vercel.json` per site. Start a new
+static site from it rather than from the snippets. Its legal text is written for
+fictional demo businesses and must be rewritten for a real one.
+
 ## Per-site values to fill first
 
 Never copy these from the main site. They are different on every project and

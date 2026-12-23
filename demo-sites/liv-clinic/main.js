@@ -4,13 +4,9 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s)
   const $$ = (s, r = document) => [...r.querySelectorAll(s)]
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-motion")
 
-  /* demo form: nothing is sent anywhere */
-  $("#form").addEventListener("submit", (e) => {
-    e.preventDefault()
-    $("#form-note").textContent = "זה אתר דוגמה, הטופס לא נשלח לשום מקום."
-  })
+  /* the demo form is handled by base.js: validation, consent, then thank-you.html */
 
   /* panels: hover opens on desktop, tap everywhere */
   const panels = $$(".panel")
