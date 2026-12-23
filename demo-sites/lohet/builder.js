@@ -50,7 +50,18 @@
     cheddar: { src: 'cheddar', w: 1.1, ar: .54, s: .95, t: .018, dy: .1 },
     pickles: { src: 'pickle', w: .74, ar: .4, s: .62, t: .016, n: 3 },
     onion: { src: 'onion', w: .7, ar: .738, s: .66, t: .04 },
-    top: { src: 'top', w: 1, ar: .801, s: .84, t: 0 }
+    top: { src: 'top', w: 1, ar: .801, s: .84, t: 0 },
+    bbq: { src: 'bbq', w: .8, ar: .631, s: .74, t: .012 },
+    chili: { src: 'chili', w: .8, ar: .717, s: .65, t: .012 },
+    truffle: { src: 'truffle', w: .8, ar: .689, s: .67, t: .012 },
+    swiss: { src: 'swiss', w: 1.1, ar: .6, s: .9, t: .018, dy: .1 },
+    hot: { src: 'hot', w: 1.1, ar: .599, s: .9, t: .018, dy: .1 },
+    bacon: { src: 'bacon', w: 1, ar: .632, s: .76, t: .022, dy: .03 },
+    caramel: { src: 'caramel', w: .78, ar: .692, s: .68, t: .042 },
+    jalapeno: { src: 'jalapeno', w: .74, ar: .4, s: .62, t: .016, n: 3 },
+    crispy: { src: 'crispy', w: .8, ar: .733, s: .64, t: .05 },
+    mushroom: { src: 'mushroom', w: .82, ar: .761, s: .62, t: .05 },
+    rocket: { src: 'rocket', w: .9, ar: .696, s: .66, t: .03 }
   };
   var TILT = .46; /* עומק האליפסה של רכיב ביחס לרוחבו, אחרי המעיכה */
   var isReal = function (k) { return !!PHOTO[k]; };
@@ -131,7 +142,7 @@
   /* שכבת צילום: התמונה עצמה, ולחמוצים שלוש פרוסות */
   function shot(kind, id) {
     var p = PHOTO[kind], el = document.createElement('div'), html = '';
-    el.className = 'ph k-' + kind + (KIND[kind].lock ? ' is-lock' : ''); el.dataset.id = id;
+    el.className = 'ph k-' + kind + (KIND[kind].lock ? ' is-lock' : '') + (p.n ? ' is-multi' : ''); el.dataset.id = id;
     for (var i = 0; i < (p.n || 1); i++) html += '<img src="img/parts/' + p.src + '.webp" alt="" draggable="false">';
     el.innerHTML = '<div class="ph-in">' + html + '</div>';
     return el;

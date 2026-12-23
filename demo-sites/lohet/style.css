@@ -519,9 +519,9 @@ html.a11y-motion .lost-0{animation:none}
 .ph::before{content:"";position:absolute;inset:auto 6% -7% 6%;height:46%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.26),transparent);z-index:-1;pointer-events:none}
 .ph-in{position:relative}
 .ph img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.ph.k-pickles .ph-in{aspect-ratio:2.5/1}
-.ph.k-pickles img{position:absolute;width:42%}
-.ph.k-pickles img:nth-child(1){left:0;bottom:0;rotate:-14deg}
-.ph.k-pickles img:nth-child(2){left:30%;bottom:26%;rotate:22deg}
-.ph.k-pickles img:nth-child(3){left:58%;bottom:2%;rotate:-38deg}
+.ph.is-multi .ph-in{aspect-ratio:2.5/1}
+.ph.is-multi img{position:absolute;width:42%}
+.ph.is-multi img:nth-child(1){left:0;bottom:0;rotate:-14deg}
+.ph.is-multi img:nth-child(2){left:30%;bottom:26%;rotate:22deg}
+.ph.is-multi img:nth-child(3){left:58%;bottom:2%;rotate:-38deg}
 .ph.is-lock{cursor:default}

@@ -1919,8 +1919,9 @@ payment. It is a simulation and says so on every step.
 
 `demo-sites/lohet/builder.js` ("מה יש בפנים?") holds the state of one burger and
 draws it two ways. A burger whose every ingredient has a photo in
-`demo-sites/lohet/img/parts/` is built from those photos, stacked; any other
-burger falls back to the drawn CSS discs that rotate in 3D. Tapping an
+`demo-sites/lohet/img/parts/` is built from those photos, stacked; all four
+burgers on the menu are. The drawn CSS discs that rotate in 3D remain only as
+the fallback for a future burger with an ingredient not yet shot. Tapping an
 ingredient on the photo burger takes it out, the list beside it does the same.
 
 - **Photos, not 3D models.** A real WebGL version was built first, from
@@ -1939,3 +1940,7 @@ ingredient on the photo burger takes it out, the list beside it does the same.
 - **The photos do not share a camera angle**, so each entry in `PHOTO` carries
   `s`, a vertical squash that brings its ellipse to the same depth (`TILT`), and
   `t`, how much it raises the stack. Tune those two by eye for a new ingredient.
+- **The preview pane lies about timing here.** It throttles animation while
+  hidden, so a screenshot taken seconds after opening a burger can still show it
+  closed. Force every non-repeating tween to `progress(1)` a few times, 250 ms
+  apart, before judging the open state.
