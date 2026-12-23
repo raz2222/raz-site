@@ -295,7 +295,7 @@ table is out of reach from a scheduled session); none is live under another slug
 
 ## Verticals, pricing and comparison (added 2026-12-19)
 
-- [ ] אתר לפסיכולוגים ומטפלים: איך מזמינים פנייה ראשונה בלי לחץ
+- [x] אתר לפסיכולוגים ומטפלים: איך מזמינים פנייה ראשונה בלי לחץ
 - [ ] כמה עולה אתר לפסיכולוג או מטפל
 - [ ] אתר לגני אירועים ואולמות: גלריה, תאריכים פנויים ופניות
 - [ ] מה עדיף Wix או WordPress לעסק קטן
