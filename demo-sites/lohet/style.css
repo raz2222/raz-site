@@ -495,3 +495,17 @@ html.a11y-motion .lost-0{animation:none}
 @media(max-width:860px){.bx-stage{min-height:400px}.toys{height:70vh;margin-top:-60px}}
 
 .toys.lost-toys{height:100dvh;margin:0}
+
+/* מובייל: הבורגר נשאר נעוץ למעלה בזמן שגוללים ברשימת הרכיבים, כדי לראות כל שינוי */
+@media(max-width:860px){
+  .bx-in{display:block}
+  .bx-stage{position:sticky;top:0;z-index:3;min-height:0;height:38dvh;background:radial-gradient(60% 60% at 50% 55%,#2C5424,var(--red) 72%);border-bottom:4px solid var(--plum)}
+  .bx-stack{--d:128px}
+  .bx-floor{width:170px;height:44px;top:80%}
+  .bx-hint{font-size:12px;top:8px}
+  .bx-x{position:fixed;top:24px;inset-inline-end:24px;z-index:6}
+  .bx-side{padding-bottom:96px}
+  .bx-foot{position:sticky;bottom:0;margin-inline:-22px;padding:12px 22px;background:var(--card);z-index:2}
+  .bx-side h2{font-size:52px}
+  .bx-price{font-size:48px}
+}

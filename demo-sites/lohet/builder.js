@@ -107,7 +107,7 @@
 
   /* מחשב גובה לכל שכבה: סגור צמוד, פתוח עם רווח */
   function layout(dur) {
-    var gap = exploded ? (innerWidth < 700 ? 22 : 34) : 0, z = 0, act = active(), total = act.reduce(function (a, l) { return a + KIND[l.kind].h + gap; }, -gap);
+    var gap = exploded ? (innerWidth < 861 ? 13 : 34) : 0, z = 0, act = active(), total = act.reduce(function (a, l) { return a + KIND[l.kind].h + gap; }, -gap);
     act.forEach(function (l, i) {
       var to = z - total / 2; z += KIND[l.kind].h + gap;
       if (G && !reduce && dur) G.to(l.el, { z: to, duration: dur, ease: exploded ? 'back.out(1.5)' : 'power3.inOut', delay: exploded ? i * .04 : (act.length - i) * .025, overwrite: 'auto' });
