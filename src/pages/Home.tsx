@@ -1,4 +1,5 @@
 import { Hero } from "@/components/Hero"
+import { HomeStats } from "@/components/HomeStats"
 import { Positioning } from "@/components/Positioning"
 import { SelectedWork } from "@/components/SelectedWork"
 import { WhatIDo } from "@/components/WhatIDo"
@@ -28,6 +29,7 @@ export function Home() {
   return (
     <>
       <Hero />
+      <HomeStats />
       <Experiments />
       <AIVideoOffer />
       <SelectedWork />

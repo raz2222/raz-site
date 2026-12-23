@@ -1816,3 +1816,11 @@ was read from and a static Hebrew snippet. Raz asked for it on 2026-12-23 so
 every site he builds comes out with the same structure. Its "Known gaps"
 section lists what this site itself still lacks; those are findings, not
 approved work. When something basic changes here, change the skill with it.
+
+## The figures under the hero
+
+`HomeStats` shows three numbers on both homepages: 200+ sites and landing pages
+and 7 years, both given by Raz on 2026-12-23, and 100+ guides, counted from the
+`guides` table that day. As of that date the rest of the site still says six
+years (meta description, the About text in `site_content`, the landing pages,
+`/en`); changing those is his call and was put to him, not done.

@@ -1,3 +1,4 @@
+import { HomeStats } from "@/components/HomeStats"
 import { ExperimentTiles } from "@/components/ExperimentTiles"
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
@@ -1014,6 +1015,7 @@ export function English() {
   return (
     <div dir="ltr" className="text-left">
       <EnglishHero />
+      <HomeStats lang="en" />
       <EnglishExperiments />
       <EnglishAIVideoOffer />
       <EnglishWhatIDo />
