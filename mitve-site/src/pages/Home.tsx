@@ -1,6 +1,7 @@
 import { Count } from "@/components/Count"
 import { useEffect } from "react"
 import ScrollReveal from "@/components/bits/ScrollReveal"
+import { PhoneSlider, slide } from "@/components/PhoneSlider"
 import { Hero } from "@/components/Hero"
 import { Pic, Reveal } from "@/components/ui"
 import { PLANS, PROJECTS, STATUS, netArea, t } from "@/lib/data"
@@ -115,7 +116,7 @@ function Cards() {
         </div>
         <Link to="/projects" className="arrow-link">{L("כל הפרויקטים", "All projects")}</Link>
       </Reveal>
-      <ul className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2">
+      <PhoneSlider count={PROJECTS.length} className="mt-14 gap-x-8 gap-y-16">
         {PROJECTS.map((p, i) => {
           const sizes = p.types.map((a) => netArea(PLANS[a.plan]))
           const prices = p.types.map((a) => a.price).filter(Boolean) as string[]
@@ -124,10 +125,10 @@ function Cards() {
           const extra = [...new Set(p.types.filter((a) => !(+a.plan > 0)).map((a) => (a.plan === "ph" ? L("פנטהאוז", "penthouse") : L("גן", "garden"))))]
           const rooms = [nums.length ? (Math.min(...nums) === Math.max(...nums) ? `${nums[0]}` : `${Math.min(...nums)}–${Math.max(...nums)}`) : "", ...extra].filter(Boolean)
           return (
-            <Reveal as="li" key={p.slug} delay={(i % 2) * 100}>
+            <Reveal as="li" key={p.slug} className={slide} delay={(i % 2) * 100}>
               <Link to={`/projects/${p.slug}`} className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Pic name={p.cover} alt={t(p.name)} sizes="(max-width: 640px) 100vw, 50vw" className="transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+                  <Pic name={p.cover} alt={t(p.name)} sizes="(max-width: 768px) 84vw, 50vw" className="transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
                   <span className="pill absolute top-5 start-5">{t(STATUS[p.status])}</span>
                 </div>
                 <div className="mt-6 flex items-baseline justify-between gap-4">
@@ -154,7 +155,7 @@ function Cards() {
             </Reveal>
           )
         })}
-      </ul>
+      </PhoneSlider>
     </section>
   )
 }

@@ -3,6 +3,7 @@ export const PROJECT_CATEGORIES = [
   "דפי נחיתה",
   "אתרי WordPress",
   "אתרי AI",
+  "אתרי נדל״ן",
   "אפליקציות",
   "פרסומות AI",
   "סרטוני AI",
@@ -24,7 +25,7 @@ export const PROJECT_CATEGORIES = [
  * iPhone app and a UGC ad both ride on it. An app is never a site, even
  * when it is tagged with a site kind.
  */
-const SITE_KINDS = ["אתרים", "דפי נחיתה", "אתרי WordPress", "אתרי AI"]
+const SITE_KINDS = ["אתרים", "דפי נחיתה", "אתרי WordPress", "אתרי AI", "אתרי נדל״ן"]
 
 type Filterable = { categories?: string[] | null; project_type?: string | null }
 

@@ -9,6 +9,11 @@ describe("project category filter", () => {
     expect(projectMatchesFilter({ categories: ["דפי נחיתה"] }, "אתרים")).toBe(true)
     expect(projectMatchesFilter({ categories: ["אתרי WordPress"] }, "אתרים")).toBe(true)
   })
+  it("shows a real estate site under its own chip and under אתרים", () => {
+    const p = { categories: ["אתרי נדל״ן"] }
+    expect(projectMatchesFilter(p, "אתרי נדל״ן")).toBe(true)
+    expect(projectMatchesFilter(p, "אתרים")).toBe(true)
+  })
   it("does not put a website-template project under אתרים by its template alone", () => {
     expect(projectMatchesFilter({ categories: ["פרסומות AI"], project_type: "website" }, "אתרים")).toBe(false)
     expect(projectMatchesFilter({ categories: [], project_type: "website" }, "אתרים")).toBe(false)

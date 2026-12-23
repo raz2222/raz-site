@@ -141,6 +141,22 @@ export function FloatingCta() {
   )
 }
 
+/** While the notice is open it says how much of the bottom of the screen it takes, and the
+ * footer grows by that much: at the end of the page it sat on the Made by RAZ credit (Raz, 12-23) */
+function liftFooter(el: HTMLElement | null) {
+  if (!el) return
+  const root = document.documentElement
+  const set = () => root.style.setProperty("--notice", `${Math.round(window.innerHeight - el.getBoundingClientRect().top)}px`)
+  const ro = new ResizeObserver(set)
+  ro.observe(el)
+  window.addEventListener("resize", set)
+  return () => {
+    ro.disconnect()
+    window.removeEventListener("resize", set)
+    root.style.removeProperty("--notice")
+  }
+}
+
 export function StorageNotice() {
   const past = usePast()
   const [show, setShow] = useState(() => {
@@ -160,7 +176,7 @@ export function StorageNotice() {
     setShow(false)
   }
   return (
-    <div role="region" aria-label={L("הודעת עוגיות", "Cookie notice")} className="a11y-ui fixed inset-x-4 bottom-20 z-[58] flex max-w-[520px] flex-wrap items-center gap-x-4 gap-y-2 rounded-[18px] bg-night py-3 pe-3 ps-5 text-[14px] text-paper shadow-xl ring-1 ring-white/10 sm:bottom-4 sm:start-4 sm:end-auto">
+    <div ref={liftFooter} role="region" aria-label={L("הודעת עוגיות", "Cookie notice")} className="a11y-ui fixed inset-x-4 bottom-20 z-[58] flex max-w-[520px] flex-wrap items-center gap-x-4 gap-y-2 rounded-[18px] bg-night py-3 pe-3 ps-5 text-[14px] text-paper shadow-xl ring-1 ring-white/10 sm:bottom-4 sm:start-4 sm:end-auto">
       <p className="min-w-0 flex-1 basis-60 text-start">
         {L("האתר עצמו לא משתמש בעוגיות מעקב. בדפדפן נשמרות רק בחירת השפה והעדפות הנגישות שלכם.", "This site itself uses no tracking cookies. Your browser keeps only your language and accessibility choices.")}{" "}
         <Link to="/privacy" className="underline underline-offset-4">

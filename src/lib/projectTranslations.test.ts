@@ -15,6 +15,7 @@ describe("project translations", () => {
     "kiddoz",
     "real-estate-website",
     "migdal-nof",
+    "mitve",
     "positivus",
   ]
 

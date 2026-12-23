@@ -6,7 +6,7 @@ import { Logo } from "./Header"
 export function Footer() {
   return (
     <footer className="on-dark bg-night text-paper">
-      <div className="wrap pb-10 pt-24">
+      <div className="wrap pb-[max(96px,calc(var(--notice,0px)+24px))] pt-24">
         <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo light />

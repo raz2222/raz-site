@@ -689,7 +689,7 @@ export function ProgressSection() {
 
 export function Footer() {
   return (
-    <footer className="on-dark dusk sec-x border-t border-line/10 pt-20 pb-24 text-start text-[14px]">
+    <footer className="on-dark dusk sec-x border-t border-line/10 pt-20 pb-[max(96px,calc(var(--notice,0px)+24px))] text-start text-[14px]">
       <div className="mx-auto flex max-w-[1260px] flex-wrap gap-x-24 gap-y-12">
         <div>
           <Logo size={36} />
