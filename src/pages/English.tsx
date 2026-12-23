@@ -156,11 +156,14 @@ export function EnglishHero() {
 
       <div className="flex-1 flex flex-col justify-end px-5 md:px-12 pb-6">
         <div ref={headlineRef} className="max-w-4xl">
-          <h1 className="font-display font-black text-[clamp(34px,6.4vw,80px)] leading-[1.1] tracking-[-0.04em] text-foreground">
-            <span className="text-gradient-accent text-shimmer">Websites &amp; creative</span>
+          <h1 className="font-display font-black text-[clamp(27px,8.6vw,34px)] md:text-[clamp(34px,6.4vw,80px)] leading-[1.1] tracking-[-0.04em] text-foreground">
+            <span className="text-gradient-accent text-shimmer">Websites &amp; AI videos</span>
             <br />
-            <span className="text-gradient-neutral">that can't be ignored.</span>
+            <span className="text-gradient-neutral">for businesses</span>
           </h1>
+          <p className="mt-4 font-display font-medium text-[clamp(14px,4.4vw,17px)] md:text-[clamp(19px,2.2vw,30px)] leading-snug text-foreground/90">
+            Websites &amp; creative that can&apos;t be ignored.
+          </p>
         </div>
         <p ref={subRef} className="mt-6 max-w-xl text-dim text-base md:text-lg leading-relaxed">
           I build websites and create AI-powered videos and creative for brands that want to look a lot better online.

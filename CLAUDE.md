@@ -1315,7 +1315,8 @@ edit reaches visitors at once and reaches Google on the next push to `main`.
 
 **The homepage H1 is "בניית אתרים וסרטוני AI לעסקים"** (Raz approved it on
 2026-12-23, for what people search); his line "אתרים וקריאייטיב שאי אפשר להתעלם
-מהם." moved to `tagline` under it. The English homepage kept its own.
+מהם." moved to `tagline` under it. The English
+homepage got the same: "Websites & AI videos for businesses", old line under it.
 
 **Do not touch the homepage title.** Said on 2026-09-07, about
 `Made by RAZ | סרטוני AI, פרסומות AI ובניית אתרים`. It carries the three head
