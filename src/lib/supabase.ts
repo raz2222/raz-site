@@ -79,6 +79,8 @@ export type ProjectRow = {
   testimonial_role: string | null
   project_type: "website" | "ai"
   categories: string[]
+  // The client's field (נדל״ן, אופנה…). See PROJECT_INDUSTRIES.
+  industry?: string | null
   tech_stack: string[]
   ai_tools: string[]
   gallery: ProjectGalleryItem[]

@@ -1,24 +1,23 @@
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useProjects } from "@/hooks/useProjects"
-import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
+import { visibleProjects } from "@/lib/projectCategories"
 import { usePageSeo } from "@/hooks/usePageSeo"
 import { useHreflang } from "@/hooks/useHreflang"
 import { AutoVideo } from "@/components/AutoVideo"
 import { Reveal } from "@/components/Reveal"
 import { PageHeader } from "@/components/PageHeader"
 import { BrowserProjectCard } from "@/components/BrowserProjectCard"
-import { cn } from "@/lib/utils"
+import { ProjectFilters } from "@/components/ProjectFilters"
 
 export function WorkIndex() {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
+  const [industry, setIndustry] = useState<string>("הכל")
   usePageSeo("seo_work")
   useHreflang("/work", "/en/work")
 
-  const activeCategories = useMemo(() => activeProjectCategories(projects), [projects])
-
-  const filtered = visibleProjects(projects, filter)
+  const filtered = visibleProjects(projects, filter, industry)
 
   return (
     <>
@@ -29,35 +28,15 @@ export function WorkIndex() {
       />
       <section className="pb-28 md:pb-40">
         <div className="container">
-        <Reveal delay={80} className="flex flex-wrap gap-2 mt-4">
-          <button
-            onClick={() => setFilter("הכל")}
-            className={cn(
-              "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-              filter === "הכל" ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
-            )}
-          >
-            הכל
-          </button>
-          {activeCategories.map((c) => (
-            <button
-              key={c}
-              onClick={() => setFilter(c)}
-              className={cn(
-                "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                filter === c ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
-              )}
-            >
-              {c}
-            </button>
-          ))}
+        <Reveal delay={80} className="mt-4">
+          <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} />
         </Reveal>
 
         {loading && (
           <div className="mt-16 font-mono text-xs text-dim uppercase">טוען…</div>
         )}
 
-        <div key={filter} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-t border-white/10 animate-[fadeIn_0.3s_ease]">
+        <div key={filter + industry} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-t border-white/10 animate-[fadeIn_0.3s_ease]">
           {filtered.map((p, i) => (
             <Reveal key={p.slug} delay={i * 60} className="bg-background p-8 md:p-10">
               <div className="flex justify-between items-start gap-6 mb-6">

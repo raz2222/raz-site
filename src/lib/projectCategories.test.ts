@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { activeProjectCategories, projectMatchesFilter, visibleProjects } from "./projectCategories"
+import { activeProjectCategories, activeProjectIndustries, projectMatchesFilter, visibleProjects } from "./projectCategories"
 
 describe("project category filter", () => {
   it("shows an AI website under אתרים as well", () => {
@@ -46,5 +46,27 @@ describe("project order", () => {
   })
   it("still filters, and keeps the given order inside a kind", () => {
     expect(visibleProjects(list, "אתרים").map((p) => p.slug)).toEqual(["site-1", "site-2"])
+  })
+})
+
+describe("project industry filter", () => {
+  const list = [
+    { slug: "tower", categories: ["אתרי נדל״ן"], industry: "נדל״ן" },
+    { slug: "film", categories: ["סרטוני AI"], industry: "אופנה" },
+    { slug: "villa-film", categories: ["סרטוני AI"], industry: "נדל״ן" },
+    { slug: "own", categories: ["סרטוני AI"], industry: null },
+  ]
+  it("cuts across the kinds of work", () => {
+    expect(visibleProjects(list, "הכל", "נדל״ן").map((p) => p.slug)).toEqual(["tower", "villa-film"])
+  })
+  it("combines with the kind filter", () => {
+    expect(visibleProjects(list, "סרטוני AI", "נדל״ן").map((p) => p.slug)).toEqual(["villa-film"])
+  })
+  it("keeps a project with no industry under הכל only", () => {
+    expect(visibleProjects(list, "הכל").map((p) => p.slug)).toContain("own")
+    expect(visibleProjects(list, "הכל", "אופנה").map((p) => p.slug)).not.toContain("own")
+  })
+  it("lists only the industries in use, known ones first", () => {
+    expect(activeProjectIndustries([...list, { industry: "ספורט" }])).toEqual(["נדל״ן", "אופנה", "ספורט"])
   })
 })

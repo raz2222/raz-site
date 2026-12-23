@@ -40,6 +40,23 @@ export function translateCategory(category: string): string {
   return CATEGORY_EN[category] ?? category
 }
 
+const INDUSTRY_EN: Record<string, string> = {
+  "הכל": "All",
+  "נדל״ן": "Real estate",
+  "טכנולוגיה": "Tech",
+  "אופנה": "Fashion",
+  "תכשיטים": "Jewelry",
+  "טיפוח ויופי": "Beauty",
+  "רכב": "Automotive",
+  "אוכל": "Food",
+  "חינוך": "Education",
+  "שיווק": "Marketing",
+}
+
+export function translateIndustry(industry: string): string {
+  return INDUSTRY_EN[industry] ?? industry
+}
+
 export const SUB_SERVICE_TITLE_EN: Record<string, string> = {
   "site-design": "Site Design",
   "creative-development": "Creative Development",

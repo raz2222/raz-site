@@ -37,6 +37,7 @@ const emptyProject: ProjectFormState = {
   testimonial_role: "",
   project_type: "website",
   categories: [],
+  industry: "",
   tech_stack: [],
   ai_tools: [],
   gallery: [],
@@ -88,6 +89,7 @@ function AdminProjectsInner() {
       testimonial_role: form.testimonial_role || null,
       project_type: form.project_type,
       categories: form.categories.filter(Boolean),
+      industry: form.industry?.trim() || null,
       tech_stack: form.tech_stack.filter(Boolean),
       ai_tools: form.ai_tools.filter(Boolean),
       gallery: form.gallery.filter((g) => g.url.trim()),
@@ -232,6 +234,7 @@ function AdminProjectsInner() {
                 <Field label="תפקיד / חברה" value={form.testimonial_role ?? ""} onChange={(v) => setForm({ ...form, testimonial_role: v })} />
               </div>
 
+              <Field label="ענף הלקוח (נדל״ן, אופנה, טכנולוגיה…)" value={form.industry ?? ""} onChange={(v) => setForm({ ...form, industry: v })} />
               <StringListEditor label="קטגוריות סינון (categories)" items={form.categories} onChange={(v) => setForm({ ...form, categories: v })} />
               <StringListEditor label="Tech Stack" items={form.tech_stack} onChange={(v) => setForm({ ...form, tech_stack: v })} />
               <StringListEditor label="כלי AI" items={form.ai_tools} onChange={(v) => setForm({ ...form, ai_tools: v })} />

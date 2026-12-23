@@ -28,7 +28,7 @@ export const PROJECT_CATEGORIES = [
  */
 const SITE_KINDS = ["אתרים", "דפי נחיתה", "אתרי WordPress", "אתרי AI", "אתרי נדל״ן", "אתרי אינדקס"]
 
-type Filterable = { categories?: string[] | null; project_type?: string | null }
+type Filterable = { categories?: string[] | null; project_type?: string | null; industry?: string | null }
 
 export function projectCategories(p: Filterable): string[] {
   const own = p.categories ?? []
@@ -63,10 +63,40 @@ export function projectDomain(p: Filterable): ProjectDomain {
   return "ai"
 }
 
-/** What a list shows for a filter: the matching projects, each kind together. */
-export function visibleProjects<T extends Filterable>(projects: T[], filter: string): T[] {
+/**
+ * The client's field, the second way to cut the list. Raz, 2026-12-23: tags by
+ * ענף, so a real-estate developer sees the real-estate work in one tap whether
+ * it was a site or a film. One value per project, in `projects.industry`; a
+ * project with none (the studio's own film) shows only under הכל. The order
+ * here is the order of the chips.
+ */
+export const PROJECT_INDUSTRIES = [
+  "נדל״ן",
+  "טכנולוגיה",
+  "אופנה",
+  "תכשיטים",
+  "טיפוח ויופי",
+  "רכב",
+  "אוכל",
+  "חינוך",
+  "שיווק",
+] as const
+
+export const ALL = "הכל"
+
+export function activeProjectIndustries(projects: Filterable[]): string[] {
+  const used = new Set(projects.map((p) => p.industry).filter((i): i is string => !!i))
+  const known = PROJECT_INDUSTRIES.filter((i) => used.has(i))
+  // An industry typed in the admin that this list has not met yet still gets
+  // its chip, after the known ones, instead of silently filtering to nothing.
+  const extra = [...used].filter((i) => !(PROJECT_INDUSTRIES as readonly string[]).includes(i)).sort()
+  return [...known, ...extra]
+}
+
+/** What a list shows for the two filters: the matching projects, each kind together. */
+export function visibleProjects<T extends Filterable>(projects: T[], filter: string, industry: string = ALL): T[] {
   return projects
-    .filter((p) => projectMatchesFilter(p, filter))
+    .filter((p) => projectMatchesFilter(p, filter) && (industry === ALL || p.industry === industry))
     .map((p, i) => ({ p, i, rank: DOMAIN_ORDER.indexOf(projectDomain(p)) }))
     .sort((a, b) => a.rank - b.rank || a.i - b.i)
     .map((x) => x.p)

@@ -1,5 +1,5 @@
 import { ExperimentTiles } from "@/components/ExperimentTiles"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { useProjects } from "@/hooks/useProjects"
@@ -15,7 +15,8 @@ import { PhoneVideoFrame } from "@/components/ai-experience/PhoneVideoFrame"
 import { trackEvent } from "@/lib/analytics"
 import { useCarouselProgress, CarouselProgressBar } from "@/components/CarouselProgress"
 import { translateCategory, translateLabels, getProjectTranslation } from "@/lib/projectTranslations"
-import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
+import { visibleProjects } from "@/lib/projectCategories"
+import { ProjectFilters } from "@/components/ProjectFilters"
 import { cn } from "@/lib/utils"
 import { AutomationFlow } from "@/components/AutomationFlow"
 import { HUB_FLOW } from "@/lib/automationFlows"
@@ -599,11 +600,9 @@ export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePat
   const { ref: carouselRef, thumb } = useCarouselProgress<HTMLDivElement>()
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
+  const [industry, setIndustry] = useState<string>("הכל")
 
-  // The same filters as /work, from the categories (see SelectedWork).
-  const tabs = useMemo(() => ["הכל", ...activeProjectCategories(projects)], [projects])
-
-  const filtered = visibleProjects(projects, filter)
+  const filtered = visibleProjects(projects, filter, industry)
 
   return (
     <section id="work" className="py-28 md:py-40 section-divider">
@@ -622,29 +621,14 @@ export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePat
           </p>
         </Reveal>
 
-        {tabs.length > 1 && (
-          <Reveal delay={80} className="flex flex-wrap gap-2 mt-8">
-            {tabs.map((t) => (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={filter === t}
-                onClick={() => setFilter(t)}
-                className={cn(
-                  "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                  filter === t ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
-                )}
-              >
-                {translateCategory(t)}
-              </button>
-            ))}
-          </Reveal>
-        )}
+        <Reveal delay={80} className="mt-8">
+          <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} lang="en" />
+        </Reveal>
 
         {loading && <div className="mt-16 font-mono text-xs text-dim uppercase">Loading…</div>}
 
         <div
-          key={filter}
+          key={filter + industry}
           ref={carouselRef}
           className="mt-16 flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible animate-[fadeIn_0.3s_ease]"
         >

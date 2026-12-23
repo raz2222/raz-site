@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useProjects } from "@/hooks/useProjects"
-import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
+import { visibleProjects } from "@/lib/projectCategories"
 import { useDocumentMeta } from "@/hooks/useDocumentMeta"
 import { useReducedMotion } from "@/hooks/useReducedMotion"
 import { AutoVideo } from "@/components/AutoVideo"
@@ -13,7 +13,7 @@ import { BrowserProjectCard } from "@/components/BrowserProjectCard"
 import { ShowcaseRevealText } from "@/components/showcase/ShowcaseRevealText"
 import { SHOWCASE_EASE } from "@/lib/showcaseMotion"
 import { getProjectTranslation, translateLabels, translateCategory } from "@/lib/projectTranslations"
-import { cn } from "@/lib/utils"
+import { ProjectFilters } from "@/components/ProjectFilters"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -23,6 +23,7 @@ gsap.registerPlugin(ScrollTrigger)
 export function ShowcaseWork() {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
+  const [industry, setIndustry] = useState<string>("הכל")
   const gridRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   useDocumentMeta(
@@ -31,9 +32,7 @@ export function ShowcaseWork() {
     "/images/og-image.png"
   )
 
-  const activeCategories = useMemo(() => activeProjectCategories(projects), [projects])
-
-  const filtered = visibleProjects(projects, filter)
+  const filtered = visibleProjects(projects, filter, industry)
 
   // Cards fade + rise in as the grid scrolls into view, staggered per
   // batch, instead of each card owning its own IntersectionObserver.
@@ -73,34 +72,14 @@ export function ShowcaseWork() {
 
       <section dir="ltr" className="pb-28 md:pb-40 text-left">
         <div className="container">
-          <Reveal delay={80} className="flex flex-wrap gap-2 mt-4">
-            <button
-              onClick={() => setFilter("הכל")}
-              className={cn(
-                "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                filter === "הכל" ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
-              )}
-            >
-              All
-            </button>
-            {activeCategories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setFilter(c)}
-                className={cn(
-                  "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                  filter === c ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
-                )}
-              >
-                {translateCategory(c)}
-              </button>
-            ))}
+          <Reveal delay={80} className="mt-4">
+            <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} lang="en" />
           </Reveal>
 
           {loading && <div className="mt-16 font-mono text-xs text-dim uppercase">Loading…</div>}
 
           <div
-            key={filter}
+            key={filter + industry}
             ref={gridRef}
             className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-t border-white/10 animate-[fadeIn_0.3s_ease]"
           >

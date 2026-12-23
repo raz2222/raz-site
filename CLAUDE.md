@@ -1297,6 +1297,18 @@ Every project list goes through `visibleProjects` in
 site next to a film next to a site. To reorder within a kind, change
 `sort_order`; do not sort in a component.
 
+## Project tags by industry
+
+Every project list has two filter rows, both from `ProjectFilters`: סוג (what was
+made, from `categories`) and ענף (who it was for, from `projects.industry`). Raz
+asked for the second on 2026-12-23 and said plainly that תחומים means industries,
+not kinds of work. One industry per project, typed in the admin's project form;
+`PROJECT_INDUSTRIES` in `src/lib/projectCategories.ts` fixes the order of the
+chips, and an industry it has not met still gets a chip at the end. A project
+with no industry (the studio's own film, `Tutti_ugc`) shows only under הכל.
+Add a new list by rendering `ProjectFilters`, never by copying the chip markup:
+there were five copies of it before.
+
 ## The one thing that needs a deploy
 
 **Deploys are rationed.** The account is on Vercel's hobby plan, capped at 100

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { useProjects } from "@/hooks/useProjects"
-import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
+import { visibleProjects } from "@/lib/projectCategories"
 import { useDocumentMeta } from "@/hooks/useDocumentMeta"
 import { useHreflang } from "@/hooks/useHreflang"
 import { AutoVideo } from "@/components/AutoVideo"
@@ -9,12 +9,13 @@ import { Reveal } from "@/components/Reveal"
 import { Breadcrumbs } from "@/components/Breadcrumbs"
 import { BrowserProjectCard } from "@/components/BrowserProjectCard"
 import { getProjectTranslation, translateLabels, translateCategory } from "@/lib/projectTranslations"
-import { cn } from "@/lib/utils"
+import { ProjectFilters } from "@/components/ProjectFilters"
 import { translateProjectTitle } from "@/lib/projectTranslations"
 
 export function EnglishWorkIndex() {
   const { projects, loading } = useProjects()
   const [filter, setFilter] = useState<string>("הכל")
+  const [industry, setIndustry] = useState<string>("הכל")
   useDocumentMeta("Selected Work · RAZ", "All of Raz Avramov's projects: websites, AI films and visual campaigns.")
   useHreflang("/work", "/en/work")
 
@@ -27,9 +28,7 @@ export function EnglishWorkIndex() {
     }
   }, [])
 
-  const activeCategories = useMemo(() => activeProjectCategories(projects), [projects])
-
-  const filtered = visibleProjects(projects, filter)
+  const filtered = visibleProjects(projects, filter, industry)
 
   return (
     <>
@@ -57,35 +56,15 @@ export function EnglishWorkIndex() {
 
       <section dir="ltr" className="pb-28 md:pb-40 text-left">
         <div className="container">
-          <Reveal delay={80} className="flex flex-wrap gap-2 mt-4">
-            <button
-              onClick={() => setFilter("הכל")}
-              className={cn(
-                "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                filter === "הכל" ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
-              )}
-            >
-              All
-            </button>
-            {activeCategories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setFilter(c)}
-                className={cn(
-                  "font-mono text-[10px] font-bold uppercase tracking-wide rounded-full px-4 py-2 border transition-colors",
-                  filter === c ? "border-[#D1FE17] bg-[#D1FE17] text-black" : "border-white/15 text-dim hover:border-[#D1FE17]"
-                )}
-              >
-                {translateCategory(c)}
-              </button>
-            ))}
+          <Reveal delay={80} className="mt-4">
+            <ProjectFilters projects={projects} kind={filter} industry={industry} onKind={setFilter} onIndustry={setIndustry} lang="en" />
           </Reveal>
 
           {loading && (
             <div className="mt-16 font-mono text-xs text-dim uppercase">Loading…</div>
           )}
 
-          <div key={filter} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-t border-white/10 animate-[fadeIn_0.3s_ease]">
+          <div key={filter + industry} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-t border-white/10 animate-[fadeIn_0.3s_ease]">
             {filtered.map((p, i) => {
               const t = getProjectTranslation(p.slug)
               return (
