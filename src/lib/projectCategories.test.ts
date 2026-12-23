@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { activeProjectCategories, projectMatchesFilter } from "./projectCategories"
+import { activeProjectCategories, projectMatchesFilter, visibleProjects } from "./projectCategories"
 
 describe("project category filter", () => {
   it("shows an AI website under אתרים as well", () => {
@@ -30,5 +30,21 @@ describe("project category filter", () => {
   })
   it("offers אתרים as a chip when only sub-kinds are tagged", () => {
     expect(activeProjectCategories([{ categories: ["אתרי AI"] }])).toEqual(["אתרים", "אתרי AI"])
+  })
+})
+
+describe("project order", () => {
+  const list = [
+    { slug: "site-1", categories: ["אתרי נדל״ן"] },
+    { slug: "film-1", categories: ["סרטוני AI"] },
+    { slug: "app-1", categories: ["אפליקציות"] },
+    { slug: "site-2", categories: ["דפי נחיתה", "אתרי AI"] },
+    { slug: "ad-1", categories: ["פרסומות AI"], project_type: "website" },
+  ]
+  it("keeps each kind of work together: sites, then apps, then AI", () => {
+    expect(visibleProjects(list, "הכל").map((p) => p.slug)).toEqual(["site-1", "site-2", "app-1", "film-1", "ad-1"])
+  })
+  it("still filters, and keeps the given order inside a kind", () => {
+    expect(visibleProjects(list, "אתרים").map((p) => p.slug)).toEqual(["site-1", "site-2"])
   })
 })

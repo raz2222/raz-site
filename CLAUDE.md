@@ -1263,6 +1263,35 @@ it directly, 2026-12-20, after the dashboard save did not take). The dashboard's
 Exposed schemas list may not show it; that is expected. Never drop `public` or
 `graphql_public` from that value: the whole of madebyraz reads `public`.
 
+## The third service hub · business automation
+
+`/services/automation` is a hub like the other two, with six service pages under
+it (`website-chatbot`, `whatsapp-bot`, `business-process-automation`,
+`lead-automation`, `ai-agents`, `integrations`). Each is its own row in
+`sub_services` with its own `meta_title`, `meta_description` and `seo_h1`, so
+each topic ranks by itself. The copy is edited in `/admin/services`.
+
+- **There is no film for this hub.** Where the other hubs show a video, these
+  pages show `AutomationFlow`, a four-step chain drawn in markup. The steps live
+  in `src/lib/automationFlows.ts`, keyed by sub-service slug.
+- **A new hub slug touches the database twice.** `service_hubs.slug` and
+  `sub_services.hub_slug` both carry a CHECK constraint listing the allowed
+  hubs. Widen both before inserting.
+- **Code ships before rows.** `WhatIDo` renders one tab per hub row. A hub row
+  that the deployed bundle has no `HUB_META` for used to crash the tab, so the
+  order is: deploy, insert, then deploy again so prerender and the sitemap pick
+  the pages up.
+- **Routes are whitelisted in four places**: `src/App.tsx`,
+  `src/lib/known-routes.ts`, `vercel.json` and `scripts/generate-sitemap.mjs`.
+
+## The order of the projects
+
+Every project list goes through `visibleProjects` in
+`src/lib/projectCategories.ts`: websites first, then apps, then AI work, with
+`sort_order` kept inside each kind. Raz asked for this because the grid mixed a
+site next to a film next to a site. To reorder within a kind, change
+`sort_order`; do not sort in a component.
+
 ## The one thing that needs a deploy
 
 Prerendered HTML and `dist/sitemap.xml` are both produced at build time. A guide

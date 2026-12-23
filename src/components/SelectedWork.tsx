@@ -7,7 +7,7 @@ import { BrowserProjectCard } from "./BrowserProjectCard"
 import { ProjectCover } from "./ProjectCover"
 import { useCarouselProgress, CarouselProgressBar } from "./CarouselProgress"
 import { cn } from "@/lib/utils"
-import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
+import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
 
 export function SelectedWork() {
   const { projects, loading } = useProjects()
@@ -19,7 +19,7 @@ export function SelectedWork() {
   // ride on the website one (Raz, 2026-12-21: video work was under אתרים here).
   const tabs = useMemo(() => ["הכל", ...activeProjectCategories(projects)], [projects])
 
-  const filtered = projects.filter((p) => projectMatchesFilter(p, filter))
+  const filtered = visibleProjects(projects, filter)
 
   return (
     <section id="work" className="py-28 md:py-40 section-divider">

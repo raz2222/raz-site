@@ -15,7 +15,7 @@ import { PhoneVideoFrame } from "@/components/ai-experience/PhoneVideoFrame"
 import { trackEvent } from "@/lib/analytics"
 import { useCarouselProgress, CarouselProgressBar } from "@/components/CarouselProgress"
 import { translateCategory, translateLabels, getProjectTranslation } from "@/lib/projectTranslations"
-import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
+import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
 import { cn } from "@/lib/utils"
 import { AutomationFlow } from "@/components/AutomationFlow"
 import { HUB_FLOW } from "@/lib/automationFlows"
@@ -603,7 +603,7 @@ export function EnglishSelectedWork({ workBasePath = "/en/work" }: { workBasePat
   // The same filters as /work, from the categories (see SelectedWork).
   const tabs = useMemo(() => ["הכל", ...activeProjectCategories(projects)], [projects])
 
-  const filtered = projects.filter((p) => projectMatchesFilter(p, filter))
+  const filtered = visibleProjects(projects, filter)
 
   return (
     <section id="work" className="py-28 md:py-40 section-divider">

@@ -44,3 +44,29 @@ export function activeProjectCategories(projects: Filterable[]): string[] {
   projects.forEach((p) => projectCategories(p).forEach((c) => used.add(c)))
   return PROJECT_CATEGORIES.filter((c) => used.has(c))
 }
+
+/**
+ * The three kinds of work, in the order a list shows them. Raz, 2026-12-23:
+ * under הכל the projects were mixed · a site, then a film, then an app, in
+ * whatever order `sort_order` happened to leave them. Grouping here keeps each
+ * kind together and leaves `sort_order` to decide only the order inside a kind,
+ * so adding a project never needs the others renumbered.
+ */
+const DOMAIN_ORDER = ["site", "app", "ai"] as const
+export type ProjectDomain = (typeof DOMAIN_ORDER)[number]
+
+export function projectDomain(p: Filterable): ProjectDomain {
+  const own = p.categories ?? []
+  if (own.includes("אפליקציות")) return "app"
+  if (own.some((c) => SITE_KINDS.includes(c))) return "site"
+  return "ai"
+}
+
+/** What a list shows for a filter: the matching projects, each kind together. */
+export function visibleProjects<T extends Filterable>(projects: T[], filter: string): T[] {
+  return projects
+    .filter((p) => projectMatchesFilter(p, filter))
+    .map((p, i) => ({ p, i, rank: DOMAIN_ORDER.indexOf(projectDomain(p)) }))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i)
+    .map((x) => x.p)
+}

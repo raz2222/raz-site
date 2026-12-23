@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { useProjects } from "@/hooks/useProjects"
-import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
+import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
 import { usePageSeo } from "@/hooks/usePageSeo"
 import { useHreflang } from "@/hooks/useHreflang"
 import { AutoVideo } from "@/components/AutoVideo"
@@ -18,7 +18,7 @@ export function WorkIndex() {
 
   const activeCategories = useMemo(() => activeProjectCategories(projects), [projects])
 
-  const filtered = projects.filter((p) => projectMatchesFilter(p, filter))
+  const filtered = visibleProjects(projects, filter)
 
   return (
     <>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useProjects } from "@/hooks/useProjects"
-import { activeProjectCategories, projectMatchesFilter } from "@/lib/projectCategories"
+import { activeProjectCategories, visibleProjects } from "@/lib/projectCategories"
 import { useDocumentMeta } from "@/hooks/useDocumentMeta"
 import { useReducedMotion } from "@/hooks/useReducedMotion"
 import { AutoVideo } from "@/components/AutoVideo"
@@ -33,7 +33,7 @@ export function ShowcaseWork() {
 
   const activeCategories = useMemo(() => activeProjectCategories(projects), [projects])
 
-  const filtered = projects.filter((p) => projectMatchesFilter(p, filter))
+  const filtered = visibleProjects(projects, filter)
 
   // Cards fade + rise in as the grid scrolls into view, staggered per
   // batch, instead of each card owning its own IntersectionObserver.
