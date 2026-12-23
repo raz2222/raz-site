@@ -102,16 +102,16 @@ export type ProjectTranslation = {
 export const projectTranslations: ProjectTranslation[] = [
   {
     slug: "luxury-residence",
-    category: "Digital Experience",
-    overview: "A conceptual digital experience for a luxury residential property, built to feel like a walkthrough of the property rather than a brochure.",
+    category: "AI Film for Real Estate",
+    overview: "A conceptual AI film for a luxury residential property, made to feel like a walkthrough of the property rather than a brochure.",
     duration: "About two weeks",
     clientName: "Luxury Residence (independent concept)",
     challenges: [
-      { title: "Background & Problem", description: "Most real estate sites reduce a home to a photo grid. The goal was to turn the space itself into the interface." },
+      { title: "Background & Problem", description: "Most real estate marketing reduces a home to a photo gallery. The goal was to let the viewer feel they are moving through the space." },
     ],
     solutions: [
-      { title: "Design Direction", description: "A calm, cinematic pace. Full-screen motion, minimal interface, letting the architecture lead." },
-      { title: "Digital Experience", description: "An interactive single-page experience with scroll-driven reveals and a full-screen hero video." },
+      { title: "Cinematic Direction", description: "A calm pace, warm light and slow camera movement, letting the architecture and the materials lead." },
+      { title: "AI Production", description: "Every space and shot was generated with AI, with no shoot day and no built property." },
     ],
     results: ["Independent concept project, built to demonstrate capability, with no commissioning client."],
   },
