@@ -406,8 +406,8 @@ section,.foot{overflow-x:clip}
 .bx-hint{position:absolute;bottom:16px;inset-inline:0;text-align:center;font-size:14px;font-weight:500;opacity:.7}
 .bx-layer{position:absolute;inset:0;transform-style:preserve-3d}
 .bx-layer .pc{position:absolute;inset:0;transform-style:preserve-3d}
-.bx-layer .pc b{position:absolute;inset:0;border-radius:50%;background:var(--c);filter:brightness(calc(.72 + var(--s) / var(--n) * .3))}
-.bx-layer .pc b:last-child{filter:none;background:var(--ct,var(--c))}
+.bx-layer .pc b{position:absolute;inset:0;border-radius:50%;background:color-mix(in srgb,var(--c),#000 calc(26% - var(--s) / var(--n) * 26%));backface-visibility:hidden;outline:1px solid transparent}
+.bx-layer .pc b:last-child{background:var(--ct,var(--c))}
 .k-bottom{--c:#C98A3C;--ct:radial-gradient(circle,#F0D9A8 0 62%,#D9A455 64%)}
 .k-top{--c:#D2913F;--ct:radial-gradient(circle at 40% 38%,#F4C46E,#D2913F 70%)}
 .k-top .pc::after{content:"";position:absolute;inset:22%;border-radius:50%;transform:translateZ(47px);background:radial-gradient(3px 5px at 20% 30%,#FFF3D0 98%,transparent),radial-gradient(3px 5px at 62% 18%,#FFF3D0 98%,transparent),radial-gradient(5px 3px at 78% 58%,#FFF3D0 98%,transparent),radial-gradient(3px 5px at 38% 74%,#FFF3D0 98%,transparent),radial-gradient(5px 3px at 50% 46%,#FFF3D0 98%,transparent),radial-gradient(3px 5px at 14% 62%,#FFF3D0 98%,transparent)}
@@ -485,8 +485,8 @@ html.a11y-motion .lost-0{animation:none}
 .play-head h2 .y{color:var(--red)}
 .play-head p{font-size:18px;font-weight:500;max-width:26em}
 .toys{position:relative;height:min(78vh,640px);margin-top:-120px;overflow:hidden;touch-action:pan-y}
-.toy{position:absolute;left:0;top:0;display:block;cursor:grab;touch-action:none;will-change:transform;user-select:none;-webkit-user-select:none}
-.toy svg{display:block;width:100%;height:100%;filter:drop-shadow(4px 5px 0 rgba(18,34,15,.9));pointer-events:none}
+.toy{position:absolute;left:0;top:0;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.toy svg{display:block;width:100%;height:100%;pointer-events:none}
 .toy.held{cursor:grabbing;z-index:3}
 .lost-toys{position:fixed;inset:0;z-index:0;height:auto;margin:0}
 .b-page:has(.lost)>.b-wrap{position:relative;z-index:1;pointer-events:none}

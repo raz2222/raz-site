@@ -61,7 +61,7 @@
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
-    openBtn.addEventListener('click', function () { exploded = !exploded; layout(.9); label(); });
+    openBtn.addEventListener('click', function () { exploded = !exploded; layout(1.3); label(); });
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-layer],[data-extra]'); if (!b) return;
       if (b.dataset.layer) toggle(+b.dataset.layer); else extra(b.dataset.extra);
@@ -146,16 +146,16 @@
   function toggle(id) {
     var l = byId(id); if (!l) return; l.on = !l.on;
     if (!l.on) {
-      if (G && !reduce) G.to(l.el, { x: (l.id % 2 ? 1 : -1) * 320, y: -80, rotationZ: (l.id % 2 ? 1 : -1) * 120, opacity: 0, duration: .55, ease: 'power2.in', overwrite: true, onComplete: function () { l.el.style.visibility = 'hidden'; } });
+      if (G && !reduce) G.to(l.el, { x: (l.id % 2 ? 1 : -1) * 320, y: -80, rotationZ: (l.id % 2 ? 1 : -1) * 120, opacity: 0, duration: .8, ease: 'power2.in', overwrite: true, onComplete: function () { l.el.style.visibility = 'hidden'; } });
       else { l.el.style.visibility = 'hidden'; }
     } else drop(l);
-    layout(.6); render();
+    layout(.9); render();
     var b = $('[data-layer="' + id + '"]', box); if (b) b.focus();
   }
   function drop(l) {
     l.el.style.visibility = '';
     layout(0);
-    if (G && !reduce) { var z = G.getProperty(l.el, 'z'); G.fromTo(l.el, { x: 0, y: 0, rotationZ: 0, opacity: 0, z: z + 260 }, { opacity: 1, z: z, duration: .7, ease: 'bounce.out', overwrite: true }); }
+    if (G && !reduce) { var z = G.getProperty(l.el, 'z'); G.fromTo(l.el, { x: 0, y: 0, rotationZ: 0, opacity: 0, z: z + 260 }, { opacity: 1, z: z, duration: 1.05, ease: 'bounce.out', overwrite: true }); }
     else if (G) G.set(l.el, { x: 0, y: 0, rotationZ: 0, opacity: 1 });
   }
   function extra(kind) {
@@ -179,8 +179,8 @@
       G.fromTo('.bx-side > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .05, delay: .15, ease: 'power3.out' });
       G.fromTo(stack, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8, ease: 'back.out(1.6)' });
       if (spin) spin.kill();
-      spin = G.to(rot, { z: '+=360', duration: 26, ease: 'none', repeat: -1, onUpdate: turn });
-      G.delayedCall(.7, function () { if (box.hidden) return; exploded = true; layout(1.1); label(); });
+      spin = G.to(rot, { z: '+=360', duration: 48, ease: 'none', repeat: -1, onUpdate: turn });
+      G.delayedCall(.7, function () { if (box.hidden) return; exploded = true; layout(1.6); label(); });
     } else { exploded = true; layout(0); label(); }
   }
   function close() {

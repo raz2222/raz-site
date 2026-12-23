@@ -3,7 +3,7 @@
    עיגולים, כוח משיכה, קירות והתנגשויות. שום דבר לא נשמר ולא נשלח. */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
-  var S = function (body) { return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + body + '</svg>'; };
+  var S = function (body) { return '<svg viewBox="-4 -4 112 112" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision">' + body + '</svg>'; };
   var K = 'stroke="#12220F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
   var ART = [
     S('<path d="M12 46a38 30 0 0 1 76 0z" fill="#E0A04A" ' + K + '/><path d="M8 52h84l-6 9H14z" fill="#4C9A34" ' + K + '/><rect x="10" y="60" width="80" height="14" rx="7" fill="#4A2A17" ' + K + '/><path d="M14 58h72l-10 8-8-6-10 7-9-7-10 6z" fill="#FFC23D" ' + K + '/><path d="M12 76h76a0 0 0 0 1 0 0c0 9-7 14-14 14H26c-7 0-14-5-14-14z" fill="#D9A455" ' + K + '/><g fill="#FFF3D0"><ellipse cx="36" cy="30" rx="3" ry="2"/><ellipse cx="52" cy="24" rx="3" ry="2"/><ellipse cx="66" cy="33" rx="3" ry="2"/></g>'),
@@ -15,7 +15,7 @@
   ];
 
   [].forEach.call(document.querySelectorAll('[data-toys]'), function (box) {
-    var n0 = +box.dataset.toys || 16, items = [], W = 0, H = 0, g = { x: 0, y: 1700 }, held = null, raf = 0, last = 0, seen = false, asked = false;
+    var n0 = +box.dataset.toys || 16, items = [], W = 0, H = 0, g = { x: 0, y: 950 }, held = null, raf = 0, last = 0, seen = false, asked = false;
     var size = function () { W = box.clientWidth; H = box.clientHeight; };
     size(); addEventListener('resize', size);
 
@@ -23,14 +23,14 @@
       var el = document.createElement('span'), r = (innerWidth < 700 ? 30 : 44) + (i % 3) * 7;
       el.className = 'toy'; el.innerHTML = ART[i % ART.length]; el.style.width = el.style.height = r * 2 + 'px';
       box.appendChild(el);
-      var o = { el: el, r: r, x: x, y: y, vx: (Math.random() - .5) * 400, vy: 0, a: Math.random() * 360, va: (Math.random() - .5) * 200 };
+      var o = { el: el, r: r, x: x, y: y, vx: (Math.random() - .5) * 120, vy: 0, a: Math.random() * 40 - 20, va: (Math.random() - .5) * 60 };
       items.push(o); return o;
     }
     function rain(n) {
-      for (var i = 0; i < n && items.length < 34; i++) spawn(items.length, 60 + Math.random() * Math.max(10, W - 120), -80 - i * 90);
+      for (var i = 0; i < n && items.length < 34; i++) spawn(items.length, 60 + Math.random() * Math.max(10, W - 120), -80 - i * 150);
       wake();
     }
-    function draw(o) { o.el.style.transform = 'translate(' + (o.x - o.r).toFixed(1) + 'px,' + (o.y - o.r).toFixed(1) + 'px) rotate(' + o.a.toFixed(1) + 'deg)'; }
+    function draw(o) { o.el.style.transform = 'translate3d(' + Math.round(o.x - o.r) + 'px,' + Math.round(o.y - o.r) + 'px,0) rotate(' + o.a.toFixed(1) + 'deg)'; }
 
     function step(t) {
       raf = requestAnimationFrame(step);
@@ -39,10 +39,10 @@
         var h = dt / 2;
         items.forEach(function (o) {
           if (o === held) return;
-          o.vx += g.x * h; o.vy += g.y * h; o.x += o.vx * h; o.y += o.vy * h; o.a += o.va * h;
-          if (o.x < o.r) { o.x = o.r; o.vx = -o.vx * .55; o.va = o.vy * .4; }
-          if (o.x > W - o.r) { o.x = W - o.r; o.vx = -o.vx * .55; o.va = -o.vy * .4; }
-          if (o.y > H - o.r) { o.y = H - o.r; o.vy = -o.vy * .45; o.vx *= .985; o.va = o.vx / o.r * 57; if (Math.abs(o.vy) < 40) o.vy = 0; }
+          o.vx += g.x * h; o.vy += g.y * h; o.vx *= .997; o.vy *= .999; o.va *= .985; o.x += o.vx * h; o.y += o.vy * h; o.a += o.va * h;
+          if (o.x < o.r) { o.x = o.r; o.vx = -o.vx * .35; }
+          if (o.x > W - o.r) { o.x = W - o.r; o.vx = -o.vx * .35; }
+          if (o.y > H - o.r) { o.y = H - o.r; o.vy = -o.vy * .28; o.vx *= .96; o.va += (o.vx / o.r * 57 - o.va) * .15; if (Math.abs(o.vy) < 60) o.vy = 0; }
           if (o.y < o.r && o.vy < 0 && o.y > -40) { o.y = o.r; o.vy = -o.vy * .5; }
         });
         for (var i = 0; i < items.length; i++) for (var j = i + 1; j < items.length; j++) {
@@ -52,7 +52,7 @@
           if (!ha) { a.x -= nx * ov * (hb ? 2 : 1); a.y -= ny * ov * (hb ? 2 : 1); }
           if (!hb) { b.x += nx * ov * (ha ? 2 : 1); b.y += ny * ov * (ha ? 2 : 1); }
           var rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; if (rv > 0) continue;
-          var imp = -rv * .78;
+          var imp = -rv * .6;
           if (!ha) { a.vx -= nx * imp; a.vy -= ny * imp; }
           if (!hb) { b.vx += nx * imp; b.vy += ny * imp; }
         }
@@ -79,7 +79,7 @@
     var drop = function () {
       if (!held) return;
       var a = trail[0], z = trail[trail.length - 1];
-      if (a && z && z.t > a.t) { var dt = (z.t - a.t) / 1000; held.vx = (z.x - a.x) / dt; held.vy = (z.y - a.y) / dt; held.va = held.vx * .3; }
+      if (a && z && z.t > a.t) { var dt = (z.t - a.t) / 1000; var cap = function (v) { return Math.max(-1400, Math.min(1400, v)); }; held.vx = cap((z.x - a.x) / dt * .7); held.vy = cap((z.y - a.y) / dt * .7); held.va = held.vx * .12; }
       held.el.classList.remove('held'); held = null;
     };
     box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
@@ -91,7 +91,7 @@
         var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
         var o = (screen.orientation && screen.orientation.angle) || 0, x = a.x, y = a.y;
         if (o === 90) { var t = x; x = -y; y = t; } else if (o === 270 || o === -90) { var u = x; x = y; y = -u; }
-        g.x = sign * x * 190; g.y = -sign * y * 190;
+        g.x = sign * x * 100; g.y = -sign * y * 100;
       });
     }
     function tilt() {
