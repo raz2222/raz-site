@@ -1902,5 +1902,15 @@ payment. It is a simulation and says so on every step.
   pretence, so do not add inputs there.
 - **Nothing is stored or sent.** The order lives in page memory; no storage key,
   no request. If that changes, the privacy and cookies pages change with it.
+- **Every item can be added, sides included**, and what is added shows up: it
+  pops to the middle of the screen and flies into a floating tray. Burgers use
+  their own photo; sides, the tracker stations and the scooter are SVG drawn in
+  `order.js` (`IC`). Nothing there was generated with a paid tool, so a new side
+  needs a new drawing, not an image request.
+- **The scooter carries the site's own logo pill**, and the tracker is stations
+  with a scooter riding between them. Raz rejected a plain dot on a bar.
+- **The footer credit is the real Made by RAZ wordmark**, read by `build.py` from
+  `src/components/icons/Wordmark.tsx`. Raz rejected the credit as small text:
+  "not prominent enough, and not the logo".
 - The tracker runs on timers (about 25 seconds) and the receipt uses a stepped
   ease so the paper advances in jerks like a thermal printer.

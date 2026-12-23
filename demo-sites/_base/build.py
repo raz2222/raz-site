@@ -13,6 +13,11 @@ BASE = pathlib.Path(__file__).resolve().parent
 ROOT = BASE.parent
 UPDATED = "23 בדצמבר 2026"
 CONTACT = "https://madebyraz.co.il/contact"
+# הלוגו האמיתי של Made by RAZ, נקרא מרכיב ה-Wordmark של האתר הראשי כדי שלא יתיישן
+import re as _re, pathlib as _pl
+_wm = (_pl.Path(__file__).resolve().parents[2] / "src" / "components" / "icons" / "Wordmark.tsx").read_text(encoding="utf-8")
+_m = _re.search(r'<svg viewBox="([^"]+)"[^>]*>(.*)</svg>', _wm, _re.S)
+RAZ_MARK = '<svg viewBox="' + _m.group(1) + '" fill="currentColor" aria-hidden="true" focusable="false">' + _re.sub(r"\s+", " ", _m.group(2)).strip() + "</svg>"
 MAKER = '<a href="https://madebyraz.co.il" rel="noopener">Made by RAZ</a>'
 CONTACT_LINK = f'<a href="{CONTACT}" rel="noopener">עמוד יצירת הקשר של Made by RAZ</a>'
 
@@ -90,7 +95,10 @@ def footer(s, home=""):
       <li><a href="{CONTACT}" rel="noopener">יצירת קשר</a></li>{legal}
     </ul>
     <span class="b-foot__mark" aria-hidden="true">{s["mark"]}</span>
-    <p class="b-foot__credit">{s["fictional"]} האתר הוא עבודת דוגמה · עיצוב ופיתוח {MAKER}</p>
+    <div class="b-foot__credit">
+      <p>{s["fictional"]} האתר הוא עבודת דוגמה.</p>
+      <a class="b-made" href="https://madebyraz.co.il" rel="noopener" aria-label="עיצוב ופיתוח Made by RAZ"><small>עיצוב ופיתוח</small>{RAZ_MARK}</a>
+    </div>
   </div>
 </footer>'''
 
