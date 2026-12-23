@@ -15,6 +15,16 @@
     var y = scrollY; nav.classList.toggle('is-away', y > lastY && y > 300 && !$('.b-menu:not([hidden])')); lastY = y;
   }, { passive: true });
 
+  /* ---- רצועת הטיפולים: במסך צר גוררים גם בעכבר, לא רק באצבע ---- */
+  $$('.treat-view').forEach(function (v) {
+    var down = false, x0 = 0, s0 = 0, moved = false;
+    v.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || v.scrollWidth <= v.clientWidth) return; down = true; moved = false; x0 = e.clientX; s0 = v.scrollLeft; });
+    addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - x0; if (Math.abs(d) > 6) { moved = true; v.style.scrollSnapType = 'none'; } v.scrollLeft = s0 - d; });
+    addEventListener('pointerup', function () { if (!down) return; down = false; v.style.scrollSnapType = ''; });
+    v.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    v.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+
   /* ---- כפתור שנמשך אל הסמן ---- */
   if (G && matchMedia('(hover: hover) and (pointer: fine)').matches) $$('[data-magnet]').forEach(function (b) {
     b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); G.to(b, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4, ease: 'power3.out' }); });
@@ -53,13 +63,37 @@
         var to = +el.dataset.count, o = { v: 0 };
         G.to(o, { v: to, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: function () { el.textContent = Math.round(o.v); } });
       });
-      /* שלבים: קו שנמתח עם הגלילה, וכל שלב נדלק כשהקו מגיע אליו */
-      $$('.lv-steps').forEach(function (ol) {
-        var lis = $$('li', ol); ol.style.setProperty('--p', 0);
-        ScrollTrigger.create({ trigger: ol, start: 'top 80%', end: 'bottom 55%', scrub: .6, onUpdate: function (self) {
-          ol.style.setProperty('--p', self.progress.toFixed(3));
-          lis.forEach(function (li, i) { li.classList.toggle('on', self.progress >= i / lis.length - .01); });
-        } });
+      /* שלבים. במסך רחב: גלגל שננעל למסך, הטבעת מצטיירת עם הגלילה וכל שלב מחליף את קודמו
+         (לפי תבנית "גלגל תהליך" מהקורס, כתוב מחדש בלי DrawSVG). במסך צר: קו שנמתח לאורך השלבים. */
+      var mm = G.matchMedia();
+      mm.add('(min-width: 1025px)', function () {
+        $$('[data-wheel]').forEach(function (w) {
+          var sec = w.closest('.lv-sec'), lis = $$('li', w), n = lis.length, ring = $('.lv-wheel__ring', w), prog = $('.prog', w), num = $('.lv-wheel__n', w), cur = -1;
+          w.classList.add('is-wheel');
+          var dots = lis.map(function (li, i) { var d = document.createElement('i'); d.className = 'lv-wheel__dot'; d.style.setProperty('--a', (i / n * 360) + 'deg'); ring.appendChild(d); return d; });
+          function show(i) {
+            if (i === cur) return; var dir = i > cur ? 1 : -1; cur = i;
+            lis.forEach(function (li, k) { G.to(li, { autoAlpha: k === i ? 1 : 0, y: k === i ? 0 : (k < i ? -40 : 40) * 1, duration: .5, ease: 'power3.out', overwrite: true }); });
+            dots.forEach(function (d, k) { d.classList.toggle('on', k <= i); });
+            G.fromTo(num, { yPercent: 40 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .45, ease: 'power3.out', overwrite: true }); num.textContent = '0' + (i + 1);
+          }
+          G.set(lis, { autoAlpha: 0, y: 40 }); G.set(prog, { strokeDasharray: 1, strokeDashoffset: 1 }); show(0);
+          var st = ScrollTrigger.create({ trigger: sec, start: 'top top', end: '+=' + n * 520, pin: true, scrub: .5, anticipatePin: 1, onUpdate: function (self) {
+            G.set(prog, { strokeDashoffset: 1 - Math.max(1 / n * .5, self.progress) }); show(Math.min(n - 1, Math.floor(self.progress * n * .999)));
+          } });
+          G.from(ring, { scale: .8, rotate: -30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 70%', once: true } });
+        });
+        return function () { $$('[data-wheel]').forEach(function (w) { w.classList.remove('is-wheel'); $$('.lv-wheel__dot', w).forEach(function (d) { d.remove(); }); G.set($$('li', w), { clearProps: 'all' }); }); };
+      });
+      mm.add('(max-width: 1024px)', function () {
+        $$('.lv-steps').forEach(function (ol) {
+          var lis = $$('li', ol); ol.style.setProperty('--p', 0);
+          G.from(lis, { x: 40, opacity: 0, duration: .8, stagger: .15, ease: 'power3.out', scrollTrigger: { trigger: ol, start: 'top 85%', once: true } });
+          ScrollTrigger.create({ trigger: ol, start: 'top 75%', end: 'bottom 60%', scrub: .6, onUpdate: function (self) {
+            ol.style.setProperty('--p', self.progress.toFixed(3));
+            lis.forEach(function (li, i) { li.classList.toggle('on', self.progress >= i / lis.length - .01); });
+          } });
+        });
       });
     }
   }

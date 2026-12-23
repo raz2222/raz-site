@@ -419,3 +419,26 @@ a.tcard{color:inherit}
 .b-foot__mark{font-weight:600;letter-spacing:-.04em}
 .display,.h2,.lv-h1{font-weight:400}
 .display em,.h2 em,.lv-h1 em{font-weight:600}
+
+/* רווח בין סקשן צבעוני לקריאה לפעולה */
+.lv-sec--sand + .lv-cta,.lv-sec--ink + .lv-cta{padding-top:clamp(60px,8vw,110px)}
+/* גלגל השלבים */
+.lv-wheel__ring{display:none}
+.lv-wheel.is-wheel{display:grid;grid-template-columns:minmax(0,1fr) min(34vw,420px);gap:clamp(40px,7vw,110px);align-items:center;min-height:min(60vh,460px)}
+.lv-wheel.is-wheel .lv-wheel__ring{display:grid;place-items:center;position:relative;aspect-ratio:1;order:2}
+.lv-wheel__ring svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;scale:1 -1}
+.lv-wheel__ring circle{fill:none;stroke-width:1.2}
+.lv-wheel__ring .base{stroke:rgba(246,241,234,.18)}
+.lv-wheel__ring .prog{stroke:var(--blush);stroke-width:2.4;stroke-linecap:round}
+.lv-wheel__n{font-size:clamp(90px,12vw,170px);font-weight:200;line-height:1;letter-spacing:-.05em;color:var(--blush)}
+.lv-wheel__dot{position:absolute;inset:0;margin:auto;width:14px;height:14px;border-radius:50%;background:var(--ink);border:1.5px solid var(--blush);transform:rotate(calc(var(--a) * -1)) translateY(-47cqw);transition:background .4s,scale .4s}
+.lv-wheel.is-wheel .lv-wheel__ring{container-type:inline-size}
+.lv-wheel__dot.on{background:var(--blush);scale:1.3}
+.lv-wheel.is-wheel .lv-steps{display:block;position:relative;padding:0;min-height:240px}
+.lv-wheel.is-wheel .lv-steps::before,.lv-wheel.is-wheel .lv-steps::after,.lv-wheel.is-wheel .lv-steps li::before{display:none}
+.lv-wheel.is-wheel .lv-steps li{position:absolute;inset:0;display:grid;align-content:center;gap:6px}
+.lv-wheel.is-wheel .lv-steps h3{font-size:clamp(40px,5vw,76px);line-height:1.02;letter-spacing:-.04em}
+.lv-wheel.is-wheel .lv-steps p{font-size:clamp(19px,1.6vw,24px);max-width:22em}
+.lv-wheel.is-wheel .lv-steps b{font-size:17px}
+
+@media(max-width:1024px){.treat-view{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;cursor:grab}.treat-track{transform:none!important}}

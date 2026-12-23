@@ -193,7 +193,8 @@ def pages():
 </div></section>
 <section class="lv-sec lv-sec--ink"><div class="wrap">
   <h2 class="h2" data-rise><span class="thin">שלושה</span> <em>שלבים</em></h2>
-  <ol class="lv-steps">{"".join(f'<li data-rise><b>{n + 1:02d}</b><h3>{a}</h3><p>{b}</p></li>' for n, (a, b) in enumerate(t["steps"]))}</ol>
+  <div class="lv-wheel" data-wheel><div class="lv-wheel__ring" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="base" cx="100" cy="100" r="94"/><circle class="prog" cx="100" cy="100" r="94" pathLength="1"/></svg><span class="lv-wheel__n">01</span></div>
+  <ol class="lv-steps">{"".join(f'<li><b>{n + 1:02d}</b><h3>{a}</h3><p>{b}</p></li>' for n, (a, b) in enumerate(t["steps"]))}</ol></div>
 </div></section>
 <section class="lv-sec"><div class="wrap lv-narrow">
   <h2 class="h2" data-rise><span class="thin">שאלות</span> <em>נפוצות</em></h2>
@@ -217,7 +218,7 @@ def pages():
 </div></section>
 <section class="lv-sec lv-sec--ink"><div class="wrap">
   <h2 class="h2" data-rise><span class="thin">ארבעה דברים</span> <em>שלא נתפשר עליהם</em></h2>
-  <ol class="lv-steps lv-steps--4"><li data-rise><b>01</b><h3>רופאה, לא מכשיר</h3><p>כל הזרקה וכל לייזר נעשים בידי רופאת עור.</p></li><li data-rise><b>02</b><h3>פחות זה יותר</h3><p>מתחילים בכמות הקטנה ביותר, ומוסיפים רק אם צריך.</p></li><li data-rise><b>03</b><h3>מחיר לפני טיפול</h3><p>יוצאים מהייעוץ עם תוכנית כתובה ועם מחיר סופי.</p></li><li data-rise><b>04</b><h3>ביקורת כלולה</h3><p>פגישת מעקב אחרי שבועיים היא חלק מהטיפול.</p></li></ol>
+  <div class="lv-wheel" data-wheel><div class="lv-wheel__ring" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="base" cx="100" cy="100" r="94"/><circle class="prog" cx="100" cy="100" r="94" pathLength="1"/></svg><span class="lv-wheel__n">01</span></div><ol class="lv-steps lv-steps--4"><li><b>01</b><h3>רופאה, לא מכשיר</h3><p>כל הזרקה וכל לייזר נעשים בידי רופאת עור.</p></li><li><b>02</b><h3>פחות זה יותר</h3><p>מתחילים בכמות הקטנה ביותר, ומוסיפים רק אם צריך.</p></li><li><b>03</b><h3>מחיר לפני טיפול</h3><p>יוצאים מהייעוץ עם תוכנית כתובה ועם מחיר סופי.</p></li><li><b>04</b><h3>ביקורת כלולה</h3><p>פגישת מעקב אחרי שבועיים היא חלק מהטיפול.</p></li></ol></div>
 </div></section>''' + cta())
 
     out["testimonials.html"] = ("המלצות", "מטופלות של קליניקת Liv מספרות על הייעוץ, על הטיפול ועל התוצאה.",
