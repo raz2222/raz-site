@@ -59,9 +59,11 @@
 
   /* המגש הצף: כל מה שנוסף מופיע בו כאיור, ולידו הכפתור שפותח את ההזמנה */
   function pill() {
-    if (placed) { tray.hidden = cart.hidden = false; trayItems.innerHTML = ''; cart.textContent = 'ההזמנה שלי · מעקב'; return; }
-    tray.hidden = cart.hidden = qty() === 0;
-    cart.textContent = 'להזמנה · ' + qty() + ' · ' + nis(sub());
+    /* הכפתור תמיד שם: סל ריק מוביל לתפריט, סל מלא לתשלום. במחשב הוא מוסתר כל עוד הסל ריק (CSS) */
+    tray.hidden = cart.hidden = false;
+    tray.classList.toggle('is-empty', !placed && qty() === 0);
+    if (placed) { trayItems.innerHTML = ''; cart.textContent = 'ההזמנה שלי · מעקב'; return; }
+    cart.textContent = qty() ? 'לתשלום · ' + qty() + ' · ' + nis(sub()) : 'להתחיל הזמנה';
     trayItems.innerHTML = lines.map(function (l) { return '<span class="ti">' + thumb(l) + (l.qty > 1 ? '<b>' + l.qty + '</b>' : '') + '</span>'; }).join('');
   }
 
@@ -166,7 +168,12 @@
     b.setAttribute('aria-label', 'הוסיפו ' + item.name);
     b.addEventListener('click', function () { add(item, ico || pic || b); });
   });
-  cart.addEventListener('click', function () { open('cart'); });
+  cart.addEventListener('click', function () {
+    if (placed || qty()) { open('cart'); return; }
+    var m = document.getElementById('menu');
+    if (m) m.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+  pill();
   $$('.half').forEach(function (h) { h.addEventListener('click', function () { if (!placed) mode = h.dataset.mode; open('cart'); }); });
 
   /* ---- בתוך החלון ---- */

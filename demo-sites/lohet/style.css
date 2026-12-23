@@ -525,3 +525,14 @@ html.a11y-motion .lost-0{animation:none}
 .ph.is-multi img:nth-child(2){left:30%;bottom:26%;rotate:22deg}
 .ph.is-multi img:nth-child(3){left:58%;bottom:2%;rotate:-38deg}
 .ph.is-lock{cursor:default}
+
+/* הכפתור הצף: במחשב מופיע רק כשיש מנות, במובייל תמיד, ברוחב מלא, משאיר מקום לכפתור הנגישות משמאל */
+.tray.is-empty{display:none}
+@media (max-width:760px){
+  .tray,.tray.is-empty{display:flex;inset-inline:auto;right:12px;left:76px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:none;align-items:stretch}
+  .tray[hidden]{display:none}
+  .tray-items{align-self:flex-start}
+  .tray .cart{width:100%;min-height:56px;font-size:18px;rotate:none;text-align:center;box-shadow:4px 4px 0 var(--plum)}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .b-foot{padding-bottom:150px}
+}
