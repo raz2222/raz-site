@@ -13,9 +13,10 @@
   --color-paper-2: #e9e4df;
   --color-ink: #1e1d1b;
   --color-ink-2: #5d5a55;
-  --color-ink-3: #8f8a83;
+  --color-ink-3: #69655f;
   --color-line: #d8d2cb;
-  --color-gold: #a98653;
+  --color-gold: #7f6031; /* text and buttons on paper: 4.5:1 or more on both papers. Dark sections get the lighter one below */
+  --color-gold-deep: #7f6031;
   --color-night: #1a1a18;
   --font-display: "Tel Aviv Modernist", "Noto Sans Hebrew Variable", system-ui, sans-serif;
   --font-sans: "Noto Sans Hebrew Variable", "Noto Sans Hebrew", system-ui, sans-serif;
@@ -56,9 +57,12 @@ html[lang="he"] .label { letter-spacing: 0.06em; font-size: 13px; }
 .btn .dot { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; transition: transform .45s var(--ease-out-soft); }
 .btn:hover .dot { transform: translateX(-3px); }
 html[dir="ltr"] .btn:hover .dot { transform: translateX(3px); }
-.btn-gold { background: var(--color-gold); color: #fff; }
+.on-dark { --color-gold: #b8965f; }
+.on-dark .label { color: rgb(242 238 235 / .7); }
+.on-dark .lead { color: rgb(242 238 235 / .75); }
+.btn-gold { background: var(--color-gold-deep); color: #fff; }
 .btn-gold .dot { background: rgb(255 255 255 / .16); }
-.btn-gold:hover { background: #95743f; }
+.btn-gold:hover { background: #6b5027; }
 .btn-ink { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
 .btn-ink .dot { background: var(--color-ink); color: var(--color-paper); }
 .btn-ink:hover { background: var(--color-ink); color: var(--color-paper); }
@@ -109,7 +113,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 html.a11y-big { font-size: 118%; }
 html.a11y-big body { font-size: 20px; }
 html.a11y-contrast { --color-ink-2: #1e1d1b; --color-ink-3: #3a3835; --color-line: #6b665f; --color-gold: #7a5a28; }
-html.a11y-contrast .on-dark { --color-paper: #ffffff; }
+html.a11y-contrast .on-dark { --color-paper: #ffffff; --color-gold: #e0c795; }
 html.a11y-readable .display, html.a11y-readable body { font-family: var(--font-sans) !important; letter-spacing: 0.01em; }
 html.a11y-links a:not(.a11y-ui):not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
 html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -134,11 +138,11 @@ h1, h2, h3, h4 { text-wrap: balance; }
 
 /* how many homes are left, as a badge (Raz, 12-22: "it has to stand out"). Few left is dark with a breathing gold dot */
 @layer components {
-.left-badge { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding-inline: 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--color-gold); color: #fff; }
+.left-badge { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding-inline: 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--color-gold-deep); color: #fff; }
 .left-badge i { width: 6px; height: 6px; border-radius: 999px; background: #fff; position: relative; }
 .left-badge.few { background: var(--color-ink); color: var(--color-paper); }
-.left-badge.few i { background: var(--color-gold); }
-.left-badge.few i::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; background: var(--color-gold); opacity: .5; animation: leftping 1.8s var(--ease-out-soft) infinite; }
+.left-badge.few i { background: #b8965f; }
+.left-badge.few i::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; background: #b8965f; opacity: .5; animation: leftping 1.8s var(--ease-out-soft) infinite; }
 .left-badge.gone { background: transparent; color: var(--color-ink-3); box-shadow: inset 0 0 0 1px var(--color-line); }
 .left-badge.gone i { background: var(--color-ink-3); }
 }

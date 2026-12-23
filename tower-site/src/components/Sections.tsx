@@ -459,7 +459,7 @@ function Cutaway({ kind }: { kind: Kind }) {
           <button
             key={r.name}
             onClick={() => setOn(i)}
-            aria-label={`${r.name} · ${r.size}`}
+            aria-label={`${i + 1} · ${r.name} · ${r.size}`}
             aria-pressed={i === on}
             style={{ left: `${r.x}%`, top: `${r.y}%` }}
             className="absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center"

@@ -19,13 +19,14 @@ export function Logo({ light = false, small = false }: { light?: boolean; small?
   return (
     <span className={`inline-grid leading-none ${light ? "text-paper" : "text-ink"}`}>
       <span className="flex items-end gap-3">
-        <svg viewBox="0 0 97 90" width={small ? 34 : 42} height={small ? 32 : 39} aria-hidden className={`flex-none ${light ? "text-[#d6c994]" : "text-gold"}`}>
+        <svg viewBox="0 0 97 90" width={small ? 34 : 42} height={small ? 32 : 39} aria-hidden className={`flex-none ${light ? "text-[#d6c994]" : "text-[#a98653]"}`}>
           <path fill="currentColor" d="M36 57.2 24.4 49.6 1 65v24h15.7V70.5ZM1 33.5V49l24-15 55 36.4V89h16V65.2L25.2 18ZM37 9.4l59 39.5V34.1L48.8 2Z" />
         </svg>
         <span className={`display relative top-[0.31em] leading-[0.74] ${small ? "text-[28px]" : "text-[34px]"}`}>{L("מתווה", "MITVE")}</span>
       </span>
       {!small && (
-        <span aria-label={L("ייזום ובנייה", "Development")} className={`mt-2 flex w-0 min-w-full justify-between text-[10px] font-medium ${light ? "text-paper/60" : "text-ink-3"}`}>
+        <span className={`mt-2 flex w-0 min-w-full justify-between text-[10px] font-medium ${light ? "text-paper/60" : "text-ink-3"}`}>
+          <span className="sr-only">{L("ייזום ובנייה", "Development")}</span>
           {[...L("ייזום ובנייה", "DEVELOPMENT")].map((c, i) => (
             <span key={i} aria-hidden>{c === " " ? "\u00a0" : c}</span>
           ))}
@@ -50,10 +51,11 @@ export function Header() {
   // every inner page and a project page open on a full-bleed photograph: light type until it scrolls away
   const onPhoto = /^\/(projects(\/[^/]+)?|about|apartments|process|updates|faq|contact|privacy|terms|accessibility)\/?$/.test(path) && !solid && !open
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${solid || open ? "bg-paper/90 backdrop-blur-md" : ""} ${onPhoto ? "text-paper" : "text-ink"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${solid || open ? "bg-paper/90 backdrop-blur-md" : ""} ${onPhoto ? "text-paper [--color-gold:#d6c994]" : "text-ink"}`}>
       <div className={`wrap flex h-[76px] items-center justify-between border-b transition-colors duration-500 ${solid ? "border-line" : "border-transparent"}`}>
-        <Link to="/" aria-label={L("מתווה · דף הבית", "Mitve · home")}>
+        <Link to="/">
           <Logo light={onPhoto} />
+          <span className="sr-only">{L(" · דף הבית", " · home")}</span>
         </Link>
         <nav className="hidden items-center gap-7 xl:gap-9 lg:flex" aria-label={L("ניווט ראשי", "Main")}>
           {nav().map((n) => (

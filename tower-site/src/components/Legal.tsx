@@ -465,7 +465,7 @@ export function Legal() {
             <button
               onClick={() => setLang(en ? "he" : "en")}
               className="grid min-h-11 min-w-11 place-items-center text-[15px] font-normal text-ink transition-opacity hover:opacity-60"
-              aria-label={L("Switch to English", "Switch to Hebrew")}
+              aria-label={L("EN · Switch to English", "HE · Switch to Hebrew")}
             >
               {L("EN", "HE")}
             </button>

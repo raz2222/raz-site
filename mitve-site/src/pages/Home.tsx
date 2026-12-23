@@ -88,7 +88,7 @@ export function Home() {
       <section className="on-dark bg-night text-paper">
         <div className="sec wrap grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
-            <p className="label text-gold">{L("בשיווק עכשיו", "Selling now")}</p>
+            <p className="label !text-gold">{L("בשיווק עכשיו", "Selling now")}</p>
             <h2 className="display h2 mt-6 max-w-[16ch]">{L(`ארבעה פרויקטים. ${free} בתים פנויים.`, `Four projects. ${free} homes left.`)}</h2>
             <p className="lead mt-8 max-w-[40ch] text-paper/70">{L("השאירו טלפון ונחזור אליכם עם תוכניות, מחירים ומועד לביקור במשרד המכירות.", "Leave a number and we will call back with plans, prices and a time to visit the sales office.")}</p>
             <div className="mt-10">

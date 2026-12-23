@@ -57,7 +57,7 @@ export function Header({ hidden }: { hidden: boolean }) {
             <button
               onClick={() => setLang(en ? "he" : "en")}
               className="grid min-h-11 min-w-11 place-items-center text-[14px] font-normal tracking-[0.04em] text-ink transition-opacity hover:opacity-60"
-              aria-label={L("Switch to English", "Switch to Hebrew")}
+              aria-label={L("EN · Switch to English", "HE · Switch to Hebrew")}
             >
               {L("EN", "HE")}
             </button>

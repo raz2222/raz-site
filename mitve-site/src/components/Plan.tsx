@@ -97,8 +97,8 @@ export function Plan({ plan }: { plan: P }) {
           return (
             <g key={`t${i}`} pointerEvents="none" fontFamily="var(--font-sans)" textAnchor="middle">
               <text x={cx} y={cy - (small ? 2 : 8)} fontSize={small ? 11 : 14} fontWeight="500" fill="#1e1d1b">{t(r.name)}</text>
-              {!small && <text x={cx} y={cy + 12} fontSize="12" fill="#a98653">{area(r)} {L("מ״ר", "m²")}</text>}
-              {!small && <text x={cx} y={cy + 28} fontSize="10.5" fill="#8f8a83">{dim(r.w, r.h)}</text>}
+              {!small && <text x={cx} y={cy + 12} fontSize="12" fill="#7f6031">{area(r)} {L("מ״ר", "m²")}</text>}
+              {!small && <text x={cx} y={cy + 28} fontSize="10.5" fill="#69655f">{dim(r.w, r.h)}</text>}
             </g>
           )
         })}

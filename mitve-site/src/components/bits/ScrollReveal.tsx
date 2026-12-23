@@ -333,7 +333,8 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   ]);
 
   return (
-    <div ref={containerRef as never} className={containerClassName} aria-label={text ?? undefined}>
+    <div ref={containerRef as never} className={containerClassName}>
+      {text !== null && <span className="sr-only">{text}</span>}
       <span
         ref={textRef}
         className={`block ${textClassName}`}
