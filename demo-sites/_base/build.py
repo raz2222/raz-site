@@ -27,7 +27,7 @@ CONTACT_LINK = f'<a href="{CONTACT}" rel="noopener">עמוד יצירת הקשר
 SITES = {
     "liv-clinic": dict(
         key="liv", name="Liv", kind="קליניקה בדיונית",
-        domain=None, live=False,
+        domain="livclinic.site", live=True,
         home_desc="Liv · אתר קונספט לקליניקה לאסתטיקה רפואית: טיפולים ומחירים, קביעת תור אינטראקטיבית, בלוג והמלצות. עיצוב ופיתוח Made by RAZ.",
         work="אתר קונספט לקליניקה לאסתטיקה רפואית",
         home_title="Liv · קליניקה לאסתטיקה רפואית בתל אביב", live_title="Liv · קליניקה לאסתטיקה רפואית · אתר קונספט של Made by RAZ",
@@ -55,7 +55,7 @@ SITES = {
     ),
     "lohet": dict(
         key="lohet", name="לוהט", kind="מותג בדיוני",
-        domain=None, live=False,
+        domain="lohet.site", live=True,
         home_desc="לוהט · אתר קונספט לסמאש בורגר: בורגר שנפתח לרכיבים, הזמנה אינטראקטיבית, מעקב משלוח וקבלה מודפסת. עיצוב ופיתוח Made by RAZ.",
         work="אתר קונספט למסעדת סמאש בורגר",
         home_title="לוהט · סמאש בורגר בתל אביב", live_title="לוהט · סמאש בורגר · אתר קונספט של Made by RAZ",
