@@ -2104,3 +2104,8 @@ ingredient on the photo burger takes it out, the list beside it does the same.
   hidden, so a screenshot taken seconds after opening a burger can still show it
   closed. Force every non-repeating tween to `progress(1)` a few times, 250 ms
   apart, before judging the open state.
+
+## Taking a site public
+
+`.claude/skills/site-launch` is the whole sequence (domain, audit, going live, portfolio card),
+written on 2026-12-24 at Raz's request so that he never has to list the steps again.
