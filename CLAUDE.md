@@ -1975,6 +1975,19 @@ it afterwards.
   in a frame and running axe in it. The result is written by hand into
   `_base/axe-results.json`, which the accessibility statement prints.
 
+**What his first pinned notes on Liv said (12-24), as rules for the next demo site.**
+The page runs full width: `--wrap` is the viewport minus a fluid gutter, not a 1240px
+column, and the footer follows it. No blur on anything that holds text: the stacked
+step cards blurred as they were covered and he read the whole section as out of focus.
+A control does not change position when its card opens. Motion he calls too fast gets
+double the duration, not a small trim. Testimonials are one endless row of equal-height
+cards, not a staggered grid. A hint line explaining how a component works gets deleted;
+the component has to say it itself. The footer wordmark is half of what `base.css` gives.
+And a running strip needs `direction:ltr` on the **box**, not only on the track: in an RTL
+page the track is pinned to the right edge, so moving it left opens a gap and the loop
+visibly ends. That bug shipped once after being called fixed, because it was checked by
+reading the code and not by measuring where the track sits.
+
 **How Raz gives notes on a demo site.** He does not want to list fixes in chat; he wants
 to point at the thing. Any page of a demo site opened with `#notes` turns on a marking
 mode (`demo-sites/_base/notes.js`, loaded by `base.js` only then, so a visitor never

@@ -26,7 +26,7 @@
       const w = first.getBoundingClientRect().width
       if (!w) return
       const need = Math.ceil(innerWidth / w) + 1
-      while (track.children.length < need) track.appendChild(first.cloneNode(true))
+      while (track.children.length < need) { const c = first.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c) }
       track.style.setProperty("--mq", w + "px")
       track.style.setProperty("--mq-t", Math.round(w / 38) + "s")
     }
@@ -84,12 +84,12 @@
     $$(".tcard .ph").forEach((ph) => gsap.fromTo(ph, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ph, containerAnimation: tw, start: "left right", end: "right left", scrub: true } }))
   })
 
-  /* journey: each card shrinks and blurs a little as the next one covers it */
+  /* journey: each card shrinks a little as the next one covers it. No blur: it made the whole section look out of focus */
   const cards = $$(".scard")
   cards.forEach((c, i) => {
     if (i === cards.length - 1 || !fine) return
     gsap.to(c, {
-      scale: 0.93 - (cards.length - 2 - i) * 0.015, filter: "blur(3px)", ease: "none",
+      scale: 0.95 - (cards.length - 2 - i) * 0.012, ease: "none",
       scrollTrigger: { trigger: cards[i + 1], start: "top 85%", end: "top 25%", scrub: true },
     })
   })
@@ -103,7 +103,6 @@
   gsap.from(".panel", { y: 60, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, clearProps: "transform,opacity", scrollTrigger: { trigger: ".panels", start: "top 82%" } })
 
   /* המלצות נכנסות מוטות ומתיישרות; קלפי הטיפול מרימים את התמונה בריחוף */
-  gsap.from(".quote", { rotate: (i) => (i % 2 ? 4 : -4), y: 70, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.14, scrollTrigger: { trigger: ".quotes", start: "top 82%" } })
   gsap.from(".bk", { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".book", start: "top 75%" } })
 
   addEventListener("load", () => ScrollTrigger.refresh())
