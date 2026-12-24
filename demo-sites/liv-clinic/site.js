@@ -12,8 +12,41 @@
   /* ---- הכותרת העליונה נעלמת בגלילה למטה וחוזרת בגלילה למעלה ---- */
   var nav = $('.nav'), lastY = scrollY;
   if (nav) addEventListener('scroll', function () {
-    var y = scrollY; nav.classList.toggle('is-away', y > lastY && y > 300 && !$('.b-menu:not([hidden])')); lastY = y;
+    var y = scrollY; nav.classList.toggle('is-away', y > lastY && y > 300 && !$('.b-menu:not([hidden])') && !$('.mega.open')); lastY = y;
   }, { passive: true });
+
+  /* ---- תפריט מגה: עומדים על "טיפולים" במסך רחב, ונפתחת שורה של כל הטיפולים עם תמונה ומחיר.
+     נבנה רק בפעם הראשונה שצריך אותו, כדי שהתמונות לא ייטענו בכל כניסה לעמוד.
+     הקישור עצמו נשאר קישור לעמוד הטיפולים: מי שלוחץ מגיע לשם, ומי שמנווט במקלדת פותח ב-Tab וסוגר ב-Escape. ---- */
+  (function () {
+    var link = nav && $('.nav-links a[href="treatments.html"]', nav), data = window.LIV && window.LIV.treatments;
+    if (!link || !data || !matchMedia('(min-width: 1025px)').matches) return;
+    var box = null, timer = 0;
+    link.setAttribute('aria-expanded', 'false'); link.setAttribute('aria-controls', 'mega');
+    var build = function () {
+      box = document.createElement('div'); box.className = 'mega'; box.id = 'mega';
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'כל הטיפולים');
+      box.innerHTML = '<ul>' + data.map(function (t) {
+        var href = t.slug === 'consult' ? 'book.html?t=consult' : 'treatment-' + t.slug + '.html';
+        return '<li><a href="' + href + '"><span class="ph"><img src="img/' + t.img + '" alt="" width="400" height="300" decoding="async"></span>' +
+          '<b>' + t.name + '</b><small>' + t.dur + ' דקות · החל מ-₪' + t.price.toLocaleString('he-IL') + '</small></a></li>';
+      }).join('') + '</ul><p><a class="link" href="treatments.html">לכל הטיפולים והמחירים</a><a class="btn btn-dark btn-sm" href="book.html">לקביעת תור <span class="arr">←</span></a></p>';
+      nav.appendChild(box);
+      box.addEventListener('pointerenter', open); box.addEventListener('pointerleave', later);
+      box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget) && e.relatedTarget !== link) close(); });
+    };
+    var open = function () {
+      clearTimeout(timer); if (!box) build();
+      void box.offsetWidth; /* the first open still animates, and it does not wait on a frame that a background tab never gets */
+      box.classList.add('open'); link.setAttribute('aria-expanded', 'true');
+    };
+    var close = function () { clearTimeout(timer); if (box) box.classList.remove('open'); link.setAttribute('aria-expanded', 'false'); };
+    var later = function () { clearTimeout(timer); timer = setTimeout(close, 180); };
+    link.addEventListener('pointerenter', open); link.addEventListener('pointerleave', later);
+    link.addEventListener('focus', open);
+    link.addEventListener('blur', function (e) { if (!box || !box.contains(e.relatedTarget)) later(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && box.classList.contains('open')) { close(); if (box.contains(document.activeElement)) link.focus(); } });
+  })();
 
   /* ---- רצועת הטיפולים: במסך צר גוררים גם בעכבר, לא רק באצבע ---- */
   $$('.treat-view').forEach(function (v) {
