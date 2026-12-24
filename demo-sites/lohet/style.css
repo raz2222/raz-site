@@ -20,7 +20,7 @@ h1,h2,h3,h4{font-weight:700;line-height:1}
 .ticker{position:fixed;top:0;inset-inline:0;z-index:90;height:34px;background:var(--must);color:var(--plum);overflow:hidden;font-weight:700;font-size:14px;display:flex;align-items:center}
 .track{display:flex;align-items:center;gap:22px;width:max-content;padding-inline-start:22px;animation:tick 32s linear infinite}
 .track span{white-space:nowrap}
-.track i{width:8px;height:8px;background:var(--red);rotate:45deg;flex:none}
+.track i{width:24px;height:24px;background:url(img/ico/burger.svg) center/contain no-repeat;flex:none}
 @keyframes tick{to{transform:translateX(50%)}}
 
 /* nav */
@@ -444,8 +444,9 @@ section,.foot{overflow-x:clip}
 .bx-open{align-self:flex-start;min-height:44px;margin-top:6px;padding:8px 18px;border:3px solid var(--plum);border-radius:999px;background:var(--pink);color:var(--plum);font:700 15px var(--body);cursor:pointer}
 .bx-side h3{font:700 15px var(--body);margin-top:14px}
 .bx-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.bx-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 12px;border:2.5px solid var(--plum);border-radius:999px;background:#fff;color:var(--plum);font:500 15px var(--body);cursor:pointer;transition:translate .2s,background .2s,opacity .2s}
-.bx-chip:hover{translate:0 -2px}
+.bx-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 12px;border:2.5px solid var(--plum);border-radius:999px;background:#fff;color:var(--plum);font:500 15px var(--body);cursor:pointer;transition:box-shadow .2s,background .2s,opacity .2s}
+/* no lift on hover: the chip moved out from under the pointer and the row flickered */
+.bx-chip:hover{box-shadow:0 3px 0 var(--plum)}
 .bx-chip em{font-style:normal;font-weight:700;font-size:13px;border-inline-start:2px solid var(--plum);padding-inline-start:8px}
 .bx-chip[aria-pressed=false]{background:transparent;border-style:dashed}
 .bx-chip[aria-pressed=false] span{text-decoration:line-through;opacity:.6}
@@ -659,3 +660,9 @@ html[data-site="lohet"] .b-a11y__btn{background:#1E3A19;color:#F2C4E4;border-col
 html[data-site="lohet"] .b-a11y__panel button[aria-pressed="true"]{background:#1E3A19;border-color:#1E3A19;color:#fff}
 html[data-site="lohet"] .b-a11y__panel a{color:#1E3A19}
 html[data-site="lohet"] .b-a11y :focus-visible{outline-color:#1E3A19}
+
+/* allergens: a small picture of each dish beside its name */
+.lo-table th[scope=row]{display:flex;align-items:center;gap:12px}
+.lo-thumb{width:52px;height:52px;flex:none;border-radius:14px;object-fit:cover;border:2.5px solid var(--plum);background:var(--cream)}
+.lo-thumb.art{object-fit:contain;padding:5px;background:var(--must)}
+@media(max-width:640px){.lo-thumb{width:40px;height:40px;border-radius:11px}}

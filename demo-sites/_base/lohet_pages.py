@@ -159,17 +159,17 @@ def faq(crumbs):
 
 ALLERGENS = ["גלוטן", "חלב", "ביצים", "שומשום", "סויה", "חרדל"]
 DISHES = [
-    ("הקלאסי", "110101"), ("המעושן", "110111"), ("החריף", "111100"), ("הפטריות", "111100"),
-    ("ארוחת ילדים", "110100"), ("צ'יפס כפול טיגון", "000000"), ("טבעות בצל", "100000"),
-    ("מילקשייק וניל", "010000"), ("לימונדה נענע", "000000"),
+    ("הקלאסי", "110101", "img/classic.webp"), ("המעושן", "110111", "img/bacon.webp"), ("החריף", "111100", "img/spicy.webp"), ("הפטריות", "111100", "img/mushroom.webp"),
+    ("ארוחת ילדים", "110100", "img/ico/burger.svg"), ("צ'יפס כפול טיגון", "000000", "img/ico/fries.svg"), ("טבעות בצל", "100000", "img/ico/rings.svg"),
+    ("מילקשייק וניל", "010000", "img/ico/shake.svg"), ("לימונדה נענע", "000000", "img/ico/lemonade.svg"),
 ]
 
 
 def allergens(crumbs):
     head = "".join(f'<th scope="col">{a}</th>' for a in ALLERGENS)
     rows = "".join(
-        f'<tr><th scope="row">{name}</th>' + "".join(f'<td class="{"y" if c == "1" else "n"}"><span class="sr-only">{"מכיל" if c == "1" else "לא מכיל"}</span></td>' for c in bits) + "</tr>"
-        for name, bits in DISHES)
+        f'<tr><th scope="row"><img class="lo-thumb{" art" if pic.endswith(".svg") else ""}" src="{pic}" alt="" width="52" height="52" loading="lazy">{name}</th>' + "".join(f'<td class="{"y" if c == "1" else "n"}"><span class="sr-only">{"מכיל" if c == "1" else "לא מכיל"}</span></td>' for c in bits) + "</tr>"
+        for name, bits, pic in DISHES)
     return f'''{crumbs("אלרגנים")}
     <p class="b-lede">מה יש בכל מנה, כמו שהיא מופיעה בתפריט. עיגול מלא אומר שהמנה מכילה את האלרגן.</p>
     <div class="lo-tablewrap" role="region" aria-label="טבלת אלרגנים, אפשר לגלול לצדדים" tabindex="0">

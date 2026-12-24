@@ -96,8 +96,8 @@
       var b = e.target.closest('[data-layer],[data-extra]'); if (!b) return;
       if (b.dataset.layer) toggle(+b.dataset.layer); else extra(b.dataset.extra);
     });
-    box.addEventListener('pointerover', function (e) { var b = e.target.closest('[data-layer]'); if (b) glow(+b.dataset.layer); });
-    box.addEventListener('focusin', function (e) { var b = e.target.closest('[data-layer]'); if (b) glow(+b.dataset.layer); });
+    /* hovering a chip no longer bounces its layer: the bounce restarted on every child the pointer crossed
+       and cut into the layer's own enter and leave animation, so the burger jumped. */
     addBtn.addEventListener('click', function () {
       if (!window.lohetAdd || !layers.length) return;
       window.lohetAdd({ name: name(), price: price(), icon: 'burger', img: cur.img }, photo ? stage : stack);
@@ -232,7 +232,6 @@
     var m = out.concat(plus); return cur.name + (m.length ? ' (' + m.join(', ') + ')' : '');
   }
   function byId(id) { return layers.filter(function (l) { return l.id === id; })[0]; }
-  function glow(id) { var l = byId(id); if (!l || !l.on || !G || reduce) return; G.fromTo(l.t, { scale: 1.12 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.5)', overwrite: 'auto' }); }
 
   /* רכיב יוצא: עף הצידה ונעלם. רכיב חוזר: נופל מלמעלה ונוחת */
   function toggle(id, quiet) {
