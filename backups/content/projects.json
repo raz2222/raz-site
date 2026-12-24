@@ -6,7 +6,6 @@
     ],
     "categories": [
       "אתרים",
-      "אתרי AI",
       "אתרי נדל״ן"
     ],
     "category": "נדל״ן",
@@ -87,6 +86,7 @@
       }
     ],
     "id": "01930e4c-9553-4a19-b15a-7d126655e93f",
+    "industry": "נדל״ן",
     "live_url": "https://noftower.com",
     "meta_description": null,
     "meta_title": null,
@@ -160,7 +160,8 @@
     "ai_tools": [],
     "categories": [
       "אתרים",
-      "אתרי WordPress"
+      "אתרי WordPress",
+      "אתרי נדל״ן"
     ],
     "category": "נדל״ן",
     "challenges": [
@@ -220,6 +221,7 @@
       }
     ],
     "id": "1c75c713-70aa-4624-840f-9a5c78129369",
+    "industry": "נדל״ן",
     "live_url": "https://dahan-arch.co.il",
     "meta_description": null,
     "meta_title": null,
@@ -284,7 +286,8 @@
       "Claude"
     ],
     "categories": [
-      "פרסומות AI"
+      "פרסומות AI",
+      "UGC"
     ],
     "category": "UGC",
     "challenges": [
@@ -304,6 +307,7 @@
     "featured": true,
     "gallery": [],
     "id": "2853db9d-6367-46dd-a807-e0ac3f327911",
+    "industry": null,
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -357,6 +361,7 @@
     "featured": false,
     "gallery": [],
     "id": "342f38d1-e53f-485b-b230-932ce554ed31",
+    "industry": "תכשיטים",
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -416,6 +421,7 @@
     "featured": true,
     "gallery": [],
     "id": "46926a16-e7f6-4c95-ac18-7a7d01b41a11",
+    "industry": "רכב",
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -461,37 +467,35 @@
       "הפקת AI"
     ],
     "categories": [
-      "אתרי AI",
-      "אתרים"
+      "סרטוני AI"
     ],
-    "category": "חוויה דיגיטלית",
+    "category": "סרטון AI לנדל״ן",
     "challenges": [
       {
         "title": "רקע והבעיה",
-        "description": "רוב אתרי הנדל'ן מצמצמים בית לגריד תמונות. המטרה הייתה להפוך את החלל עצמו לממשק."
+        "description": "רוב שיווק הנדל״ן מצמצם בית לגלריית תמונות. המטרה הייתה לתת לצופה להרגיש שהוא עובר בתוך החלל."
       }
     ],
     "client_name": "Luxury Residence",
     "concept": false,
     "created_at": "2026-08-15T18:01:27.070744+00:00",
     "disciplines": [
-      "אסטרטגיה",
-      "UI",
-      "פיתוח",
-      "מושן",
-      "AI"
+      "בימוי קריאייטיבי",
+      "הפקת AI",
+      "מושן"
     ],
     "draft": false,
     "duration": "כשבועיים",
     "featured": false,
     "gallery": [],
     "id": "639c3d86-c543-412c-823f-259b622bd08f",
+    "industry": "נדל״ן",
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
     "number": "PROJECT 01",
-    "overview": "חוויה דיגיטלית קונספטואלית לנכס מגורים יוקרתי, שנבנתה כדי להרגיש כמו סיור בנכס ולא כמו ברושור.",
-    "project_type": "website",
+    "overview": "סרטון AI קונספטואלי לנכס מגורים יוקרתי, שנבנה כדי להרגיש כמו סיור בנכס ולא כמו ברושור.",
+    "project_type": "ai",
     "results": [
       "פרויקט קונספט עצמאי: נבנה להדגמת יכולת, ללא לקוח מזמין בפועל."
     ],
@@ -499,19 +503,16 @@
     "slug": "luxury-residence",
     "solutions": [
       {
-        "title": "כיוון עיצובי",
-        "description": "קצב קולנועי ורגוע. תנועה מלאת מסך, מינימום ממשק, נותנים לאדריכלות להוביל."
+        "title": "כיוון קולנועי",
+        "description": "קצב רגוע, תאורה חמה ותנועת מצלמה איטית. נותנים לאדריכלות ולחומרים להוביל."
       },
       {
-        "title": "חוויה דיגיטלית",
-        "description": "חוויה אינטראקטיבית בעמוד יחיד עם חשיפה מונעת-גלילה ווידאו hero במסך מלא."
+        "title": "הפקה ב-AI",
+        "description": "כל החללים והשוטים נוצרו ב-AI, בלי יום צילום ובלי נכס בנוי."
       }
     ],
     "sort_order": 1,
-    "tech_stack": [
-      "UI/UX",
-      "פיתוח"
-    ],
+    "tech_stack": [],
     "testimonial_author": null,
     "testimonial_quote": null,
     "testimonial_role": null,
@@ -579,6 +580,7 @@
       }
     ],
     "id": "6946b634-e8a6-4123-b8fe-7ae503e063f9",
+    "industry": "טכנולוגיה",
     "live_url": "https://ironshield.io",
     "meta_description": null,
     "meta_title": null,
@@ -622,6 +624,138 @@
   },
   {
     "ai_tools": [
+      "Higgsfield"
+    ],
+    "categories": [
+      "אתרים"
+    ],
+    "category": "קליניקות ואסתטיקה",
+    "challenges": [
+      {
+        "title": "לבנות אמון בתחום שכולו הבטחות",
+        "description": "מי שמחפשת טיפול אסתטי חוששת מתוצאה מוגזמת וממחיר שמתגלה רק בסוף. האתר היה צריך להרגיע לפני שהוא מוכר, ולהגיד בפירוש מה הקליניקה לא עושה."
+      },
+      {
+        "title": "הרבה מידע, בלי להעמיס",
+        "description": "לכל טיפול יש משך, מחיר, זמן החלמה, שלבים ולמי הוא מתאים. הכול היה צריך להיות זמין בלי שהעמוד ירגיש כמו עלון רפואי."
+      },
+      {
+        "title": "קביעת תור שלא מרגישה כמו טופס",
+        "description": "טופס ארוך הוא המקום שבו רוב המתעניינות עוזבות. הדרך לתור הייתה צריכה להיות קצרה, ברורה ונוחה באגודל אחד."
+      }
+    ],
+    "client_name": "Liv",
+    "concept": true,
+    "created_at": "2026-12-24T08:59:14.393041+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח",
+      "AI",
+      "מושן"
+    ],
+    "draft": false,
+    "duration": "דצמבר 2026",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/liv-clinic/s01.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/liv-clinic/s02.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/liv-clinic/s03.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/liv-clinic/s04.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/liv-clinic/s05.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/liv-clinic/s06.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/liv-clinic/s07.webp?v=2",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "6df7ac2a-b1e4-4bc9-ac6b-2f85e2c68c73",
+    "industry": "טיפוח ויופי",
+    "live_url": "https://livclinic.site",
+    "meta_description": null,
+    "meta_title": null,
+    "number": "PROJECT 19",
+    "overview": "אתר קונספט לקליניקה פרטית לאסתטיקה רפואית בתל אביב. בתחום שבו כל אתר מבטיח תוצאות, האתר הזה נבנה סביב אמון: רופאה אחת, מחירים גלויים ותהליך שמוסבר לפני שקובעים תור. השפה שקטה ועריכתית, בגוונים של קרם, ירוק עמוק ואפרסק, עם תנועה עדינה בגלילה. מאחוריה יש אתר קליניקה מלא: עמוד לכל טיפול, קביעת תור בשלושה צעדים, המלצות, שאלות ותשובות ובלוג.",
+    "project_type": "website",
+    "results": [
+      "אתר קליניקה מלא: 22 עמודים, כולל עמוד לכל טיפול, בלוג והמלצות",
+      "קביעת תור בשלושה צעדים, עם סיכום חי ושמירה ליומן",
+      "מחירים, משך וזמן החלמה גלויים בכל טיפול",
+      "כל הצילומים הופקו ב-AI, באותה שפת אור וצבע",
+      "אתר קונספט: הקליניקה, הרופאה וההמלצות נוצרו לצורך ההדגמה"
+    ],
+    "role": "אפיון, עיצוב UI/UX, הפקת AI ופיתוח",
+    "slug": "liv-clinic",
+    "solutions": [
+      {
+        "title": "שפה עריכתית ושקטה",
+        "description": "קרם, ירוק עמוק ואפרסק, כותרות דקות עם מילה אחת מודגשת, והרבה אוויר. האתר נפרס על כל רוחב המסך, והתמונות יושבות בתוך קשתות שחוזרות לאורך כל העמודים."
+      },
+      {
+        "title": "עמוד לכל טיפול",
+        "description": "איך הטיפול עובד, למי הוא מתאים, משך, מחיר התחלתי וזמן החלמה, ושלושה שלבים שמתחלפים על גלגל בזמן הגלילה. בתפריט העליון נפתחת שורה של כל הטיפולים עם תמונה ומחיר."
+      },
+      {
+        "title": "קביעת תור בשלושה צעדים",
+        "description": "בוחרים טיפול, יום ושעה, ומשאירים פרטים. בצד מתעדכן כרטיס עם סיכום התור, ובסוף אפשר לשמור את התור ביומן של הטלפון."
+      },
+      {
+        "title": "תנועה שמשרתת את הקריאה",
+        "description": "טקסט שנדלק מילה אחרי מילה, כרטיסים שנפתחים, שלבים שנערמים זה על זה והמלצות שרצות בשורה אינסופית. הכול נבנה ב-GSAP, ובטלפון התנועה מצומצמת כדי שהגלילה תישאר חלקה."
+      },
+      {
+        "title": "תוכן שנכתב לחיפוש",
+        "description": "שלושה מאמרים מלאים בבלוג, שאלות ותשובות לפי נושא ועמודי טיפול עם כותרות שעונות על מה שמחפשים, יחד עם נתונים מובנים, מפת אתר וקובץ למנועי AI."
+      },
+      {
+        "title": "נגישות, פרטיות ואבטחה",
+        "description": "תפריט נגישות בצבעי האתר, הצהרת נגישות, מדיניות פרטיות ותנאי שימוש, וכותרות אבטחה מלאות. טופס התור מאשר פרטיות לפני שליחה."
+      }
+    ],
+    "sort_order": -7,
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GSAP",
+      "Vercel"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/liv-clinic/cover.webp?v=2",
+    "title": "Liv · אתר לקליניקה לאסתטיקה רפואית עם קביעת תור",
+    "video": null,
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
       "בימוי אמנותי",
       "הפקת AI"
     ],
@@ -647,6 +781,7 @@
     "featured": false,
     "gallery": [],
     "id": "7844df65-6b5b-40f3-9bd4-d3425d219d93",
+    "industry": "טיפוח ויופי",
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -743,6 +878,7 @@
       }
     ],
     "id": "829db1ac-8919-49da-b336-89b0a2911bb0",
+    "industry": "חינוך",
     "live_url": "https://kiddoz.co.il",
     "meta_description": null,
     "meta_title": null,
@@ -822,6 +958,7 @@
     "featured": false,
     "gallery": [],
     "id": "a7c3a969-adc9-43dd-93dd-c915df147aab",
+    "industry": "אופנה",
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -914,6 +1051,7 @@
       }
     ],
     "id": "a90933e0-7502-4437-b8df-384542825750",
+    "industry": "שיווק",
     "live_url": "https://positivus-landing-phi.vercel.app",
     "meta_description": null,
     "meta_title": null,
@@ -964,7 +1102,6 @@
     ],
     "categories": [
       "אתרים",
-      "אתרי AI",
       "אתרי נדל״ן"
     ],
     "category": "נדל״ן",
@@ -1033,6 +1170,7 @@
       }
     ],
     "id": "abba81cd-a2a8-4a01-9f7c-4220be48436b",
+    "industry": "נדל״ן",
     "live_url": "https://mitvehomes.com",
     "meta_description": null,
     "meta_title": null,
@@ -1093,8 +1231,8 @@
       "ElevenLabs"
     ],
     "categories": [
-      "דפי נחיתה",
-      "אתרי AI"
+      "אתרים",
+      "דפי נחיתה"
     ],
     "category": "מכשיר · דף נחיתה",
     "challenges": [
@@ -1150,6 +1288,7 @@
       }
     ],
     "id": "ac807ec9-99f8-4d4d-a66c-1f19bbb221fe",
+    "industry": "טכנולוגיה",
     "live_url": "https://stick.heyroni.app",
     "meta_description": "איך בניתי את Roni Stick: עוזר AI קולי על מכשיר קטן ליד המחשב, קושחה שנכנסת בלחיצה אחת מהדפדפן, ודף נחיתה להרשמה מוקדמת עם Stick תלת-ממדי שאפשר לסובב.",
     "meta_title": "Roni Stick · עוזר AI קולי על מכשיר ודף נחיתה",
@@ -1306,6 +1445,7 @@
       }
     ],
     "id": "ae8c5812-2763-4d1a-ac28-4ec7b8235a18",
+    "industry": "טכנולוגיה",
     "live_url": "https://heyroni.app",
     "meta_description": "איך בניתי את HEY RONI: אפליקציית אייפון לעוזר אישי AI שגר באי הדינמי ובמסך הנעילה. מייל, יומן, תזכורות ולקוחות, עם אישור לפני כל שליחה.",
     "meta_title": "פיתוח אפליקציית אייפון עם AI · HEY RONI",
@@ -1365,6 +1505,138 @@
   },
   {
     "ai_tools": [
+      "Higgsfield"
+    ],
+    "categories": [
+      "אתרים"
+    ],
+    "category": "מסעדות ואוכל",
+    "challenges": [
+      {
+        "title": "אתר מסעדה שלא נראה כמו תפריט PDF",
+        "description": "רוב אתרי המסעדות הם תמונה, תפריט וכפתור לוולט. המותג כאן חי מאופי, ולכן האתר היה צריך להעביר את האווירה של המקום עוד לפני שרואים מנה אחת."
+      },
+      {
+        "title": "להזמין בלי להתאמץ",
+        "description": "הזמנה היא המטרה של האתר, ורוב הגולשים בטלפון וביד אחת. כל שלב מיותר בדרך לתשלום הוא הזמנה שלא קרתה."
+      },
+      {
+        "title": "שינויים במנה שרואים בעיניים",
+        "description": "להוציא בצל או להוסיף צ'דר זה בדרך כלל תיבת סימון ברשימה. רציתי שהגולש יראה את הבורגר שלו משתנה, גם בטלפון, שבו הרשימה והתמונה לא נכנסות יחד במסך."
+      }
+    ],
+    "client_name": "לוהט",
+    "concept": true,
+    "created_at": "2026-12-24T08:59:14.393041+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח",
+      "AI",
+      "מושן"
+    ],
+    "draft": false,
+    "duration": "דצמבר 2026",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/lohet-burger/s01.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/lohet-burger/s02.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/lohet-burger/s03.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/lohet-burger/s04.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/lohet-burger/s05.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/lohet-burger/s06.webp?v=2",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/lohet-burger/s07.webp?v=2",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "b6df73bb-8552-46bf-aa88-81d1cb35c951",
+    "industry": "אוכל",
+    "live_url": "https://lohet.site",
+    "meta_description": null,
+    "meta_title": null,
+    "number": "PROJECT 18",
+    "overview": "אתר קונספט להמבורגרייה של סמאש בורגר בתל אביב. המטרה הייתה אתר מסעדה שמרגיש כמו המותג עצמו: רועש, צבעוני ומצחיק, ועדיין מוביל להזמנה בשתי לחיצות. הגולש בונה את הבורגר שלו שכבה אחרי שכבה ורואה אותו משתנה, מוסיף תוספות, עובר לתשלום, עוקב אחרי השליח על מפה ומקבל קבלה שמודפסת על המסך. מסביב לזה יש אתר מלא: סניף עם מפה ושעות, טבלת אלרגנים, מועדון לקוחות, אירועים, דרושים ועמוד 404 שאפשר לשחק בו.",
+    "project_type": "website",
+    "results": [
+      "הזמנה שלמה באתר עצמו: בניית מנה, תוספות, תשלום, מעקב משלוח וקבלה",
+      "בורגר שמשתנה מול העיניים עם כל רכיב שמוסיפים או מוציאים, גם בטלפון",
+      "שישה עמודים פנימיים: סניף, אלרגנים, מועדון, אירועים, דרושים ושאלות ותשובות",
+      "כל הצילומים הופקו ב-AI, בלי יום צילום",
+      "אתר קונספט: המותג, המנות והמחירים נוצרו לצורך ההדגמה"
+    ],
+    "role": "אפיון, עיצוב UI/UX, הפקת AI ופיתוח",
+    "slug": "lohet-burger",
+    "solutions": [
+      {
+        "title": "בונים את הבורגר, שכבה אחרי שכבה",
+        "description": "כל רכיב צולם בנפרד ומונח על הבורגר כשכבה. מוציאים רכיב והוא יוצא באנימציה, מוסיפים והוא נוחת במקום. בטלפון הבורגר נשאר צמוד למעלה בזמן שגוללים ברשימה, כך שתמיד רואים מה השתנה."
+      },
+      {
+        "title": "הזמנה מלאה, מהעגלה ועד הקבלה",
+        "description": "עגלה, תוספות שקופצות למסך, כתובת, תשלום, מעקב אחרי קטנוע על מפה עם תחנות, וקבלה שמודפסת שורה אחרי שורה. כפתור הזמנה צף מלווה את הגולש לאורך כל האתר."
+      },
+      {
+        "title": "שפה ויזואלית שלא מתנצלת",
+        "description": "ירוק כהה, ורוד וצהוב ליים, כותרות ענק בגופן קרנטינה, מדבקות, פס רץ ואיורים שצוירו במיוחד לתפריט. האנימציות נבנו ב-GSAP ומגיבות לגלילה ולמגע."
+      },
+      {
+        "title": "צילומי מנות שהופקו ב-AI",
+        "description": "כל המנות, הרכיבים והאנשים באתר הופקו ב-AI, בלי יום צילום, ובאותו אור ואותה זווית כדי שהשכבות ישבו זו על זו."
+      },
+      {
+        "title": "אתר שלם מסביב",
+        "description": "עמוד סניף עם מפה, שעות ודרכי הגעה, טבלת אלרגנים עם תמונה לכל מנה, מועדון לקוחות עם כרטיס ניקוב, אירועים, דרושים, שאלות ותשובות ועמוד 404 שבו אפשר לזרוק בורגרים על המסך."
+      },
+      {
+        "title": "נגישות, פרטיות ואבטחה מהיום הראשון",
+        "description": "תפריט נגישות בצבעי המותג, הצהרת נגישות, מדיניות פרטיות ותנאי שימוש, כותרות אבטחה מלאות, ונתונים מובנים ומפת אתר למנועי החיפוש."
+      }
+    ],
+    "sort_order": -8,
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GSAP",
+      "Vercel"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/lohet-burger/cover.webp?v=2",
+    "title": "לוהט · אתר להמבורגרייה עם הזמנה אונליין ובניית בורגר",
+    "video": null,
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
       "Higgsfield",
       "Seedance 2.5",
       "Kling 3.0",
@@ -1403,6 +1675,7 @@
     "featured": false,
     "gallery": [],
     "id": "c3a4a23f-6b14-4194-835a-939e8fe74c45",
+    "industry": null,
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -1443,6 +1716,147 @@
   },
   {
     "ai_tools": [
+      "Claude Code"
+    ],
+    "categories": [
+      "אתרים",
+      "אתרי אינדקס"
+    ],
+    "category": "אינדקס",
+    "challenges": [
+      {
+        "title": "אינדקס שאפשר לסמוך עליו",
+        "description": "מחירי גאדג׳טים בישראל משתנים כל שבוע, והרבה אתרים מציגים מספרים שאף אחד לא בדק. לאינדקס יש ערך רק אם הקורא יודע מאיפה הגיע כל מחיר ומתי בדקו אותו בפעם האחרונה."
+      },
+      {
+        "title": "האם זה בכלל נמכר בישראל",
+        "description": "הרבה מהמוצרים האלה לא מגיעים לארץ באופן רשמי, או מגיעים ביבוא מקביל עם אחריות אחרת. הקונה צריך את התשובה הזאת עוד לפני המחיר, והיא שונה בכל מוצר."
+      },
+      {
+        "title": "מאות עמודים שמנועי חיפוש יודעים לקרוא",
+        "description": "אינדקס חי מחיפוש. יותר מ-300 עמודים של מוצרים, קטגוריות, השוואות ומדריכים היו צריכים כותרת, תיאור ונתונים מובנים משלהם, ולהיות קריאים גם למנועי חיפוש וגם למנועי תשובות של AI."
+      },
+      {
+        "title": "אתר שמתעדכן בעצמו",
+        "description": "כל שבוע יוצאים מוצרים חדשים. קטלוג שתלוי בזה שמישהו יזכור לעדכן אותו מתיישן בתוך חודש."
+      },
+      {
+        "title": "להרוויח בלי להסתיר",
+        "description": "האתר מרוויח מקישורי שותפים. את זה צריך לומר ליד כל כפתור קנייה, ואסור שזה ישנה את מה שנכתב על מוצר."
+      }
+    ],
+    "client_name": "BuyRobots",
+    "concept": false,
+    "created_at": "2026-12-23T12:01:47.042199+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח",
+      "SEO"
+    ],
+    "draft": false,
+    "duration": "דצמבר 2026",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/buyrobots/s01.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/buyrobots/s02.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/buyrobots/s03.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/buyrobots/s04.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/buyrobots/s05.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/buyrobots/s06.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/buyrobots/s07.webp",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "c981aaad-ec64-4828-820d-8af5d70deee7",
+    "industry": "טכנולוגיה",
+    "live_url": "https://buyrobots.co.il",
+    "meta_description": null,
+    "meta_title": null,
+    "number": "PROJECT 17",
+    "overview": "BuyRobots הוא אינדקס בעברית של רובוטים וגאדג׳טים של AI: שואבים רובוטיים, משקפיים חכמים, טבעות חכמות, מקליטי AI, ערכות למייקרים והומנואידים. זו לא חנות. כל עמוד מוצר אומר מה המוצר עושה, האם הוא נמכר בישראל, כמה הוא עולה ואיפה קונים אותו, ומחיר מופיע רק עם המקור שלו ותאריך הבדיקה. באתר 105 מוצרים ו-21 מדריכים על פני יותר מ-300 עמודים, עם השוואות, שאלון קצר שמוצא מוצר, וממשק ניהול למוצרים, לחנויות ולפניות.",
+    "project_type": "website",
+    "results": [
+      "105 מוצרים ו-21 מדריכים באוויר, על פני 326 עמודים מוכנים מראש",
+      "כל מחיר מוצג עם המקור שלו ותאריך הבדיקה",
+      "מפת אתר של 321 כתובות, פתוחה למנועי חיפוש ולמנועי תשובות של AI",
+      "ממשק ניהול אחד למוצרים, לחנויות, לקליקים ולפניות",
+      "עמודי פרטיות, תנאים, נגישות וגילוי נאות, בלי מעקב לפני הסכמה"
+    ],
+    "role": "אפיון, מיתוג, עיצוב UI/UX, פיתוח ו-SEO",
+    "slug": "buyrobots",
+    "solutions": [
+      {
+        "title": "מחיר רק עם מקור ותאריך",
+        "description": "כל מחיר נשמר יחד עם החנות שממנה הגיע ותאריך הבדיקה, וכך הוא גם מוצג. מוצר שאין לו מחיר שנבדק אומר את זה בפשטות ולא מציג מספר."
+      },
+      {
+        "title": "סטטוס ישראל בכל מוצר",
+        "description": "כל מוצר נושא את הסטטוס שלו בארץ: יבואן רשמי, יבוא מקביל, יבוא אישי או לא זמין, לצד התמיכה בעברית והאחריות שמגיעות איתו."
+      },
+      {
+        "title": "כל עמוד מוכן מראש",
+        "description": "הבנייה כותבת את כל 326 העמודים כ-HTML סטטי, כל אחד עם כותרת, כתובת קנונית ונתונים מובנים משלו, ומפת אתר של 321 כתובות. הסורק קורא עמוד גמור, והגולש מקבל אותו מיד."
+      },
+      {
+        "title": "השוואות ושאלון שמוצא מוצר",
+        "description": "אפשר להעמיד כל שני מוצרים זה מול זה, עם שורה תחתונה שנכתבת מהנתונים שנבדקו. שאלון קצר שואל מה הגולש מחפש ומוביל לקטגוריה המתאימה."
+      },
+      {
+        "title": "ממשק ניהול לכל הפעילות",
+        "description": "מוצרים, מדריכים, חנויות, קישורי שותפים ופניות מנוהלים מממשק אחד, עם קליקים לחנויות לפי יום והפניות שמחכות. סריקה יומית מוסיפה מוצרים חדשים ובודקת מחדש את הקיימים."
+      },
+      {
+        "title": "גילוי נאות ליד כל כפתור",
+        "description": "ליד כל כפתור קנייה מופיעה שורה שאומרת שהקישור עשוי לזכות בעמלה, ועמודי המתודולוגיה והגילוי הנאות מסבירים איך בוחרים ובודקים מוצרים."
+      }
+    ],
+    "sort_order": -6,
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "Vercel"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/buyrobots/cover.webp",
+    "title": "BuyRobots · אינדקס רובוטים וגאדג׳טים של AI בישראל",
+    "video": null,
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
       "בימוי אמנותי",
       "הפקת AI"
     ],
@@ -1469,6 +1883,7 @@
     "featured": false,
     "gallery": [],
     "id": "ec874055-13d5-45d6-b09f-9adb2b30f061",
+    "industry": "אופנה",
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -1519,6 +1934,7 @@
     "featured": false,
     "gallery": [],
     "id": "ef4e3a95-965a-49a3-b482-6e42b61241e4",
+    "industry": "תכשיטים",
     "live_url": null,
     "meta_description": null,
     "meta_title": null,
@@ -1545,7 +1961,7 @@
       "Claude"
     ],
     "categories": [
-      "אתרי AI",
+      "אתרים",
       "דפי נחיתה"
     ],
     "category": "אתר מוצר",
@@ -1607,6 +2023,7 @@
       }
     ],
     "id": "f4f0d9c8-7381-4ada-a703-6ffa5e90b741",
+    "industry": "טכנולוגיה",
     "live_url": "https://heyroni.app",
     "meta_description": "איך בניתי את heyroni.app: אתר מוצר לאפליקציית AI עם הדגמה חיה של האי הדינמי, צילומי מסך אמיתיים, מחיר כתוב בפשטות ורשימת המתנה.",
     "meta_title": "אתר מוצר לאפליקציית AI · heyroni.app",
@@ -1714,6 +2131,7 @@
       }
     ],
     "id": "f7fab9e0-21c5-45c8-853a-7dc24e1cd171",
+    "industry": "אופנה",
     "live_url": "https://milkxcookie.com",
     "meta_description": null,
     "meta_title": null,

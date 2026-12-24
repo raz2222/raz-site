@@ -6,6 +6,7 @@
   <url><loc>https://madebyraz.co.il/services</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://madebyraz.co.il/services/web-design</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://madebyraz.co.il/services/automation</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://madebyraz.co.il/ai-creative</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://madebyraz.co.il/web-development</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://madebyraz.co.il/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -22,49 +23,56 @@
   <url><loc>https://madebyraz.co.il/en/services</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/web-design</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/ai-content</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://madebyraz.co.il/en/services/automation</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/experiments</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://madebyraz.co.il/en/contact</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/faq</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/about</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/work</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/guides</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://madebyraz.co.il/work/luxury-residence</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/luxury-residence</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/aura-jewelry</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/aura-jewelry</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/no-address</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/no-address</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/automotive-2077</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/automotive-2077</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/fashion-campaign</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/fashion-campaign</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/serve</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/Tutti_ugc</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/Tutti_ugc</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/Snake_jewlery</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/Snake_jewlery</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/Tutti_ugc</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/Tutti_ugc</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/roni-stick</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/roni-stick</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/heyroni-app-website</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/heyroni-app-website</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/hey-roni-iphone-app</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/hey-roni-iphone-app</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/second-skin</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/second-skin</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/real-estate-website</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/real-estate-website</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/second-skin</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/second-skin</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/ironshield</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/ironshield</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/kiddoz</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/kiddoz</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/milk-x-cookies</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/milk-x-cookies</loc><priority>0.4</priority></url>
-  <url><loc>https://madebyraz.co.il/work/positivus</loc><priority>0.7</priority></url>
-  <url><loc>https://madebyraz.co.il/en/work/positivus</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/mitve</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/mitve</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/migdal-nof</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/migdal-nof</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/hey-roni-iphone-app</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/hey-roni-iphone-app</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/automotive-2077</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/automotive-2077</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/kiddoz</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/kiddoz</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/positivus</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/positivus</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/luxury-residence</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/luxury-residence</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/milk-x-cookies</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/milk-x-cookies</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/heyroni-app-website</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/heyroni-app-website</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/buyrobots</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/buyrobots</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/lohet-burger</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/lohet-burger</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/liv-clinic</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/liv-clinic</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/guides/memorable-website-design-2026</loc><lastmod>2026-09-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/wordpress-vs-custom-development</loc><lastmod>2026-10-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/ai-product-photos-without-a-studio</loc><lastmod>2026-09-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -165,6 +173,7 @@
   <url><loc>https://madebyraz.co.il/guides/website-for-contractors-and-renovators</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/website-accessibility-law-israel</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/website-for-dental-clinics-and-private-doctors</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://madebyraz.co.il/guides/business-domain-cost-co-il-vs-com</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/product-videos</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/campaign-visuals</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/web-design/creative-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -178,15 +187,21 @@
   <url><loc>https://madebyraz.co.il/services/ai-content/concept-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/ecommerce-brands</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/importers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/services/automation/website-chatbot</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/chains</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/services/automation/whatsapp-bot</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/services/automation/business-process-automation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/virtual-influencers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/services/automation/lead-automation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/web-design/ai-functionality</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/ai-ugc</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/services/automation/ai-agents</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/brand-films</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/ai-photography</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/real-estate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/beauty-brands</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/social-content</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/services/automation/integrations</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/web-design/wordpress-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/guides/website-cost-guide-2026</loc><lastmod>2026-08-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/guides/ai-website-maintenance</loc><lastmod>2026-08-22</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -288,6 +303,7 @@
   <url><loc>https://madebyraz.co.il/en/guides/website-for-contractors-and-renovators</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/guides/website-accessibility-law-israel</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/guides/website-for-dental-clinics-and-private-doctors</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://madebyraz.co.il/en/guides/business-domain-cost-co-il-vs-com</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/ai-content/ai-ugc</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/ai-content/virtual-influencers</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/ai-content/ecommerce-brands</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
@@ -311,4 +327,10 @@
   <url><loc>https://madebyraz.co.il/en/services/web-design/wordpress-development</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/web-design/custom-development</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/web-design/ai-functionality</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/en/services/automation/website-chatbot</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/en/services/automation/whatsapp-bot</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/en/services/automation/business-process-automation</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/en/services/automation/lead-automation</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/en/services/automation/ai-agents</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/en/services/automation/integrations</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>
