@@ -1981,12 +1981,16 @@ a year, so they expire on 2027-12-24 unless Raz decides otherwise. Each is attac
 own project (`lohet-burger`, `liv-clinic`), `www` redirects 308 to the apex, and `build.py`
 has `domain` set and `live=True`, so robots, the sitemap and the canonical are on the
 domain and indexing is open. The projects are linked to the sites' own GitHub repositories,
-not to this one, so a push here spends no deployments on them. **Their first deployment has
-not happened**: Vercel refused it under the 100-a-day limit on the hobby plan, and nothing
-retries by itself. `bash demo-sites/_base/publish.sh` after the limit clears triggers it;
-until then the domains serve nothing. Still to do once they load: the Search Console TXT
-record through Vercel DNS, as on the real-estate sites, and the two demo sites in the
-portfolio on the main site (a main-site change, so it waits for his yes).
+not to this one, so a push here spends no deployments on them. **Both are live since
+12-24, about 10:10**: home 200, robots and sitemap 200, `www` 308 to the apex, the security
+headers from `vercel.json` served, fonts, images and GSAP loading in a real browser. The
+first deployment had been refused under the 100-a-day limit on the hobby plan, and a
+refused deployment is not retried: the limit cleared within about a day, and one
+`create_deployment` per project from the Vercel connector (`gitSource` pointing at the
+site's repository, `target: production`) got them through with no new push. From here a
+`publish.sh` push deploys by itself. Still to do: the Search Console TXT record through
+Vercel DNS, as on the real-estate sites, and the two demo sites in the portfolio on the
+main site (a main-site change, so it waits for his yes).
 The registrant details for a domain purchase are the same on every call and are in the
 memory note `domain-registrant-details`, never in this file: this repository is public.
 A session that needs them and does not find them should search the transcripts for an
