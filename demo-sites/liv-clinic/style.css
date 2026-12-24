@@ -583,3 +583,23 @@ html[data-site="liv"] .b-wrap{width:min(var(--wrap),100% - 40px)}
 html.a11y-motion .qslide{overflow-x:auto}
 @media(max-width:640px){.qslide{margin-top:40px}}
 html[data-site="liv"] .b-foot__mark{font-size:clamp(45px,12vw,170px)}
+
+/* ---------- round 8 · notes pinned on a treatment page ---------- */
+/* who it suits: a drawn tick in a clay disc instead of a dash */
+.lv-fit li{padding-inline-start:36px}
+.lv-fit li::before{top:.16em;width:22px;height:22px;border-radius:50%;background:var(--clay) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6F1EA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+/* the wheel holds one step at a time, so a longer step needs room and a calmer size */
+.lv-wheel.is-wheel .lv-steps p{font-size:clamp(17px,1.25vw,20px);max-width:30em;line-height:1.6}
+/* footer: the wordmark and its line sit at the start, beside the site map; the credit is one line */
+html[data-site="liv"] .b-foot .b-wrap{display:grid;grid-template-columns:1fr;grid-template-areas:"mark" "tag" "cols" "legal" "credit"}
+html[data-site="liv"] .b-foot__mark{grid-area:mark;text-align:right;font-size:clamp(64px,7vw,124px);line-height:.9;margin:0 0 12px}
+html[data-site="liv"] .b-foot__tagline{grid-area:tag;font:400 18px/1.5 var(--b-display);letter-spacing:0;margin:0 0 36px;color:var(--ink-2)}
+html[data-site="liv"] .b-foot__cols{grid-area:cols}
+html[data-site="liv"] .b-foot__legal{grid-area:legal}
+html[data-site="liv"] .b-foot__credit{grid-area:credit}
+html[data-site="liv"] .b-foot__credit p{max-width:none}
+@media(min-width:900px){
+  html[data-site="liv"] .b-foot .b-wrap{grid-template-columns:minmax(200px,.9fr) 4fr;column-gap:clamp(28px,4vw,72px);grid-template-areas:"mark cols" "tag cols" "legal legal" "credit credit";grid-template-rows:auto 1fr auto auto}
+  html[data-site="liv"] .b-foot__tagline{margin:0}
+}
+@media(min-width:1100px){html[data-site="liv"] .b-foot__credit{flex-wrap:nowrap}html[data-site="liv"] .b-foot__credit p{white-space:nowrap;flex:0 1 auto}}
