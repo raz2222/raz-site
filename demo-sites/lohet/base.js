@@ -114,15 +114,3 @@
     });
   });
 })();
-
-/* Review notes: a page opened with #notes (or ?notes) loads notes.js, and keeps loading it on
-   the next pages until "יציאה". A normal visit never fetches the file. See notes.js. */
-(function () {
-  var site = document.documentElement.dataset.site || 'site', K = site + '-notes-on', on = false;
-  try {
-    if (/(^|[#?&])notes\b/.test(location.hash + location.search)) localStorage.setItem(K, '1');
-    on = localStorage.getItem(K) === '1';
-  } catch (e) {}
-  if (!on) return;
-  var s = document.createElement('script'); s.src = 'notes.js'; document.body.appendChild(s);
-})();

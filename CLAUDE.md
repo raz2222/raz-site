@@ -1989,14 +1989,16 @@ visibly ends. That bug shipped once after being called fixed, because it was che
 reading the code and not by measuring where the track sits.
 
 **How Raz gives notes on a demo site.** He does not want to list fixes in chat; he wants
-to point at the thing. Any page of a demo site opened with `#notes` turns on a marking
-mode (`demo-sites/_base/notes.js`, loaded by `base.js` only then, so a visitor never
-fetches it): סימון, tap the spot, type the note, and a numbered pin stays there. The mode
+to point at the thing. The marking mode is **off by default**: he used it for three rounds
+on 12-24 and then asked for it to come off the sites. To run another round, set
+`NOTES = True` in `build.py`, build, publish, and set it back when he is done. While it is
+on, any page opened with `#notes` turns on the mode (`demo-sites/_base/notes.js`, loaded
+only then, so a visitor never fetches it): סימון, tap the spot, type the note, and a numbered pin stays there. The mode
 follows him from page to page until יציאה. העתקה copies every note as text, with the
 page, the viewport width, a selector and the element's text, and he pastes that into the
 chat: nothing is sent anywhere, because a public write path on a demo site is not worth
 having. Read the selector as a pointer into the source, not as something to trust blindly.
-A new demo site gets this for free from `base.js`; send him the link with `#notes` on it.
+A new demo site gets this from the build; send him the link with `#notes` on it.
 
 **Where the domains stand (12-24).** `lohet.site` and `livclinic.site` are registered in
 the Vercel team, $1.49 each for the first year, with **auto-renew off**: the renewal is $27

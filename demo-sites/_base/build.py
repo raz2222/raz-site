@@ -110,6 +110,19 @@ LEGAL = [("privacy.html", "מדיניות פרטיות"), ("terms.html", "תנא
 TODAY = "2026-12-23"
 
 
+NOTES = False
+NOTES_LOADER = r'''/* Review notes: a page opened with #notes (or ?notes) loads notes.js, and keeps loading it on
+   the next pages until "יציאה". A normal visit never fetches the file. See notes.js. */
+(function () {
+  var site = document.documentElement.dataset.site || 'site', K = site + '-notes-on', on = false;
+  try {
+    if (/(^|[#?&])notes\b/.test(location.hash + location.search)) localStorage.setItem(K, '1');
+    on = localStorage.getItem(K) === '1';
+  } catch (e) {}
+  if (!on) return;
+  var s = document.createElement('script'); s.src = 'notes.js'; document.body.appendChild(s);
+})();'''
+
 def url_of(s, path):
     return "https://" + s["domain"] + "/" + ("" if path == "index.html" else path)
 
@@ -301,8 +314,16 @@ def build(slug, s):
         (out / "data.js").write_text(liv_pages.data_js(), encoding="utf-8")
         pages = {**pages, **extra}
 
-    for f in ("base.css", "base.js", "notes.js"):
+    for f in ("base.css", "base.js"):
         shutil.copyfile(BASE / f, out / f)
+    # The marking mode Raz uses to pin notes on a page (notes.js). Off: he asked for it to come
+    # off the sites on 12-24. Set NOTES = True and rebuild to put it back for a round of notes.
+    if NOTES:
+        shutil.copyfile(BASE / "notes.js", out / "notes.js")
+        with open(out / "base.js", "a", encoding="utf-8") as fh:
+            fh.write("\n" + NOTES_LOADER + "\n")
+    else:
+        (out / "notes.js").unlink(missing_ok=True)
 
     idx = out / "index.html"
     html = idx.read_text(encoding="utf-8")
