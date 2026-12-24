@@ -1307,6 +1307,12 @@ fixes the order of the chips. Do not bring the second row back.
 Add a new list by rendering `ProjectFilters`, never by copying the chip markup:
 there were five copies of it before.
 
+**No project is tagged `אתרי AI`** (Raz, 12-24, pointing at the tag on the Lohet card):
+a site is `אתרים`, plus its real kind (`דפי נחיתה`, `אתרי נדל״ן`, `אתרי אינדקס`). The tag
+was taken off all seven rows that had it, and with no row using it the chip is gone from
+the filter by itself. Do not put it on a new project. The `אתרי AI` link in `Nav.tsx` is
+the name of a service page, not a project tag, and stays.
+
 ## The project card is a poster
 
 Raz pointed at shiruziel.com on 2026-12-23 and asked for the projects to look
