@@ -1981,6 +1981,11 @@ it afterwards.
   in a frame and running axe in it. The result is written by hand into
   `_base/axe-results.json`, which the accessibility statement prints.
 
+**No "אתר קונספט" in a demo site's `<title>`** (Raz, 12-24): it is what Google prints as
+the headline, and he wants people to click through and reach his studio from there. The
+disclosure stays where it is, in the footer line, the description, the structured data and
+under every form. Do not remove it from those.
+
 **What his first pinned notes on Liv said (12-24), as rules for the next demo site.**
 The page runs full width: `--wrap` is the viewport minus a fluid gutter, not a 1240px
 column, and the footer follows it. No blur on anything that holds text: the stacked
