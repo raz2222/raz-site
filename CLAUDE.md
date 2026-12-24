@@ -2014,8 +2014,18 @@ refused deployment is not retried: the limit cleared within about a day, and one
 `create_deployment` per project from the Vercel connector (`gitSource` pointing at the
 site's repository, `target: production`) got them through with no new push. From here a
 `publish.sh` push deploys by itself. Still to do: the Search Console TXT record through
-Vercel DNS, as on the real-estate sites, and the two demo sites in the portfolio on the
-main site (a main-site change, so it waits for his yes).
+Vercel DNS, as on the real-estate sites.
+
+**Both are in the portfolio (12-24)**, at his word: `projects` rows `lohet-burger` and
+`liv-clinic`, `concept = true`, industries `אוכל` and `טיפוח ויופי`, pictures in
+`public/images/projects/<slug>/` (a 1920x1080 cover and seven 1600x1200 screens, the shape
+the tower's row has). The screens are headless Chrome against the live domain, one page
+per shot. Two things made them usable: `--virtual-time-budget` does not run GSAP to the
+end, so a site with scroll or entrance animation is shot with
+`--force-prefers-reduced-motion`, which the demo sites honour by showing everything at
+once; and a shot is of the top of a page only, because anything below the fold is still
+hidden by its reveal. Count the pages and the articles before writing a number into a
+project's results: the first draft said six articles where there are three.
 The registrant details for a domain purchase are the same on every call and are in the
 memory note `domain-registrant-details`, never in this file: this repository is public.
 A session that needs them and does not find them should search the transcripts for an
