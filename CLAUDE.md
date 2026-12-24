@@ -2032,6 +2032,12 @@ end, so a site with scroll or entrance animation is shot with
 once; and a shot is of the top of a page only, because anything below the fold is still
 hidden by its reveal. Count the pages and the articles before writing a number into a
 project's results: the first draft said six articles where there are three.
+
+**Deploy the pictures first, insert the row second.** On 12-24 it was done the other way
+round: the row is live the moment it is inserted, the pictures only after a build, and a
+404 here is served with `max-age=14400`. Raz opened the site in that gap and his phone kept
+the broken pictures after the files were up. The cure is a new address, `?v=2` on
+`thumb_image` and every `gallery` url of the two rows, which needs no deploy.
 The registrant details for a domain purchase are the same on every call and are in the
 memory note `domain-registrant-details`, never in this file: this repository is public.
 A session that needs them and does not find them should search the transcripts for an
