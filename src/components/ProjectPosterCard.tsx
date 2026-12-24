@@ -28,7 +28,13 @@ function mosaicImages(p: ProjectRow): string[] {
   return [...new Set(all)].slice(0, 4)
 }
 
-const TILES = 6
+/**
+ * Which screen sits in which tile, right column and left column in turn. The
+ * sheet is slid so the left column fills the card, and the opening screen (0)
+ * is in the middle of that column, so it is what a visitor sees first. Still 1 is
+ * often that same screen again, so it stays in the right column.
+ */
+const TILE_ORDER = [1, 2, 3, 0, 1, 3]
 
 /**
  * One project as a tall poster: the picture fills the card, the name and two
@@ -36,9 +42,9 @@ const TILES = 6
  * pointing at shiruziel.com: this replaced the browser-frame card for sites and
  * the landscape tile for films, so every kind of work has one shape.
  *
- * A site's picture is its opening screen, whole and bright, lying on a dimmed
- * tilted sheet of its other screens. Until 2026-12-24 every tile was equal and
- * the hero was lost among them. A film's picture is its loop, which crops fine.
+ * A site's picture is a tilted sheet of its own screens rather than one
+ * landscape screenshot, because a 16:10 screenshot cropped to a 3:5 card shows
+ * a strip of nothing. A film's picture is its loop, which crops fine.
  */
 export function ProjectPosterCard({
   project,
@@ -53,7 +59,6 @@ export function ProjectPosterCard({
 }) {
   const images = project.project_type === "website" || !project.video ? mosaicImages(project) : []
   const mosaic = images.length >= 2
-  const [hero, ...screens] = images
   const kind = projectKindLabel(project)
   const tags = [
     project.industry ? (lang === "en" ? translateIndustry(project.industry) : project.industry) : null,
@@ -69,29 +74,24 @@ export function ProjectPosterCard({
       )}
     >
       {mosaic ? (
-        <div aria-hidden="true" className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
-          <div className="absolute left-1/2 top-[40%] w-[210%] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg] grid grid-cols-2 gap-2.5 opacity-40">
-            {Array.from({ length: TILES }, (_, i) => (
-              <img
-                key={i}
-                src={screens[i % screens.length]}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className={cn(
-                  "w-full aspect-[16/10] object-cover object-top rounded-lg border border-white/10 bg-neutral-900",
-                  i % 2 === 1 && "translate-y-[22%]"
-                )}
-              />
-            ))}
-          </div>
-          <img
-            src={hero}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute left-1/2 top-[37%] w-[97%] max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-[4deg] aspect-video object-cover object-top rounded-xl border border-white/20 bg-neutral-900 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
-          />
+        <div
+          aria-hidden="true"
+          dir="rtl"
+          className="absolute left-[90%] top-[40%] w-[210%] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg] grid grid-cols-2 gap-2.5 transition-transform duration-700 group-hover:scale-[1.04]"
+        >
+          {TILE_ORDER.map((screen, i) => (
+            <img
+              key={i}
+              src={images[screen % images.length]}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={cn(
+                "w-full aspect-[16/10] object-cover object-top rounded-lg border border-white/10 bg-neutral-900",
+                i % 2 === 1 && "translate-y-[22%]"
+              )}
+            />
+          ))}
         </div>
       ) : hasCover(project) ? (
         <ProjectCover
@@ -116,7 +116,7 @@ export function ProjectPosterCard({
         </div>
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 via-45% to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
         <div className="font-display font-bold text-white leading-tight text-[15px] sm:text-xl line-clamp-2">

@@ -1322,11 +1322,14 @@ in lime, then the kind of work). The homepage shows them as `ProjectRail`, one
 sideways line with a progress bar and arrows; `/work` shows the same cards in a
 grid, two across on a phone, because a rail hides nineteen of twenty.
 
-- **The hero lies on top, whole.** `thumb_image` is drawn once at 16:9, almost the full
-  width of the card and barely tilted, over a dimmed, tilted sheet of the `gallery`
-  stills. With equal tiles nobody could see a site's opening screen, which Raz calls the
-  best part (12-24). So `thumb_image` must be the site's real opening screen. A site with
-  fewer than two images falls back to the single cover.
+- **A site's picture is tiled, not cropped.** The card rotates a sheet of the
+  project's own screens: `thumb_image` first, then the image stills in
+  `gallery`. A 16:10 screenshot cropped to 3:5 showed a strip of nothing. A site
+  with fewer than two images falls back to the single cover.
+- **The sheet is slid so its left column fills the card, with `thumb_image` in the
+  middle of it** (`TILE_ORDER`, `left-[90%]`). Centred, the seam between the columns ran
+  down the card and every screen was half cut. Raz asked for the shift on 2026-12-24 and
+  rejected a single hero screenshot laid over the sheet: keep the tiles, no picture on top.
 - **A film's picture is its loop**, full bleed. `Snake_jewlery` and `Tutti_ugc`
   have neither a cover nor a video and show a grey card until they get one.
 - **The name on the card is the title up to the first ` · `.** Titles stay
