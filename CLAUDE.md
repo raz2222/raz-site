@@ -1975,6 +1975,16 @@ it afterwards.
   in a frame and running axe in it. The result is written by hand into
   `_base/axe-results.json`, which the accessibility statement prints.
 
+**How Raz gives notes on a demo site.** He does not want to list fixes in chat; he wants
+to point at the thing. Any page of a demo site opened with `#notes` turns on a marking
+mode (`demo-sites/_base/notes.js`, loaded by `base.js` only then, so a visitor never
+fetches it): סימון, tap the spot, type the note, and a numbered pin stays there. The mode
+follows him from page to page until יציאה. העתקה copies every note as text, with the
+page, the viewport width, a selector and the element's text, and he pastes that into the
+chat: nothing is sent anywhere, because a public write path on a demo site is not worth
+having. Read the selector as a pointer into the source, not as something to trust blindly.
+A new demo site gets this for free from `base.js`; send him the link with `#notes` on it.
+
 **Where the domains stand (12-24).** `lohet.site` and `livclinic.site` are registered in
 the Vercel team, $1.49 each for the first year, with **auto-renew off**: the renewal is $27
 a year, so they expire on 2027-12-24 unless Raz decides otherwise. Each is attached to its

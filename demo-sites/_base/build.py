@@ -301,7 +301,7 @@ def build(slug, s):
         (out / "data.js").write_text(liv_pages.data_js(), encoding="utf-8")
         pages = {**pages, **extra}
 
-    for f in ("base.css", "base.js"):
+    for f in ("base.css", "base.js", "notes.js"):
         shutil.copyfile(BASE / f, out / f)
 
     idx = out / "index.html"
