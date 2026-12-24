@@ -2109,3 +2109,8 @@ ingredient on the photo burger takes it out, the list beside it does the same.
 
 `.claude/skills/site-launch` is the whole sequence (domain, audit, going live, portfolio card),
 written on 2026-12-24 at Raz's request so that he never has to list the steps again.
+
+Kaara (the dog food store) is `keara.site`, bought 2026-12-24 for $1.49, expires 2027-12-24,
+auto-renew off. Its row in `projects` is `kaara`. Johnny's head in the hero moves along one
+film in one order, whole frames only: the shoot cut his face to the lower right, so there he
+looks straight ahead.

@@ -53,6 +53,10 @@ because half the faults exist only in the live build. Run the build again withou
   markup only, never `LocalBusiness`, `Review` or `FAQPage`.
 - **A wrong address two levels deep** (`/a/b`) must still show a styled 404.
 - **Images:** no location metadata, nothing over about 300 KB.
+- **Cut-outs are whole:** no picture with a transparent background may have solid pixels on its
+  edge, unless it is meant to be cropped. A cut-out trimmed tight to a rough mask slices the
+  subject flat, and it only shows on a coloured background. The same goes for frames taken from
+  a film: check every frame's edges, and leave out the ones where the subject left the picture.
 
 ## 3. Going live, after his yes
 
@@ -64,7 +68,10 @@ because half the faults exist only in the live build. Run the build again withou
 4. Check on the real address: home 200, `www` 308, `/a/b` 404 with style, robots, sitemap, no
    `X-Robots-Tag`, headers, a full press-through on a phone. The old `vercel.app` address should
    redirect or point its canonical at the domain.
-5. IndexNow for Bing. Search Console needs his Google account: one action, handed over once.
+5. **The redirect from the old `vercel.app` address goes in last**, only once the domain answers
+   on `1.1.1.1` and returns 200. On Kaara it went in with the purchase, the registry had not
+   published the name yet, and the pictures of anyone with the old link open stopped loading.
+6. IndexNow for Bing. Search Console needs his Google account: one action, handed over once.
 
 ## 4. Portfolio
 
