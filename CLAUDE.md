@@ -1488,6 +1488,14 @@ the cards and the next-project backdrop show it (`ProjectCover`), and `video`
 then plays as a demo under the overview. Empty, the video is the cover, as
 before. Every gallery image opens full screen (`ImageLightbox`).
 
+**A film with a version per language is one project** (Raz, 2026-12-24, `villa-limon`:
+"both under the same project, it is the same film"). The versions are the videos in
+`gallery`, captioned `עברית` and `English`; `FilmVersions` shows them side by side in
+9:16 with sound, the page's own language first, and the rest of the gallery becomes
+9:16 stills. `video` is then only the short silent loop for the card and the backdrop,
+so leave `thumb_image` empty. That page also gets `VideoObject` markup
+(`projectFilmJsonLd`). Its category, `פרסומות נדל״ן`, is an ad kind and not a site kind.
+
 ## Video posters
 
 Every clip in `public/videos` has an extracted frame in
@@ -1498,8 +1506,8 @@ passing one. After adding a clip, run
 commit both the WebP and the regenerated manifest; ffmpeg is deliberately not a
 dependency, so a normal build and Vercel never install it.
 
-Only `/work/serve` carries `VideoObject` markup, because the film really is that
-page. The rest are muted loops behind headlines: Google rejects those under
+Only `/work/serve` and a project with film versions carry `VideoObject` markup,
+because the film really is that page. The rest are muted loops behind headlines: Google rejects those under
 "video is not the main content", and marking them up would assert something
 untrue. A page earns the markup when it gets a real player and real copy about
 the film.

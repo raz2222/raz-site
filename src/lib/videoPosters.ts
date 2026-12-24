@@ -14,10 +14,13 @@ export const VIDEO_ASSETS: Record<string, VideoAsset> = {
   "/videos/raz-showreel-5.mp4": { poster: "/images/video-posters/raz-showreel-5.webp", duration: "PT7S" },
   "/videos/raz-showreel-7.mp4": { poster: "/images/video-posters/raz-showreel-7.webp", duration: "PT15S" },
   "/videos/raz-showreel.mp4": { poster: "/images/video-posters/raz-showreel.webp", duration: "PT8S" },
-  "/videos/roni-stick-demo.mp4": { poster: "/images/video-posters/roni-stick-demo.webp", duration: "PT115S" },
   "/videos/roni-app-demo.mp4": { poster: "/images/video-posters/roni-app-demo.webp", duration: "PT19S" },
   "/videos/roni-app.mp4": { poster: "/images/video-posters/roni-app.webp", duration: "PT11S" },
+  "/videos/roni-stick-demo.mp4": { poster: "/images/video-posters/roni-stick-demo.webp", duration: "PT115S" },
   "/videos/second-skin.mp4": { poster: "/images/video-posters/second-skin.webp", duration: "PT15S" },
+  "/videos/villa-limon-en.mp4": { poster: "/images/video-posters/villa-limon-en.webp", duration: "PT74S" },
+  "/videos/villa-limon-he.mp4": { poster: "/images/video-posters/villa-limon-he.webp", duration: "PT74S" },
+  "/videos/villa-limon-loop.mp4": { poster: "/images/video-posters/villa-limon-loop.webp", duration: "PT14S" },
 }
 
 export function posterFor(src: string): string | undefined {

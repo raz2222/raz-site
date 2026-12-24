@@ -30,6 +30,7 @@ export const CATEGORY_EN: Record<string, string> = {
   "אתרי אינדקס": "Index Websites",
   "אפליקציות": "Apps",
   "פרסומות AI": "AI Ads",
+  "פרסומות נדל״ן": "Real Estate Ads",
   "סרטוני AI": "AI Videos",
   "תמונות מוצר": "Product Images",
   "ימי צילום AI": "AI Photoshoots",
@@ -103,6 +104,31 @@ export type ProjectTranslation = {
 }
 
 export const projectTranslations: ProjectTranslation[] = [
+  {
+    slug: "villa-limon",
+    title: "Villa Limon · An AI Real Estate Ad",
+    category: "Real estate ad",
+    overview: "A 74 second ad for a villa that does not exist. A pink house, forty-two drawers, a gardener who is not included in the price and a pool attendant who cannot swim. Everything in it was made with AI, in Hebrew and in English, in the spirit of Wes Anderson's films.",
+    duration: "74 seconds · 9:16",
+    clientName: "Concept project",
+    role: "Concept, script, direction, AI production, music and editing",
+    challenges: [
+      { title: "Every property film looks the same", description: "A drone, a slow piano and a list of rooms. I wanted an ad people watch to the end because it is funny, and that still tells them how many bedrooms there are, how long the pool is and what the house costs." },
+      { title: "One house, dozens of shots", description: "The villa was never built. The facade, the hall, the kitchen, the orchard and the pool all had to look like the same property, in the same light and the same faded colours, from every angle." },
+      { title: "Three people who never smile", description: "The estate agent, the gardener and the pool attendant had to keep the same face and the same clothes from shot to shot, and stay completely serious while the narrator is not." },
+    ],
+    solutions: [
+      { title: "References before the first shot", description: "First I fixed the house, the rooms and the three characters in reference pictures. Every shot was made from them, on a storyboard that was approved frame by frame before anything moved." },
+      { title: "A joke with the facts inside it", description: "Every scene gives one real detail and then a dry line. Six bedrooms, far enough that you won't hear the guests. The information stays because the joke carries it." },
+      { title: "Symmetry, stillness and a late cut", description: "Centred frames, a camera that barely moves, and people who hold still a moment too long. The rhythm comes from the edit, not from effects." },
+      { title: "Two versions, not a translation", description: "The Hebrew and the English each have their own narrator, their own character names and their own captions, and the picture and the music are timed to each language's lines." },
+    ],
+    results: [
+      "One finished ad in two languages, 74 seconds each, with narration, original music and burned-in captions",
+      "Not one day of filming: no crew, no actors and no house",
+      "The same process works for a real project that is still only a plan: [AI videos for developers](/en/guides/ai-videos-for-real-estate-developers)",
+    ],
+  },
   {
     slug: "luxury-residence",
     category: "AI Film for Real Estate",

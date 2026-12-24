@@ -84,6 +84,8 @@ export type ProjectRow = {
   tech_stack: string[]
   ai_tools: string[]
   gallery: ProjectGalleryItem[]
+  /** Set by the database; the film markup's upload date. */
+  created_at?: string
 }
 
 export type QuoteLineItem = {

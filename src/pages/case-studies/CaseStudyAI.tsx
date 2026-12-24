@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal"
 import { Breadcrumbs } from "@/components/Breadcrumbs"
 import { AutoVideo } from "@/components/AutoVideo"
 import { VideoPlayer } from "@/components/VideoPlayer"
+import { FilmVersions } from "@/components/FilmVersions"
 
 function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -20,6 +21,10 @@ function MetaItem({ label, children }: { label: string; children: React.ReactNod
 
 export function CaseStudyAI({ project, next }: { project: ProjectRow; next: ProjectRow | null }) {
   const [lightbox, setLightbox] = useState<number | null>(null)
+  // Videos in the gallery are the film in its languages and get the player at
+  // the top; the gallery below is then only its stills, in the film's own shape.
+  const hasFilms = project.gallery.some((g) => g.type === "video" && g.url)
+  const gallery = hasFilms ? project.gallery.filter((g) => g.type !== "video") : project.gallery
   const galleryImages = project.gallery
     .filter((g) => g.type !== "video")
     .map((g) => ({ url: g.url, alt: g.caption || project.title }))
@@ -52,7 +57,13 @@ export function CaseStudyAI({ project, next }: { project: ProjectRow; next: Proj
         </div>
       </section>
 
-      {project.video && (
+      {hasFilms && (
+        <Reveal delay={150} className="mt-2 md:mt-6">
+          <FilmVersions gallery={project.gallery} />
+        </Reveal>
+      )}
+
+      {project.video && !hasFilms && (
         <Reveal delay={150} className="mt-2 md:mt-6">
           <div className="relative w-full aspect-[16/10] md:aspect-[21/9] overflow-hidden bg-neutral-900">
             <VideoPlayer src={project.video} className="w-full h-full object-cover" />
@@ -136,13 +147,13 @@ export function CaseStudyAI({ project, next }: { project: ProjectRow; next: Proj
         </div>
       </section>
 
-      {project.gallery.length > 0 && (
+      {gallery.length > 0 && (
         <section className="py-16 border-t border-white/10">
           <div className="container">
             <div className="font-mono text-xs uppercase tracking-wide text-dim mb-8">עוד מהפרויקט</div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {project.gallery.map((item, i) => (
-                <Reveal key={i} delay={i * 60} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-neutral-900">
+            <div className={hasFilms ? "grid grid-cols-2 md:grid-cols-4 gap-4" : "grid sm:grid-cols-2 gap-4"}>
+              {gallery.map((item, i) => (
+                <Reveal key={i} delay={i * 60} className={`relative ${hasFilms ? "aspect-[9/16]" : "aspect-[4/3]"} rounded-lg overflow-hidden bg-neutral-900`}>
                   {item.type === "video" ? (
                     <VideoPlayer src={item.url} className="absolute inset-0 w-full h-full object-cover" />
                   ) : (

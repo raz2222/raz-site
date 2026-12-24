@@ -35,6 +35,10 @@ const manifestPath = path.join(root, "src/lib/videoPosters.ts")
 // from black, and a black poster is worse than none.
 const POSTER_POSITION = 0.15
 
+// A clip whose poster is a particular moment, in seconds: a film's title card,
+// which says the name in the version's own language.
+const POSTER_AT = { "villa-limon-he": 1.6, "villa-limon-en": 1.6 }
+
 async function ffmpegPath() {
   const mod = await import("ffmpeg-static").catch(() => null)
   if (mod?.default) return mod.default
@@ -61,7 +65,7 @@ export async function generatePosters({ log = console.log } = {}) {
     const name = clip.replace(/\.mp4$/, "")
     const outFile = path.join(postersDir, `${name}.webp`)
     const seconds = await durationSeconds(ffmpeg, source)
-    const seek = seconds * POSTER_POSITION
+    const seek = POSTER_AT[name] ?? seconds * POSTER_POSITION
 
     await run(ffmpeg, [
       "-y",

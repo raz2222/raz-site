@@ -18,6 +18,7 @@ describe("project translations", () => {
     "mitve",
     "buyrobots",
     "positivus",
+    "villa-limon",
   ]
 
   it.each(clientWork)("%s has an English translation", (slug) => {
