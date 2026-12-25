@@ -37,7 +37,7 @@ const POSTER_POSITION = 0.15
 
 // A clip whose poster is a particular moment, in seconds: a film's title card,
 // which says the name in the version's own language.
-const POSTER_AT = { "villa-limon-he": 1.6, "villa-limon-en": 1.6 }
+const POSTER_AT = { "villa-limon-he": 1.6, "villa-limon-en": 1.6, "alive-wide": 0.9, "alive-instagram": 0.9 }
 
 async function ffmpegPath() {
   const mod = await import("ffmpeg-static").catch(() => null)

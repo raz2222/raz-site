@@ -105,6 +105,31 @@ export type ProjectTranslation = {
 
 export const projectTranslations: ProjectTranslation[] = [
   {
+    slug: "alive",
+    title: "ALIVE · An AI Deodorant Ad",
+    category: "AI ad",
+    overview: "A 56 second ad for a deodorant that does not exist, set inside a zombie film. One man walks among the dead because he smells like them, until he showers and puts on deodorant. Everything in it was made with AI: the characters, the camera, the narration and the sound, in a wide cut for the web and a vertical cut for Instagram.",
+    duration: "56 seconds · 16:9 and 9:16",
+    clientName: "Concept project",
+    role: "Concept, script, direction, AI production, sound and editing",
+    challenges: [
+      { title: "A deodorant ad people watch to the end", description: "Grooming ads nearly always look the same: a shower, a smile and a product on a shelf. I wanted a story that holds you to the last second, with the product as its twist rather than its decoration." },
+      { title: "The same faces in every shot", description: "The hero, the dead and the street had to look the same from shot to shot, in the same cold blue light, even though every shot was made on its own." },
+      { title: "Action that looks real", description: "A fall, a drag and a frenzy in one unbroken shot, without the body flipping halfway and without the product jumping from place to place." },
+    ],
+    solutions: [
+      { title: "References before anything else", description: "First I fixed the characters, the street and the product in reference pictures. Every shot was made from them, from an opening and a closing frame, so the cuts between shots meet frame on frame." },
+      { title: "The product inside the story", description: "The narrator speaks to the hero like a father to a son: to survive, you have to smell like them. The deodorant that protects you from everything is exactly what gives him away, and the whole film is built around that moment." },
+      { title: "Cut to the sound", description: "One narrator, a tension score that turns into lift music in the shower, and a scream that breaks the silence. The picture moves to the sound, not the other way round." },
+      { title: "Two cuts from the same material", description: "A wide cut for the site and YouTube, and a vertical cut for Instagram that opens on the scream and follows the faces in every shot. [What a concept ad is](/en/guides/what-is-a-concept-ad)." },
+    ],
+    results: [
+      "One finished 56 second ad in two cuts, 16:9 and 9:16, with narration, sound and a closing logo",
+      "Not one day of filming: no crew, no actors and no location",
+      "The same process works for a real product: [what an AI video costs](/en/guides/ai-video-cost-guide)",
+    ],
+  },
+  {
     slug: "villa-limon",
     title: "Villa Limon · An AI Real Estate Ad",
     category: "Real estate ad",

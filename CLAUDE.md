@@ -1496,6 +1496,8 @@ before. Every gallery image opens full screen (`ImageLightbox`).
 so leave `thumb_image` empty. That page also gets `VideoObject` markup
 (`projectFilmJsonLd`). Its category, `פרסומות נדל״ן`, is an ad kind and not a site kind.
 
+**A film with a wide cut and a portrait cut works the same way** (Raz, 2026-12-25, `alive`: "the wide one and the Instagram versions"). A gallery video captioned with `16:9` gets the full width and a 16:9 frame in `FilmVersions`, and the portrait cut sits centred under it. The films live in `public/videos` at about 5 Mbps (36MB each for 56 seconds), because Raz asked for the high quality version, and the Supabase bucket refuses anything over 50MB.
+
 ## Video posters
 
 Every clip in `public/videos` has an extracted frame in

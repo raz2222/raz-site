@@ -8,6 +8,9 @@ export type VideoAsset = { poster: string; duration: string }
 
 export const VIDEO_ASSETS: Record<string, VideoAsset> = {
   "/videos/ai-campaign-ad.mp4": { poster: "/images/video-posters/ai-campaign-ad.webp", duration: "PT26S" },
+  "/videos/alive-instagram.mp4": { poster: "/images/video-posters/alive-instagram.webp", duration: "PT56S" },
+  "/videos/alive-loop.mp4": { poster: "/images/video-posters/alive-loop.webp", duration: "PT6S" },
+  "/videos/alive-wide.mp4": { poster: "/images/video-posters/alive-wide.webp", duration: "PT56S" },
   "/videos/no-address.mp4": { poster: "/images/video-posters/no-address.webp", duration: "PT15S" },
   "/videos/raz-showreel-2.mp4": { poster: "/images/video-posters/raz-showreel-2.webp", duration: "PT3S" },
   "/videos/raz-showreel-4.mp4": { poster: "/images/video-posters/raz-showreel-4.webp", duration: "PT15S" },
