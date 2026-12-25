@@ -157,6 +157,160 @@
     "year": "2026"
   },
   {
+    "ai_tools": [
+      "Higgsfield",
+      "GPT Image",
+      "Kling",
+      "ElevenLabs"
+    ],
+    "categories": [
+      "פרסומות נדל״ן",
+      "פרסומות AI",
+      "סרטוני AI"
+    ],
+    "category": "פרסומת נדל״ן",
+    "challenges": [
+      {
+        "title": "כל סרטוני הנכסים נראים אותו דבר",
+        "description": "רחפן, פסנתר איטי ורשימת חדרים. רציתי פרסומת שרואים עד הסוף כי היא מצחיקה, ושעדיין אומרת כמה חדרי שינה יש, מה אורך הבריכה וכמה הבית עולה."
+      },
+      {
+        "title": "בית אחד, עשרות שוטים",
+        "description": "הווילה מעולם לא נבנתה. החזית, המבואה, המטבח, הפרדס והבריכה היו צריכים להיראות כמו אותו נכס, באותו אור ובאותם צבעים דהויים, מכל זווית."
+      },
+      {
+        "title": "שלושה אנשים שלא מחייכים",
+        "description": "המתווכת, הגנן ואחראי הבריכה היו צריכים לשמור על אותם פנים ואותם בגדים משוט לשוט, ולהישאר רציניים לגמרי בזמן שהקריין לא."
+      }
+    ],
+    "client_name": "פרויקט קונספט",
+    "concept": true,
+    "created_at": "2026-12-24T20:12:00.10639+00:00",
+    "disciplines": [
+      "בימוי קריאייטיבי",
+      "הפקת AI",
+      "מושן"
+    ],
+    "draft": false,
+    "duration": "74 שניות · 9:16",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/videos/villa-limon-he.mp4",
+        "type": "video",
+        "caption": "עברית"
+      },
+      {
+        "url": "/videos/villa-limon-en.mp4",
+        "type": "video",
+        "caption": "English"
+      },
+      {
+        "url": "/images/projects/villa-limon/s01.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s02.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s03.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s04.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s05.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s06.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s07.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s08.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s09.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s10.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s11.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/villa-limon/s12.webp",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "10f19521-497b-40b0-92ed-2e74e53595ed",
+    "industry": "נדל״ן",
+    "live_url": null,
+    "meta_description": null,
+    "meta_title": null,
+    "number": "PROJECT 21",
+    "overview": "פרסומת של 74 שניות לווילה שלא קיימת. בית ורוד, ארבעים ושתיים מגירות, גנן שאינו כלול במחיר ואחראי בריכה שלא יודע לשחות. הכול נוצר ב-AI, בעברית ובאנגלית, ברוח הסרטים של ווס אנדרסון.",
+    "project_type": "ai",
+    "results": [
+      "פרסומת גמורה אחת בשתי שפות, 74 שניות כל אחת, עם קריינות, מוזיקה מקורית וכתוביות צרובות",
+      "אפס ימי צילום: בלי צוות, בלי שחקנים ובלי בית",
+      "אותו תהליך מתאים לפרויקט אמיתי שעדיין נמצא על הנייר: [סרטוני AI ליזמים ולחברות נדל״ן](/guides/ai-videos-for-real-estate-developers)"
+    ],
+    "role": "קונספט, תסריט, בימוי, הפקת AI, מוזיקה ועריכה",
+    "slug": "villa-limon",
+    "solutions": [
+      {
+        "title": "רפרנסים לפני השוט הראשון",
+        "description": "קודם קבעתי את הבית, את החדרים ואת שלוש הדמויות בתמונות רפרנס. כל שוט נוצר מהן, לפי סטורי בורד שאושר פריים אחרי פריים לפני שמשהו זז."
+      },
+      {
+        "title": "בדיחה שהמידע נמצא בתוכה",
+        "description": "כל סצנה נותנת פרט אמיתי אחד ואחריו משפט יבש. שישה חדרי שינה, רחוק מספיק כדי שלא תשמעו את האורחים. המידע נשאר בראש כי הבדיחה נושאת אותו."
+      },
+      {
+        "title": "סימטריה, שקט וקאט שמגיע רגע מאוחר מדי",
+        "description": "פריימים ממורכזים, מצלמה שכמעט לא זזה, ואנשים שעומדים במקום שנייה יותר מדי. הקצב מגיע מהעריכה ולא מאפקטים."
+      },
+      {
+        "title": "שתי גרסאות, לא תרגום",
+        "description": "לעברית ולאנגלית יש קריין משלהן, שמות משלהן לדמויות וכתוביות משלהן, והתמונה והמוזיקה מתוזמנות לפי המשפטים של כל שפה. [כך עובדת פרסומת בכמה שפות](/guides/ad-video-in-multiple-languages)."
+      }
+    ],
+    "sort_order": -1,
+    "tech_stack": [],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": null,
+    "title": "וילה לימון · פרסומת נדל״ן ב-AI",
+    "video": "/videos/villa-limon-loop.mp4",
+    "year": "2026"
+  },
+  {
     "ai_tools": [],
     "categories": [
       "אתרים",
@@ -1852,6 +2006,138 @@
     "thumb_class": "big",
     "thumb_image": "/images/projects/buyrobots/cover.webp",
     "title": "BuyRobots · אינדקס רובוטים וגאדג׳טים של AI בישראל",
+    "video": null,
+    "year": "2026"
+  },
+  {
+    "ai_tools": [
+      "Higgsfield"
+    ],
+    "categories": [
+      "אתרים"
+    ],
+    "category": "חנויות אונליין",
+    "challenges": [
+      {
+        "title": "חנות עם מוצר אחד",
+        "description": "כשאין קטלוג, אין במה לדפדף. האתר היה צריך להחזיק עניין ולמכור מתכון אחד, בלי להמציא מבחר שלא קיים."
+      },
+      {
+        "title": "כמה לתת, ולא כמה לקנות",
+        "description": "השאלה הראשונה של בעלי כלבים היא כמות. התשובה תלויה במשקל, בגיל ובפעילות, ורוב האתרים משאירים אותם מול טבלה."
+      },
+      {
+        "title": "אינטראקציה שלא מפספסים בטלפון",
+        "description": "כשמשנים משהו למעלה והתשובה מופיעה למטה, הגולש כבר עבר אותה. כל תגובה הייתה צריכה להופיע במקום שבו האצבע נמצאת."
+      }
+    ],
+    "client_name": "קערה",
+    "concept": true,
+    "created_at": "2026-12-24T19:20:00.186308+00:00",
+    "disciplines": [
+      "אסטרטגיה",
+      "UI/UX",
+      "פיתוח",
+      "AI",
+      "מושן"
+    ],
+    "draft": false,
+    "duration": "דצמבר 2026",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/images/projects/kaara/s01.webp?v=3",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/kaara/s02.webp?v=3",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/kaara/s03.webp?v=3",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/kaara/s04.webp?v=3",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/kaara/s05.webp?v=3",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/kaara/s06.webp?v=3",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/kaara/s07.webp?v=3",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "e8188dbb-5a29-4a43-9e7a-d7ffd6e41d56",
+    "industry": "אוכל",
+    "live_url": "https://keara.site",
+    "meta_description": null,
+    "meta_title": null,
+    "number": "PROJECT 20",
+    "overview": "אתר קונספט לחנות שמוכרת אוכל טרי לכלבים, עם מתכון אחד בלבד. במקום קטלוג, הגולש מספר על הכלב שלו ומקבל מנה יומית בגרמים, כמה זמן תחזיק שקית וכמה זה יעלה. מי שמוביל את האתר הוא ג׳וני, הכלב שלי, שיושב בתוך קערה תלת ממדית ועוקב בראש אחרי העכבר. מסביב יש חנות מלאה: עמוד מוצר, סל ותשלום לדוגמה, אזור אישי לכלב, מרכז ידע ועמוד לעסקים.",
+    "project_type": "website",
+    "results": [
+      "מנה יומית אישית לכל כלב, לפי משקל, גיל ופעילות",
+      "קנייה שלמה לדוגמה: מוצר, סל, משלוח, תשלום ואישור",
+      "יותר מ-20 עמודים, כולל מרכז ידע ואזור אישי לכלב",
+      "קערה תלת ממדית בפתיחה, עם כלב אמיתי שיושב בתוכה",
+      "אתר קונספט: המותג, המתכון והמחירים נוצרו לצורך ההדגמה"
+    ],
+    "role": "אפיון, עיצוב UI/UX, הפקת AI ופיתוח",
+    "slug": "kaara",
+    "solutions": [
+      {
+        "title": "מחשבון שהוא הדרך לקנייה",
+        "description": "שם, גודל, משקל, גיל ופעילות הופכים למנה יומית בגרמים. הקערה מתמלאת בהתאם, הכלב בתמונה מתחלף, ומשם ממשיכים להזמנה עם הכמות הנכונה."
+      },
+      {
+        "title": "ג׳וני, הכלב שמנהל את האתר",
+        "description": "הכלב שלי הצטלם והפך לפנים של המותג. במחשב הראש שלו עוקב אחרי העכבר, ואפשר להגיש לו כל רכיב ולקבל תגובה."
+      },
+      {
+        "title": "קערה תלת ממדית",
+        "description": "הקערה בפתיחה נבנתה ורונדרה ב-Blender בשתי שכבות, כך שג׳וני יושב בתוכה באמת והרכיבים נכנסים אליה כשלוחצים עליהם."
+      },
+      {
+        "title": "קנייה מלאה, בלי תשלום אמיתי",
+        "description": "עמוד מוצר, סל, משלוח ותשלום לדוגמה עם אישור הזמנה. האתר אומר בפירוש ששום דבר לא נשלח ולא מחויב."
+      },
+      {
+        "title": "תוכן שעונה על שאלות",
+        "description": "מאמרי ידע על כמויות, מעבר ממזון יבש, הפשרה ומאכלים אסורים, עם עמוד שאלות ותשובות, נתונים מובנים וקובץ למנועי AI."
+      },
+      {
+        "title": "נגישות, פרטיות ואבטחה",
+        "description": "תפריט נגישות בצבעי המותג, הצהרת נגישות, מדיניות פרטיות ותנאי שימוש, וכותרות אבטחה מלאות."
+      }
+    ],
+    "sort_order": -9,
+    "tech_stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Blender",
+      "Vercel"
+    ],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": "/images/projects/kaara/cover.webp?v=3",
+    "title": "קערה · חנות לאוכל טרי לכלבים עם מחשבון מנה אישי",
     "video": null,
     "year": "2026"
   },

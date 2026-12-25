@@ -73,6 +73,10 @@
   <url><loc>https://madebyraz.co.il/en/work/lohet-burger</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/work/liv-clinic</loc><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/en/work/liv-clinic</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/kaara</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/kaara</loc><priority>0.4</priority></url>
+  <url><loc>https://madebyraz.co.il/work/villa-limon</loc><priority>0.7</priority></url>
+  <url><loc>https://madebyraz.co.il/en/work/villa-limon</loc><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/guides/memorable-website-design-2026</loc><lastmod>2026-09-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/wordpress-vs-custom-development</loc><lastmod>2026-10-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/ai-product-photos-without-a-studio</loc><lastmod>2026-09-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -174,6 +178,7 @@
   <url><loc>https://madebyraz.co.il/guides/website-accessibility-law-israel</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/website-for-dental-clinics-and-private-doctors</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/guides/business-domain-cost-co-il-vs-com</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://madebyraz.co.il/guides/website-for-personal-trainers-and-fitness-studios</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/product-videos</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/ai-content/campaign-visuals</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://madebyraz.co.il/services/web-design/creative-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -304,6 +309,7 @@
   <url><loc>https://madebyraz.co.il/en/guides/website-accessibility-law-israel</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/guides/website-for-dental-clinics-and-private-doctors</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/guides/business-domain-cost-co-il-vs-com</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://madebyraz.co.il/en/guides/website-for-personal-trainers-and-fitness-studios</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/ai-content/ai-ugc</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/ai-content/virtual-influencers</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://madebyraz.co.il/en/services/ai-content/ecommerce-brands</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
