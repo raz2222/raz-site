@@ -677,6 +677,138 @@
     "year": "2026"
   },
   {
+    "ai_tools": [
+      "Higgsfield",
+      "Seedance",
+      "ElevenLabs"
+    ],
+    "categories": [
+      "פרסומות AI",
+      "סרטוני AI"
+    ],
+    "category": "פרסומת AI",
+    "challenges": [
+      {
+        "title": "פרסומת לדאודורנט שרואים עד הסוף",
+        "description": "פרסומות טיפוח נראות כמעט תמיד אותו דבר: מקלחת, חיוך ומוצר על מדף. רציתי סיפור שמחזיק אותך עד השנייה האחרונה, שבו המוצר הוא הטוויסט ולא הקישוט."
+      },
+      {
+        "title": "אותם פנים בכל שוט",
+        "description": "הגיבור, המתים והרחוב היו צריכים להיראות אותו דבר משוט לשוט, באותו אור כחול וקר, גם כשכל שוט נוצר בנפרד."
+      },
+      {
+        "title": "אקשן שנראה אמיתי",
+        "description": "נפילה, משיכה והשתוללות בשוט אחד רציף, בלי שהגוף יתהפך באמצע ובלי שהמוצר יקפוץ ממקום למקום."
+      }
+    ],
+    "client_name": "פרויקט קונספט",
+    "concept": true,
+    "created_at": "2026-12-25T11:59:11.405685+00:00",
+    "disciplines": [
+      "בימוי קריאייטיבי",
+      "הפקת AI",
+      "סאונד ועריכה"
+    ],
+    "draft": false,
+    "duration": "56 שניות · 16:9 ו-9:16",
+    "featured": false,
+    "gallery": [
+      {
+        "url": "/videos/alive-wide.mp4",
+        "type": "video",
+        "caption": "16:9 · לאתר"
+      },
+      {
+        "url": "/videos/alive-instagram.mp4",
+        "type": "video",
+        "caption": "9:16 · אינסטגרם"
+      },
+      {
+        "url": "/images/projects/alive/s01.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/alive/s02.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/alive/s03.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/alive/s04.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/alive/s05.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/alive/s06.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/alive/s07.webp",
+        "type": "image",
+        "caption": ""
+      },
+      {
+        "url": "/images/projects/alive/s08.webp",
+        "type": "image",
+        "caption": ""
+      }
+    ],
+    "id": "671d966c-93f5-47bb-944a-97b0d58709a2",
+    "industry": "טיפוח ויופי",
+    "live_url": null,
+    "meta_description": null,
+    "meta_title": null,
+    "number": "PROJECT 22",
+    "overview": "פרסומת של 56 שניות לדאודורנט שלא קיים, בתוך סרט זומבים. גבר אחד עובר בין המתים כי הוא מריח כמוהם, עד שהוא מתקלח ומשתמש בדאודורנט. הכול נוצר ב-AI: הדמויות, הצילום, הקריינות והסאונד, בגרסה רחבה לאתר ובגרסה אנכית לאינסטגרם.",
+    "project_type": "ai",
+    "results": [
+      "פרסומת גמורה של 56 שניות בשתי גרסאות, 16:9 ו-9:16, עם קריינות, סאונד ולוגו בסוף",
+      "אפס ימי צילום: בלי צוות, בלי שחקנים ובלי לוקיישן",
+      "אותו תהליך מתאים למוצר אמיתי: [כמה עולה סרטון AI](/guides/ai-video-cost-guide)"
+    ],
+    "role": "קונספט, תסריט, בימוי, הפקת AI, סאונד ועריכה",
+    "slug": "alive",
+    "solutions": [
+      {
+        "title": "רפרנסים לפני הכול",
+        "description": "קודם קבעתי את הדמויות, את הרחוב ואת המוצר בתמונות רפרנס. כל שוט נוצר מהן, מתמונת פתיחה ותמונת סיום, כך שהחיבורים בין השוטים יושבים פריים על פריים."
+      },
+      {
+        "title": "המוצר בתוך הסיפור",
+        "description": "הקריין מדבר אל הגיבור כמו אב אל בן: כדי לשרוד צריך להריח כמוהם. הדאודורנט שמגן מכל דבר הוא בדיוק מה שמסגיר אותו, וכל הסרט בנוי סביב הרגע הזה."
+      },
+      {
+        "title": "עריכה לפי הסאונד",
+        "description": "קריין אחד, מוזיקת מתח שהופכת למוזיקת מעלית במקלחת, וצרחה ששוברת את השקט. התמונה זזה לפי הסאונד ולא להפך."
+      },
+      {
+        "title": "שתי גרסאות מאותו חומר",
+        "description": "גרסה רחבה לאתר וליוטיוב, וגרסה אנכית לאינסטגרם שנפתחת בצרחה ועוקבת אחרי הפנים בכל שוט. [מה זו פרסומת קונספט](/guides/what-is-a-concept-ad)."
+      }
+    ],
+    "sort_order": -2,
+    "tech_stack": [],
+    "testimonial_author": null,
+    "testimonial_quote": null,
+    "testimonial_role": null,
+    "thumb_class": "big",
+    "thumb_image": null,
+    "title": "ALIVE · פרסומת דאודורנט ב-AI",
+    "video": "/videos/alive-loop.mp4",
+    "year": "2026"
+  },
+  {
     "ai_tools": [],
     "categories": [
       "אתרים",
